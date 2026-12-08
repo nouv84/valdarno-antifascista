@@ -1,0 +1,32 @@
+{
+ "stato": "NON COMPLETATO: dati OpenStreetMap non scaricati",
+ "motivo": "Da questo ambiente overpass-api.de non è raggiungibile (connessione chiusa dal server/proxy in HTTPS e in HTTP; tramite lo strumento di lettura web le stesse query hanno ricevuto sempre HTTP 503, dicembre 2026). Nessuna corrispondenza è quindi stata inventata o dedotta.",
+ "riquadro": "43.43,11.38,43.76,11.80",
+ "metodo_previsto": "Query Overpass filtrata sui cognomi delle persone del sito (pers, spagna, CAD, albi D.people[].list[].n; 368 cognomi, esclusi termini ambigui come Strada, Fontana, Sette, Soldato, Grillo). Sui risultati vanno tenute solo le corrispondenze con nome E cognome completi.",
+ "query_overpass": "[out:csv(::type,::id,name,highway,amenity,place,leisure,historic,building,landuse,::lat,::lon;true;\";\")][timeout:180];nwr[\"name\"~\"(^| )(Abrate|Aglietti|Aiacci|Aldinucci|Andreini|Andreoni|Arcangeli|Arostini|Arrigucci|Artini|Baccetti|Bacci|Bacciarini|Bagiardi|Bagnolesi|Balbetti|Baldassini|Baldi|Balsimelli|Bandinelli|Barbagli|Barni|Bartolini|Becattini|Beccastrini|Bencini|Benedetti|Benini|Benucci|Bernardi|Bernardoni|Bernini|Berton|Biagini|Biagiotti|Biancalani|Bianchi|Bigiandi|Bindelli|Bindi|Bizzarri|Boddi|Boldrini|Bonaccorsi|Bonadinam|Bonatti|Bonci|Boncinelli|Boni|Borchi|Borgheresi|Borgia|Borgogni|Borri|Bottai|Bottonelli|Brandini|Brilli|Brocci|Brogi|Bruschi|Bucci|Buccianti|Bucciarelli|Bujanov|Burbui|Burrini|Burzi|Buseti|Buzzini|Calcinai|Caldelli|Calvani|Camici|Cannoni|Capaccioli|Capanni|Cappelli|Caprilli|Cardinali|Carnicci|Carotini|Carresi|Caselli|Castagni|Castellucci|Casucci|Cavalli|Cavicchi|Cavicchioli|Ceccherini|Cellai|Cencini|Centanni|Cheti|Chianni|Ciambellini|Ciapi|Ciari|Cigolini|Cinelli|Ciofi|Ciolli|Cioni|Coccoloni|Corduri|Corsi|Corsinovi|Cotoneschi|Cottoni|Cristofani|Cuccoli|D'Amico|Damiani|Dell'Amico|Demi|Donati|Dumossi|Einstein|Ermini|Fabbri|Fabbrini|Fabbroni|Fabiani|Failli|Falsettacci|Fantini|Felloni|Ferrati|Ferri|Ferrucci|Fiacchini|Filandi|Fiscoletti|Focardi|Foggi|Fondelli|Forasti|Forconi|Forzoni|Francalanci|Franchini|Freccioni|Fusini|Gaggi|Gagliaghi|Galletti|Galli|Gambassi|Gambini|Garzonetti|Gavazzi|Gavilli|Gelli|Giannini|Giorgi|Gironi|Giuffredi|Giunti|Gonnelli|Gorelli|Gori|Gozzoli|Grazzini|Grifoni|Grimaldi|Grinzani|Griselli|Gualdani|Guerri|Innocenti|Isidori|Lachi|Laghi|Landi|Lapi|Lapini|Lazzerini|Lucherini|Luzzi|Macucci|Maffei|Malvisi|Mancini|Manetti|Mantovani|Manzardo|Marchesi|Margiacchi|Mariani|Mariottini|Martinelli|Martini|Marziali|Marzocchi|Mascagni|Masieri|Matassini|Matteini|Mazzetti|Mazzoni|Meacci|Mecucci|Melani|Metti|Michelini|Migliorini|Minenna|Misuri|Monterisi|Morelli|Moretti|Mori|Morini|Moschini|Mugnai|Nannini|Nannoni|Nardelli|Navarrini|Nencetti|Nepi|Neri|Nivoli|Nobili|Nocentini|Nocini|Ontelli|Pagliazzi|Pagni|Palai|Pampaloni|Pancino|Pandolfi|Panicali|Panichi|Panzieri|Paolini|Papini|Parigi|Parisi|Parrini|Pascasi|Pasinetti|Pasqualini|Pasquini|Passeri|Pastorini|Pazzagli|Peretoli|Periccioli|Perini|Pernici|Persiani|Peruzzi|Picchioni|Piccin|Piccioli|Pieraccioni|Pieralli|Pierattini|Pierazzi|Pierazzini|Pietrelli|Pinzuti|Pizzi|Plutoni|Podda|Poggesi|Poggi|Polverini|Pratellesi|Pratesi|Prosperi|Quartucci|Radicchi|Raggioli|Rapaccini|Redditi|Regoli|Ricci|Righeschi|Romanelli|Romei|Rondoni|Rosi|Rossetti|Rossi|Rossinelli|Rossini|Rotondi|Rustici|Sabbi|Saggioli|Salvelli|Salvi|Sassi|Scarpellini|Schisa|Secciani|Segoni|Sensini|Sequi|Simonti|Sottani|Sottili|Spini|Stracchini|Tanfoni|Tanzi|Tarchi|Tenti|Tiezzi|Tinacci|Tognaccini|Torelli|Torselli|Tortoli|Tozzi|Trefoloni|Tricoli|Turchi|Urbani|Ussi|Valenti|Valobra|Vannelli|Vannini|Vannuri|Venturi|Verzucoli|Videschi|Vignacci|Volpi|Zaccabri|Zamboni|Zamponi|Zangheri|Zellini|Zeni)( |$)\",i](43.43,11.38,43.76,11.80);out center;",
+ "come_eseguirla": "curl --data-urlencode data@query.txt https://overpass-api.de/api/interpreter  (salvare il valore di query_overpass in query.txt; uscita CSV separata da ';')",
+ "corrispondenze": [],
+ "dediche_confermate_da_fonti_non_OSM": [
+  {
+   "persona": "famiglia Einstein (Cesarina Mazzetti, Luce e Anna Maria Einstein)",
+   "nome_osm": null,
+   "tipo_osm": null,
+   "comune_o_coordinate": "Rignano sull'Arno",
+   "osm_url": null,
+   "dedica_esplicita": true,
+   "fonte_dedica": "https://straginazifasciste.it/wp-content/uploads/schede/TROGHI%20RIGNANO%20SULL%20ARNO%2003.08.1944.pdf",
+   "testo_fonte": "Il comune di Rignano ha intitolato una via del paese alla famiglia Einstein",
+   "nota": "La scheda non dice il nome esatto della via: da trovare in OSM."
+  },
+  {
+   "persona": "don Dante Ricci",
+   "nome_osm": null,
+   "tipo_osm": null,
+   "comune_o_coordinate": "Pratovalle, Loro Ciuffenna",
+   "osm_url": null,
+   "dedica_esplicita": true,
+   "fonte_dedica": "https://www.pietredellamemoria.it/pietre/tomba-di-don-dante-ricci-al-cimitero-di-pratovalle-e-roveraia-loro-ciuffenna-ar/",
+   "testo_fonte": "A don Dante Ricci è stato intitolato il Parco della Rimembranza ai Caduti di Pratovalle e Roveraia nella Grande Guerra."
+  }
+ ]
+}

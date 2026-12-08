@@ -1,0 +1,73 @@
+# Ricerche: testimonianze, intitolazioni, pietre d'inciampo, Atlante
+
+File di dati raccolti per essere integrati nel sito. Non sono usati da nessuna pagina
+né da `tools/genera.cjs`. Ricerca svolta nel dicembre 2026.
+
+Regola seguita: ogni voce viene da una pagina o da un PDF letto davvero (URL indicato).
+`"tipo": "citazione"` significa testo copiato parola per parola e ricontrollato in automatico
+sul testo scaricato. `"tipo": "parafrasi"` significa riassunto mio della fonte: va riletto prima di citarlo.
+Il campo `nota` segnala dubbi e contraddizioni.
+
+## testimonianze.json
+
+18 voci, nel formato concordato (`slug`, `chi`, `citazione`, `tipo`, `contesto`, `fonte`, `url`, più `nota` quando serve).
+
+| slug | voci | tipo |
+|---|---|---|
+| strage-pian-dalbero | Vincenzo Tani (Regione Toscana), Assunta Billi (Toscana Novecento), Giuseppina Cavicchi | 2 citazioni, 1 parafrasi |
+| strage-san-pancrazio | Romano Moretti, «Maria Assunta B.», Enzo Panzieri | 2 citazioni, 1 parafrasi |
+| strage-cavriglia | Marisa Guerrini, Emilio Polverini (frase della nonna), Aldo Dini, Giampaolo Camici | 3 citazioni, 1 parafrasi |
+| strage-san-giustino-ponte-orenaccio | Ferdinando Griselli, Ada Biondi, Pietro Sottani | 1 citazione, 2 parafrasi |
+| strage-loro-ciuffenna-luglio-1944 | Alda Tassi, Rodolfo Chiosi (dall'Atlante) | 2 parafrasi |
+| strage-bucine-luglio-1944 | Ernesto Poggi (dall'Atlante; **contraddittoria**, vedi nota) | 1 parafrasi |
+| strage-villa-il-focardo | Lorenza Mazzetti, Seba Mazzetti | 2 citazioni |
+| strage-le-matole | — | nessuna trovata |
+
+Note importanti:
+- **Le Màtole**: nessuna testimonianza trovata. Aldo Dini, indicato come pista, secondo La Nazione è
+  sopravvissuto alla strage del 4 luglio (Castelnuovo/Meleto): per questo è stato messo sotto `strage-cavriglia`.
+- **Bucine, luglio 1944**: trovata solo la menzione di un «sopravvissuto» Ernesto Poggi nell'Atlante,
+  che però lo elenca anche tra le vittime. Il volume di A. Ensoli, «Strage impunita, strage dimenticata»,
+  che contiene testimonianze, sta su www-next.consiglio.regione.toscana.it, non raggiungibile da qui.
+- **Ada Biondi**: la testimone dice «nel 1940», «venti uomini» e «un prete». Il collegamento con San Giustino è mio: va verificato.
+- Le pagine della Regione Toscana contengono il refuso «perché;» (punto e virgola dopo le lettere accentate,
+  già nell'HTML originale). Per questo le citazioni scelte sono passaggi che non lo contengono.
+- **Piste non trovate o non verificabili**: l'articolo del Corriere di Arezzo su Enzo Panzieri; «Marisa Melani»
+  (la testimone pubblicata dalla Regione è Marisa Guerrini); le pagine su Mazzetti di dazebaonews.it, luce.lanazione.it
+  e diocesinocerasarno.it (le ricerche non le hanno restituite); il libro di F. Boni «Muoio per te» (non online);
+  le pubblicazioni del Consiglio regionale (host www-next.consiglio.regione.toscana.it non raggiungibile:
+  pub3973, pub3995, pub4099, EdA026, ecc.).
+- **Altri testimoni trovati ma non inseriti, perché senza parole loro**: Roberto Pazzagli (Meleto, ValdarnoPost);
+  Sergio Martini (Meleto, la sua testimonianza è nel libro di P. Buffa «Io ho visto»; ValdarnoPost);
+  Giuseppe Boni, nonno di Filippo Boni (manoscritto, ValdarnoPost/ArezzoNotizie); Tito Balsimelli
+  (Pietre della Memoria, sulle impiccagioni del 15 luglio 1944 in piazza Garibaldi a Loro Ciuffenna, episodio
+  diverso dall'11–12 luglio).
+
+## atlante-note.json
+
+Undici episodi dell'Atlante delle stragi naziste e fasciste:
+- **Quattro schede PDF lette per intero**, con testimonianze e fonti archivistiche copiate parola per parola:
+  San Pancrazio (Bucine, 29.06.1944), Pian d'Albero, Troghi/Villa Focardo e Reggello (29.07.1944).
+- **Sette pagine di episodio**, `?page_id=38&id_strage=…`: Cavriglia 04.07.1944, Le Matole, San Giustino 03-04.07,
+  Orenaccio, Loro Ciuffenna 11-12.07, Bucine 07-11.07, Capannole. Qui il link al PDF dava 404, quindi le pagine
+  sono state lette tramite uno strumento di lettura web che restituisce solo brevi frammenti letterali.
+  Fonti e bibliografia di questi episodi sono dunque **parafrasi**, segnate nel campo `letto`: vanno ricontrollate sul sito.
+- L'indice del sito (`?page_id=338`) elenca molti altri episodi della valle (Montevarchi, Terranuova, Reggello,
+  Castelfranco, Laterina, Pergine, ecc.) che non ho letto.
+
+## pietre.json
+
+- Trovate solo **3 pietre d'inciampo**, a Figline e Incisa Valdarno, località Brollo, via Brollo 1, posate il 27/01/2022:
+  famiglia Goldfrucht Melauri (Margherita, Paolo, Lea). Fonte: Wikipedia, «Pietre d'inciampo in Toscana», che cita
+  la pagina del Comune. Le iscrizioni sono copiate e verificate sul testo della pagina.
+- Per gli altri dieci Comuni non ho trovato pietre. Non è una prova che non ce ne siano: i siti dei Comuni
+  e la mappa del Sole 24 Ore non erano raggiungibili.
+
+## intitolazioni-osm.json
+
+**Non completato.** overpass-api.de non è raggiungibile da questo ambiente (connessione chiusa o HTTP 503).
+Il file contiene la query Overpass già pronta, filtrata sui 368 cognomi delle persone del sito, e il comando
+per lanciarla. Contiene inoltre due dediche confermate da fonti lette, ma senza dati OSM: una via di Rignano
+intitolata alla famiglia Einstein (scheda dell'Atlante, nome della via non indicato) e il Parco della
+Rimembranza di Pratovalle intitolato a don Dante Ricci (Pietre della Memoria). La lista `corrispondenze` è vuota:
+nessuna corrispondenza è stata inventata.
