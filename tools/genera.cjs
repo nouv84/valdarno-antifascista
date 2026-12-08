@@ -450,7 +450,7 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !f.start
   if (out[f]) continue;
   let h = fs.readFileSync(path.join(ROOT, f), 'utf8');
   if (h.includes(MARK)) continue;
-  let inner = key === 'fonti' && STAMPA.length ? `<p>Gli articoli di giornale pubblicati online che abbiamo letto e verificato, dal più recente. Ogni pagina del sito riporta quelli che la riguardano.</p><ul class="stampa">${stampaOrd(STAMPA).map(stampaLi).join('')}</ul>` : stampaHtml(key);
+  let inner = key === 'fonti' && STAMPA.length ? `<p>Gli articoli di giornale pubblicati online che abbiamo letto e verificato, dal più recente. Ogni pagina del sito riporta quelli che la riguardano.</p><ul class="stampa">${stampaOrd(STAMPA.filter((a, i, l) => l.findIndex(b => b.url === a.url) === i)).map(stampaLi).join('')}</ul>` : stampaHtml(key);
   const blk = inner ? `<!--stampa--><section class="band" id="s-stampa"><div class="wrap"><h2 class="sub">${key === 'fonti' ? 'Rassegna stampa' : 'Sulla stampa'}</h2>${inner}</div></section><!--/stampa-->` : '<!--stampa--><!--/stampa-->';
   if (/<!--stampa-->[\s\S]*?<!--\/stampa-->/.test(h)) h = h.replace(/<!--stampa-->[\s\S]*?<!--\/stampa-->/, blk);
   else if (inner) h = h.replace(/(<!--motto-->|<footer)/, blk + '\n$1');
