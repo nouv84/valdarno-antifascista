@@ -693,3 +693,12 @@ h2{font-size:clamp(28px,3.2vw,40px);line-height:1.1}
 /* niente animazioni di comparsa: il contenuto è subito visibile */
 .ch,.card,.fotos figure,.chap,.ora .wrap{animation:none!important}
 .hbg img{animation:none!important;transform:none}
+/* testimonianze */
+.testi{margin:0 0 26px;padding:4px 0 4px 22px;border-left:2px solid var(--red);max-width:72ch}
+.testi blockquote{margin:0}
+.testi blockquote p{font-size:clamp(19px,1.5vw,21px);line-height:1.55;font-style:italic;margin:0 0 8px}
+.testi figcaption{font-size:15px;color:var(--mut)}
+.testi figcaption b{color:var(--ink)}
+.testisin{padding-left:20px;max-width:72ch}
+.testisin li{margin-bottom:10px}
+.iscr{font:600 13px/1.5 Archivo,sans-serif;letter-spacing:.06em}

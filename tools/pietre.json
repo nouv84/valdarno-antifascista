@@ -1,0 +1,57 @@
+{
+ "pietre": [
+  {
+   "nome": "Margherita Prister Goldfrucht",
+   "comune": "Figline e Incisa Valdarno",
+   "indirizzo": "via Brollo, 1, località Brollo",
+   "coordinate": "43°38′21.1″N 11°25′19.81″E",
+   "data_posa": "2022-01-27",
+   "iscrizione": "QUI ABITAVA MARGHERITA GOLDFRUCHT PRISTER NATA 1881 ARRESTATA 23.12.1943 DEPORTATA 1944 AUSCHWITZ ASSASSINATA 6.2.1944",
+   "nascita_morte": "Trieste, 26 gennaio 1881 – Auschwitz, 6 febbraio 1944",
+   "fonte": "Wikipedia, «Pietre d'inciampo in Toscana», sezione Figline e Incisa Valdarno",
+   "url": "https://it.wikipedia.org/wiki/Pietre_d%27inciampo_in_Toscana",
+   "fonte_citata_da_wikipedia": "https://www.figlineincisainforma.it/hcm/hcm44803-Giorno+della+Memoria%2C+posate+le+Pietre+d%E2%80%99inciampo+al+Brollo+in+ricordo+della+famiglia+Melauri.html?cm_id_details=54802&id_padre=10224",
+   "nota": "La pagina del Comune (figlineincisainforma.it) è citata da Wikipedia ma non l'ho aperta: host non raggiungibile da qui."
+  },
+  {
+   "nome": "Paolo Goldfrucht Melauri",
+   "comune": "Figline e Incisa Valdarno",
+   "indirizzo": "via Brollo, 1, località Brollo",
+   "coordinate": "43°38′21.1″N 11°25′19.81″E",
+   "data_posa": "2022-01-27",
+   "iscrizione": "QUI ABITAVA PAOLO GOLDFRUCHT MELAURI NATO 1894 ARRESTATO 23.12.1943 DEPORTATO 1944 AUSCHWITZ ASSASSINATO 24.12.1944",
+   "nascita_morte": "Leopoli – Auschwitz, 24 dicembre 1944 (Wikipedia riporta la nascita come «6 luglio 18941879», evidente refuso; la pietra dice NATO 1894)",
+   "fonte": "Wikipedia, «Pietre d'inciampo in Toscana», sezione Figline e Incisa Valdarno",
+   "url": "https://it.wikipedia.org/wiki/Pietre_d%27inciampo_in_Toscana",
+   "fonte_citata_da_wikipedia": "https://www.figlineincisainforma.it/hcm/hcm44803-Giorno+della+Memoria%2C+posate+le+Pietre+d%E2%80%99inciampo+al+Brollo+in+ricordo+della+famiglia+Melauri.html?cm_id_details=54802&id_padre=10224",
+   "nota": "La pagina del Comune (figlineincisainforma.it) è citata da Wikipedia ma non l'ho aperta: host non raggiungibile da qui."
+  },
+  {
+   "nome": "Lea Goldfrucht Melauri",
+   "comune": "Figline e Incisa Valdarno",
+   "indirizzo": "via Brollo, 1, località Brollo",
+   "coordinate": "43°38′21.1″N 11°25′19.81″E",
+   "data_posa": "2022-01-27",
+   "iscrizione": "QUI ABITAVA LEA GOLDFRUCHT MELAURI NATA 1903 ARRESTATA 23.12.1943 DEPORTATA 1944 AUSCHWITZ ASSASSINATA 6.2.1944",
+   "nascita_morte": "Trieste, 24 agosto 1903 – Auschwitz, 6 febbraio 1944",
+   "fonte": "Wikipedia, «Pietre d'inciampo in Toscana», sezione Figline e Incisa Valdarno",
+   "url": "https://it.wikipedia.org/wiki/Pietre_d%27inciampo_in_Toscana",
+   "fonte_citata_da_wikipedia": "https://www.figlineincisainforma.it/hcm/hcm44803-Giorno+della+Memoria%2C+posate+le+Pietre+d%E2%80%99inciampo+al+Brollo+in+ricordo+della+famiglia+Melauri.html?cm_id_details=54802&id_padre=10224",
+   "nota": "La pagina del Comune (figlineincisainforma.it) è citata da Wikipedia ma non l'ho aperta: host non raggiungibile da qui."
+  }
+ ],
+ "comuni_senza_pietre_trovate": [
+  "Cavriglia",
+  "Bucine",
+  "Loro Ciuffenna",
+  "Montevarchi",
+  "San Giovanni Valdarno",
+  "Terranuova Bracciolini",
+  "Castelfranco Piandiscò",
+  "Laterina Pergine Valdarno",
+  "Reggello",
+  "Rignano sull'Arno"
+ ],
+ "nota": "Per questi Comuni né la pagina Wikipedia (sezioni province di Firenze e di Arezzo: per Arezzo elenca solo Cortona) né le ricerche web hanno trovato pietre d'inciampo. Non è una prova che non esistano: la mappa del Sole 24 Ore (lab24.ilsole24ore.com/pietre-inciampo) e i siti dei Comuni non erano consultabili da qui.",
+ "lapidi": "Le lapidi e i cippi delle stragi citati dalle schede dell'Atlante sono in atlante-note.json; quelli trovati su pietredellamemoria.it sono citati in testimonianze.json e nel LEGGIMI."
+}
