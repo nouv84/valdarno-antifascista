@@ -153,9 +153,24 @@ ${FOOT}
 }
 
 /* ---------- blocchi ---------- */
+// voci di Wikipedia in italiano verificate (esistono e parlano di questa persona o di questo fatto)
+const WP = 'https://it.wikipedia.org/wiki/';
+const WIKI = { 'Priamo Bigiandi': 'Priamo_Bigiandi', 'Attilio Sassi': 'Attilio_Sassi', 'Otello Gaggi': 'Otello_Gaggi',
+  'Bujanov Nicolaj': 'Nikolaj_Bujanov', 'Calò Eugenio': 'Eugenio_Cal%C3%B2', 'Nencetti Licio': 'Licio_Nencetti', 'Cardinali Terzilio': 'Terzilio_Cardinali',
+  'strage-cavriglia': 'Strage_di_Cavriglia', 'strage-villa-il-focardo': 'Strage_della_famiglia_Einstein', 'strage-san-pancrazio': 'Eccidio_di_Civitella',
+  '23-brigata-pio-borri': '23%C2%AA_Brigata_Garibaldi_%22Pio_Borri%22' };
+const wiki = k => WIKI[k] ? ` <a class="wpl" href="${WP + WIKI[k]}" rel="noopener" title="Voce su Wikipedia">Wikipedia</a>` : '';
+
 // schedario Partigiani d'Italia (tools/pdi.json): data di nascita dai risultati pubblici della ricerca.
 // verificato = un solo risultato della commissione toscana, con età coerente con quella indicata dal sito
 const PDI = JSON.parse(fs.readFileSync(path.join(__dirname, 'pdi.json'), 'utf8'));
+// tutte le schede dello schedario con luogo di nascita nella valle (tools/pdi-luoghi.json)
+// e le vittime delle stragi che hanno una scheda omonima (tools/pdi-albo.json, chiave "gruppo|nome")
+const PDL = JSON.parse(fs.readFileSync(path.join(__dirname, 'pdi-luoghi.json'), 'utf8'));
+const PDA = JSON.parse(fs.readFileSync(path.join(__dirname, 'pdi-albo.json'), 'utf8'));
+const PDI_HOME = 'https://partigianiditalia.cultura.gov.it/';
+const pdlList = list => `<ul class="names wide pdl">${list.map(x => `<li><b>${esc(x.nome)}</b>${x.batt ? ` «${esc(x.batt)}»` : ''}${x.donna ? ' <em class="dn">donna</em>' : ''} <span class="src">${x.nato ? `${x.donna ? 'nata' : 'nato'} ${/^\d{4}$/.test(x.nato) ? 'nel' : 'il'} ${esc(x.nato)}, ` : ''}${esc(x.luogo.replace(/, \d{1,3}$/, ''))} · <a href="${esc(x.url)}" rel="noopener">scheda</a></span></li>`).join('')}</ul>`;
+const pdlNota = `<p class="src">Fonte: lo <a href="${PDI_HOME}" rel="noopener">schedario Partigiani d'Italia</a> dell'Istituto centrale per gli archivi, che raccoglie le domande presentate alle commissioni per il riconoscimento della qualifica di partigiano, patriota o caduto. L'elenco riporta solo le schede che indicano il luogo di nascita: non tutte le domande furono accolte, e la digitalizzazione è ancora in corso. «Donna» è indicato solo quando lo dice lo schedario. Le schede complete si consultano dopo la registrazione al sito.</p>`;
 const pdiNote = c => { const p = PDI[c[0]]; if (!p) return '';
   const nato = /^\d{4}$/.test(p.nato) ? `nel ${p.nato}` : `il ${p.nato}`;
   return p.verificato ? `<span class="src pdi">Nato ${esc(nato)}: <a href="${esc(p.url)}" rel="noopener">scheda nello schedario Partigiani d'Italia</a>.</span>`
@@ -198,7 +213,9 @@ const intitInvito = `<p class="src">Conosci altre vie, scuole, circoli, premi o 
 const sec = (titolo, html, id) => html ? `<h2 class="sub" id="s-${id || slug(titolo)}">${esc(titolo)}</h2>\n${html}\n` : '';
 const tl = rows => rows.length ? `<ol class="tl">${rows.map(([d, t, s]) => `<li${s ? ' class="s"' : ''}><time>${esc(d)}</time><p>${t}</p></li>`).join('')}</ol>` : '';
 const table = (head, rows) => rows.length ? `<div class="tscroll"><table class="stack"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
-const names = (g, open) => `<details class="grp"${open ? ' open' : ''}><summary><b>${esc(g.t)}</b> <span class="src">· ${g.list.length} ${g.list.length === 1 ? 'nome' : 'nomi'} · ${esc(g.s)}</span></summary><ul class="names">${g.list.map(p => `<li><b>${esc(p.n)}</b>${p.a ? `, ${esc(p.a)} anni` : ''}${p.x ? `<span>${esc(p.x)}</span>` : ''}</li>`).join('')}</ul></details>`;
+const pdaLink = (gi, p) => { const e = PDA[`${gi}|${p.n}`]; if (!e) return '';
+  return `<span class="src pdi">${e.verificato ? '' : 'Omonimo da verificare: '}<a href="${esc(e.url)}" rel="noopener">scheda nello schedario Partigiani d'Italia</a>${e.nato ? ` (nato ${/^\d{4}$/.test(e.nato) ? 'nel' : 'il'} ${esc(e.nato)}${e.luogo ? ', ' + esc(e.luogo) : ''})` : ''}</span>`; };
+const names = (g, open) => { const gi = D.people.indexOf(g); return `<details class="grp"${open ? ' open' : ''}><summary><b>${esc(g.t)}</b> <span class="src">· ${g.list.length} ${g.list.length === 1 ? 'nome' : 'nomi'} · ${esc(g.s)}</span></summary><ul class="names">${g.list.map(p => `<li><b>${esc(p.n)}</b>${p.a ? `, ${esc(p.a)} anni` : ''}${p.x ? `<span>${esc(p.x)}</span>` : ''}${pdaLink(gi, p)}</li>`).join('')}</ul></details>`; };
 const omap = pts => pts.length ? `<div class="omap" data-pts="${esc(JSON.stringify(pts))}"></div>` : '';
 const fotoHtml = (key, en) => {
   const fs_ = foto[key]; if (!fs_ || !fs_.length) return '';
@@ -231,8 +248,9 @@ STRAGI.forEach((S, si) => {
   let body = '';
   body += st.map((x, i) => `<article class="strage" id="s-${slug(x.nome)}"><div class="when">${esc(x.data)} · ${esc(x.comune)}</div>${st.length > 1 ? `<h2>${esc(x.nome)}</h2>` : ''}<div class="n">${x.n}<small>vittime${x.nota ? ' · ' + esc(x.nota) : ''}</small></div><p>${esc(x.testo)}</p>${x.diverg ? `<p class="src"><b>Divergenze:</b> ${esc(x.diverg)}</p>` : ''}<p class="src"><b>Fonti:</b> ${esc(x.fonti)}</p></article>`).join('\n');
   body += fotoHtml(S.slug);
+  if (WIKI[S.slug]) body += `<p class="src">Su Wikipedia: <a href="${WP + WIKI[S.slug]}" rel="noopener">${decodeURIComponent(WIKI[S.slug]).replace(/_/g, ' ')}</a>.</p>`;
   body += sec('Dove', omap(pts) + (pts.length ? '' : ''), 'dove');
-  body += sec(`Le vittime: ${nNomi} nomi`, `<p>Gli elenchi nominativi dell'Atlante delle stragi naziste e fasciste in Italia, con età e, dove la fonte lo dice, mestiere o circostanze. Tutte le vittime della valle sono nell'<a href="nomi.html">albo dei nomi</a>.</p>` + groups.map(g => names(g, groups.length === 1 && g.list.length < 60)).join(''), 'vittime');
+  body += sec(`Le vittime: ${nNomi} nomi`, `<p>Gli elenchi nominativi dell'Atlante delle stragi naziste e fasciste in Italia, con età e, dove la fonte lo dice, mestiere o circostanze. Tutte le vittime della valle sono nell'<a href="nomi.html">albo dei nomi</a>.</p>` + (groups.some(g => g.list.some(p => PDA[`${D.people.indexOf(g)}|${p.n}`])) ? `<p class="src">Alcune vittime hanno una scheda nello <a href="${PDI_HOME}" rel="noopener">schedario Partigiani d'Italia</a>: dopo la guerra le famiglie o i Comuni chiesero per loro il riconoscimento. Il collegamento compare quando nome ed età coincidono; «omonimo da verificare» quando manca l'età o la data di nascita e il confronto non è possibile.</p>` : '') + groups.map(g => names(g, groups.length === 1 && g.list.length < 60)).join(''), 'vittime');
   body += sec('Chi fu e cosa ne seguì', table(['Episodio', 'Reparto', 'Esito giudiziario'], jt.map(r => r.map(esc))) + tl(jRows(S.kw)) + (jt.length || jRows(S.kw).length ? `<p class="src">Le indagini e i processi sono raccontati nella pagina <a href="giustizia.html">Giustizia</a>.</p>` : ''), 'giustizia');
   body += sec('Cronologia', tl(evRows(S.kw)), 'cronologia');
   body += sec('Luoghi della memoria', table(['Luogo', 'Comune', 'Cosa si ricorda', 'Ricorrenza'], luoghiRows(S.luoghi)) + (calRows(S.kw).length ? `<h3>Anniversari</h3>` + table(['Data', 'Cerimonia'], calRows(S.kw)) : ''), 'luoghi');
@@ -283,11 +301,13 @@ COMUNI.forEach(C => {
   body += sec('Altre vittime', gruppi.map(g => names(g, true)).join('') + (altri.length ? names({ t: `Altri uccisi a ${C.nome}`, s: 'episodi con poche vittime, aprile–agosto 1944', list: altri }, true) : ''), 'vittime');
   body += sec('Dove', omap(pts), 'mappa');
   body += sec('La liberazione', lib.length ? lib.map(r => `<p><b>${esc(r[1])}</b>. ${esc(r[2])}</p>`).join('') : '', 'liberazione');
-  body += sec('Partigiani caduti', table(['Nome', 'Età', 'Formazione', 'Data e luogo', 'Come morì'], cad.map(c => [`<b>${esc(c[0])}</b>`, esc(c[1]), linkForm(c[2]) || esc(c[2]), `${esc(c[3])}<br><span class="src">${esc(c[4])}</span>`, esc(c[5]) + (pdiNote(c) ? '<br>' + pdiNote(c) : '')])), 'caduti');
+  body += sec('Partigiani caduti', table(['Nome', 'Età', 'Formazione', 'Data e luogo', 'Come morì'], cad.map(c => [`<b>${esc(c[0])}</b>${wiki(c[0])}`, esc(c[1]), linkForm(c[2]) || esc(c[2]), `${esc(c[3])}<br><span class="src">${esc(c[4])}</span>`, esc(c[5]) + (pdiNote(c) ? '<br>' + pdiNote(c) : '')])), 'caduti');
   body += sec('Le formazioni partigiane della zona', cards(F.map(f => [`formazione-${slug(f[0])}.html`, f[1], f[0], f[2]])), 'formazioni');
-  body += sec('Antifascisti perseguitati dal regime', table(['Nome', 'Nascita', 'Cosa accadde'], pers.map(p => [`<b>${esc(p[0])}</b>`, esc(p[1]), esc(p[2])])) + (cpc.length ? `<p class="src">Nel Casellario politico centrale ci sono <b>${cpc[0][1]}</b> fascicoli di antifascisti nati a ${esc(cpc[0][0])} (${esc(cpc[0][2])}). Vedi <a href="ventennio.html">Ventennio</a>.</p>` : ''), 'perseguitati');
+  body += sec('Antifascisti perseguitati dal regime', table(['Nome', 'Nascita', 'Cosa accadde'], pers.map(p => [`<b>${esc(p[0])}</b>${wiki(p[0])}`, esc(p[1]), esc(p[2])])) + (cpc.length ? `<p class="src">Nel Casellario politico centrale ci sono <b>${cpc[0][1]}</b> fascicoli di antifascisti nati a ${esc(cpc[0][0])} (${esc(cpc[0][2])}). Vedi <a href="ventennio.html">Ventennio</a>.</p>` : ''), 'perseguitati');
   body += sec('Volontari nella guerra di Spagna', table(['Nome', 'Nascita', 'In Spagna e dopo'], sp.map(p => [`<b>${esc(p[0])}</b>`, esc(p[1]), esc(p[2])])), 'spagna');
   body += sec('Il voto del 2 giugno 1946', voto.length ? table(['Comune', 'Repubblica', 'Monarchia', 'PCI', 'PSIUP', 'DC'], voto.map(r => [esc(r[0]), ...r.slice(1).map((v, i) => (i === 0 ? '<b>' : '') + v.toFixed(2).replace('.', ',') + '%' + (i === 0 ? '</b>' : ''))])) + `<p class="src">Referendum istituzionale e Costituente. Vedi <a href="dopo.html">Il dopoguerra</a>.</p>` : '', 'voto');
+  const pdl = PDL.filter(x => x.comune === C.slug);
+  body += sec(`Nello schedario dei partigiani: ${pdl.length} nati nel Comune`, pdl.length ? `<p>Le persone nate a ${esc(C.nome)} che hanno una scheda nello schedario delle commissioni per il riconoscimento dei partigiani. Tra loro ci sono combattenti, patrioti che aiutarono la Resistenza e anche vittime civili.</p>${pdlList(pdl)}${pdlNota}` : '', 'schedario');
   body += sec('Nomi che restano: vie e luoghi intitolati', INTIT.some(x => x.comune === C.slug) ? intitTable(INTIT.filter(x => x.comune === C.slug)) + intitInvito : '', 'intitolazioni');
   body += sec('Luoghi della memoria', table(['Luogo', 'Comune', 'Cosa si ricorda', 'Ricorrenza'], luoghiRows(li)) + (calRows(kw).length ? '<h3>Anniversari</h3>' + table(['Data', 'Cerimonia'], calRows(kw)) : ''), 'luoghi');
   body += sec('Cronologia', tl(evRows(kw)), 'cronologia');
@@ -321,6 +341,7 @@ D.F.forEach(f => {
   const cs = comuneDi(f[2]);
   let body = '';
   body += `<dl class="scheda"><div><dt>Tipo</dt><dd>${esc(f[1])}</dd></div><div><dt>Zona</dt><dd>${esc(f[2])}${cs.length ? `<br><span class="src">Comuni: ${cs.map(c => `<a href="comune-${c.slug}.html">${esc(c.nome)}</a>`).join(', ')}</span>` : ''}</dd></div><div><dt>Comando</dt><dd>${esc(f[6])}</dd></div><div><dt>Forza</dt><dd>${esc(f[7])}</dd></div></dl>`;
+  if (WIKI[s]) body += `<p class="src">Su Wikipedia: <a href="${WP + WIKI[s]}" rel="noopener">${decodeURIComponent(WIKI[s]).replace(/_/g, ' ')}</a>.</p>`;
   body += sec('Fatti principali', `<ul class="fatti">${f[8].split(/;\s*/).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`);
   body += sec('Dove operava', omap([[f[4], f[3], f[0]]]));
   body += sec('Caduti', table(['Nome', 'Età', 'Data e luogo', 'Come morì'], cad.map(c => [`<b>${esc(c[0])}</b>`, esc(c[1]), `${esc(c[3])}<br><span class="src">${esc(c[4])}</span>`, esc(c[5]) + (pdiNote(c) ? '<br>' + pdiNote(c) : '')])));
@@ -338,11 +359,12 @@ D.F.forEach(f => {
 /* ---------- persone ---------- */
 {
   const pers = D.pers.filter((p, i, a) => a.findIndex(q => q[0] === p[0]) === i);
-  const row = (p, extra) => `<li id="${slug(p[0])}"><b>${esc(p[0])}</b> <span class="src">${esc(p[1])}${linkComuni(p[1]) ? ' ·' + linkComuni(p[1]) : ''}</span><span>${esc(extra)}</span></li>`;
+  const row = (p, extra) => `<li id="${slug(p[0])}"><b>${esc(p[0])}</b>${wiki(p[0])} <span class="src">${esc(p[1])}${linkComuni(p[1]) ? ' ·' + linkComuni(p[1]) : ''}</span><span>${esc(extra)}</span></li>`;
   let body = `<p>Le persone ricordate nel sito: antifascisti condannati, confinati o costretti all'esilio, volontari antifascisti nella guerra di Spagna, partigiani caduti. Le vittime civili delle stragi sono nell'<a href="nomi.html">albo dei nomi</a>. Per segnalare un errore o un nome mancante vedi <a href="fonti.html">Fonti</a>.</p>`;
   body += sec(`Antifascisti perseguitati dal regime (${pers.length})`, `<ul class="names wide">${pers.map(p => row(p, p[2])).join('')}</ul>`, 'perseguitati');
   body += sec(`Volontari nella guerra di Spagna (${D.spagna.length})`, `<ul class="names wide">${D.spagna.map(p => row(p, p[2])).join('')}</ul>`, 'spagna');
-  body += sec(`Partigiani caduti (${D.CAD.length})`, `<ul class="names wide">${D.CAD.map(c => `<li id="${slug(c[0])}"><b>${esc(c[0])}</b>${c[1] ? `, ${esc(c[1])} anni` : ''} <span class="src">${linkForm(c[2]) || esc(c[2])} · ${esc(c[3])}, ${esc(c[4])}${linkComuni(c[4]) ? ' ·' + linkComuni(c[4]) : ''}</span><span>${esc(c[5])}</span>${pdiNote(c)}</li>`).join('')}</ul><p class="src">Le date di nascita vengono dai risultati pubblici della ricerca nello <a href="https://partigianiditalia.cultura.gov.it/" rel="noopener">schedario Partigiani d'Italia</a> (Istituto centrale per gli archivi), che raccoglie le domande di riconoscimento della qualifica di partigiano. Le schede complete si consultano dopo la registrazione al sito.</p>`, 'caduti');
+  body += sec(`Partigiani caduti (${D.CAD.length})`, `<ul class="names wide">${D.CAD.map(c => `<li id="${slug(c[0])}"><b>${esc(c[0])}</b>${wiki(c[0])}${c[1] ? `, ${esc(c[1])} anni` : ''} <span class="src">${linkForm(c[2]) || esc(c[2])} · ${esc(c[3])}, ${esc(c[4])}${linkComuni(c[4]) ? ' ·' + linkComuni(c[4]) : ''}</span><span>${esc(c[5])}</span>${pdiNote(c)}</li>`).join('')}</ul><p class="src">Le date di nascita vengono dai risultati pubblici della ricerca nello <a href="https://partigianiditalia.cultura.gov.it/" rel="noopener">schedario Partigiani d'Italia</a> (Istituto centrale per gli archivi), che raccoglie le domande di riconoscimento della qualifica di partigiano. Le schede complete si consultano dopo la registrazione al sito.</p>`, 'caduti');
+  body += sec(`Nello schedario dei partigiani: ${PDL.length} nati nella valle`, `<p>Oltre ai caduti, lo schedario Partigiani d'Italia conserva le schede di centinaia di persone della valle: partigiani, patrioti, staffette, vittime civili. Gli elenchi completi, Comune per Comune, sono nelle pagine dei Comuni.</p>${table(['Comune', 'Schede', 'Di cui donne'], COMUNI.map(C => { const l = PDL.filter(x => x.comune === C.slug); return [`<a href="comune-${C.slug}.html#s-schedario">${esc(C.nome)}</a>`, String(l.length), String(l.filter(x => x.donna).length)]; }))}<p><b>Donne nello schedario:</b> ${PDL.filter(x => x.donna).map(x => `${esc(x.nome)}${x.batt ? ` «${esc(x.batt)}»` : ''} (${esc(x.luogo)}${x.nato ? ', ' + esc(x.nato) : ''})`).join('; ')}. Sono poche perché molte staffette e partigiane non presentarono mai domanda, o la presentarono altrove: se conosci una storia, <a href="contatti.html">scrivici</a>.</p>${pdlNota}`, 'schedario');
   body += sec('Cosa resta oggi: vie, piazze, luoghi intitolati', `<p>Che cosa porta oggi il nome di queste persone. Abbiamo inserito solo le intitolazioni documentate da una fonte consultabile; dove la fonte non lo dice in modo esplicito, la voce è segnata «da confermare».</p>${intitTable(INTIT)}${intitInvito}`, 'oggi');
   out['persone.html'] = page({ file: 'persone.html', title: 'Antifascisti, volontari di Spagna e partigiani caduti del Valdarno superiore',
     desc: `I nomi degli antifascisti perseguitati, dei volontari nella guerra di Spagna e dei ${D.CAD.length} partigiani caduti del Valdarno superiore, con date, luoghi e storie.`,
