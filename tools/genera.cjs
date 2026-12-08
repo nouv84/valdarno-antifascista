@@ -597,6 +597,8 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html'))) {
   // tema scelto dal visitatore, applicato prima di disegnare la pagina (predefinito: chiaro)
   n = n.replace(/<!--tema-->[\s\S]*?<!--\/tema-->\n?/, '');
   n = n.replace(/<link rel="stylesheet" href="nuova\.css[^"]*">\n?/, '');
-  if (!n.includes('<!--tema-->')) n = n.replace('<link rel="stylesheet" href="site.css', `<!--tema--><script>try{localStorage.removeItem('grafica');if(localStorage.getItem('tema')==='scuro')document.documentElement.dataset.theme='dark'}catch(e){}</script><!--/tema-->\n<link rel="stylesheet" href="site.css`);
+  n = n.replace(/<link rel="stylesheet" href="museo\.css[^"]*">\n?/, '');
+  if (!n.includes('<!--tema-->')) n = n.replace('<link rel="stylesheet" href="site.css', `<!--tema--><script>try{const r=document.documentElement,q=new URLSearchParams(location.search).get('grafica');if(q)localStorage.setItem('grafica',q);if(localStorage.getItem('grafica')==='museo')r.dataset.grafica='museo';if(localStorage.getItem('tema')==='scuro')r.dataset.theme='dark'}catch(e){}</script><!--/tema-->\n<link rel="stylesheet" href="site.css`);
+  n = n.replace(/(<link rel="stylesheet" href="site\.css[^"]*">)/, `$1\n<link rel="stylesheet" href="museo.css?v=${VER('museo.css')}">`);
   if (n !== h) fs.writeFileSync(p, n);
 }
