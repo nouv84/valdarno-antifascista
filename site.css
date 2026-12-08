@@ -538,3 +538,6 @@ footer{padding-bottom:0}
 .cform .send:disabled{opacity:.5;cursor:not-allowed}
 .hp{position:absolute;left:-9999px}
 .fstato{margin:0;font-size:16px}.fstato.ok{color:#2e7d32;font-weight:600}.fstato.err{color:var(--red);font-weight:600}
+/* pagina Il progetto */
+.gen p.big{font-size:1.22em;line-height:1.5;max-width:62ch}
+.gen .pmotto{font-family:Archivo,system-ui,sans-serif;font-weight:800;color:var(--red);font-size:1.3em;margin-top:28px}
