@@ -112,6 +112,41 @@
    "licenza": "CC BY-SA 4.0",
    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
    "pagina": "https://commons.wikimedia.org/wiki/File:In_ricordo_di_Guido_Vestri.jpg"
+  },
+  {
+   "file": "memoriali-a-montevarchi-09.jpg",
+   "w": 1200,
+   "h": 900,
+   "alt": "La lapide posta a Montevarchi nel 2011 con i nomi delle vittime civili della seconda guerra mondiale e delle vittime politiche uccise per rappresaglia tra il giugno e il settembre 1944",
+   "autore": "Walter Giannetti",
+   "licenza": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Memoriali_a_Montevarchi_09.jpg",
+   "alt_en": "The 2011 plaque in Montevarchi naming the civilian victims of the Second World War and those killed in reprisals between June and September 1944"
+  },
+  {
+   "file": "memoriali-a-montevarchi-11.jpg",
+   "w": 1200,
+   "h": 900,
+   "alt": "La lapide di Montevarchi ai suoi militari, partigiani e civili morti nella seconda guerra mondiale, 1940–1945",
+   "autore": "Walter Giannetti",
+   "licenza": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Memoriali_a_Montevarchi_11.jpg",
+   "alt_en": "Montevarchi's plaque to its soldiers, partisans and civilians killed in the Second World War, 1940–1945"
+  }
+ ],
+ "comune-terranuova-bracciolini": [
+  {
+   "file": "terranuova-bracciolini1.jpg",
+   "w": 1200,
+   "h": 900,
+   "alt": "Veduta di Terranuova Bracciolini, nel Valdarno aretino",
+   "autore": "Goribau",
+   "licenza": "CC BY-SA 2.5",
+   "licurl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Terranuova_Bracciolini1.jpg",
+   "alt_en": "View of Terranuova Bracciolini, in the upper Valdarno"
   }
  ],
  "comune-castelfranco-piandisco": [
@@ -149,6 +184,18 @@
    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
    "pagina": "https://commons.wikimedia.org/wiki/File:Rignano_sull%27Arno_-_Cimitero_della_Badiuzza_-_2025-09-20_22-34-05_001.jpg",
    "alt_en": "The Badiuzza cemetery, where the Einstein family is buried"
+  }
+ ],
+ "comune-reggello": [
+  {
+   "file": "cippo-secchieta-dedicato-agli-11-partigiani-che-nella-primav.jpg",
+   "w": 1200,
+   "h": 900,
+   "alt": "Il cippo sul Monte Secchieta dedicato agli undici partigiani caduti nella primavera del 1944",
+   "autore": "PROPOLI87",
+   "licenza": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Cippo_secchieta_-_Dedicato_agli_11_partigiani_che_nella_primavera_del_1944_persero_la_vita.jpg"
   }
  ],
  "index": [
@@ -305,6 +352,19 @@
    "licenza": "Pubblico dominio",
    "licurl": "https://commons.wikimedia.org/wiki/File:The_British_Army_in_Italy_1944_NA17774.jpg",
    "pagina": "https://commons.wikimedia.org/wiki/File:The_British_Army_in_Italy_1944_NA17774.jpg"
+  }
+ ],
+ "comune-rignano-sullarno": [
+  {
+   "file": "rignano-sull-arno-lapide-presso-il-mulino-commerativa-del-bo.jpg",
+   "w": 1200,
+   "h": 874,
+   "alt": "La lapide al Mulino, a Rignano sull'Arno, che ricorda il bombardamento subito dal quartiere durante la seconda guerra mondiale",
+   "autore": "Anna.Massini",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Rignano_sull%27Arno_-_Lapide_presso_il_Mulino_commerativa_del_bombardamento_che_il_quartiere_del_Mulino_sub%C3%AC_durante_la_seconda_guerra_mondiale.jpg",
+   "alt_en": "The plaque at the Mulino in Rignano sull'Arno recalling the bombing of the district in the Second World War"
   }
  ],
  "nomi": [
