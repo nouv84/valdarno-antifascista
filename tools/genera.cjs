@@ -12,6 +12,7 @@ const SITE = 'Valdarno antifascista';
 const MARK = '<!-- generata da tools/genera.cjs -->';
 const OGGI = new Date().toISOString().slice(0, 10);
 
+const VER = f => require('crypto').createHash('md5').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[«»"'’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -123,7 +124,7 @@ ${MARK}
 <script type="application/ld+json">${JSON.stringify(ldAll).replace(/</g, '\\u003c')}</script>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=${VER('site.css')}">
 ${MO}
 </head>
 <body class="p-gen ${cls || ''}">
@@ -544,3 +545,10 @@ const gen = new Set(sidx.map(r => r[0]));
 const keep = S.filter(r => !gen.has(r[0]) && !/^(strage|comune|formazione)-/.test(r[0]));
 fs.writeFileSync(sf, 'window.SIDX=' + JSON.stringify([...keep, ...sidx]) + ';');
 console.log(`${Object.keys(out).length} pagine generate, sitemap con ${all.length} pagine`);
+
+/* versione nei link a site.css e site.js, perché i browser non tengano la copia vecchia */
+for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html'))) {
+  const p = path.join(ROOT, f); const h = fs.readFileSync(p, 'utf8');
+  const n = h.replace(/(href|src)="(site\.css|site\.js)(\?v=[^"]*)?"/g, (m, a, x) => `${a}="${x}?v=${VER(x)}"`);
+  if (n !== h) fs.writeFileSync(p, n);
+}
