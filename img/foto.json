@@ -10,6 +10,30 @@
    "licurl": "https://creativecommons.org/licenses/by/4.0",
    "pagina": "https://commons.wikimedia.org/wiki/File:Monumento_commemorante_La_strage_del_4_luglio_1944_a_Castelnuovo_dei_Sabbioni.jpg",
    "alt_en": "The memorial to the victims of the massacre of 4 July 1944 at Castelnuovo dei Sabbioni"
+  },
+  {
+   "file": "murales-venturino-venturi-castelnuovo-dei-sabbioni-5.jpg",
+   "w": 1200,
+   "h": 1168,
+   "alt": "I murales di Venturino Venturi a Castelnuovo dei Sabbioni",
+   "autore": "Anna.Massini",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Murales_Venturino_Venturi_-_Castelnuovo_dei_Sabbioni_5.jpg",
+   "alt_en": "Murals by Venturino Venturi at Castelnuovo dei Sabbioni"
+  }
+ ],
+ "strage-san-pancrazio": [
+  {
+   "file": "bucinesanpancrazioborgo1.jpg",
+   "w": 1200,
+   "h": 798,
+   "alt": "Il borgo di San Pancrazio",
+   "autore": "LigaDue",
+   "licenza": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:BucineSanPancrazioBorgo1.jpg",
+   "alt_en": "The village of San Pancrazio"
   }
  ],
  "comune-bucine": [
@@ -22,6 +46,38 @@
    "licenza": "CC BY-SA 4.0",
    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
    "pagina": "https://commons.wikimedia.org/wiki/File:San_Pancrazio_view_valdarno.jpg"
+  },
+  {
+   "file": "bucine-toscana-viaduct-bombed-1944.jpg",
+   "w": 1200,
+   "h": 934,
+   "alt": "Foto aerea dell'aviazione statunitense: bombe sul viadotto ferroviario di Bucine, 1944",
+   "autore": "USAAF",
+   "licenza": "Pubblico dominio",
+   "licurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Bucine_Toscana_viaduct_bombed_1944.jpg"
+  }
+ ],
+ "comune-figline-e-incisa-valdarno": [
+  {
+   "file": "the-british-army-in-italy-1944-na17774.jpg",
+   "w": 1200,
+   "h": 1185,
+   "alt": "Una colonna di camion britannici attraversa un ponte Bailey sull'Arno a Figline, 11 agosto 1944",
+   "autore": "No 2 Army Film & Photographic Unit, Radford (Sgt)",
+   "licenza": "Pubblico dominio",
+   "licurl": "https://commons.wikimedia.org/wiki/File:The_British_Army_in_Italy_1944_NA17774.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:The_British_Army_in_Italy_1944_NA17774.jpg"
+  },
+  {
+   "file": "monumento-ai-caduti-nelle-guerre-figline-valdarno.jpg",
+   "w": 1200,
+   "h": 675,
+   "alt": "Il monumento ai caduti nelle guerre a Figline Valdarno",
+   "autore": "Walter Giannetti",
+   "licenza": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Monumento_ai_caduti_nelle_guerre_%28Figline_Valdarno%29.jpg"
   }
  ],
  "comune-montevarchi": [
