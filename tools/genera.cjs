@@ -219,7 +219,7 @@ const names = (g, open) => { const gi = D.people.indexOf(g); return `<details cl
 const omap = pts => pts.length ? `<div class="omap" data-pts="${esc(JSON.stringify(pts))}"></div>` : '';
 const fotoHtml = (key, en) => {
   const fs_ = foto[key]; if (!fs_ || !fs_.length) return '';
-  return `<div class="fotos">${fs_.map(f => { const alt = en && f.alt_en ? f.alt_en : f.alt; return `<figure><img src="img/${esc(f.file)}" alt="${esc(alt)}" width="${f.w}" height="${f.h}" loading="lazy" decoding="async"><figcaption class="cap">${esc(alt)}. ${en ? 'Photo' : 'Foto'}: ${esc(f.autore)}, <a href="${esc(f.licurl || f.pagina)}" rel="noopener">${esc(f.licenza)}</a>, ${en ? 'from' : 'da'} <a href="${esc(f.pagina)}" rel="noopener">Wikimedia Commons</a>.</figcaption></figure>`; }).join('')}</div>`;
+  return `<div class="fotos n${fs_.length}">${fs_.map(f => { const alt = en && f.alt_en ? f.alt_en : f.alt; return `<figure><img src="img/${esc(f.file)}" alt="${esc(alt)}" width="${f.w}" height="${f.h}" loading="lazy" decoding="async"><figcaption class="cap">${esc(alt)}. ${en ? 'Photo' : 'Foto'}: ${esc(f.autore)}, <a href="${esc(f.licurl || f.pagina)}" rel="noopener">${esc(f.licenza)}</a>, ${en ? 'from' : 'da'} <a href="${esc(f.pagina)}" rel="noopener">Wikimedia Commons</a>.</figcaption></figure>`; }).join('')}</div>`;
 };
 const cards = items => `<div class="chgrid">${items.map(([h, kk, b, d]) => `<a class="ch" href="${h}"><span class="kk">${esc(kk)}</span><b>${esc(b)}</b><span class="d">${esc(d)}</span><span class="go">Apri →</span></a>`).join('')}</div>`;
 const evRows = kws => D.ev.filter(e => has(e[2], kws)).map(e => [e[0], esc(e[2]), e[1] === 'stragi']);
@@ -342,6 +342,7 @@ D.F.forEach(f => {
   let body = '';
   body += `<dl class="scheda"><div><dt>Tipo</dt><dd>${esc(f[1])}</dd></div><div><dt>Zona</dt><dd>${esc(f[2])}${cs.length ? `<br><span class="src">Comuni: ${cs.map(c => `<a href="comune-${c.slug}.html">${esc(c.nome)}</a>`).join(', ')}</span>` : ''}</dd></div><div><dt>Comando</dt><dd>${esc(f[6])}</dd></div><div><dt>Forza</dt><dd>${esc(f[7])}</dd></div></dl>`;
   if (WIKI[s]) body += `<p class="src">Su Wikipedia: <a href="${WP + WIKI[s]}" rel="noopener">${decodeURIComponent(WIKI[s]).replace(/_/g, ' ')}</a>.</p>`;
+  body += fotoHtml('formazione-' + s);
   body += sec('Fatti principali', `<ul class="fatti">${f[8].split(/;\s*/).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`);
   body += sec('Dove operava', omap([[f[4], f[3], f[0]]]));
   body += sec('Caduti', table(['Nome', 'Età', 'Data e luogo', 'Come morì'], cad.map(c => [`<b>${esc(c[0])}</b>`, esc(c[1]), `${esc(c[3])}<br><span class="src">${esc(c[4])}</span>`, esc(c[5]) + (pdiNote(c) ? '<br>' + pdiNote(c) : '')])));
@@ -372,6 +373,18 @@ D.F.forEach(f => {
   sidx.push(['persone', 'Persone', testo(body).slice(0, 6000)]);
 }
 
+
+/* foto nelle pagine scritte a mano (chiave di img/foto.json = nome del file senza .html),
+   tra i segnaposto <!--foto--> e <!--/foto--> subito dopo l'intestazione */
+for (const key of Object.keys(foto)) {
+  const f = path.join(ROOT, key + '.html');
+  if (!fs.existsSync(f) || out[key + '.html']) continue;
+  let h = fs.readFileSync(f, 'utf8');
+  if (h.includes(MARK)) continue;
+  const blk = `<!--foto--><section class="band fotoband" aria-label="Immagini"><div class="wrap">${fotoHtml(key)}</div></section><!--/foto-->`;
+  h = /<!--foto-->[\s\S]*?<!--\/foto-->/.test(h) ? h.replace(/<!--foto-->[\s\S]*?<!--\/foto-->/, blk) : h.replace('</header>', '</header>\n' + blk);
+  fs.writeFileSync(f, h);
+}
 
 /* mappa OpenStreetMap nella pagina Luoghi */
 {

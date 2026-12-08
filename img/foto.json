@@ -23,6 +23,28 @@
    "alt_en": "Murals by Venturino Venturi at Castelnuovo dei Sabbioni"
   }
  ],
+ "comune-cavriglia": [
+  {
+   "file": "area-monumentale-castelnuovo-dei-sabbioni-cavriglia-arezzo.jpg",
+   "w": 1200,
+   "h": 1600,
+   "alt": "L'area monumentale di Castelnuovo dei Sabbioni",
+   "autore": "Anna.Massini",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Area_monumentale_Castelnuovo_dei_Sabbioni_-_Cavriglia_%28Arezzo.jpg"
+  },
+  {
+   "file": "cippo-a-bujanov.jpg",
+   "w": 1200,
+   "h": 900,
+   "alt": "Il cippo in memoria del partigiano sovietico Nicolaj Bujanov a Cavriglia",
+   "autore": "David Irdani",
+   "licenza": "CC BY 3.0",
+   "licurl": "https://creativecommons.org/licenses/by/3.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Cippo_a_Bujanov.jpg"
+  }
+ ],
  "strage-san-pancrazio": [
   {
    "file": "bucinesanpancrazioborgo1.jpg",
@@ -90,6 +112,103 @@
    "licenza": "CC BY-SA 4.0",
    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
    "pagina": "https://commons.wikimedia.org/wiki/File:In_ricordo_di_Guido_Vestri.jpg"
+  }
+ ],
+ "comune-castelfranco-piandisco": [
+  {
+   "file": "castelfranco-di-sopra-via-cavour-monumento-ai-caduti-davanti.jpg",
+   "w": 1200,
+   "h": 900,
+   "alt": "Il monumento ai caduti in via Cavour a Castelfranco di Sopra",
+   "autore": "Sailko",
+   "licenza": "CC BY 3.0",
+   "licurl": "https://creativecommons.org/licenses/by/3.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Castelfranco_di_sopra%2C_via_cavour%2C_monumento_ai_caduti_davanti_a_san_filippo_neri.JPG"
+  }
+ ],
+ "comune-laterina-pergine-valdarno": [
+  {
+   "file": "laterinapanorama1.jpg",
+   "w": 1200,
+   "h": 900,
+   "alt": "Veduta di Laterina",
+   "autore": "LigaDue",
+   "licenza": "CC BY 3.0",
+   "licurl": "https://creativecommons.org/licenses/by/3.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:LaterinaPanorama1.JPG"
+  }
+ ],
+ "strage-villa-il-focardo": [
+  {
+   "file": "rignano-sull-arno-cimitero-della-badiuzza-2025-09-20-22-34-0.jpg",
+   "w": 1200,
+   "h": 1600,
+   "alt": "Il cimitero della Badiuzza, dove è sepolta la famiglia Einstein",
+   "autore": "Fabioarg",
+   "licenza": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Rignano_sull%27Arno_-_Cimitero_della_Badiuzza_-_2025-09-20_22-34-05_001.jpg",
+   "alt_en": "The Badiuzza cemetery, where the Einstein family is buried"
+  }
+ ],
+ "nomi": [
+  {
+   "file": "monumento-commemorante-la-strage-del-4-luglio-1944-a-casteln.jpg",
+   "w": 1200,
+   "h": 1423,
+   "alt": "Il monumento alle vittime della strage del 4 luglio 1944 a Castelnuovo dei Sabbioni",
+   "autore": "Anna.Massini",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Monumento_commemorante_La_strage_del_4_luglio_1944_a_Castelnuovo_dei_Sabbioni.jpg"
+  }
+ ],
+ "voci": [
+  {
+   "file": "murales-venturino-venturi-castelnuovo-dei-sabbioni-5.jpg",
+   "w": 1200,
+   "h": 1168,
+   "alt": "I murales di Venturino Venturi a Castelnuovo dei Sabbioni",
+   "autore": "Anna.Massini",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Murales_Venturino_Venturi_-_Castelnuovo_dei_Sabbioni_5.jpg"
+  }
+ ],
+ "stragi": [
+  {
+   "file": "monumento-commemorante-la-strage-del-4-luglio-1944-a-casteln.jpg",
+   "w": 1200,
+   "h": 1423,
+   "alt": "Il monumento alle vittime della strage del 4 luglio 1944 a Castelnuovo dei Sabbioni",
+   "autore": "Anna.Massini",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Monumento_commemorante_La_strage_del_4_luglio_1944_a_Castelnuovo_dei_Sabbioni.jpg"
+  }
+ ],
+ "guerra": [
+  {
+   "file": "bucine-toscana-viaduct-bombed-1944.jpg",
+   "w": 1200,
+   "h": 934,
+   "alt": "Foto aerea dell'aviazione statunitense: bombe sul viadotto ferroviario di Bucine, 1944",
+   "autore": "USAAF",
+   "licenza": "Pubblico dominio",
+   "licurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Bucine_Toscana_viaduct_bombed_1944.jpg"
+  }
+ ],
+ "dopo": [
+  {
+   "file": "the-british-army-in-italy-1944-na17774.jpg",
+   "w": 1200,
+   "h": 1185,
+   "alt": "Una colonna di camion britannici attraversa un ponte Bailey sull'Arno a Figline, 11 agosto 1944",
+   "autore": "No 2 Army Film & Photographic Unit, Radford (Sgt)",
+   "licenza": "Pubblico dominio",
+   "licurl": "https://commons.wikimedia.org/wiki/File:The_British_Army_in_Italy_1944_NA17774.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:The_British_Army_in_Italy_1944_NA17774.jpg"
   }
  ]
 }
