@@ -33,6 +33,7 @@ const server = http.createServer((req, res) => {
   const page = await browser.newPage();
   for (const file of fs.readdirSync(ROOT).filter(f => f.endsWith('.html'))) {
     let src = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    if (src.includes('<!-- generata da tools/genera.cjs -->')) continue; // già statiche
     await page.goto(base + file, { waitUntil: 'load' });
     const got = await page.evaluate(ids => Object.fromEntries(ids.map(id => {
       const el = document.getElementById(id); return [id, el ? el.innerHTML : null];
