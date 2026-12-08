@@ -1,0 +1,39 @@
+{
+ "strage-cavriglia": [
+  {
+   "file": "monumento-commemorante-la-strage-del-4-luglio-1944-a-casteln.jpg",
+   "w": 1200,
+   "h": 1423,
+   "alt": "Il monumento alle vittime della strage del 4 luglio 1944 a Castelnuovo dei Sabbioni",
+   "autore": "Anna.Massini",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Monumento_commemorante_La_strage_del_4_luglio_1944_a_Castelnuovo_dei_Sabbioni.jpg",
+   "alt_en": "The memorial to the victims of the massacre of 4 July 1944 at Castelnuovo dei Sabbioni"
+  }
+ ],
+ "comune-bucine": [
+  {
+   "file": "san-pancrazio-view-valdarno.jpg",
+   "w": 960,
+   "h": 720,
+   "alt": "Il Valdarno visto da San Pancrazio",
+   "autore": "SanPanBucine",
+   "licenza": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:San_Pancrazio_view_valdarno.jpg"
+  }
+ ],
+ "comune-montevarchi": [
+  {
+   "file": "in-ricordo-di-guido-vestri.jpg",
+   "w": 1200,
+   "h": 583,
+   "alt": "La lapide in ricordo di Guido Vestri, primo sindaco di Montevarchi dopo la Liberazione",
+   "autore": "Walter Giannetti",
+   "licenza": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:In_ricordo_di_Guido_Vestri.jpg"
+  }
+ ]
+}
