@@ -404,3 +404,26 @@ mark.hit{background:#ffe08a;color:#1b1a18;padding:0 2px;border-radius:2px;animat
 .oggi a{font:700 14px Archivo,sans-serif}
 a.hsearch{display:inline-flex;align-items:center;text-decoration:none;margin-left:8px}
 .nav .links>a.enl{font-weight:800;letter-spacing:.05em}
+
+/* pagine generate (stragi, Comuni, formazioni, persone) */
+.gen .strage{margin:18px 0}
+.gen .strage h2{margin:6px 0 0;font-size:clamp(24px,2.6vw,32px)}
+.gen .strage p{font-size:17px;max-width:72ch}
+.gen h3{margin:24px 0 10px}
+.gen .chgrid{margin:12px 0}
+.gen .ch b{font-size:24px}
+.tscroll{overflow-x:auto;margin:12px 0}
+.omap{margin:12px 0;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.omap.on{display:block;height:min(480px,70vh);width:100%;border:1px solid var(--line);border-radius:4px}
+.omap.on a{color:var(--red)}
+.scheda{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:0 0 8px}
+.scheda div{border-top:2px solid var(--red);padding-top:8px}
+.scheda dt{font:700 12px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.scheda dd{margin:4px 0 0;font-size:17px}
+.fatti{padding-left:1.2em;max-width:72ch}.fatti li{margin:6px 0}
+.names.wide{columns:2 22em}
+.names.wide li span.src{display:inline;font-size:13px}
+.fotos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:24px 0}
+.fotos figure{margin:0}
+.fotos img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:4px;background:var(--card)}
+.fotos .cap a{color:inherit}
