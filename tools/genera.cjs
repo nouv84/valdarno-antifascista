@@ -81,6 +81,12 @@ const SBOX = tpl.match(/<div class="sbox"[\s\S]*?<\/div><\/div><\/div>/)[0];
 const FOOT = tpl.match(/<footer[\s\S]*?<\/footer>/)[0];
 const MO = tpl.match(/<script>new MutationObserver[\s\S]*?<\/script>/)[0];
 
+// indice "In questa pagina" dai titoli delle sezioni
+const toc = body => {
+  const h = [...body.matchAll(/<h2 class="sub" id="([^"]+)">([^<]+)<\/h2>/g)];
+  if (h.length < 3) return '';
+  return `<nav class="toc" aria-label="In questa pagina"><p class="fh">In questa pagina</p><ol>${h.map(([, id, t]) => `<li><a href="#${id}">${t.replace(/:.*$/, '')}</a></li>`).join('')}</ol></nav>\n`;
+};
 function page({ file, title, desc, crumbs, k, h1, lead, figs, body, ld, cls }) {
   const url = B + file;
   const ldAll = [{ '@context': 'https://schema.org', '@type': 'WebPage', name: title, url, inLanguage: 'it', description: desc,
@@ -127,9 +133,10 @@ ${SBOX}
   </div>
 </header>
 <section class="band">
-  <div class="wrap body gen">
+  <div class="wrap genwrap">
+${toc(body)}<div class="body gen">
 ${body}
-  </div>
+  </div></div>
 </section></main>
 ${FOOT}
 <script src="site.js"></script>
@@ -140,7 +147,7 @@ ${FOOT}
 }
 
 /* ---------- blocchi ---------- */
-const sec = (titolo, html, id) => html ? `<h2 class="sub"${id ? ` id="s-${id}"` : ''}>${esc(titolo)}</h2>\n${html}\n` : '';
+const sec = (titolo, html, id) => html ? `<h2 class="sub" id="s-${id || slug(titolo)}">${esc(titolo)}</h2>\n${html}\n` : '';
 const tl = rows => rows.length ? `<ol class="tl">${rows.map(([d, t, s]) => `<li${s ? ' class="s"' : ''}><time>${esc(d)}</time><p>${t}</p></li>`).join('')}</ol>` : '';
 const table = (head, rows) => rows.length ? `<div class="tscroll"><table class="stack"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '';
 const names = (g, open) => `<details class="grp"${open ? ' open' : ''}><summary><b>${esc(g.t)}</b> <span class="src">· ${g.list.length} ${g.list.length === 1 ? 'nome' : 'nomi'} · ${esc(g.s)}</span></summary><ul class="names">${g.list.map(p => `<li><b>${esc(p.n)}</b>${p.a ? `, ${esc(p.a)} anni` : ''}${p.x ? `<span>${esc(p.x)}</span>` : ''}</li>`).join('')}</ul></details>`;
