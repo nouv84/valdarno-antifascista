@@ -3,47 +3,47 @@ const $id=i=>document.getElementById(i)||document.createElement(['q','qn','qe'].
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const stragi=[
- {nome:"Pian d'Albero",comune:"Figline e Incisa Valdarno (FI)",data:"20–21 giugno 1944",n:28,nota:"19 dopo la cattura, 9 in combattimento",
+ {pg:"strage-pian-dalbero",nome:"Pian d'Albero",comune:"Figline e Incisa Valdarno (FI)",data:"20–21 giugno 1944",n:28,nota:"19 dopo la cattura, 9 in combattimento",
   testo:"Il 19 giugno una pattuglia della Brigata Sinigaglia cattura un'auto tedesca a San Martino Altoreggi. All'alba del 20 i tedeschi, guidati da civili presi in ostaggio, attaccano il casolare dei Cavicchi dove dormono quasi cento partigiani, quasi tutti disarmati. Molti fuggono; 21 sono catturati, 3 scappano durante il trasporto. Dopo un processo farsa 18 vengono impiccati a Sant'Andrea a Campiglia, tra loro Norberto Cavicchi (52 anni) e il figlio Aronne (14). Ucciso anche il nonno Giuseppe, 78 anni. I 19 civili sequestrati sono costretti ad assistere. Reparto: Fallschirm-Sanitätsabteilung 4 (4ª divisione paracadutisti).",
   diverg:"Lapidi e commemorazioni ricordano 39 vittime: includono nomi su cui l'Atlante non ha certezze (Carrese Enio, Mazzinghi Guido, Tucci Renato).",
   fonti:"Atlante delle stragi, scheda di M. Barucci e G. Mori."},
- {nome:"San Pancrazio",comune:"Bucine (AR)",data:"29 giugno 1944",n:58,nota:"55 civili, 2 militari, 1 sacerdote",
+ {pg:"strage-san-pancrazio",nome:"San Pancrazio",comune:"Bucine (AR)",data:"29 giugno 1944",n:58,nota:"55 civili, 2 militari, 1 sacerdote",
   testo:"All'alba la Feldgendarmerie-Trupp 1000 della divisione «Hermann Göring», al comando del capitano Heinz Barz, circonda il paese. Nel pomeriggio, dopo l'arrivo di un portaordini da Civitella, donne e ragazzi vengono cacciati e gli uomini portati nella cantina della fattoria Pierangeli, uccisi uno alla volta con un colpo alla testa. Il parroco don Giuseppe Torelli offre la propria vita in cambio di quella dei paesani: viene ucciso anche lui. Cinque uomini sono deportati, uno sopravvive fingendosi morto. Alcuni testimoni sentirono parlare italiano tra i soldati.",
   diverg:"Stampa: 71; elenco ANED: 60. L'Atlante elenca 58 nomi.",
   fonti:"Atlante delle stragi, scheda di M. Conti, G. Fulvetti, A. Losi; NS-Täter in Italien."},
- {nome:"Civitella, Cornia, San Pancrazio",comune:"Civitella in Val di Chiana e Bucine (AR)",data:"29 giugno 1944",n:204,nota:"totale della giornata: 146 a Civitella, Cornia e Gebbia, 58 a San Pancrazio",
+ {pg:"strage-san-pancrazio",nome:"Civitella, Cornia, San Pancrazio",comune:"Civitella in Val di Chiana e Bucine (AR)",data:"29 giugno 1944",n:204,nota:"totale della giornata: 146 a Civitella, Cornia e Gebbia, 58 a San Pancrazio",
   testo:"Bilancio complessivo delle tre stragi del 29 giugno, presentate dai tedeschi come «rappresaglia» per l'uccisione di due soldati nel circolo di Civitella il 18 giugno. Le stragi furono forse parte dell'operazione antipartigiana «Seidenraupe» (22 giugno–8 luglio), a cui un documento della Wehrmacht attribuisce 391 morti; il collegamento non è confermato.",
   diverg:"Atlante delle stragi e NS-Täter: 204; Regione Toscana: 244; altre fonti giornalistiche: 235.",
   fonti:"Regione Toscana; Il Post, 2024; NS-Täter in Italien."},
- {nome:"Castelnuovo dei Sabbioni",comune:"Cavriglia (AR)",data:"4 luglio 1944",n:74,nota:"",
+ {pg:"strage-cavriglia",nome:"Castelnuovo dei Sabbioni",comune:"Cavriglia (AR)",data:"4 luglio 1944",n:74,nota:"",
   testo:"Verso le 7 i soldati della «Göring» circondano il paese minerario. Circa 50 uomini sono messi contro il muro della chiesa e mitragliati; poi tocca a un secondo gruppo di circa trenta. Il parroco don Ferrante Bagiardi, 48 anni, chiede di dare loro la comunione e offre la propria vita: muore con loro, come il seminarista Ivo Cristofani, 17 anni. I corpi vengono coperti di mobili e bruciati, le case saccheggiate e incendiate. Due uomini fuggiti diventano testimoni chiave.",
   diverg:"Alcune fonti: 73.",
   fonti:"Atlante delle stragi; NS-Täter in Italien; Comune di Cavriglia."},
- {nome:"Meleto",comune:"Cavriglia (AR)",data:"4 luglio 1944",n:93,nota:"",
+ {pg:"strage-cavriglia",nome:"Meleto",comune:"Cavriglia (AR)",data:"4 luglio 1944",n:93,nota:"",
   testo:"Tra le 6 e le 6.45 il paese, dove vivono circa 600 persone tra residenti e sfollati, viene circondato. Gli uomini sono radunati vicino al monumento ai caduti della Grande Guerra; il parroco don Giovanni Fondelli, 59 anni, dà loro la comunione. Divisi in quattro gruppi, sono portati nelle aie dei poderi Rossini, Pasquini, Benini e Melani e mitragliati. I corpi vengono bruciati, le case saccheggiate e in parte incendiate. Con i tedeschi c'erano anche alcuni soldati italiani.",
   diverg:"Un'altra fonte riporta 94.",
   fonti:"Atlante delle stragi; «Meleto vuole ricordare»; F. Boni."},
- {nome:"Le Màtole",comune:"Cavriglia (AR)",data:"11 luglio 1944",n:10,nota:"uomini tra 21 e 48 anni",
+ {pg:"strage-le-matole",nome:"Le Màtole",comune:"Cavriglia (AR)",data:"11 luglio 1944",n:10,nota:"uomini tra 21 e 48 anni",
   testo:"Una settimana dopo le stragi del 4 luglio, la compagnia d'allarme «Vesuv» della «Hermann Göring» fucila dieci uomini alle Màtole durante un rastrellamento. Con loro e con le altre uccisioni di quei giorni (la miniera Allori, Poggio alle Valli, San Pancrazio di Cavriglia) si arriva alle 192 vittime ricordate dal Comune.",
   diverg:"Nessuna.",
   fonti:"Atlante delle stragi; rapporto SIB, WO 204/11477."},
- {nome:"San Giustino Valdarno e Ponte Orenaccio",comune:"Loro Ciuffenna (AR)",data:"3–6 luglio 1944",n:39,nota:"7 il 3 luglio, 32 il 6 luglio",
+ {pg:"strage-san-giustino-ponte-orenaccio",nome:"San Giustino Valdarno e Ponte Orenaccio",comune:"Loro Ciuffenna (AR)",data:"3–6 luglio 1944",n:39,nota:"7 il 3 luglio, 32 il 6 luglio",
   testo:"Il 3 luglio i partigiani tendono un'imboscata a un camion tedesco. Un'ora dopo arrivano autoblindo: case incendiate, quindici ostaggi mitragliati sul posto, sette muoiono, otto si salvano fingendosi morti. Il 6 luglio, mentre i paesani portano i corpi al cimitero, i tedeschi li catturano insieme ad altri uomini rastrellati e li fucilano al Ponte Orenaccio: 32 morti, il più giovane di 17 anni. Reparti della 15ª Panzergrenadier-Division, generale Rodt, maggiore Wiegand, capitano Weber.",
   diverg:"Nella descrizione della scheda si parla di 26 corpi; l'elenco nominativo ne conta 32. NS-Täter in Italien parla di 42 fucilati a San Giustino.",
   fonti:"Atlante delle stragi, schede di G. Fulvetti; WO 204/11484. Bonn: indagine archiviata nel 1973 per insufficienza di prove; La Spezia 2004: archiviazione."},
- {nome:"Bucine e frazioni",comune:"Bucine (AR)",data:"7–11 luglio 1944",n:21,nota:"civili tra 16 e 66 anni",
+ {pg:"strage-bucine-luglio-1944",nome:"Bucine e frazioni",comune:"Bucine (AR)",data:"7–11 luglio 1944",n:21,nota:"civili tra 16 e 66 anni",
   testo:"Dopo un'imboscata partigiana in cui muoiono due soldati tedeschi, reparti di rifornimento della «Göring» rastrellano gli uomini: fucilazioni a Campitello–Perelli Vignali (7 luglio), a Ristolli e Poggio del Fattore (9 luglio), a Capannole (11 luglio). Tre ostaggi sono costretti a scavarsi la fossa. Una squadra antipartigiana guidata da un certo Hartens usa un sopravvissuto come guida e uccide ancora; a San Leolino Dante Bernini è fucilato in pubblico. Il parroco don Vincenzo Ughi, che tenta di salvare gli ostaggi, viene trattenuto.",
   diverg:"Per Dante Bernini la scheda indica due date e luoghi diversi (9 luglio a Ristolli, 11 luglio a San Leolino).",
   fonti:"Atlante delle stragi."},
- {nome:"Loro Ciuffenna",comune:"Loro Ciuffenna (AR)",data:"11–12 luglio 1944",n:10,nota:"tra cui il parroco",
+ {pg:"strage-loro-ciuffenna-luglio-1944",nome:"Loro Ciuffenna",comune:"Loro Ciuffenna (AR)",data:"11–12 luglio 1944",n:10,nota:"tra cui il parroco",
   testo:"Durante il rastrellamento del Pratomagno ufficiali tedeschi arrestano cinque giovani: quattro sono impiccati nella piazza del paese, il quinto è trovato alla Rocca. Altri quattro uomini vengono uccisi in paese, tra loro un soldato siciliano rimasto senza nome. Il parroco don Dante Ricci è ucciso a Faeto.",
   diverg:"Le fonti non concordano sul luogo della morte di don Ricci.",
   fonti:"Atlante delle stragi."},
- {nome:"Villa Il Focardo, Troghi",comune:"Rignano sull'Arno (FI)",data:"3 agosto 1944",n:3,nota:"tre donne",
+ {pg:"strage-villa-il-focardo",nome:"Villa Il Focardo, Troghi",comune:"Rignano sull'Arno (FI)",data:"3 agosto 1944",n:3,nota:"tre donne",
   testo:"Robert Einstein, ebreo, cugino del fisico Albert, vive dal 1937 al Focardo con la moglie Cesarina Mazzetti e le figlie Luce e Anna Maria, valdesi. A fine luglio si nasconde nei boschi. Il 3 agosto, giorno della liberazione di Rignano, un reparto tedesco in ritirata occupa la villa, chiude tutti nelle stanze, cerca Robert, poi accusa le tre donne di spionaggio e le uccide a colpi di mitra al piano di sopra. La villa viene incendiata. Le nipoti Lorenza e Paola Mazzetti sopravvivono; Lorenza racconterà la strage nel romanzo «Il cielo cade» (1961). Robert si uccide sulle rovine il 13 luglio 1945.",
   diverg:"I testimoni parlarono di SS, ma le ricerche di Carlo Gentile non hanno trovato SS nella zona. Nel 2005 la Zentrale Stelle di Ludwigsburg ha indagato su ufficiali del 104° reggimento Panzergrenadier; nel 2007 gli atti sono passati alla procura di Frankenthal.",
   fonti:"Atlante delle stragi."},
- {nome:"Massa dei Sabbioni e San Martino",comune:"Cavriglia (AR)",data:"4 luglio 1944",n:6,nota:"2 + 4",
+ {pg:"strage-cavriglia",nome:"Massa dei Sabbioni e San Martino",comune:"Cavriglia (AR)",data:"4 luglio 1944",n:6,nota:"2 + 4",
   testo:"A Massa dei Sabbioni verso mezzogiorno vengono presi il parroco don Ermete Morini, 35 anni, e due giovani: uno fugge durante un bombardamento alleato, gli altri due sono uccisi e bruciati. A San Martino in Pianfranzese circa quattordici uomini sono rastrellati all'alba; quattro civili, portati come ostaggi verso San Cipriano, vengono uccisi alle 11 con le baionette e bruciati.",
   diverg:"Totale comunale: 173 per l'Atlante e il Comune; 192 nelle commemorazioni ufficiali, che contano tutte le uccisioni dal 4 all'11 luglio.",
   fonti:"Atlante delle stragi; NS-Täter in Italien."}
@@ -220,7 +220,7 @@ svg.innerHTML=s;
 const mx=204;
 $id('bars').innerHTML=[["Civitella, Cornia, S. Pancrazio",204,1],["Cavriglia, 4 luglio",173,1],["Meleto",93,0],["Castelnuovo dei Sabbioni",74,0],["San Pancrazio",58,0],["San Giustino e Orenaccio",39,0],["Pian d'Albero",28,0],["Bucine, 7–11 luglio",21,0],["Le Màtole",10,0],["Loro Ciuffenna, 11–12 luglio",10,0]].map(([n,v,o])=>`<div class="bar"><span>${esc(n)}</span><i class="${o?'':'o'}" style="width:${v/mx*100}%"></i><b>${v}</b></div>`).join('')+'<p class="src">Cavriglia e Civitella sono totali che comprendono le stragi elencate sotto.</p>';
 
-$id('strages').innerHTML=stragi.map(x=>`<article class="strage"><div class="when">${esc(x.data)}</div><h3>${esc(x.nome)}</h3><div class="src">${esc(x.comune)}</div><div class="n">${x.n}<small>vittime${x.nota?' · '+esc(x.nota):''}</small></div><p style="font-size:16px">${esc(x.testo)}</p><p class="src"><b>Divergenze:</b> ${esc(x.diverg)}</p><p class="src"><b>Fonti:</b> ${esc(x.fonti)}</p></article>`).join('');
+$id('strages').innerHTML=stragi.map(x=>`<article class="strage"><div class="when">${esc(x.data)}</div><h3>${x.pg?`<a href="${x.pg}.html">${esc(x.nome)}</a>`:esc(x.nome)}</h3><div class="src">${esc(x.comune)}</div><div class="n">${x.n}<small>vittime${x.nota?' · '+esc(x.nota):''}</small></div><p style="font-size:16px">${esc(x.testo)}</p><p class="src"><b>Divergenze:</b> ${esc(x.diverg)}</p><p class="src"><b>Fonti:</b> ${esc(x.fonti)}</p>${x.pg?`<p><a href="${x.pg}.html">La pagina della strage, con i nomi delle vittime →</a></p>`:''}</article>`).join('');
 
 /* albo */
 const people=albo.map(g=>({...g,list:g.n.split(';').map(r=>{const [n,a,x]=r.split('|');return {n:n.trim(),a:(a||'').trim(),x:(x||'').trim()}})}));
@@ -429,7 +429,8 @@ s+=F.map((f,i)=>{const [x,y]=P(f[3],f[4]);return `<g class="pz" data-k="${i}" ta
 s+=towns(F.map(f=>P(f[3],f[4]).map(Number)));
 $id('pmap').innerHTML=s;
 $id('plegend').innerHTML=F.map((f,i)=>`<li data-k="${i}" tabindex="0"><span class="nb" style="background:${cols[i]}">${i+1}</span><span><b>${esc(f[0])}</b><small>${esc(f[2])}</small></span></li>`).join('');
-$id('formT').innerHTML=F.map(f=>`<tr><td><b>${esc(f[0])}</b><br><span class="src">${esc(f[1])}</span></td><td>${esc(f[2])}</td><td>${esc(f[6])}</td><td>${esc(f[7])}</td><td>${esc(f[8])}</td></tr>`).join('');
+const fslug=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[«»"'’]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+$id('formT').innerHTML=F.map(f=>`<tr><td><b><a href="formazione-${fslug(f[0])}.html">${esc(f[0])}</a></b><br><span class="src">${esc(f[1])}</span></td><td>${esc(f[2])}</td><td>${esc(f[6])}</td><td>${esc(f[7])}</td><td>${esc(f[8])}</td></tr>`).join('');
 hover('.pz,#plegend li');
 /* registro dei caduti */
 const C=[
@@ -629,7 +630,8 @@ $id('cal').innerHTML=MN.map((m,i)=>{const e=CAL.filter(c=>c[0]===i),l=LIB.filter
 
 /* --- ricerca in tutto il sito --- */
 {
-const PN={index:'Home',ventennio:'Ventennio',guerra:'Guerra e Resistenza',partigiani:'Partigiani',stragi:'Le stragi',nomi:'I nomi',episodi:'Episodi',deportati:'Deportati',dopo:'Il dopoguerra',giustizia:'Giustizia',donne:'Le donne',voci:'Voci',cronologia:'Cronologia',luoghi:'Luoghi',fonti:'Fonti'};
+const PN={index:'Home',ventennio:'Ventennio',guerra:'Guerra e Resistenza',partigiani:'Partigiani',stragi:'Le stragi',nomi:'I nomi',episodi:'Episodi',deportati:'Deportati',dopo:'Il dopoguerra',giustizia:'Giustizia',donne:'Le donne',voci:'Voci',cronologia:'Cronologia',luoghi:'Luoghi',fonti:'Fonti',comuni:'Comuni',persone:'Persone'};
+const PNx=p=>PN[p]||({strage:'Strage',comune:'Comune',formazione:'Formazione'})[p.split('-')[0]]||p;
 const box=document.getElementById('search');
 const openB=document.querySelectorAll('[data-search]');
 if(box){
@@ -644,7 +646,7 @@ if(box){
   idx.forEach(r=>r.n=norm(r.t+' '+r.s));return idx};
  const go=()=>{const q=norm(inp.value.trim());if(q.length<2){out.innerHTML='<p class="src">Scrivi almeno due lettere: un cognome, un paese, una data.</p>';return}
   const ws=q.split(/\s+/);const r=build().filter(x=>ws.every(w=>x.n.includes(w))).slice(0,60);
-  out.innerHTML=r.length?`<p class="src">${r.length===60?'Primi 60 risultati':r.length+(r.length===1?' risultato':' risultati')}</p><ul>${r.map(x=>`<li><a href="${x.p}.html" data-q="${esc(inp.value.trim())}"><span class="pg">${esc(PN[x.p]||x.p)}</span><b>${esc(x.t)}</b><span>${esc(x.s.slice(0,160))}${x.s.length>160?'…':''}</span></a></li>`).join('')}</ul>`:'<p class="src">Nessun risultato. Prova con un\'altra parola.</p>'};
+  out.innerHTML=r.length?`<p class="src">${r.length===60?'Primi 60 risultati':r.length+(r.length===1?' risultato':' risultati')}</p><ul>${r.map(x=>`<li><a href="${x.p}.html" data-q="${esc(inp.value.trim())}"><span class="pg">${esc(PNx(x.p))}</span><b>${esc(x.t)}</b><span>${esc(x.s.slice(0,160))}${x.s.length>160?'…':''}</span></a></li>`).join('')}</ul>`:'<p class="src">Nessun risultato. Prova con un\'altra parola.</p>'};
  const show=()=>{box.hidden=false;document.body.style.overflow='hidden';
   if(!window.SIDX&&!document.getElementById('sidx')){const sc=document.createElement('script');sc.id='sidx';sc.src='search-index.js';sc.onload=()=>{idx=null;go()};document.head.appendChild(sc)}
   setTimeout(()=>inp.focus(),30);go()};
