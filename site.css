@@ -618,3 +618,23 @@ html{scroll-behavior:smooth}
 @keyframes entra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1.04)}}
 .p-index footer .motto{display:none}
+
+/* ===== Più luce ===== */
+:root{--bg:light-dark(#fffdf9,#2a2724);--card:light-dark(#fff,#34302c);--sand:light-dark(#f8f1e6,#36322d);--sand2:light-dark(#f1e7d7,#3e3933)}
+.hbg img{filter:none}
+.hbg::after{background:linear-gradient(90deg,var(--sand) 0%,color-mix(in srgb,var(--sand) 88%,transparent) 36%,color-mix(in srgb,var(--sand) 45%,transparent) 62%,transparent 100%),linear-gradient(0deg,var(--sand) 0%,transparent 25%)}
+@media(max-width:900px){.hbg::after{background:linear-gradient(180deg,color-mix(in srgb,var(--sand) 35%,transparent) 0%,color-mix(in srgb,var(--sand) 88%,transparent) 40%,var(--sand) 100%)}}
+.hero figure{background:light-dark(rgba(255,255,255,.82),rgba(54,50,45,.82))}
+.ch .cov img{filter:none}
+.ch:hover .cov img{filter:saturate(1.1)}
+.ch .cov::after{background:radial-gradient(90px 70px at 100% 100%,rgba(0,0,0,.35),transparent 70%)}
+.ch .cov,.ch .cov.nofoto{background:linear-gradient(135deg,light-dark(#f6d9c9,#5a3a30) 0%,light-dark(#eeb59f,#7a3b2e) 55%,light-dark(#e58f78,#94402f) 100%)}
+.ch .cov.nofoto::before{opacity:.35}
+.chapters{background:linear-gradient(180deg,var(--bg),var(--sand))}
+.ora{background:radial-gradient(700px 360px at 90% 10%,light-dark(rgba(239,106,95,.22),rgba(239,106,95,.25)),transparent 65%),linear-gradient(160deg,light-dark(#fbefe4,#3a2c27),light-dark(#f6dfcf,#33261f));color:var(--bink);border-top:1px solid var(--bline)}
+.ora::before{opacity:.25}
+.mq{color:var(--bink)}
+.mq em{color:var(--red)}
+.ms{color:var(--bmut)}
+.ms a{color:var(--red);text-decoration-color:currentColor}
+footer{background:var(--sand)}
