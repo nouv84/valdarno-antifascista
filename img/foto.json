@@ -100,6 +100,17 @@
    "licenza": "CC BY-SA 4.0",
    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
    "pagina": "https://commons.wikimedia.org/wiki/File:Monumento_ai_caduti_nelle_guerre_%28Figline_Valdarno%29.jpg"
+  },
+  {
+   "file": "monumento-caduti-resistenza-1-37f382.jpg",
+   "w": 1200,
+   "h": 900,
+   "alt": "Il monumento ai caduti della Resistenza a Figline Valdarno",
+   "autore": "Massimilianogalardi",
+   "licenza": "CC BY-SA 3.0",
+   "licurl": "http://www.gnu.org/copyleft/fdl.html",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Monumento_Caduti_Resistenza_1.jpg",
+   "alt_en": "The monument to the fallen of the Resistance in Figline Valdarno"
   }
  ],
  "comune-montevarchi": [
@@ -184,6 +195,30 @@
    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
    "pagina": "https://commons.wikimedia.org/wiki/File:Rignano_sull%27Arno_-_Cimitero_della_Badiuzza_-_2025-09-20_22-34-05_001.jpg",
    "alt_en": "The Badiuzza cemetery, where the Einstein family is buried"
+  }
+ ],
+ "strage-pian-dalbero": [
+  {
+   "file": "figline-e-incisa-valdarno-area-monumentale-sant-an-b6a1fe.jpg",
+   "w": 1200,
+   "h": 800,
+   "alt": "L'area monumentale di Sant'Andrea a Campiglia, in memoria della strage di Pian d'Albero",
+   "autore": "Repuli",
+   "licenza": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Figline_e_Incisa_Valdarno_-_Area_monumentale_Sant%27Andrea_-_%22Pian_d%27Albero%22_-_2023-09-27_11-09-22_001.jpg",
+   "alt_en": "The memorial area at Sant'Andrea a Campiglia, in memory of the Pian d'Albero massacre"
+  },
+  {
+   "file": "figline-e-incisa-valdarno-area-monumentale-sant-an-21aa89.jpg",
+   "w": 1200,
+   "h": 976,
+   "alt": "L'area monumentale di Sant'Andrea, parte centrale",
+   "autore": "Anna.Massini",
+   "licenza": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Figline_e_Incisa_Valdarno_-_Area_monumentale_Sant%27Andrea_-_%22Pian_d%27Albero%22_-_2024-09-01_13-24-33_001.jpg",
+   "alt_en": "The memorial area of Sant'Andrea, central part"
   }
  ],
  "comune-reggello": [
@@ -389,6 +424,18 @@
    "licenza": "CC BY 4.0",
    "licurl": "https://creativecommons.org/licenses/by/4.0",
    "pagina": "https://commons.wikimedia.org/wiki/File:Murales_Venturino_Venturi_-_Castelnuovo_dei_Sabbioni_5.jpg"
+  }
+ ],
+ "luoghi": [
+  {
+   "file": "figline-e-incisa-valdarno-area-monumentale-sant-an-b6a1fe.jpg",
+   "w": 1200,
+   "h": 800,
+   "alt": "L'area monumentale di Sant'Andrea a Campiglia, in memoria della strage di Pian d'Albero",
+   "autore": "Repuli",
+   "licenza": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Figline_e_Incisa_Valdarno_-_Area_monumentale_Sant%27Andrea_-_%22Pian_d%27Albero%22_-_2023-09-27_11-09-22_001.jpg"
   }
  ]
 }
