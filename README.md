@@ -7,6 +7,7 @@ Online su https://valdarnoantifascista.it/
 
     node tools/genera.cjs
     node tools/prerender.cjs
+    node tools/og.cjs
 
 Il primo comando rigenera le pagine costruite dai dati: le stragi (`strage-*.html`),
 i Comuni (`comune-*.html`, `comuni.html`), le formazioni partigiane (`formazione-*.html`)
@@ -46,7 +47,8 @@ OpenStreetMap. Si caricano solo quando il visitatore clicca «Mostra la mappa».
 
 - `sitemap.xml`: elenco delle pagine per Google e Bing. Aggiungi qui ogni pagina nuova
   e aggiorna `lastmod`.
-- `og-image.png`: immagine di anteprima quando si condivide un link (1200×630).
+- `og/`: un'immagine di anteprima per ogni pagina (1200×630), usata quando si condivide un link. La crea `tools/og.cjs`.
+- `404.html`: la pagina «non trovata», generata da `tools/genera.cjs`.
 - `fonts/`: i caratteri Archivo e Source Serif 4 (licenza SIL OFL), ospitati sul sito.
 
 Testi in licenza CC BY-SA 4.0.
