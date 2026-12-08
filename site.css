@@ -523,3 +523,18 @@ footer{padding-bottom:0}
 @media(min-width:901px){.nav .links{overflow:visible}}
 .grp .glink{margin:0 0 14px;font:700 14px Archivo,sans-serif}
 .grp .glink a{color:var(--red)}
+
+/* modulo contatti */
+.cform{display:grid;gap:16px;max-width:640px;margin:22px 0}
+.frow{display:grid;gap:6px}
+.frow label{font:700 15px Archivo,sans-serif;font-stretch:88%}
+.cform input:not([type=checkbox]),.cform select,.cform textarea{font:inherit;font-size:16px;padding:11px 13px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%;box-sizing:border-box}
+.cform textarea{resize:vertical;min-height:150px}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px var(--glow)}
+.fcheck{grid-template-columns:auto 1fr;align-items:start;gap:10px}
+.fcheck input{width:20px;height:20px;margin-top:3px;accent-color:var(--red)}
+.fcheck label{font:400 15px/1.45 "Source Serif 4",serif}
+.cform .send{justify-self:start;background:var(--red);border-color:var(--red);color:#fff;padding:0 22px}
+.cform .send:disabled{opacity:.5;cursor:not-allowed}
+.hp{position:absolute;left:-9999px}
+.fstato{margin:0;font-size:16px}.fstato.ok{color:#2e7d32;font-weight:600}.fstato.err{color:var(--red);font-weight:600}
