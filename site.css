@@ -645,3 +645,51 @@ footer{background:var(--sand)}
 @media(max-width:900px){.nav .links{gap:2px 4px;flex-wrap:nowrap;justify-content:space-between}.grpn>button,.sbtn{padding:8px 8px}.tbtn{width:38px;height:38px}}
 @media(max-width:360px){.grpn>button{padding:8px 4px;font-size:14px}.nav .sbtn{flex:none;padding:8px}.tbtn{width:34px;height:34px}}
 .nav .sbtn{flex:none}
+
+/* ===== Rifinitura professionale: meno effetti, tipografia più sobria, rosso solo come accento ===== */
+:root{--red:light-dark(#a3221b,#e8665c);--ink:light-dark(#1c1b19,#ece9e3);--mut:light-dark(#5b5750,#aca79e);--line:light-dark(#e3ddd3,#3d3935)}
+h1,h2,h3{font-weight:700;font-stretch:88%;letter-spacing:-.012em}
+h1{font-size:clamp(38px,5.2vw,64px);line-height:1.04}
+h2{font-size:clamp(28px,3.2vw,40px);line-height:1.1}
+.p-index .hero h1{font-size:clamp(42px,5.6vw,72px);line-height:1.02}
+.k,.kk,.ch .kk{letter-spacing:.12em}
+/* niente grana, bagliori e numeri giganti */
+.hero::before,.phero::before,.ora::before,.ch .cov.nofoto::before{display:none}
+.phero{background:var(--sand);border-bottom:1px solid var(--bline)}
+.bignum{display:none}
+.figs strong,.dfigs strong{text-shadow:none;font-weight:700;font-stretch:85%}
+.dfigs div{border:1px solid var(--line);border-top:2px solid var(--red);border-radius:6px;background:var(--card)}
+.dfigs strong{color:var(--ink)}
+.figs strong{color:var(--ink)}
+.figs div{border-top:2px solid var(--red);border-radius:0;background:none}
+/* schede dei capitoli: pulite, senza numeri sulle foto */
+.ch{box-shadow:0 1px 2px rgba(40,30,20,.05);border:1px solid var(--line);border-radius:8px}
+.ch:hover,.ch:focus-visible{transform:translateY(-2px);box-shadow:0 10px 28px rgba(40,30,20,.10)}
+.ch .num{display:none}
+.ch .cov{height:160px;margin-bottom:14px}
+.ch .cov::after{display:none}
+.ch .cov img{transition:transform .5s var(--ease)}
+.ch:hover .cov img{transform:scale(1.03);filter:none}
+.ch .cov,.ch .cov.nofoto{background:light-dark(#ece6dc,#3a3632)}
+.ch .cov.nofoto::after{display:block;content:"";position:absolute;inset:auto auto 20px 22px;width:36px;height:2px;background:var(--red)}
+.ch b{font-size:24px;font-weight:700;font-stretch:88%}
+.ch .go{font-weight:600;font-size:14px}
+.ch:hover .go{gap:8px}
+.covcred{font-size:11.5px}
+/* stragi e cronologia: accento ridotto */
+.strage{border:1px solid var(--line);border-top:2px solid var(--red);border-radius:6px;box-shadow:none}
+.strage .n{color:var(--ink);font-weight:700;font-stretch:85%}
+.tl li.s::before{box-shadow:none}
+.card{border-top:2px solid var(--red);box-shadow:none;border-radius:6px}
+.card:hover{transform:none}
+/* fascia finale: sobria */
+.ora{background:var(--sand2);border-top:1px solid var(--bline);padding-block:clamp(48px,6vw,88px)}
+.mq{font-size:clamp(36px,5vw,64px);font-weight:700;font-stretch:85%;text-transform:none;letter-spacing:-.01em;line-height:1}
+.mq em{color:var(--red)}
+/* bottoni e barra */
+.btn{border-radius:6px;font-weight:600}
+.tbtn{border-radius:6px}
+.nav{box-shadow:0 1px 0 var(--bline)}
+/* niente animazioni di comparsa: il contenuto è subito visibile */
+.ch,.card,.fotos figure,.chap,.ora .wrap{animation:none!important}
+.hbg img{animation:none!important;transform:none}
