@@ -3,7 +3,7 @@
    PICTURE: carta schematica della valle dell'Arno tra Pratomagno e Chianti, con i luoghi delle stragi.
    COLOUR and TYPE: nero di lignite, bianco pietra, rosso del fazzoletto partigiano; Archivo stretto da manifesto + Source Serif.
    LAYOUT: fascia scura d'apertura con mappa, poi capitoli numerati per periodo, cronologia, fonti. */
-:root{color-scheme:light dark;--bg:light-dark(#f6f5f2,#121211);--ink:light-dark(#1b1a18,#ebe9e4);--mut:light-dark(#5d5a54,#a6a29a);--line:light-dark(#d9d6cf,#2e2d2a);--card:light-dark(#fff,#1b1a18);--red:light-dark(#b3241c,#e8564c);--lig:#1d1c1a;--stone:#ebe7df}
+:root{color-scheme:light;--bg:light-dark(#f6f5f2,#121211);--ink:light-dark(#1b1a18,#ebe9e4);--mut:light-dark(#5d5a54,#a6a29a);--line:light-dark(#d9d6cf,#2e2d2a);--card:light-dark(#fff,#1b1a18);--red:light-dark(#b3241c,#e8564c);--lig:#1d1c1a;--stone:#ebe7df}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
@@ -638,3 +638,10 @@ html{scroll-behavior:smooth}
 .ms{color:var(--bmut)}
 .ms a{color:var(--red);text-decoration-color:currentColor}
 footer{background:var(--sand)}
+/* pulsante tema chiaro/scuro */
+.tbtn{font:600 15px Archivo,sans-serif;background:none;border:1px solid var(--bline);color:inherit;width:40px;height:40px;border-radius:10px;cursor:pointer;display:inline-grid;place-items:center;flex:none}
+.tbtn:hover{color:var(--red);border-color:var(--red)}
+.tbtn svg{width:18px;height:18px}
+@media(max-width:900px){.nav .links{gap:2px 4px;flex-wrap:nowrap;justify-content:space-between}.grpn>button,.sbtn{padding:8px 8px}.tbtn{width:38px;height:38px}}
+@media(max-width:360px){.grpn>button{padding:8px 4px;font-size:14px}.nav .sbtn{flex:none;padding:8px}.tbtn{width:34px;height:34px}}
+.nav .sbtn{flex:none}

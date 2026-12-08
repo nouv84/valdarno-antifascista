@@ -684,3 +684,15 @@ addEventListener('afterprint',()=>document.querySelectorAll('details[data-pr]').
  if(ls.length&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)ls.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-20% 0px -70% 0px'});
   ls.forEach(a=>{const h=document.getElementById(a.hash.slice(1));if(h)io.observe(h)})}}
 }
+
+/* pulsante tema chiaro / scuro (predefinito chiaro, la scelta resta nel browser) */
+(() => {
+  const s = document.querySelector('.nav .sbtn'); if (!s || document.querySelector('.tbtn')) return;
+  const r = document.documentElement, en = r.lang === 'en';
+  const sun = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
+  const moon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'tbtn';
+  const set = () => { const d = r.dataset.theme === 'dark'; b.innerHTML = d ? sun : moon; b.setAttribute('aria-label', d ? (en ? 'Light theme' : 'Tema chiaro') : (en ? 'Dark theme' : 'Tema scuro')); b.title = b.getAttribute('aria-label'); };
+  b.addEventListener('click', () => { const d = r.dataset.theme !== 'dark'; if (d) r.dataset.theme = 'dark'; else delete r.dataset.theme; try { localStorage.setItem('tema', d ? 'scuro' : 'chiaro'); } catch (e) {} set(); });
+  set(); s.before(b);
+})();

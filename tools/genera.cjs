@@ -549,6 +549,8 @@ console.log(`${Object.keys(out).length} pagine generate, sitemap con ${all.lengt
 /* versione nei link a site.css e site.js, perché i browser non tengano la copia vecchia */
 for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html'))) {
   const p = path.join(ROOT, f); const h = fs.readFileSync(p, 'utf8');
-  const n = h.replace(/(href|src)="(site\.css|site\.js)(\?v=[^"]*)?"/g, (m, a, x) => `${a}="${x}?v=${VER(x)}"`);
+  let n = h.replace(/(href|src)="(site\.css|site\.js)(\?v=[^"]*)?"/g, (m, a, x) => `${a}="${x}?v=${VER(x)}"`);
+  // tema scelto dal visitatore, applicato prima di disegnare la pagina (predefinito: chiaro)
+  if (!n.includes('<!--tema-->')) n = n.replace('<link rel="stylesheet" href="site.css', `<!--tema--><script>try{if(localStorage.getItem('tema')==='scuro')document.documentElement.dataset.theme='dark'}catch(e){}</script><!--/tema-->\n<link rel="stylesheet" href="site.css`);
   if (n !== h) fs.writeFileSync(p, n);
 }
