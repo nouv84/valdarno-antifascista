@@ -377,12 +377,36 @@ D.F.forEach(f => {
 /* foto nelle pagine scritte a mano (chiave di img/foto.json = nome del file senza .html),
    tra i segnaposto <!--foto--> e <!--/foto--> subito dopo l'intestazione */
 for (const key of Object.keys(foto)) {
+  if (key === 'index') continue; // la home usa la foto nella testata
   const f = path.join(ROOT, key + '.html');
   if (!fs.existsSync(f) || out[key + '.html']) continue;
   let h = fs.readFileSync(f, 'utf8');
   if (h.includes(MARK)) continue;
   const blk = `<!--foto--><section class="band fotoband" aria-label="Immagini"><div class="wrap">${fotoHtml(key)}</div></section><!--/foto-->`;
   h = /<!--foto-->[\s\S]*?<!--\/foto-->/.test(h) ? h.replace(/<!--foto-->[\s\S]*?<!--\/foto-->/, blk) : h.replace('</header>', '</header>\n' + blk);
+  fs.writeFileSync(f, h);
+}
+
+/* home: foto nella testata, copertine delle schede, fascia finale */
+{
+  const f = path.join(ROOT, 'index.html'); let h = fs.readFileSync(f, 'utf8');
+  const cred = (x) => `${x.autore}, <a href="${esc(x.pagina)}" rel="noopener">${esc(x.licenza)}</a>`;
+  const hf = (foto.index || [])[0];
+  const hb = hf ? `<!--hbg--><div class="hbg" aria-hidden="true"><img src="img/${hf.file}" alt="" width="${hf.w}" height="${hf.h}" fetchpriority="high" decoding="async"></div><p class="hcred">Foto: ${esc(hf.alt)} · ${cred(hf)}</p><!--/hbg-->` : '<!--hbg--><!--/hbg-->';
+  h = /<!--hbg-->[\s\S]*?<!--\/hbg-->/.test(h) ? h.replace(/<!--hbg-->[\s\S]*?<!--\/hbg-->/, hb) : h.replace('<header class="band hero">', '<header class="band hero">' + hb);
+  const ALT = { comuni: ['comune-laterina-pergine-valdarno', 0], luoghi: ['comune-cavriglia', 1], persone: ['partigiani', 1] };
+  const usate = [];
+  h = h.replace(/(<a class="ch[^"]*" href="([a-z-]+)\.html">)(?:<!--cov-->[\s\S]*?<!--\/cov-->)?/g, (m, a, k) => {
+    const [kk, i] = foto[k] ? [k, 0] : (ALT[k] || [k, 0]);
+    const x = (foto[kk] || [])[i];
+    if (!x) return a + '<!--cov--><span class="cov nofoto" aria-hidden="true"></span><!--/cov-->';
+    if (!usate.includes(x)) usate.push(x);
+    return a + `<!--cov--><span class="cov" aria-hidden="true"><img src="img/${x.file}" alt="" width="${x.w}" height="${x.h}" loading="lazy" decoding="async"></span><!--/cov-->`;
+  });
+  const cr = `<!--cred--><p class="covcred">Immagini delle schede, da Wikimedia Commons: ${usate.map(x => `<span>${esc(x.alt)} (${cred(x)})</span>`).join('; ')}.</p><!--/cred-->`;
+  h = /<!--cred-->[\s\S]*?<!--\/cred-->/.test(h) ? h.replace(/<!--cred-->[\s\S]*?<!--\/cred-->/, cr) : (() => { const j = h.lastIndexOf('</section>', h.indexOf('<footer')); return h.slice(0, j) + '  ' + cr + '\n' + h.slice(j); })();
+  const motto = `<!--motto--><section class="band ora" aria-label="Ora e sempre Resistenza"><div class="wrap"><p class="mq">Ora e sempre<br><em>Resistenza</em></p><p class="ms">Un archivio aperto, gratuito e senza scopo di lucro. Se hai documenti, fotografie o ricordi di famiglia, <a href="contatti.html">scrivici</a>: ogni nome ritrovato è memoria restituita.</p></div></section><!--/motto-->`;
+  h = /<!--motto-->[\s\S]*?<!--\/motto-->/.test(h) ? h.replace(/<!--motto-->[\s\S]*?<!--\/motto-->/, motto) : h.replace(/(\n?<footer)/, '\n' + motto + '$1');
   fs.writeFileSync(f, h);
 }
 
