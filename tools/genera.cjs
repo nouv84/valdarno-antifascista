@@ -250,6 +250,14 @@ const procHtml = (sl) => {
 /* lapidi, cippi e monumenti della seconda guerra mondiale dal censimento «Pietre della Memoria»
    (tools/pietre-memoria.json, ricavato dalle schede pubbliche di www.pietredellamemoria.it) */
 const PDM = rj('pietre-memoria.json');
+/* rassegna stampa: articoli online verificati (tools/stampa.json), per pagina */
+const STAMPA = rj('stampa.json');
+const MESI = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+const dataIt = d => { const [y, m, g] = String(d || '').split('-'); return [g ? +g : '', m ? MESI[+m - 1] : '', y || ''].filter(Boolean).join(' '); };
+const stampaLi = a => `<li><a href="${esc(a.url)}" rel="noopener">${esc(a.titolo)}</a><span class="st">${esc(a.testata)}${a.data ? ', ' + dataIt(a.data) : ''}</span>${a.riassunto ? `<p>${esc(a.riassunto)}</p>` : ''}</li>`;
+const stampaOrd = l => [...l].sort((a, b) => String(b.data || '').localeCompare(String(a.data || '')));
+const stampaHtml = pg => { const l = stampaOrd(STAMPA.filter(a => a.pagina === pg)); return l.length ? `<ul class="stampa">${l.map(stampaLi).join('')}</ul><p class="src">Articoli pubblicati online da altre testate: i link portano ai loro siti, che potrebbero spostarli o rimuoverli. Ne conosci altri? <a href="contatti.html">Segnalaceli</a>.</p>` : ''; };
+
 const pdmDi = sl => PDM.filter(x => x.comune === sl);
 const pdmHtml = sl => {
   const L = pdmDi(sl); if (!L.length) return '';
@@ -297,6 +305,7 @@ STRAGI.forEach((S, si) => {
   body += sec('Cronologia', tl(evRows(S.kw)), 'cronologia');
   body += sec('Luoghi della memoria', table(['Luogo', 'Comune', 'Cosa si ricorda', 'Ricorrenza'], luoghiRows(S.luoghi)) + (calRows(S.kw).length ? `<h3>Anniversari</h3>` + table(['Data', 'Cerimonia'], calRows(S.kw)) : ''), 'luoghi');
   body += sec('Libri, film e testimonianze', table(['Tipo', 'Opera', 'Di che cosa parla'], opereRows(S.kw)), 'opere');
+  body += sec('Sulla stampa', stampaHtml(S.slug), 'stampa');
   const altri = STRAGI.filter(o => o !== S);
   body += sec('Per continuare', cards([
     ...S.comuni.map(c => COMUNI.find(x => x.slug === c)).map(c => [`comune-${c.slug}.html`, 'Comune', c.nome, `Antifascismo, guerra e memoria a ${c.nome}.`]),
@@ -356,6 +365,7 @@ COMUNI.forEach(C => {
   body += sec('Nomi che restano: vie e luoghi intitolati', INTIT.some(x => x.comune === C.slug) ? intitTable(INTIT.filter(x => x.comune === C.slug)) + intitInvito : '', 'intitolazioni');
   body += sec('Luoghi della memoria', table(['Luogo', 'Comune', 'Cosa si ricorda', 'Ricorrenza'], luoghiRows(li)) + (calRows(kw).length ? '<h3>Anniversari</h3>' + table(['Data', 'Cerimonia'], calRows(kw)) : ''), 'luoghi');
   body += sec('Cronologia', tl(evRows(kw)), 'cronologia');
+  body += sec('Sulla stampa', stampaHtml('comune-' + C.slug), 'stampa');
   body += sec('Per continuare', cards([['comuni.html', 'Comuni', 'Tutti i Comuni', 'Gli altri Comuni del Valdarno superiore.'], ['nomi.html', 'Albo', 'I nomi', 'Tutte le vittime delle stragi della valle.'], ['luoghi.html', 'Memoria', 'Luoghi', 'Sacrari, cippi, lapidi e itinerari.']]));
   const file = `comune-${C.slug}.html`;
   const desc = `${C.nome} tra fascismo, Resistenza e stragi del 1944${lib[0] ? `, liberata il ${lib[0][1]}` : ''}: ${ep.length ? `${vitt} vittime in ${ep.length} episodi, ` : ''}partigiani, antifascisti, luoghi della memoria e cronologia.`;
@@ -393,6 +403,7 @@ D.F.forEach(f => {
   body += sec('Caduti', table(['Nome', 'Età', 'Data e luogo', 'Come morì'], cad.map(c => [`<b>${esc(c[0])}</b>`, esc(c[1]), `${esc(c[3])}<br><span class="src">${esc(c[4])}</span>`, esc(c[5]) + (pdiNote(c) ? '<br>' + pdiNote(c) : '')])));
   body += sec('Cronologia', tl(evRows(kw)));
   body += sec('Libri, film e testimonianze', table(['Tipo', 'Opera', 'Di che cosa parla'], opereRows(kw)));
+  body += sec('Sulla stampa', stampaHtml('formazione-' + s), 'stampa');
   body += sec('Le altre formazioni', `<p>${D.F.filter(g => g !== f).map(g => `<a href="formazione-${slug(g[0])}.html">${esc(g[0])}</a>`).join(' · ')}</p><p>Il confronto tra le formazioni e il registro completo dei caduti sono nella pagina <a href="partigiani.html">Partigiani</a>.</p>`);
   const file = `formazione-${s}.html`;
   out[file] = page({ file, title: `${f[0].replace(/[«»]/g, '"')}: partigiani nel Valdarno, 1943–1944`,
@@ -430,6 +441,21 @@ for (const key of Object.keys(foto)) {
   const blk = `<!--foto--><section class="band fotoband" aria-label="Immagini"><div class="wrap">${fotoHtml(key)}</div></section><!--/foto-->`;
   h = /<!--foto-->[\s\S]*?<!--\/foto-->/.test(h) ? h.replace(/<!--foto-->[\s\S]*?<!--\/foto-->/, blk) : h.replace('</header>', '</header>\n' + blk);
   fs.writeFileSync(f, h);
+}
+
+/* «Sulla stampa» nelle pagine scritte a mano, tra <!--stampa--> e <!--/stampa--> prima del piè di pagina;
+   in Fonti la rassegna completa */
+for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !f.startsWith('en') && f !== '404.html')) {
+  const key = f.replace(/\.html$/, '');
+  if (out[f]) continue;
+  let h = fs.readFileSync(path.join(ROOT, f), 'utf8');
+  if (h.includes(MARK)) continue;
+  let inner = key === 'fonti' && STAMPA.length ? `<p>Gli articoli di giornale pubblicati online che abbiamo letto e verificato, dal più recente. Ogni pagina del sito riporta quelli che la riguardano.</p><ul class="stampa">${stampaOrd(STAMPA).map(stampaLi).join('')}</ul>` : stampaHtml(key);
+  const blk = inner ? `<!--stampa--><section class="band" id="s-stampa"><div class="wrap"><h2 class="sub">${key === 'fonti' ? 'Rassegna stampa' : 'Sulla stampa'}</h2>${inner}</div></section><!--/stampa-->` : '<!--stampa--><!--/stampa-->';
+  if (/<!--stampa-->[\s\S]*?<!--\/stampa-->/.test(h)) h = h.replace(/<!--stampa-->[\s\S]*?<!--\/stampa-->/, blk);
+  else if (inner) h = h.replace(/(<!--motto-->|<footer)/, blk + '\n$1');
+  else continue;
+  fs.writeFileSync(path.join(ROOT, f), h);
 }
 
 /* home: foto nella testata, copertine delle schede, fascia finale */
