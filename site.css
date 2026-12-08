@@ -543,3 +543,10 @@ footer{padding-bottom:0}
 .gen .pmotto{font-family:Archivo,system-ui,sans-serif;font-weight:800;color:var(--red);font-size:1.3em;margin-top:28px}
 .wpl{font-family:Archivo,system-ui,sans-serif;font-size:.72em;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-left:.4em;vertical-align:.1em}
 .pdl .dn{font-family:Archivo,system-ui,sans-serif;font-style:normal;font-size:.72em;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--red);margin-left:.3em}
+/* foto nelle pagine dei capitoli */
+.fotoband{padding:28px 0 0}
+.fotoband .fotos{margin:0}
+.fotos.n1 img{aspect-ratio:21/9}
+@media(max-width:700px){.fotos.n1 img{aspect-ratio:3/2}}
+.fotos.n1{grid-template-columns:1fr}
+.fotos .cap{font-size:.86em;line-height:1.45;margin-top:6px}
