@@ -521,3 +521,5 @@ footer{padding-bottom:0}
 
 /* menu: la tendina non deve essere tagliata dal contenitore dei link */
 @media(min-width:901px){.nav .links{overflow:visible}}
+.grp .glink{margin:0 0 14px;font:700 14px Archivo,sans-serif}
+.grp .glink a{color:var(--red)}

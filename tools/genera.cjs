@@ -72,6 +72,9 @@ const FKW = { 'brigata-vittorio-sinigaglia': ['Sinigaglia'], 'formazione-chiatti
 // soltanto un altro Comune (c'è un San Pancrazio anche a Cavriglia)
 const inComune = (s, c) => has(s, c.alias) || (has(s, c.fraz) && !COMUNI.some(o => o !== c && has(s, o.alias)));
 const comuneDi = s => COMUNI.filter(c => inComune(s, c));
+const formDi = s => D.F.filter(f => has(s, FKW[slug(f[0])] || [f[0]]));
+// il testo originale della fonte resta com'è e diventa un collegamento alla formazione
+const linkForm = s => { const f = formDi(s); return f.length === 1 ? `<a href="formazione-${slug(f[0][0])}.html">${esc(s)}</a>` : ''; };
 const linkComuni = s => { const cs = comuneDi(s); return cs.length ? ' ' + cs.map(c => `<a href="comune-${c.slug}.html">${esc(c.nome)}</a>`).join(', ') : ''; };
 
 /* ---------- parti comuni della pagina ---------- */
@@ -108,10 +111,10 @@ ${MARK}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${B}og-image.png">
+<meta property="og:image" content="${B}og/${file.replace(/\.html$/, '.jpg')}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${SITE}: memoria del Valdarno superiore, 1919–1946">
+<meta property="og:image:alt" content="${esc(h1)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1d1c1a">
 <script type="application/ld+json">${JSON.stringify(ldAll).replace(/</g, '\\u003c')}</script>
@@ -235,7 +238,7 @@ COMUNI.forEach(C => {
   body += sec('Altre vittime', gruppi.map(g => names(g, true)).join('') + (altri.length ? names({ t: `Altri uccisi a ${C.nome}`, s: 'episodi con poche vittime, aprile–agosto 1944', list: altri }, true) : ''), 'vittime');
   body += sec('Dove', omap(pts), 'mappa');
   body += sec('La liberazione', lib.length ? lib.map(r => `<p><b>${esc(r[1])}</b>. ${esc(r[2])}</p>`).join('') : '', 'liberazione');
-  body += sec('Partigiani caduti', table(['Nome', 'Età', 'Formazione', 'Data e luogo', 'Come morì'], cad.map(c => [`<b>${esc(c[0])}</b>`, esc(c[1]), esc(c[2]), `${esc(c[3])}<br><span class="src">${esc(c[4])}</span>`, esc(c[5])])), 'caduti');
+  body += sec('Partigiani caduti', table(['Nome', 'Età', 'Formazione', 'Data e luogo', 'Come morì'], cad.map(c => [`<b>${esc(c[0])}</b>`, esc(c[1]), linkForm(c[2]) || esc(c[2]), `${esc(c[3])}<br><span class="src">${esc(c[4])}</span>`, esc(c[5])])), 'caduti');
   body += sec('Le formazioni partigiane della zona', cards(F.map(f => [`formazione-${slug(f[0])}.html`, f[1], f[0], f[2]])), 'formazioni');
   body += sec('Antifascisti perseguitati dal regime', table(['Nome', 'Nascita', 'Cosa accadde'], pers.map(p => [`<b>${esc(p[0])}</b>`, esc(p[1]), esc(p[2])])) + (cpc.length ? `<p class="src">Nel Casellario politico centrale ci sono <b>${cpc[0][1]}</b> fascicoli di antifascisti nati a ${esc(cpc[0][0])} (${esc(cpc[0][2])}). Vedi <a href="ventennio.html">Ventennio</a>.</p>` : ''), 'perseguitati');
   body += sec('Volontari nella guerra di Spagna', table(['Nome', 'Nascita', 'In Spagna e dopo'], sp.map(p => [`<b>${esc(p[0])}</b>`, esc(p[1]), esc(p[2])])), 'spagna');
@@ -293,7 +296,7 @@ D.F.forEach(f => {
   let body = `<p>Le persone ricordate nel sito: antifascisti condannati, confinati o costretti all'esilio, volontari antifascisti nella guerra di Spagna, partigiani caduti. Le vittime civili delle stragi sono nell'<a href="nomi.html">albo dei nomi</a>. Per segnalare un errore o un nome mancante vedi <a href="fonti.html">Fonti</a>.</p>`;
   body += sec(`Antifascisti perseguitati dal regime (${pers.length})`, `<ul class="names wide">${pers.map(p => row(p, p[2])).join('')}</ul>`, 'perseguitati');
   body += sec(`Volontari nella guerra di Spagna (${D.spagna.length})`, `<ul class="names wide">${D.spagna.map(p => row(p, p[2])).join('')}</ul>`, 'spagna');
-  body += sec(`Partigiani caduti (${D.CAD.length})`, `<ul class="names wide">${D.CAD.map(c => `<li id="${slug(c[0])}"><b>${esc(c[0])}</b>${c[1] ? `, ${esc(c[1])} anni` : ''} <span class="src">${esc(c[2])} · ${esc(c[3])}, ${esc(c[4])}${linkComuni(c[4]) ? ' ·' + linkComuni(c[4]) : ''}</span><span>${esc(c[5])}</span></li>`).join('')}</ul>`, 'caduti');
+  body += sec(`Partigiani caduti (${D.CAD.length})`, `<ul class="names wide">${D.CAD.map(c => `<li id="${slug(c[0])}"><b>${esc(c[0])}</b>${c[1] ? `, ${esc(c[1])} anni` : ''} <span class="src">${linkForm(c[2]) || esc(c[2])} · ${esc(c[3])}, ${esc(c[4])}${linkComuni(c[4]) ? ' ·' + linkComuni(c[4]) : ''}</span><span>${esc(c[5])}</span></li>`).join('')}</ul>`, 'caduti');
   out['persone.html'] = page({ file: 'persone.html', title: 'Antifascisti, volontari di Spagna e partigiani caduti del Valdarno superiore',
     desc: `I nomi degli antifascisti perseguitati, dei volontari nella guerra di Spagna e dei ${D.CAD.length} partigiani caduti del Valdarno superiore, con date, luoghi e storie.`,
     crumbs: [], k: 'Memoria · Persone', h1: 'Persone', lead: 'Chi si oppose al fascismo, chi andò a combattere in Spagna, chi cadde nella Resistenza.', body, ld: { '@type': 'CollectionPage' } });
@@ -309,6 +312,17 @@ D.F.forEach(f => {
   h = /<!--omap-->[\s\S]*?<!--\/omap-->/.test(h) ? h.replace(/<!--omap-->[\s\S]*?<!--\/omap-->/, blk) : h.replace('<h3 class="dh">Tutti i luoghi</h3>', '<h3 class="dh">Tutti i luoghi</h3>\n    ' + blk);
   if (!h.includes('src="mappa.js"')) h = h.replace('<script src="site.js"></script>', '<script src="site.js"></script>\n<script src="mappa.js"></script>');
   fs.writeFileSync(f, h);
+}
+
+/* pagina non trovata: i link relativi devono funzionare a qualunque profondità,
+   sia su nouv84.github.io/valdarno-antifascista/ sia sul dominio */
+{
+  const body = `<p>L'indirizzo che hai aperto non esiste, o la pagina è stata spostata. Puoi cercare un nome, un paese o una data, oppure ripartire da una di queste pagine.</p>
+<p><button type="button" class="btn hsearch" data-search>Cerca nel sito</button></p>
+${cards([['index.html', 'Home', 'Valdarno antifascista', 'La memoria della valle, 1919–1946.'], ['stragi.html', 'Capitolo 4', 'Le stragi', 'La guerra ai civili nell\'estate del 1944.'], ['nomi.html', 'Albo', 'I nomi', 'Le vittime delle stragi, una per una.'], ['comuni.html', 'Territorio', 'I Comuni', 'La storia della valle, paese per paese.']])}`;
+  let h = page({ file: '404.html', title: 'Pagina non trovata · Valdarno antifascista', desc: 'Pagina non trovata.', crumbs: [], k: 'Errore 404', h1: 'Pagina non trovata', lead: 'Questa pagina non c\'è, ma la storia della valle sì.', body });
+  h = h.replace(/<link rel="canonical"[^>]*>\n/, '').replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<meta name="robots" content="noindex">\n<script>document.write('<base href="' + (location.pathname.indexOf('/valdarno-antifascista/') === 0 ? '/valdarno-antifascista/' : '/') + '">')</script>`);
+  out['404.html'] = h;
 }
 
 /* ---------- scrittura ---------- */
