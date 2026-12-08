@@ -314,6 +314,33 @@ D.F.forEach(f => {
   fs.writeFileSync(f, h);
 }
 
+/* contatti: il modulo invia a Web3Forms, che inoltra il messaggio per email.
+   Nel sito compare solo la chiave d'accesso del modulo (pubblica per natura),
+   mai l'indirizzo email di chi lo riceve. La chiave si mette in CONTATTI_CHIAVE. */
+const CONTATTI_CHIAVE = '';
+{
+  const body = `<p>Hai trovato un errore, conosci un nome che manca, hai documenti, fotografie, lettere o una testimonianza? Scrivici. Ogni dato nuovo verrà verificato e pubblicato con la sua fonte.</p>
+<form class="cform" id="cform" data-key="${esc(CONTATTI_CHIAVE)}" novalidate>
+  <div class="frow"><label for="c-nome">Nome e cognome</label><input id="c-nome" name="name" autocomplete="name" required maxlength="120"></div>
+  <div class="frow"><label for="c-email">La tua email <span class="src">(per poterti rispondere)</span></label><input id="c-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+  <div class="frow"><label for="c-tipo">Di che cosa si tratta</label><select id="c-tipo" name="tipo"><option>Segnalo un errore</option><option>Segnalo un nome mancante</option><option>Ho documenti, foto o testimonianze</option><option>Scuole e didattica</option><option>Altro</option></select></div>
+  <div class="frow"><label for="c-pagina">Pagina a cui ti riferisci <span class="src">(facoltativo)</span></label><input id="c-pagina" name="pagina" maxlength="200" placeholder="per esempio: La strage di Cavriglia"></div>
+  <div class="frow"><label for="c-msg">Messaggio</label><textarea id="c-msg" name="message" rows="7" required maxlength="5000"></textarea></div>
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="frow fcheck"><input type="checkbox" id="c-ok" required><label for="c-ok">Ho letto l'informativa qui sotto e acconsento all'uso dei miei dati per ricevere una risposta.</label></div>
+  <button type="submit" class="btn send">Invia il messaggio</button>
+  <p class="fstato" role="status" aria-live="polite"></p>
+</form>
+<div class="note"><b>Informativa sui dati.</b> Nome, email e messaggio servono solo per risponderti e per verificare le informazioni che invii. Il sito non li conserva: il modulo li trasmette al servizio Web3Forms, che li inoltra per email ai curatori. Non vengono ceduti a terzi né usati per altri scopi. Puoi chiedere in qualsiasi momento di cancellarli scrivendo con lo stesso modulo. Non pubblicheremo il tuo nome senza il tuo consenso.</div>
+<p class="src">Puoi anche rivolgerti alle sezioni ANPI del Valdarno. Le fonti usate dal sito sono nella pagina <a href="fonti.html">Fonti</a>.</p>`;
+  let h = page({ file: 'contatti.html', title: 'Contatti: segnala un errore, un nome o un documento · Valdarno antifascista',
+    desc: 'Scrivi ai curatori di Valdarno antifascista per segnalare errori, nomi mancanti, documenti, fotografie o testimonianze sulla Resistenza nel Valdarno.',
+    crumbs: [], k: 'Il progetto · Contatti', h1: 'Contatti', lead: 'Questo è un archivio aperto: aiutaci a completarlo.', body });
+  h = h.replace('<script src="mappa.js"></script>', '<script src="contatti.js"></script>');
+  out['contatti.html'] = h;
+  sidx.push(['contatti', 'Contatti', 'Segnala un errore, un nome mancante, documenti, fotografie, testimonianze']);
+}
+
 /* pagina non trovata: i link relativi devono funzionare a qualunque profondità,
    sia su nouv84.github.io/valdarno-antifascista/ sia sul dominio */
 {
