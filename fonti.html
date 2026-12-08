@@ -21,8 +21,9 @@
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Fonti e bibliografia sulla Resistenza nel Valdarno superiore", "url": "https://nouv84.github.io/valdarno-antifascista/fonti.html", "inLanguage": "it", "description": "Fonti, archivi e bibliografia sulla Resistenza e le stragi del 1944 nel Valdarno superiore: da dove vengono i dati, cosa leggere, come contribuire.", "isPartOf": {"@type": "WebSite", "name": "Valdarno antifascista", "url": "https://nouv84.github.io/valdarno-antifascista/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nouv84.github.io/valdarno-antifascista/"}, {"@type": "ListItem", "position": 2, "name": "Fonti, bibliografia, come contribuire", "item": "https://nouv84.github.io/valdarno-antifascista/fonti.html"}]}]</script>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts/fonts.css">
-<!--tema--><script>try{localStorage.removeItem('grafica');if(localStorage.getItem('tema')==='scuro')document.documentElement.dataset.theme='dark'}catch(e){}</script><!--/tema-->
+<!--tema--><script>try{const r=document.documentElement,q=new URLSearchParams(location.search).get('grafica');if(q)localStorage.setItem('grafica',q);if(localStorage.getItem('grafica')==='museo')r.dataset.grafica='museo';if(localStorage.getItem('tema')==='scuro')r.dataset.theme='dark'}catch(e){}</script><!--/tema-->
 <link rel="stylesheet" href="site.css?v=5ce0e9a9">
+<link rel="stylesheet" href="museo.css?v=803b7e54">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body class="p-fonti">
