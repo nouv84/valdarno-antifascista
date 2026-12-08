@@ -678,4 +678,11 @@ let hits=all.filter(x=>x.p.mo===tm&&td>=x.p.a&&td<=x.p.b),lab='Accadde oggi, '+t
 if(!hits.length){const key=x=>((x.p.mo-tm+12)%12)*40+(x.p.a-td)+(x.p.mo===tm&&x.p.a<td?480:0);const s=[...all].sort((a,b)=>key(a)-key(b));const k0=key(s[0]);hits=s.filter(x=>key(x)===k0);lab='Il prossimo anniversario'}
 $id('oggi').innerHTML=`<span class="kk">${esc(lab)}</span>${hits.slice(0,3).map(x=>`<p><b>${esc(x.e[0])}</b> ${esc(x.e[2])}</p>`).join('')}<a href="cronologia.html">Tutta la cronologia →</a>`;
 }
+
+/* stampa: apri gli elenchi chiusi; indice laterale: evidenzia la sezione */
+addEventListener('beforeprint',()=>document.querySelectorAll('details:not([open])').forEach(d=>{d.open=true;d.dataset.pr=1}));
+addEventListener('afterprint',()=>document.querySelectorAll('details[data-pr]').forEach(d=>{d.open=false;delete d.dataset.pr}));
+{const ls=[...document.querySelectorAll('.toc a')];
+ if(ls.length&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)ls.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-20% 0px -70% 0px'});
+  ls.forEach(a=>{const h=document.getElementById(a.hash.slice(1));if(h)io.observe(h)})}}
 }
