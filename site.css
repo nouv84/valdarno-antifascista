@@ -472,7 +472,7 @@ a.hsearch{margin-left:0}
 
 /* telefono: menu compatto, numeri affiancati */
 @media(max-width:600px){
-  .nav{position:relative;padding-block:6px}
+  .nav{padding-block:6px}
   .brand .logo{width:34px;height:34px}
   .brand b{font-size:17px}
   .nav .links{gap:2px 16px}
@@ -518,3 +518,6 @@ footer{padding-bottom:0}
 }
 .foot2 .motto{color:var(--red)}
 @media(max-width:1099px){.toc li{flex:none}}
+
+/* menu: la tendina non deve essere tagliata dal contenitore dei link */
+@media(min-width:901px){.nav .links{overflow:visible}}
