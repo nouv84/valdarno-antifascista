@@ -247,6 +247,17 @@ const procHtml = (sl) => {
   if (!a || !(a.procedimenti || []).length) return '';
   return `<h3>I procedimenti, secondo la scheda dell'Atlante</h3><ul class="testisin">${a.procedimenti.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` + (a.note_sulla_memoria ? `<p class="src">Sulla memoria, dalla stessa scheda: «${esc(a.note_sulla_memoria)}»</p>` : '');
 };
+/* lapidi, cippi e monumenti della seconda guerra mondiale dal censimento «Pietre della Memoria»
+   (tools/pietre-memoria.json, ricavato dalle schede pubbliche di www.pietredellamemoria.it) */
+const PDM = rj('pietre-memoria.json');
+const pdmDi = sl => PDM.filter(x => x.comune === sl);
+const pdmHtml = sl => {
+  const L = pdmDi(sl); if (!L.length) return '';
+  const isc = x => x.iscrizione ? `<details class="isc"><summary>${esc(x.iscrizione.split('\n').slice(0, 2).join(' ').slice(0, 70))}…</summary><p>${esc(x.iscrizione).replace(/\n/g, '<br>')}</p></details>` : '';
+  return `<p>${L.length === 1 ? 'Una lapide o un monumento censito' : `${L.length} tra lapidi, cippi e monumenti censiti`} nel Comune per la seconda guerra mondiale e la Resistenza, con il testo inciso quando è stato trascritto.</p>` +
+    table(['Memoria', 'Dove', 'Testo inciso'], L.map(x => [`<a href="${esc(x.url)}" rel="noopener">${esc(x.titolo)}</a>${x.data ? `<br><span class="src">posata: ${esc(x.data)}</span>` : ''}`, esc([x.frazione, x.indirizzo].filter(Boolean).join(', ')) + (x.luogo ? `<br><span class="src">${esc(x.luogo)}</span>` : ''), isc(x)])) +
+    `<p class="src">Fonte: <a href="https://www.pietredellamemoria.it/" rel="noopener">Pietre della Memoria</a>, censimento delle lapidi e dei monumenti delle guerre del Novecento, con schede compilate da scuole e volontari. Elenco ricavato a dicembre 2026; manca chi non è ancora stato censito: <a href="contatti.html">segnalacelo</a>.</p>`;
+};
 const fotoHtml = (key, en) => {
   const fs_ = foto[key]; if (!fs_ || !fs_.length) return '';
   return `<div class="fotos n${fs_.length}">${fs_.map(f => { const alt = en && f.alt_en ? f.alt_en : f.alt; return `<figure><img src="img/${esc(f.file)}" alt="${esc(alt)}" width="${f.w}" height="${f.h}" loading="lazy" decoding="async"><figcaption class="cap">${esc(alt)}. ${en ? 'Photo' : 'Foto'}: ${esc(f.autore)}, <a href="${esc(f.licurl || f.pagina)}" rel="noopener">${esc(f.licenza)}</a>, ${en ? 'from' : 'da'} <a href="${esc(f.pagina)}" rel="noopener">Wikimedia Commons</a>.</figcaption></figure>`; }).join('')}</div>`;
@@ -322,7 +333,7 @@ COMUNI.forEach(C => {
   const altri = altriGroup ? altriGroup.list.filter(p => inC(p.x)) : [];
   const SS = stragePer[C.slug] || [];
   const ptsSP = D.SP.filter(r => inC(r[1] + ', ' + r[2])).map(r => [r[5], r[4], `${r[1]}: ${r[3]} vittime, ${r[0]} 1944`, (STRAGI.find(S => S.idx.includes(r[6])) || {}).slug ? (STRAGI.find(S => S.idx.includes(r[6])).slug + '.html') : '']);
-  const pts = [...ptsSP, ...ptsLuoghi(li)];
+  const pts = [...ptsSP, ...ptsLuoghi(li), ...pdmDi(C.slug).filter(x => x.lat).map(x => [x.lat, x.lon, x.titolo, x.url])];
   comuneStats[C.slug] = { vitt, ep: ep.length, lib: lib[0] };
   let body = '';
   if (C.nota) body += `<p class="src">${esc(C.nota)}</p>\n`;
@@ -341,6 +352,7 @@ COMUNI.forEach(C => {
   body += sec('Il voto del 2 giugno 1946', voto.length ? table(['Comune', 'Repubblica', 'Monarchia', 'PCI', 'PSIUP', 'DC'], voto.map(r => [esc(r[0]), ...r.slice(1).map((v, i) => (i === 0 ? '<b>' : '') + v.toFixed(2).replace('.', ',') + '%' + (i === 0 ? '</b>' : ''))])) + `<p class="src">Referendum istituzionale e Costituente. Vedi <a href="dopo.html">Il dopoguerra</a>.</p>` : '', 'voto');
   const pdl = PDL.filter(x => x.comune === C.slug);
   body += sec(`Nello schedario dei partigiani: ${pdl.length} nati nel Comune`, pdl.length ? `<p>Le persone nate a ${esc(C.nome)} che hanno una scheda nello schedario delle commissioni per il riconoscimento dei partigiani. Tra loro ci sono combattenti, patrioti che aiutarono la Resistenza e anche vittime civili.</p>${pdlList(pdl)}${pdlNota}` : '', 'schedario');
+  body += sec('Lapidi, cippi e monumenti', pdmHtml(C.slug), 'lapidi');
   body += sec('Nomi che restano: vie e luoghi intitolati', INTIT.some(x => x.comune === C.slug) ? intitTable(INTIT.filter(x => x.comune === C.slug)) + intitInvito : '', 'intitolazioni');
   body += sec('Luoghi della memoria', table(['Luogo', 'Comune', 'Cosa si ricorda', 'Ricorrenza'], luoghiRows(li)) + (calRows(kw).length ? '<h3>Anniversari</h3>' + table(['Data', 'Cerimonia'], calRows(kw)) : ''), 'luoghi');
   body += sec('Cronologia', tl(evRows(kw)), 'cronologia');

@@ -702,3 +702,5 @@ h2{font-size:clamp(28px,3.2vw,40px);line-height:1.1}
 .testisin{padding-left:20px;max-width:72ch}
 .testisin li{margin-bottom:10px}
 .iscr{font:600 13px/1.5 Archivo,sans-serif;letter-spacing:.06em}
+details.isc summary{cursor:pointer;font-size:14.5px;color:var(--mut)}
+details.isc p{font:600 13px/1.6 Archivo,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin:8px 0 0}
