@@ -1,6 +1,6 @@
-/* Grafica «Museo contemporaneo» (prova): bianco pieno, nero, un accento rosso, bastoni ovunque,
+/* Grafica «Museo contemporaneo» (predefinita dal 2026): bianco pieno, nero, un accento rosso, bastoni ovunque,
    titoli enormi, etichette da didascalia, foto grandi, nessun angolo arrotondato né ombra.
-   Attiva solo con <html data-grafica="museo">: si prova con ?grafica=museo, si torna con ?grafica=classica */
+   Attiva con <html data-grafica="museo"> su tutte le pagine; ?grafica=classica la disattiva nel browser, ?grafica=museo la ripristina */
 :root[data-grafica=museo]{
   --bg:light-dark(#fff,#111);--card:light-dark(#fff,#161616);--ink:light-dark(#0b0b0b,#f4f4f2);--mut:light-dark(#5c5c5c,#a9a9a6);
   --line:light-dark(#0b0b0b,#f4f4f2);--soft:light-dark(#e6e6e3,#2c2c2a);--red:light-dark(#d4231a,#ff5a4e);
@@ -113,3 +113,4 @@
 @media(max-width:420px){[data-grafica=museo] .grpn>button,[data-grafica=museo] .nav .links>a{letter-spacing:.02em;font-size:11px!important}}
 [data-grafica=museo] .strage .n small{letter-spacing:0;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;font-stretch:100%}
 @media(max-width:600px){[data-grafica=museo] .dfigs strong{font-size:38px}}
+[data-grafica=museo] .ora{background:#c41f17}
