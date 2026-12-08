@@ -218,6 +218,35 @@ const pdaLink = (gi, p) => { const e = PDA[`${gi}|${p.n}`]; if (!e) return '';
   return `<span class="src pdi">${e.verificato ? '' : 'Omonimo da verificare: '}<a href="${esc(e.url)}" rel="noopener">scheda nello schedario Partigiani d'Italia</a>${e.nato ? ` (nato ${/^\d{4}$/.test(e.nato) ? 'nel' : 'il'} ${esc(e.nato)}${e.luogo ? ', ' + esc(e.luogo) : ''})` : ''}</span>`; };
 const names = (g, open) => { const gi = D.people.indexOf(g); return `<details class="grp"${open ? ' open' : ''}><summary><b>${esc(g.t)}</b> <span class="src">· ${g.list.length} ${g.list.length === 1 ? 'nome' : 'nomi'} · ${esc(g.s)}</span></summary><ul class="names">${g.list.map(p => `<li><b>${esc(p.n)}</b>${p.a ? `, ${esc(p.a)} anni` : ''}${p.x ? `<span>${esc(p.x)}</span>` : ''}${pdaLink(gi, p)}</li>`).join('')}</ul></details>`; };
 const omap = pts => pts.length ? `<div class="omap" data-pts="${esc(JSON.stringify(pts))}"></div>` : '';
+/* testimonianze e schede dell'Atlante (ricerca dicembre 2026, tools/ricerche-LEGGIMI.md) */
+const rj = f => fs.existsSync(path.join(__dirname, f)) ? JSON.parse(fs.readFileSync(path.join(__dirname, f), 'utf8')) : [];
+const ESCLUSE = ['Ada Biondi', 'Ernesto Poggi']; // collegamento non verificato / fonte contraddittoria
+const TESTI = rj('testimonianze.json').filter(t => !ESCLUSE.some(n => t.chi.startsWith(n)));
+const ATL = rj('atlante-note.json').filter(a => a.slug && /per intero/.test(a.letto || ''));
+const PIETRE = (rj('pietre.json').pietre) || [];
+const testiHtml = (sl) => {
+  const tt = TESTI.filter(t => t.slug === sl), a = ATL.find(x => x.slug === sl);
+  if (!tt.length && !a) return '';
+  const nota = t => t.nota && !/pista|assegnat|Verificata|strage-|agente/i.test(t.nota) ? ' ' + esc(t.nota) : '';
+  const nome = t => esc(t.chi.split(',')[0]);
+  const det = t => esc(t.chi.split(',').slice(1).join(',').trim());
+  const fonte = t => `<a href="${esc(t.url)}" rel="noopener">${esc(t.fonte)}</a>`;
+  let h = '';
+  const cit = tt.filter(t => t.tipo === 'citazione'), par = tt.filter(t => t.tipo !== 'citazione');
+  h += cit.map(t => `<figure class="testi"><blockquote><p>«${esc(t.citazione)}»</p></blockquote><figcaption><b>${nome(t)}</b>${det(t) ? `, ${det(t)}` : ''}.<span class="src"> ${esc(t.contesto)}. Fonte: ${fonte(t)}.${nota(t)}</span></figcaption></figure>`).join('');
+  if (par.length) h += `<h3>Altri racconti, in sintesi</h3><p class="src">Riassunti nostri, non parole dei testimoni: rimandiamo alla fonte per il testo originale.</p><ul class="testisin">${par.map(t => `<li><b>${nome(t)}</b>${det(t) ? ` (${det(t)})` : ''}. ${esc(t.citazione)} <span class="src">Fonte: ${fonte(t)}.${nota(t)}</span></li>`).join('')}</ul>`;
+  if (a) {
+    const vid = (a.testimonianze_citate || []).map(x => x.match(/^Intervista a ([^,]+), (\d{4}),? (https?:\S+)/)).filter(Boolean);
+    if (vid.length) h += `<h3>Da ascoltare</h3><ul class="testisin">${vid.map(m => `<li>Intervista video a <b>${esc(m[1])}</b> (${m[2]}), archivio ANPI Bagno a Ripoli: <a href="${esc(m[3])}" rel="noopener">guarda</a>.</li>`).join('')}</ul>`;
+    h += `<p class="src">La scheda completa dell'Atlante delle stragi naziste e fasciste in Italia (${esc(a.compilatori)}), con testimonianze e fonti d'archivio: <a href="${esc(a.url_pdf)}" rel="noopener">${esc(a.scheda)} (PDF)</a>.</p>`;
+  }
+  return h;
+};
+const procHtml = (sl) => {
+  const a = ATL.find(x => x.slug === sl);
+  if (!a || !(a.procedimenti || []).length) return '';
+  return `<h3>I procedimenti, secondo la scheda dell'Atlante</h3><ul class="testisin">${a.procedimenti.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` + (a.note_sulla_memoria ? `<p class="src">Sulla memoria, dalla stessa scheda: «${esc(a.note_sulla_memoria)}»</p>` : '');
+};
 const fotoHtml = (key, en) => {
   const fs_ = foto[key]; if (!fs_ || !fs_.length) return '';
   return `<div class="fotos n${fs_.length}">${fs_.map(f => { const alt = en && f.alt_en ? f.alt_en : f.alt; return `<figure><img src="img/${esc(f.file)}" alt="${esc(alt)}" width="${f.w}" height="${f.h}" loading="lazy" decoding="async"><figcaption class="cap">${esc(alt)}. ${en ? 'Photo' : 'Foto'}: ${esc(f.autore)}, <a href="${esc(f.licurl || f.pagina)}" rel="noopener">${esc(f.licenza)}</a>, ${en ? 'from' : 'da'} <a href="${esc(f.pagina)}" rel="noopener">Wikimedia Commons</a>.</figcaption></figure>`; }).join('')}</div>`;
@@ -252,7 +281,8 @@ STRAGI.forEach((S, si) => {
   if (WIKI[S.slug]) body += `<p class="src">Su Wikipedia: <a href="${WP + WIKI[S.slug]}" rel="noopener">${decodeURIComponent(WIKI[S.slug]).replace(/_/g, ' ')}</a>.</p>`;
   body += sec('Dove', omap(pts) + (pts.length ? '' : ''), 'dove');
   body += sec(`Le vittime: ${nNomi} nomi`, `<p>Gli elenchi nominativi dell'Atlante delle stragi naziste e fasciste in Italia, con età e, dove la fonte lo dice, mestiere o circostanze. Tutte le vittime della valle sono nell'<a href="nomi.html">albo dei nomi</a>.</p>` + (groups.some(g => g.list.some(p => PDA[`${D.people.indexOf(g)}|${p.n}`])) ? `<p class="src">Alcune vittime hanno una scheda nello <a href="${PDI_HOME}" rel="noopener">schedario Partigiani d'Italia</a>: dopo la guerra le famiglie o i Comuni chiesero per loro il riconoscimento. Il collegamento compare quando nome ed età coincidono; «omonimo da verificare» quando manca l'età o la data di nascita e il confronto non è possibile.</p>` : '') + groups.map(g => names(g, groups.length === 1 && g.list.length < 60)).join(''), 'vittime');
-  body += sec('Chi fu e cosa ne seguì', table(['Episodio', 'Reparto', 'Esito giudiziario'], jt.map(r => r.map(esc))) + tl(jRows(S.kw)) + (jt.length || jRows(S.kw).length ? `<p class="src">Le indagini e i processi sono raccontati nella pagina <a href="giustizia.html">Giustizia</a>.</p>` : ''), 'giustizia');
+  body += sec('Testimonianze', testiHtml(S.slug), 'testimonianze');
+  body += sec('Chi fu e cosa ne seguì', table(['Episodio', 'Reparto', 'Esito giudiziario'], jt.map(r => r.map(esc))) + tl(jRows(S.kw)) + procHtml(S.slug) + (jt.length || jRows(S.kw).length ? `<p class="src">Le indagini e i processi sono raccontati nella pagina <a href="giustizia.html">Giustizia</a>.</p>` : ''), 'giustizia');
   body += sec('Cronologia', tl(evRows(S.kw)), 'cronologia');
   body += sec('Luoghi della memoria', table(['Luogo', 'Comune', 'Cosa si ricorda', 'Ricorrenza'], luoghiRows(S.luoghi)) + (calRows(S.kw).length ? `<h3>Anniversari</h3>` + table(['Data', 'Cerimonia'], calRows(S.kw)) : ''), 'luoghi');
   body += sec('Libri, film e testimonianze', table(['Tipo', 'Opera', 'Di che cosa parla'], opereRows(S.kw)), 'opere');
@@ -305,6 +335,8 @@ COMUNI.forEach(C => {
   body += sec('Partigiani caduti', table(['Nome', 'Età', 'Formazione', 'Data e luogo', 'Come morì'], cad.map(c => [`<b>${esc(c[0])}</b>${wiki(c[0])}`, esc(c[1]), linkForm(c[2]) || esc(c[2]), `${esc(c[3])}<br><span class="src">${esc(c[4])}</span>`, esc(c[5]) + (pdiNote(c) ? '<br>' + pdiNote(c) : '')])), 'caduti');
   body += sec('Le formazioni partigiane della zona', cards(F.map(f => [`formazione-${slug(f[0])}.html`, f[1], f[0], f[2]])), 'formazioni');
   body += sec('Antifascisti perseguitati dal regime', table(['Nome', 'Nascita', 'Cosa accadde'], pers.map(p => [`<b>${esc(p[0])}</b>${wiki(p[0])}`, esc(p[1]), esc(p[2])])) + (cpc.length ? `<p class="src">Nel Casellario politico centrale ci sono <b>${cpc[0][1]}</b> fascicoli di antifascisti nati a ${esc(cpc[0][0])} (${esc(cpc[0][2])}). Vedi <a href="ventennio.html">Ventennio</a>.</p>` : ''), 'perseguitati');
+  { const pp = PIETRE.filter(x => x.comune === C.nome);
+    body += sec("Pietre d'inciampo", pp.length ? `<p>Le pietre d'inciampo sono piccole targhe d'ottone posate davanti all'ultima casa scelta liberamente dai deportati nei Lager nazisti. ${pp.length === 1 ? 'Qui ne è stata posata una' : `Qui ne sono state posate ${pp.length}`}, ${esc(pp[0].indirizzo)}, il ${(([y, m, d]) => `${+d} ${['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'][m - 1]} ${y}`)(pp[0].data_posa.split('-'))}.</p>` + table(['Nome', 'Iscrizione'], pp.map(x => [`<b>${esc(x.nome)}</b><br><span class="src">${esc(x.nascita_morte.replace(/ \(.*\)$/, ''))}</span>`, `<span class="iscr">${esc(x.iscrizione)}</span>`])) + `<p class="src">Fonte: <a href="${esc(pp[0].url)}" rel="noopener">${esc(pp[0].fonte)}</a>, che rimanda alla pagina del Comune. La storia degli ebrei sfollati nella valle è nella pagina <a href="deportati.html">Deportati</a>.</p>` : '', 'pietre'); }
   body += sec('Volontari nella guerra di Spagna', table(['Nome', 'Nascita', 'In Spagna e dopo'], sp.map(p => [`<b>${esc(p[0])}</b>`, esc(p[1]), esc(p[2])])), 'spagna');
   body += sec('Il voto del 2 giugno 1946', voto.length ? table(['Comune', 'Repubblica', 'Monarchia', 'PCI', 'PSIUP', 'DC'], voto.map(r => [esc(r[0]), ...r.slice(1).map((v, i) => (i === 0 ? '<b>' : '') + v.toFixed(2).replace('.', ',') + '%' + (i === 0 ? '</b>' : ''))])) + `<p class="src">Referendum istituzionale e Costituente. Vedi <a href="dopo.html">Il dopoguerra</a>.</p>` : '', 'voto');
   const pdl = PDL.filter(x => x.comune === C.slug);
