@@ -65,6 +65,13 @@ Lina Calzeroni, don Luigi Fabbri, Elena Vanneschi (Bucine); Mario Bonaccini (Le 
   Sabbìa aveva 20 anni ed era un carrettiere di Catania, secondo l'atto di morte del 1951 (pp. 175-176). L'albo
   diceva «oltre 55» ed è stato corretto. Il maggiore Seiler nominato da Grifoni non è stato confrontato con altre fonti.
 
+- **Partigiani di Meleto**: date di Loris Panichi e Pasquale Navarrini prese dalle tombe nel cimitero di Meleto
+  (Pietre della Memoria, già in pietre-memoria.json). Manca ancora il luogo della morte.
+- **Pista da verificare, Podere Chiusi (Castelfranco Piandiscò, 24 luglio 1944)**: nelle interviste «Donne e guerra»
+  (Toscana Novecento) Rina Trambusti (1932) ricorda un rifugio verso Faella, un ragazzo di vent'anni ucciso in uno
+  stalletto e Bianca Pampaloni «seviziata» da un tedesco. L'albo indica Bernardoni Brunetto (33 anni) e Bianca
+  Pampaloni uccisa. Non inserito: i dettagli non coincidono.
+
 ## atlante-note.json
 
 Undici episodi dell'Atlante delle stragi naziste e fasciste:
