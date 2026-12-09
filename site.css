@@ -27,6 +27,7 @@ a{color:var(--red)}
 .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
 .figs div{border-top:2px solid var(--red);padding-top:8px}
 .figs strong{display:block;font:800 clamp(30px,4vw,44px)/1 Archivo,sans-serif;font-stretch:80%;color:#fff}
+.figs strong.lungo{font-size:clamp(24px,3.4vw,40px)}
 .figs span{font-size:14px;color:#bdb8ad;line-height:1.35;display:block;margin-top:4px}
 .map{width:100%;height:auto;display:block;max-height:640px}
 .map text{font-family:Archivo,sans-serif;font-stretch:85%}
