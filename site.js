@@ -261,6 +261,7 @@ const spagna=[
  ["Alpinolo Bucciarelli","Montevarchi, 1901","Anarchico esule a Parigi e Bruxelles. La sua casa parigina è un rifugio per gli esuli. Muore a Roma nel 1948."],
  ["Vittorio Maffei","Bucine, 1897","Telefonista del Battaglione Garibaldi fino al ritiro dei volontari. Internato a Gurs."],
  ["Renato Papini","Bucine, 1908","Brigata Garibaldi dall'agosto 1937, a Caspe e sull'Ebro."],
+ ["Giuseppe Franci","Bucine, 1916","Infermiere, comunista. Renitente alla leva, espatria a Marsiglia nel 1937 e a maggio arriva ad Albacete: autista di sanità nella XI Brigata «Thälmann», poi dal marzo 1938 nella XII Brigata Garibaldi. Madrid, Teruel, Ebro. Internato ad Argelès, Gurs, Mont-Louis e Le Vernet, consegnato all'Italia nel 1941 e incarcerato per diserzione, poi arruolato in una compagnia di sorvegliati e ferito a Foggia nel 1943. Durante l'occupazione tedesca fa da collegamento fra i partigiani e gli inglesi a San Leonino e aiuta i prigionieri alleati evasi dal campo di Laterina: l'Allied Screening Commission lo ringrazia. Muore a San Giovanni Valdarno nel 1986."],
  ["Mario Zaccabri","Terranuova Bracciolini, 1908","Brigata Garibaldi, ferito sull'Ebro. Il Casellario lo dice nato a Cavriglia."],
  ["Vittorio Luzzi","Castelfranco di Sopra, 1901","Battaglione Garibaldi dall'ottobre 1936, delegato politico di compagnia, ferito due volte."],
  ["Gualtiero Livi","Loro Ciuffenna, 1903","Colonna Ascaso. Internato ad Argelès e Gurs, consegnato alla polizia italiana nel 1940, confinato alle Tremiti."],
