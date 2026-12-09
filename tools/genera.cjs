@@ -7,7 +7,7 @@ const fs = require('fs'), path = require('path');
 const D = require('./dati.cjs')();
 const EN = require('./en.cjs');
 const ROOT = path.resolve(__dirname, '..');
-const B = 'https://nouv84.github.io/valdarno-antifascista/';
+const B = 'https://valdarnoantifascista.it/';
 const SITE = 'Valdarno antifascista';
 const MARK = '<!-- generata da tools/genera.cjs -->';
 const OGGI = new Date().toISOString().slice(0, 10);
