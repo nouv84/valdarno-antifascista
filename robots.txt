@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nouv84.github.io/valdarno-antifascista/sitemap.xml
+Sitemap: https://valdarnoantifascista.it/sitemap.xml
