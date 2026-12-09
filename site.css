@@ -9,7 +9,7 @@
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
 h1,h2,h3,.nav,.k,.btn,th,.tag{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:80%}
-h1{font-size:clamp(40px,6.4vw,76px);line-height:1;margin:0 0 18px;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,76px);line-height:1;margin:0 0 18px;font-weight:800;text-wrap:balance;hyphens:auto;overflow-wrap:break-word}
 h2{font-size:clamp(30px,4vw,46px);line-height:1.05;margin:0 0 14px;font-weight:800;text-wrap:balance}
 h3{font-size:22px;line-height:1.15;margin:0 0 6px;font-weight:700}
 p{margin:0 0 14px;max-width:68ch}

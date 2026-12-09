@@ -1,3 +1,5 @@
+const dataFig = (d, en) => { const m = d.match(/^([\d–-]+) (\S+) 1944$/);
+  return m ? [m[1], `${m[2]} 1944`] : [d.replace(/ 1944$/, ''), '1944']; };
 const libFig = d => { let m = d.match(/^(\d+)(?: o (\d+))? (\w+) 1944/);
   if (m) return [m[2] ? `${m[1]}/${m[2]}` : m[1], m[2] ? `liberazione, ${m[1]} o ${m[2]} ${m[3]} 1944 (data incerta)` : `liberazione, ${m[3]} 1944`];
   m = d.match(/^(\d+) (\w+) – (\d+) (\w+) 1944/);
@@ -327,7 +329,7 @@ STRAGI.forEach((S, si) => {
   const geo = sp[0] ? { '@type': 'GeoCoordinates', latitude: sp[0][5], longitude: sp[0][4] } : undefined;
   out[file] = page({ file, alt: 'en-' + file, title: `${/\d{4}/.test(S.titolo) ? S.titolo : `${S.titolo} (${main.data})`}: vittime, storia e memoria`, desc, crumbs: [['stragi.html', 'Le stragi']],
     k: S.k, h1: S.titolo, lead: esc(`${main.comune}, ${main.data}. ` + (sp.length > 1 ? sp.map(r => `${r[1]}: ${r[7].charAt(0).toLowerCase() + r[7].slice(1)}`).join(' ') : (sp[0] ? sp[0][7] : st[0].testo.split(/(?<=\.) /)[0]))),
-    figs: [[String(st.reduce((s, x) => s + (x === D.stragi[2] ? 0 : x.n), 0)), 'vittime secondo l\'Atlante delle stragi'], [String(nNomi), 'nomi nell\'elenco qui sotto'], [main.data.replace(/ 1944$/, ''), '1944']],
+    figs: [[String(st.reduce((s, x) => s + (x === D.stragi[2] ? 0 : x.n), 0)), 'vittime secondo l\'Atlante delle stragi'], [String(nNomi), 'nomi nell\'elenco qui sotto'], dataFig(main.data, false)],
     body, ld: { about: { '@type': 'Event', name: S.titolo, startDate: S.data, location: { '@type': 'Place', name: main.comune, ...(geo ? { geo } : {}) } } } });
   sidx.push([S.slug, S.titolo, testo(body).slice(0, 4000)]);
 });
@@ -542,7 +544,7 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !f.start
     out[file] = page({ file, alt: `${S.slug}.html`, lang: 'en', title: `${/\d{4}/.test(P.titolo) ? P.titolo : `${P.titolo} (${main.data})`}: victims, history and memory`,
       desc: [`${P.lead} ${nNomi} names, sources and the judicial story.`, `${P.lead} The names of the ${nNomi} victims.`, `${P.titolo} (${main.data}): what happened, the names of the ${nNomi} victims, sources and the judicial story.`].find(d => d.length <= 165) || P.lead, crumbs: [['en-comuni.html', 'Municipalities']],
       k: P.k, h1: P.titolo, lead: esc(P.lead),
-      figs: [[String(st.reduce((s, [x]) => s + (x === D.stragi[2] ? 0 : x.n), 0)), 'victims according to the Atlas of Massacres'], [String(nNomi), 'names in the list below'], [main.data.replace(/ 1944$/, ''), '1944']],
+      figs: [[String(st.reduce((s, [x]) => s + (x === D.stragi[2] ? 0 : x.n), 0)), 'victims according to the Atlas of Massacres'], [String(nNomi), 'names in the list below'], dataFig(main.data, false)],
       body, ld: { about: { '@type': 'Event', name: P.titolo, startDate: S.data, location: { '@type': 'Place', name: st[0][0].comune, ...(geo ? { geo } : {}) } } } });
     sidx.push([file.replace(/\.html$/, ''), P.titolo, testo(body).slice(0, 3000)]);
   });
