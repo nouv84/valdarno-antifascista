@@ -54,6 +54,11 @@ Lina Calzeroni, don Luigi Fabbri, Elena Vanneschi (Bucine); Mario Bonaccini (Le 
 - In pub3995 c'è il racconto di Iva Neri di Ambra (padre ucciso il 7 luglio 1944), citato da S. Cerri Vestri,
   «1944: il fronte in Valdambra»: non inserito perché il collegamento con l'episodio va verificato.
 
+- **Ricerche senza esito (dicembre 2026)**: il volume EdA026 del Consiglio regionale non è più online
+  (www-next rimanda alla home di www-new, gli altri indirizzi danno 404). Le pagine episodio dell'Atlante
+  non rispondono da questo ambiente. Per Le Màtole, Loro Ciuffenna e il Focardo non sono emerse nuove
+  testimonianze con parole dei testimoni: l'articolo della Nazione del 28 luglio 2026 sul Focardo non ne contiene.
+
 ## atlante-note.json
 
 Undici episodi dell'Atlante delle stragi naziste e fasciste:
