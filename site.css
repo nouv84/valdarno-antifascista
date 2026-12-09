@@ -307,7 +307,9 @@ a.ph:hover{text-decoration:underline}
 .grpn.open>button span{transform:rotate(180deg)}
 .menu{position:absolute;top:calc(100% + 6px);left:0;min-width:220px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--red);border-radius:6px;box-shadow:0 18px 40px rgba(40,25,15,.18);padding:6px;display:none;z-index:20}
 .grpn.open .menu{display:block}
-@media(hover:hover) and (min-width:901px){.grpn:hover .menu,.grpn:focus-within .menu{display:block}}
+/* ponte invisibile tra voce e tendina: il mouse non la chiude scendendo */
+.menu::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+@media(hover:hover) and (min-width:901px){.grpn:hover .menu,.grpn:has(:focus-visible) .menu{display:block}}
 .menu a{display:block;padding:9px 12px!important;border-radius:4px;white-space:nowrap;opacity:1!important;color:var(--ink)!important}
 .menu a::after{display:none}
 .menu a:hover{background:light-dark(#f6ebe9,#2f2320)}
