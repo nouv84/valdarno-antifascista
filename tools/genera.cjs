@@ -416,7 +416,7 @@ D.F.forEach(f => {
 /* ---------- persone ---------- */
 {
   const pers = D.pers.filter((p, i, a) => a.findIndex(q => q[0] === p[0]) === i);
-  const row = (p, extra) => `<li id="${slug(p[0])}"><b>${esc(p[0])}</b>${wiki(p[0])} <span class="src">${esc(p[1])}${linkComuni(p[1]) ? ' ·' + linkComuni(p[1]) : ''}</span><span>${esc(extra)}</span></li>`;
+  const row = (p, extra) => `<li id="${slug(p[0])}"><b>${esc(p[0])}</b>${wiki(p[0])}${p[1] && p[1] !== '—' ? ` <span class="src">${esc(p[1])}${linkComuni(p[1]) ? ' ·' + linkComuni(p[1]) : ''}</span>` : ''}<span>${esc(extra)}</span></li>`;
   let body = `<p>Le persone ricordate nel sito: antifascisti condannati, confinati o costretti all'esilio, volontari antifascisti nella guerra di Spagna, partigiani caduti. Le vittime civili delle stragi sono nell'<a href="nomi.html">albo dei nomi</a>. Per segnalare un errore o un nome mancante vedi <a href="fonti.html">Fonti</a>.</p>`;
   body += sec(`Antifascisti perseguitati dal regime (${pers.length})`, `<ul class="names wide">${pers.map(p => row(p, p[2])).join('')}</ul>`, 'perseguitati');
   body += sec(`Volontari nella guerra di Spagna (${D.spagna.length})`, `<ul class="names wide">${D.spagna.map(p => row(p, p[2])).join('')}</ul>`, 'spagna');
