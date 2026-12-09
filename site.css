@@ -716,3 +716,45 @@ details.isc p{font:600 13px/1.6 Archivo,sans-serif;letter-spacing:.04em;text-tra
 .nb[style]{color:#14110f}
 .mo-c li.lib b{color:light-dark(#2d6b44,#7cc996)}
 [data-theme=dark] .mo-c h4{background:#b3241c}
+/* cerca un cognome */
+.cognomi{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:18px 0 8px}
+.cognomi label{font:700 13px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.cognomi input{max-width:420px}
+.cognomi .src{flex-basis:100%;margin:0}
+/* estate 1944 */
+.estate{margin:18px 0 12px;max-width:640px}
+.ectl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:10px}
+.ectl input[type=range]{flex:1 1 220px;accent-color:var(--red);min-height:44px}
+.ectl output{font:700 16px Archivo,sans-serif;min-width:9.5em}
+#emap{display:block;width:100%;height:auto;border:1px solid var(--line)}
+#emap .em-bg{fill:light-dark(#f3eee5,#1d1c1a)}
+#emap .em-mont{fill:none;stroke:light-dark(#e2d9c8,#3a3631);stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+#emap .em-arno{fill:none;stroke:#6f9bb8;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+#emap .em-lab{fill:light-dark(#8a8172,#8f897e);font:700 15px Archivo,sans-serif}
+#emap .em-dir{fill:light-dark(#6b655b,#a9a497);font:13px Archivo,sans-serif}
+#emap .em-s{fill:#c8302a;fill-opacity:.82;stroke:#fff;stroke-width:1.5}
+#emap .em-l{fill:#3f7fae;stroke:#fff;stroke-width:1.5}
+#emap .em-st{fill:light-dark(#9b1f18,#ff8a80);font:700 13px Archivo,sans-serif}
+#emap .em-lt{fill:light-dark(#2a5f86,#9cc6e6);font:600 12.5px Archivo,sans-serif}
+#emap .em-new circle{stroke:#ffd34d;stroke-width:3}
+.elog{min-height:6.5em;border-left:4px solid var(--red);padding:4px 0 4px 16px;margin:0 0 24px;max-width:640px}
+.elog ul{list-style:none;margin:4px 0 0;padding:0}
+.elog li{margin:6px 0}
+.elog li.l b{color:light-dark(#2a5f86,#9cc6e6)}
+/* anniversari: elenco dei nomi da leggere */
+.leggibox ol.leggi{columns:2 16em;column-gap:32px;margin:8px 0 14px;padding-left:1.6em}
+.leggibox ol.leggi li{break-inside:avoid;padding:2px 0}
+@media print{
+  body[data-stampa]>*:not(main),body[data-stampa] main>*:not(section),body[data-stampa] .toc,body[data-stampa] .phero{display:none!important}
+  body[data-stampa] .body.gen>*:not(.stampa-qui){display:none!important}
+  body[data-stampa] .stampa-qui>summary,body[data-stampa] .stampa-qui>p:last-child{display:none!important}
+  body[data-stampa] .leggibox{font-size:13pt}
+}
+#emap .em-c{fill:light-dark(#8a8172,#8f897e)}
+#emap .em-ct{fill:light-dark(#6b655b,#a9a497);font:12px Archivo,sans-serif}
+#emap .em-small{display:none}
+#emap .em-new .em-small{display:inline}
+#emap .em-st{paint-order:stroke;stroke:light-dark(#f3eee5,#1d1c1a);stroke-width:3px}
+#emap .em-ct{paint-order:stroke;stroke:light-dark(#f3eee5,#1d1c1a);stroke-width:3px}
+.kres{font:700 13px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin:26px 0 6px}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
