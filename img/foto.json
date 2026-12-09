@@ -522,5 +522,18 @@
    "pagina": "https://commons.wikimedia.org/wiki/File:Stolperstein_f%C3%BCr_Paolo_Goldfrucht_Melauri_(Figline_e_Incisa_Valdarno).jpg",
    "alt_en": "The Stolperstein of Paolo Goldfrucht Melauri in Figline, who died at Auschwitz on 24 December 1944"
   }
+ ],
+ "comune-san-giovanni-valdarno": [
+  {
+   "file": "antica-targa-via-mazzini-san-giovanni-valdarno.jpg",
+   "w": 1200,
+   "h": 900,
+   "alt": "La targa della Società cooperativa di consumo fra gli operai delle Ferriere di San Giovanni Valdarno, in via Mazzini",
+   "autore": "Walter Giannetti",
+   "licenza": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Antica_targa_in_via_Mazzini_(San_Giovanni_Valdarno).jpg",
+   "alt_en": "The plaque of the consumer cooperative of the San Giovanni Valdarno ironworks workers, in via Mazzini"
+  }
  ]
 }
