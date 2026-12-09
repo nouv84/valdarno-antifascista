@@ -766,6 +766,7 @@ a.gl{color:inherit;text-decoration-style:dotted!important;text-decoration-color:
 .glet a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;border:1px solid var(--line);text-decoration:none}
 .gloss{margin:24px 0}.gloss dt{font-weight:700;font-size:1.15em;margin-top:22px;scroll-margin-top:90px}.gloss dd{margin:4px 0 0;max-width:68ch}
 .gloss dt:target{color:var(--red)}
+.gloss>div{scroll-margin-top:90px}.gloss>div dt{margin-top:0}
 /* percorsi */
 .tappe{padding-left:1.4em}.tappe li{margin:8px 0}.tappe li span:last-child{display:block;color:var(--mut);font-size:.92em}
 /* grafici */
