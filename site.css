@@ -792,3 +792,14 @@ figure:has(.chart) .cap{color:var(--mut)}
 figure.chartfig .cap{color:var(--mut)}
 .schedauscita .chi{margin:8px 0 4px}.schedauscita .chi .riga{display:block;border-bottom:1px solid var(--mut);height:26px}
 @media print{.schedauscita .riga{height:36px!important}.schedauscita{border:1px solid #000}}
+/* fonti in fondo alla pagina */
+.src.rif a{color:var(--mut);text-decoration-style:dotted}
+.fontiband{padding-block:28px 40px}
+.fontiband .fonti-h{font:700 13px/1.2 Archivo,sans-serif;max-width:none;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:0 0 12px}
+.fontilist{columns:3 300px;column-gap:40px;margin:0;padding-left:2.2em;font-size:12px;line-height:1.5;color:var(--mut)}
+.fontilist li{break-inside:avoid;margin:0 0 8px;scroll-margin-top:90px}
+.fontilist li:target{color:var(--ink,inherit);background:color-mix(in srgb,var(--red) 10%,transparent)}
+.fontilist a{color:inherit}
+.fontilist .torna{text-decoration:none}
+[id^="rif-"]{scroll-margin-top:90px}
+.fontilist .lab{display:none}
