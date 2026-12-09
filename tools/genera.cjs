@@ -241,8 +241,8 @@ const testiHtml = (sl) => {
   const fonte = t => `<a href="${esc(t.url)}" rel="noopener">${esc(t.fonte)}</a>`;
   let h = '';
   const cit = tt.filter(t => t.tipo === 'citazione'), par = tt.filter(t => t.tipo !== 'citazione');
-  h += cit.map(t => `<figure class="testi"><blockquote><p>«${esc(t.citazione)}»</p></blockquote><figcaption><b>${nome(t)}</b>${det(t) ? `, ${det(t)}` : ''}.<span class="src"> ${esc(t.contesto)}. Fonte: ${fonte(t)}.${nota(t)}</span></figcaption></figure>`).join('');
-  if (par.length) h += `<h3>Altri racconti, in sintesi</h3><p class="src">Riassunti nostri, non parole dei testimoni: rimandiamo alla fonte per il testo originale.</p><ul class="testisin">${par.map(t => `<li><b>${nome(t)}</b>${det(t) ? ` (${det(t)})` : ''}. ${esc(t.citazione)} <span class="src">Fonte: ${fonte(t)}.${nota(t)}</span></li>`).join('')}</ul>`;
+  h += cit.map(t => `<figure class="testi"><blockquote><p>«${esc(t.citazione)}»</p></blockquote><figcaption><b>${nome(t)}</b>${det(t) ? `, ${det(t)}` : ''}.<span class="src"> ${esc(t.contesto)}.${nota(t)}</span> <span class="src">Fonte: ${fonte(t)}.</span></figcaption></figure>`).join('');
+  if (par.length) h += `<h3>Altri racconti, in sintesi</h3><p class="src">Riassunti nostri, non parole dei testimoni: rimandiamo alla fonte per il testo originale.</p><ul class="testisin">${par.map(t => `<li><b>${nome(t)}</b>${det(t) ? ` (${det(t)})` : ''}. ${esc(t.citazione)} ${nota(t) ? `<span class="src">${nota(t)}</span> ` : ''}<span class="src">Fonte: ${fonte(t)}.</span></li>`).join('')}</ul>`;
   if (a) {
     const vid = (a.testimonianze_citate || []).map(x => x.match(/^Intervista a ([^,]+), (\d{4}),? (https?:\S+)/)).filter(Boolean);
     if (vid.length) h += `<h3>Da ascoltare</h3><ul class="testisin">${vid.map(m => `<li>Intervista video a <b>${esc(m[1])}</b> (${m[2]}), archivio ANPI Bagno a Ripoli: <a href="${esc(m[3])}" rel="noopener">guarda</a>.</li>`).join('')}</ul>`;
