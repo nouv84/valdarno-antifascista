@@ -82,3 +82,12 @@ per lanciarla. Contiene inoltre due dediche confermate da fonti lette, ma senza 
 intitolata alla famiglia Einstein (scheda dell'Atlante, nome della via non indicato) e il Parco della
 Rimembranza di Pratovalle intitolato a don Dante Ricci (Pietre della Memoria). La lista `corrispondenze` è vuota:
 nessuna corrispondenza è stata inventata.
+
+### S. Cerri Vestri, «1944: il fronte in Valdambra» (pub3981)
+
+Il volume del 2011 è scaricabile: www.consiglio.regione.toscana.it/upload/eda/pubblicazioni/pub3981.pdf (550 pagine,
+44 interviste). Dello stesso autore ci sono anche pub4005 («Come eravamo. Interviste in Valdambra», 2013) e
+pub4039 («Donne in Valdambra»). Inseriti: Enzo Panzieri (San Pancrazio, p. 47), che sostituisce la parafrasi da
+La Nazione, e Ruggero Sbardellati (le tre donne uccise vicino a Greti il 9 luglio 1944, pp. 540-541).
+Da leggere ancora: Milena del Cucina e Natale Gagliaghi (Ambra, 2 giugno 1944), Iva Neri (pp. 483-492),
+«Mine – Sei morti a Montebenichi» (p. 529) e le altre interviste.
