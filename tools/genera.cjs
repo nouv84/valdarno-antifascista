@@ -656,6 +656,32 @@ ${sec('The massacres, in English', cards(enStragi.map(({ S, P, file }) => [file,
 /* pagine di approfondimento (tools/extra.cjs) */
 const ANNIV = require('./extra.cjs')({ D, page, sec, table, cards, esc, out, sidx, testo, COMUNI, inComune, has, STRAGI, comuneStats, PDL, PIETRE, ROOT, slug });
 fs.writeFileSync(path.join(__dirname, 'anniversari.json'), JSON.stringify(ANNIV, null, 1));
+require('./extra2.cjs')({ D, page, sec, table, esc, out, sidx, testo, COMUNI, inComune, comuneStats, ROOT, slug, B });
+
+/* collegamenti al glossario (idempotente: toglie i vecchi e li rimette) */
+function glossa(h) {
+  const G = require('./extra2.cjs').GLOSSARIO.filter(g => g[4]);
+  h = h.replace(/<a class="gl" href="glossario\.html#g-[a-z-]+" title="[^"]*">([^<]*)<\/a>/g, '$1');
+  const i0 = h.search(/<main[\s>]/), i1 = h.lastIndexOf('</main>');
+  if (i0 < 0 || i1 < 0) return h;
+  const fatte = new Set();
+  let skip = 0;
+  const main = h.slice(i0, i1).split(/(<[^>]+>)/).map(part => {
+    if (part.startsWith('<')) {
+      const m = part.match(/^<(\/?)(a|h[1-6]|script|style|button|summary|svg|title|figcaption|th|dt|abbr)\b/i);
+      if (m) skip += m[1] ? -1 : 1;
+      return part;
+    }
+    if (skip > 0 || !part.trim()) return part;
+    for (const [id, t, d, , w] of G) {
+      if (fatte.has(id)) continue;
+      const re = new RegExp(`(^|[^\\wÀ-ÿ])(${w})(?![\\wÀ-ÿ])`);
+      if (re.test(part)) { fatte.add(id); const tt = t.replace(/[«»]/g, ''); part = part.replace(re, `$1<a class="gl" href="glossario.html#g-${id}" title="${tt === w ? d.split(/[:.,]/)[0].replace(/"/g, '') : tt}">$2</a>`); }
+    }
+    return part;
+  }).join('');
+  return h.slice(0, i0) + main + h.slice(i1);
+}
 
 /* il progetto: chi siamo, perché, come partecipare */
 {
@@ -753,12 +779,14 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html'))) {
   n = n.replace(/(<link rel="stylesheet" href="site\.css[^"]*">)/, `$1\n<link rel="stylesheet" href="museo.css?v=${VER('museo.css')}">`);
   // menu: lo stesso in tutte le pagine, con la voce della pagina corrente evidenziata
   {
-    const G = [['Storia', [['ventennio.html', 'Ventennio'], ['guerra.html', 'Guerra e Resistenza'], ['partigiani.html', 'Partigiani'], ['stragi.html', 'Le stragi'], ['estate-1944.html', "L'estate del 1944"], ['deportati.html', 'Deportati'], ['dopo.html', 'Il dopoguerra'], ['giustizia.html', 'Giustizia'], ['reparti.html', 'I reparti responsabili'], ['donne.html', 'Le donne'], ['giovani.html', 'I più giovani']]],
-      ['Memoria', [['nomi.html', 'I nomi'], ['cognomi.html', 'Cerca un cognome'], ['persone.html', 'Persone'], ['episodi.html', 'Episodi'], ['voci.html', 'Voci e opere'], ['cronologia.html', 'Cronologia'], ['anniversari.html', 'Anniversari'], ['luoghi.html', 'Luoghi'], ['comuni.html', 'Comuni']]],
-      ['Fonti', [['fonti.html', 'Fonti e bibliografia'], ['documenti.html', "Documenti d'archivio"], ['domande.html', 'Domande e risposte'], ['ricercatori.html', 'Cosa manca']]]];
+    const G = [['Storia', [['ventennio.html', 'Ventennio'], ['guerra.html', 'Guerra e Resistenza'], ['partigiani.html', 'Partigiani'], ['stragi.html', 'Le stragi'], ['estate-1944.html', "L'estate del 1944"], ['numeri.html', 'Le stragi in numeri'], ['deportati.html', 'Deportati'], ['dopo.html', 'Il dopoguerra'], ['giustizia.html', 'Giustizia'], ['reparti.html', 'I reparti responsabili'], ['donne.html', 'Le donne'], ['giovani.html', 'I più giovani']]],
+      ['Memoria', [['nomi.html', 'I nomi'], ['cognomi.html', 'Cerca un cognome'], ['persone.html', 'Persone'], ['episodi.html', 'Episodi'], ['voci.html', 'Voci e opere'], ['cronologia.html', 'Cronologia'], ['anniversari.html', 'Anniversari'], ['luoghi.html', 'Luoghi'], ['percorsi.html', 'Percorsi da scaricare'], ['comuni.html', 'Comuni']]],
+      ['Fonti', [['fonti.html', 'Fonti e bibliografia'], ['documenti.html', "Documenti d'archivio"], ['domande.html', 'Domande e risposte'], ['glossario.html', 'Glossario'], ['insegnanti.html', 'Per insegnanti'], ['ricercatori.html', 'Cosa manca']]]];
     const links = G.map(([t, l]) => `<div class="grpn${l.some(([h]) => h === f) ? ' cur' : ''}"><button type="button" aria-expanded="false">${t} <span aria-hidden="true">▾</span></button><div class="menu">${l.map(([h, n]) => `<a href="${h}"${h === f ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</div></div>`).join('');
     n = n.replace(/(<div class="links">)[\s\S]*?(?=<a href="[^"]*" lang="(?:en|it)")/, `$1${links}`);
   }
+  // glossario: la prima sigla di ogni tipo nel testo della pagina rimanda alla sua voce
+  if (!f.startsWith('en') && f !== 'glossario.html' && f !== '404.html' && /<main[\s>]/.test(n)) n = glossa(n);
   // lingua: il pulsante EN/IT porta alla stessa pagina nell'altra lingua, se esiste
   const pair = f === 'index.html' ? 'en.html' : f === 'en.html' ? 'index.html' : f.startsWith('en-') ? f.slice(3) : fs.existsSync(path.join(ROOT, 'en-' + f)) ? 'en-' + f : '';
   const isEn = /^<!DOCTYPE html>\s*<html lang="en"/i.test(n) || f.startsWith('en');
