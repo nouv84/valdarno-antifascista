@@ -147,7 +147,7 @@
   "contesto": "Pagina dell'Atlante letta tramite un agente di lettura web (frammento letterale: «Il sopravvissuto, Poggi Ernesto è sottoposto a interrogatorio a Villa Rigoni,»)",
   "fonte": "Atlante delle stragi naziste e fasciste in Italia, episodio «BUCINE 07-11.07.1944»",
   "url": "https://www.straginazifasciste.it/?page_id=38&id_strage=3155",
-  "nota": "CONTRADDIZIONE: la stessa pagina mette «Poggi Ernesto, 37 anni» tra le vittime di Ristolli/Poggio del Fattore (9 luglio), e così l'albo del sito. Da verificare prima di usarla."
+  "nota": "CONTRADDIZIONE: la stessa pagina mette «Poggi Ernesto, 37 anni» tra le vittime di Ristolli/Poggio del Fattore (9 luglio), e così l'albo del sito. Da verificare prima di usarla. Enzo Canestri (Cerri Vestri, 2011, p. 300) ricorda anche lui il Poggi tra gli uccisi del 9 luglio."
  },
  {
   "slug": "strage-villa-il-focardo",
@@ -231,6 +231,16 @@
   "tipo": "citazione",
   "contesto": "All'alba del 9 luglio una decina di soldati con il distintivo delle SS entrò nell'aia della casa di Capo al Borgo, a San Leolino: fece sedere a terra tutta la famiglia. Una raffica uccise il padre Santi e ferì la madre Rosa Badii, la sorella Gina e il cognato Dino Monni, che rimase paralizzato per il resto della vita. Santina, distesa accanto a loro, restò illesa (pp. 250-252). Poco dopo vide passare il vicino Dante Bernini, trascinato e picchiato con i calci dei fucili. Lo uccisero davanti alla chiesa, contro il murello della piazza e gettarono il corpo nel campo sottostante (pp. 252-254). Circa un anno dopo la guerra fu convocata a Roma, con Flora Spaghetti di Poggio al Fattore e il parroco di Perelli, per riconoscere un soldato tedesco. Non se la sentì di dire con certezza che fosse lui (pp. 258-259)",
   "nota": "Il volume dà Santi Martinelli nato nel 1883 (p. 248), quindi 61 anni. Enzo Tinacci, nello stesso libro, dice 57 anni (p. 319)",
+  "fonte": "S. Cerri Vestri, «1944: il fronte in Valdambra», Consiglio regionale della Toscana, 2011",
+  "url": "https://www.consiglio.regione.toscana.it/upload/eda/pubblicazioni/pub3981.pdf"
+ },
+ {
+  "slug": "strage-bucine-luglio-1944",
+  "chi": "Enzo Canestri (San Leolino 1930), rastrellato a 14 anni con gli uomini del paese il 9 luglio 1944",
+  "citazione": "Il comandante ha capito che tra voi non ci sono partigiani, che siete sfollati…vittime della guerra. […] Tutti liberi meno uno.",
+  "tipo": "citazione",
+  "contesto": "Parole dell'interprete, un civile italiano che parlava tedesco, come le ricorda Canestri. All'alba i soldati radunarono la gente nell'aia del Badii, poi rimandarono a casa donne e bambini e portarono oltre cento uomini e ragazzi nella piazza dietro la chiesa, chiedendo dove fossero i partigiani e minacciando di ucciderli tutti. L'interprete li convinse a liberarli, tranne Dante Bernini, che avevano picchiato a sangue perché dalla loggia di casa chiamava la moglie e la figlia nel campo: per il comandante stava avvisando i partigiani. Lo uccisero con un colpo alla nuca accanto al muretto della scuola. «Una scena che me la porto dentro da sempre» (pp. 299-302). In paese si seppe poi che l'interprete era un ebreo nascosto tra gli sfollati",
+  "nota": "Canestri riferisce anche, per sentito dire, che i tedeschi avevano preso a Bucine due uomini, il Genti e il Poggi, per farsi indicare i partigiani, e che il Poggi fu ucciso a San Leolino (p. 300). L'albo di questa pagina pone invece Ernesto Poggi a Ristolli il 9 luglio ed Ernesto Genti a Capannole l'11 luglio. Anche il modo in cui Bernini fu preso differisce dal racconto di Santina Martinelli, che lo vide trascinare dal campo",
   "fonte": "S. Cerri Vestri, «1944: il fronte in Valdambra», Consiglio regionale della Toscana, 2011",
   "url": "https://www.consiglio.regione.toscana.it/upload/eda/pubblicazioni/pub3981.pdf"
  },
