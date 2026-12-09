@@ -92,6 +92,7 @@ const toc = (body, en) => {
   if (h.length < 3) return '';
   return `<nav class="toc" aria-label="${en ? 'On this page' : 'In questa pagina'}"><p class="fh">${en ? 'On this page' : 'In questa pagina'}</p><ol>${h.map(([, id, t]) => `<li><a href="#${id}">${t.replace(/:.*$/, '')}</a></li>`).join('')}</ol></nav>\n`;
 };
+const libIt = d => /–/.test(d) ? d.replace(/^(.+?) – (.+)$/, 'tra il $1 e il $2') : 'il ' + d;
 function page({ file, title, desc, crumbs, k, h1, lead, figs, body, ld, cls, lang = 'it', alt }) {
   const url = B + file, en = lang === 'en';
   // alt: la stessa pagina nell'altra lingua (hreflang)
@@ -314,7 +315,7 @@ STRAGI.forEach((S, si) => {
   ]) + `<p class="src">Altre stragi: ${altri.map(o => `<a href="${o.slug}.html">${esc(o.titolo)}</a>`).join(' · ')}.</p>`);
   const file = S.slug + '.html';
   const geo = sp[0] ? { '@type': 'GeoCoordinates', latitude: sp[0][5], longitude: sp[0][4] } : undefined;
-  out[file] = page({ file, alt: 'en-' + file, title: `${S.titolo} (${main.data}): vittime, storia e memoria`, desc, crumbs: [['stragi.html', 'Le stragi']],
+  out[file] = page({ file, alt: 'en-' + file, title: `${/\d{4}/.test(S.titolo) ? S.titolo : `${S.titolo} (${main.data})`}: vittime, storia e memoria`, desc, crumbs: [['stragi.html', 'Le stragi']],
     k: S.k, h1: S.titolo, lead: esc(`${main.comune}, ${main.data}. ` + (sp.length > 1 ? sp.map(r => `${r[1]}: ${r[7].charAt(0).toLowerCase() + r[7].slice(1)}`).join(' ') : (sp[0] ? sp[0][7] : st[0].testo.split(/(?<=\.) /)[0]))),
     figs: [[String(st.reduce((s, x) => s + (x === D.stragi[2] ? 0 : x.n), 0)), 'vittime secondo l\'Atlante delle stragi'], [String(nNomi), 'nomi nell\'elenco qui sotto'], [main.data.replace(/ 1944$/, ''), '1944']],
     body, ld: { about: { '@type': 'Event', name: S.titolo, startDate: S.data, location: { '@type': 'Place', name: main.comune, ...(geo ? { geo } : {}) } } } });
@@ -368,7 +369,7 @@ COMUNI.forEach(C => {
   body += sec('Sulla stampa', stampaHtml('comune-' + C.slug), 'stampa');
   body += sec('Per continuare', cards([['comuni.html', 'Comuni', 'Tutti i Comuni', 'Gli altri Comuni del Valdarno superiore.'], ['nomi.html', 'Albo', 'I nomi', 'Tutte le vittime delle stragi della valle.'], ['luoghi.html', 'Memoria', 'Luoghi', 'Sacrari, cippi, lapidi e itinerari.']]));
   const file = `comune-${C.slug}.html`;
-  const desc = `${C.nome} tra fascismo, Resistenza e stragi del 1944${lib[0] ? `, liberata il ${lib[0][1]}` : ''}: ${ep.length ? `${vitt} vittime in ${ep.length} episodi, ` : ''}partigiani, antifascisti, luoghi della memoria e cronologia.`;
+  const desc = `${C.nome} tra fascismo, Resistenza e stragi del 1944${lib[0] ? `, liberata ${libIt(lib[0][1])}` : ''}: ${ep.length ? `${vitt} vittime in ${ep.length} ${ep.length === 1 ? 'episodio' : 'episodi'}, ` : ''}partigiani, antifascisti, luoghi della memoria e cronologia.`;
   out[file] = page({ file, title: `${C.nome}: antifascismo, Resistenza e stragi del 1944`, desc, crumbs: [['comuni.html', 'Comuni']],
     k: `Comune · provincia di ${C.prov}`, h1: `${C.nome} tra fascismo e Resistenza`,
     lead: esc(`La storia di ${C.nome} e delle sue frazioni dal 1919 al 1946: le vittime del 1944, i partigiani, gli antifascisti perseguitati, la liberazione e i luoghi dove oggi si ricorda.`),
@@ -380,7 +381,7 @@ COMUNI.forEach(C => {
 /* indice dei Comuni */
 {
   const body = `<p>Gli undici Comuni del Valdarno superiore, tra le province di Arezzo e Firenze. Per ognuno: le vittime del 1944, i partigiani caduti, gli antifascisti perseguitati dal regime, la data della liberazione, il voto del 1946 e i luoghi della memoria.</p>
-${cards(COMUNI.map(C => { const s = comuneStats[C.slug]; return [`comune-${C.slug}.html`, `Provincia di ${C.prov}`, C.nome, `${s.vitt} vittime nel 1944${s.lib ? ` · liberata il ${s.lib[1]}` : ''}.`]; }))}
+${cards(COMUNI.map(C => { const s = comuneStats[C.slug]; return [`comune-${C.slug}.html`, `Provincia di ${C.prov}`, C.nome, `${s.vitt} vittime nel 1944${s.lib ? ` · liberata ${libIt(s.lib[1])}` : ''}.`]; }))}
 ${sec('Sulla mappa', omap(COMUNI.map(C => [C.geo[0], C.geo[1], C.nome, `comune-${C.slug}.html`])))}
 <p class="src">I numeri delle vittime sono la somma degli episodi registrati dall'Atlante delle stragi nel territorio di ciascun Comune (aprile–agosto 1944). Civitella in Val di Chiana, dove il 29 giugno 1944 furono uccise 146 persone, è fuori dal Valdarno: la sua strage è raccontata con quella di <a href="strage-san-pancrazio.html">San Pancrazio</a>.</p>`;
   out['comuni.html'] = page({ file: 'comuni.html', alt: 'en-comuni.html', title: 'I Comuni del Valdarno superiore: Resistenza e stragi del 1944, Comune per Comune',
@@ -406,8 +407,8 @@ D.F.forEach(f => {
   body += sec('Sulla stampa', stampaHtml('formazione-' + s), 'stampa');
   body += sec('Le altre formazioni', `<p>${D.F.filter(g => g !== f).map(g => `<a href="formazione-${slug(g[0])}.html">${esc(g[0])}</a>`).join(' · ')}</p><p>Il confronto tra le formazioni e il registro completo dei caduti sono nella pagina <a href="partigiani.html">Partigiani</a>.</p>`);
   const file = `formazione-${s}.html`;
-  out[file] = page({ file, title: `${f[0].replace(/[«»]/g, '"')}: partigiani nel Valdarno, 1943–1944`,
-    desc: `${f[0]} (${f[1]}): ${f[2]}. Comando: ${f[6]}. Fatti, caduti e cronologia della formazione partigiana.`,
+  out[file] = page({ file, title: `${f[0]}: partigiani nel Valdarno, 1943–1944`,
+    desc: [`${f[0]} (${f[1]}): ${f[2]}. Comando: ${f[6]}. Fatti, caduti e cronologia.`, `${f[0]} (${f[1]}): ${f[2]}. Fatti, caduti e cronologia.`].find(d => d.length <= 165) || `${f[0]}: ${f[2]}.`,
     crumbs: [['partigiani.html', 'Partigiani']], k: `Formazione partigiana · ${f[1]}`, h1: f[0], lead: esc(f[2] + '.'), body,
     ld: { about: { '@type': 'Organization', name: f[0], description: f[1] } } });
   sidx.push([`formazione-${s}`, f[0], testo(body).slice(0, 3000)]);
@@ -515,7 +516,7 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !f.start
     ]) + `<p class="src">Other massacres: ${enStragi.filter(o => o.S !== S).map(o => `<a href="${o.file}">${esc(o.P.titolo)}</a>`).join(' · ')}.</p>`, 'more');
     const main = st[0][1];
     const geo = sp[0] ? { '@type': 'GeoCoordinates', latitude: sp[0][5], longitude: sp[0][4] } : undefined;
-    out[file] = page({ file, alt: `${S.slug}.html`, lang: 'en', title: `${P.titolo} (${main.data}): victims, history and memory`,
+    out[file] = page({ file, alt: `${S.slug}.html`, lang: 'en', title: `${/\d{4}/.test(P.titolo) ? P.titolo : `${P.titolo} (${main.data})`}: victims, history and memory`,
       desc: `${P.lead} ${nNomi} names, sources and the judicial story.`.slice(0, 300), crumbs: [['en-comuni.html', 'Municipalities']],
       k: P.k, h1: P.titolo, lead: esc(P.lead),
       figs: [[String(st.reduce((s, [x]) => s + (x === D.stragi[2] ? 0 : x.n), 0)), 'victims according to the Atlas of Massacres'], [String(nNomi), 'names in the list below'], [main.data.replace(/ 1944$/, ''), '1944']],
@@ -524,7 +525,7 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !f.start
   });
 
   const body = `<p>The eleven municipalities of the Upper Valdarno, between the provinces of Arezzo and Florence. For each one, the number of people killed by Nazi and Fascist violence in 1944 and the date of liberation. The detailed pages, with fallen partisans, persecuted antifascists, the 1946 vote and the places of memory, are in Italian.</p>
-${cards(COMUNI.map(C => { const s = comuneStats[C.slug]; return [`comune-${C.slug}.html`, `Province of ${C.prov === 'Firenze' ? 'Florence' : C.prov}`, C.nome, `${s.vitt} victims in 1944${s.lib ? ` · liberated on ${EN.data(s.lib[1])}` : ''}.${EN.NOTE_COMUNI[C.slug] ? ' ' + EN.NOTE_COMUNI[C.slug] : ''} (Italian page)`]; }))}
+${cards(COMUNI.map(C => { const s = comuneStats[C.slug]; return [`comune-${C.slug}.html`, `Province of ${C.prov === 'Firenze' ? 'Florence' : C.prov}`, C.nome, `${s.vitt} victims in 1944${s.lib ? ` · liberated ${((d) => /–/.test(d) ? d.replace(/^(.+?) – (.+)$/, 'between $1 and $2') : 'on ' + d)(EN.data(s.lib[1]).replace('(capoluogo)', '(main town)'))}` : ''}.${EN.NOTE_COMUNI[C.slug] ? ' ' + EN.NOTE_COMUNI[C.slug] : ''} (Italian page)`]; }))}
 ${sec('On the map', omap(COMUNI.map(C => [C.geo[0], C.geo[1], C.nome, `comune-${C.slug}.html`])), 'map')}
 ${sec('The massacres, in English', cards(enStragi.map(({ S, P, file }) => [file, P.k, P.titolo, P.lead])), 'massacres')}
 <p class="src">Victim numbers are the sum of the episodes recorded by the Atlas of Nazi and Fascist Massacres in Italy within each municipality (April–August 1944). Civitella in Val di Chiana, where 146 people were killed on 29 June 1944, lies outside the Valdarno: its massacre is described together with that of <a href="en-strage-san-pancrazio.html">San Pancrazio</a>.</p>`;
