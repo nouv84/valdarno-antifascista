@@ -70,7 +70,7 @@ Lina Calzeroni, don Luigi Fabbri, Elena Vanneschi (Bucine); Mario Bonaccini (Le 
   Pista non verificata (dicembre 2026): una ricerca web indica entrambi nell'elenco dei caduti dell'87° reggimento
   fanteria «Friuli» (combattentiliberazione.it) e nella lista del cimitero di Zattaglia, valle del Senio
   (digilander.libero.it/mlodi/caduti_lista.htm). I riassunti danno date diverse dalle tombe (Navarrini 23 aprile 1945,
-  Panichi 20 marzo 1945). Le due pagine non sono raggiungibili da questo ambiente. Per Panichi l'utente ha letto l'elenco del «Friuli»: «Panichi Loris Fante (Cavriglia AR 9/3/25 – 10/4/45) riposa a Cavriglia AR», usato nel sito. Da verificare ancora Navarrini e la lista di Zattaglia (rimossa, copia su web.archive.org del 27.4.2016).
+  Panichi 20 marzo 1945). Le due pagine non sono raggiungibili da questo ambiente. Per Panichi l'utente ha letto l'elenco del «Friuli»: «Panichi Loris Fante (Cavriglia AR 9/3/25 – 10/4/45) riposa a Cavriglia AR», usato nel sito. Per Navarrini lo stesso elenco: «Navarrini Pasquale Granatiere (Cavriglia AR 10/5/24 – 23/4/45) Riposa a Cavriglia», data di morte diversa dalla tomba (26.3.1945): riportate entrambe. Lista di Zattaglia letta dall'utente: Panichi «fante», valle del Senio (usato come luogo della morte); Navarrini «gran.», quota 106. Da verificare ancora la data di Zattaglia (rimossa, copia su web.archive.org del 27.4.2016).
 - **Pista da verificare, Podere Chiusi (Castelfranco Piandiscò, 24 luglio 1944)**: nelle interviste «Donne e guerra»
   (Toscana Novecento) Rina Trambusti (1932) ricorda un rifugio verso Faella, un ragazzo di vent'anni ucciso in uno
   stalletto e Bianca Pampaloni «seviziata» da un tedesco. L'albo indica Bernardoni Brunetto (33 anni) e Bianca
