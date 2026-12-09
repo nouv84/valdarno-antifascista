@@ -89,5 +89,6 @@ Il volume del 2011 è scaricabile: www.consiglio.regione.toscana.it/upload/eda/p
 44 interviste). Dello stesso autore ci sono anche pub4005 («Come eravamo. Interviste in Valdambra», 2013) e
 pub4039 («Donne in Valdambra»). Inseriti: Enzo Panzieri (San Pancrazio, p. 47), che sostituisce la parafrasi da
 La Nazione, e Ruggero Sbardellati (le tre donne uccise vicino a Greti il 9 luglio 1944, pp. 540-541).
-Da leggere ancora: Milena del Cucina e Natale Gagliaghi (Ambra, 2 giugno 1944), Iva Neri (pp. 483-492),
-«Mine – Sei morti a Montebenichi» (p. 529) e le altre interviste.
+Poi aggiunte in guerra.html: la scheda «Ambra, 2 giugno 1944» (Milena Del Cucina pp. 109-114, Natale Gagliaghi pp. 115-130)
+e Pignano/Montebenichi, 19 febbraio 1946, nella scheda «Bombe e mine» (pp. 529-534).
+Da leggere ancora: Iva Neri (pp. 483-492) e le altre interviste.
