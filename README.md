@@ -1,7 +1,7 @@
 # Valdarno antifascista
 
 Sito di memoria storica sull'antifascismo e la Resistenza nel Valdarno superiore, 1919–1946.
-Online su https://nouv84.github.io/valdarno-antifascista/
+Online su https://valdarnoantifascista.it/
 
 ## Dopo aver modificato i dati in `site.js`
 
