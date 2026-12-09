@@ -120,3 +120,6 @@ Ensoli pub3973, deposizioni SIB 1945: usate Speranza Dell'Amico (pp. 72-73), Mar
 ## Fonti in fondo alla pagina
 
 `tools/fonti.cjs` (lo chiama `og.cjs` alla fine della build) prende ogni `<p class="src">Fonte/Fonti: …</p>` e lo sostituisce con un rimando «Fonte [n]». Il testo va in un elenco numerato in colonne prima della fine della pagina. La stessa fonte ripetuta prende lo stesso numero. È idempotente: nelle pagine scritte a mano si continua a scrivere il `<p class="src">` normale dentro la scheda e lo script lo sposta. Le fonti dentro i blocchi `<!--pre-->` (riscritti da `site.js`) e i crediti delle foto restano dove sono.
+
+## Giuseppe Franci (Bucine 1916 – San Giovanni Valdarno 1986)
+Scheda biografica segnalata all'utente da un lettore (dicembre 2026), con lo stile delle schede della banca dati AICVAS/INSMLI «Antifascisti e combattenti volontari in Spagna». Inserito nell'elenco dei volontari di Spagna. Da confrontare con la scheda online appena il sito antifascistispagna.it è raggiungibile (da qui non si risolve).
