@@ -13,7 +13,7 @@ module.exports = function extra(X) {
   const num = a => { const m = String(a || '').match(/\d+/); return m ? +m[0] : null; };
   const add = (file, title, body) => sidx.push([file.replace(/\.html$/, ''), title, testo(body).slice(0, 3000)]);
   const totVitt = COMUNI.reduce((s, C) => s + comuneStats[C.slug].vitt, 0);
-  const totEp = COMUNI.reduce((s, C) => s + comuneStats[C.slug].ep, 0);
+  const totEp = D.episodi.filter(e => e[2] !== 'd' && COMUNI.some(C => inComune(e[1], C))).length;
   const nAlbo = D.people.reduce((s, g) => s + g.list.length, 0);
   const SG = i => D.stragi[i];
 
@@ -72,7 +72,7 @@ module.exports = function extra(X) {
     const body = `<p>Tra le vittime della primavera e dell'estate 1944 nella valle ci sono bambini e ragazzi. Alcuni furono uccisi nelle stragi insieme agli adulti, altri da colpi sparati per strada o da una raffica durante una fucilazione. I più grandi, a 16 o 17 anni, erano già partigiani. Qui ci sono tutti quelli di cui le fonti riportano l'età: ${rows.length} ragazzi e bambini sotto i 18 anni, ${under14} sotto i 14.</p>` +
       sec('I nomi', `<ul class="names wide giovani">${rows.map(r => `<li><b>${esc(r.n)}</b>, ${r.a === 0 ? esc(r.aT) : `${esc(r.aT)} anni`}<span>${esc([r.quando, cap(r.x)].filter(Boolean).join('. '))}${linkPg(r.pg) ? ` · <a href="${linkPg(r.pg)}">la storia</a>` : ''}</span></li>`).join('')}</ul><p class="src">Età secondo l'Atlante delle stragi e le altre fonti del sito. Dove l'età non è nota la persona non compare qui, anche se poteva essere giovanissima: l'elenco completo è nell'<a href="nomi.html">albo dei nomi</a>.</p>`, 'nomi') +
       sec('Bambini testimoni', `<p>Altri bambini sopravvissero e raccontarono. Lorenza e Paola Mazzetti videro uccidere la zia e le cugine al Focardo, e Lorenza ne fece il romanzo <i>Il cielo cade</i>. Giuseppina Cavicchi, della famiglia di Pian d'Albero, ha raccontato quel giorno in una <a href="voci.html#s-video">testimonianza filmata</a>. Rina Trambusti aveva 12 anni quando la sua famiglia nascose e curò due partigiani feriti. Le loro storie sono nelle pagine <a href="donne.html">Le donne</a> e <a href="voci.html">Voci e opere</a>.</p>`, 'testimoni') +
-      sec('Per le scuole', `<p>Molte di queste storie riguardano ragazzi della stessa età di chi oggi va alle medie o alle superiori. Le pagine delle stragi indicano luoghi da visitare, libri e video. Le date delle cerimonie sono negli <a href="anniversari.html">anniversari</a>.</p>`, 'scuole');
+      sec('Per le scuole', `<p>Molte di queste storie riguardano ragazzi della stessa età di chi oggi va alle medie o alle superiori. Le pagine delle stragi indicano luoghi da visitare, libri e video. Le date delle cerimonie sono negli <a href="anniversari.html">anniversari</a>. Percorsi didattici e una scheda per l'uscita sono nella pagina <a href="insegnanti.html">Per insegnanti</a>.</p>`, 'scuole');
     out['giovani.html'] = page({ file: 'giovani.html', title: 'I più giovani: bambini e ragazzi uccisi nel Valdarno nel 1944',
       desc: `Bambini e ragazzi uccisi nelle stragi e nella guerra del 1944 nel Valdarno superiore: ${rows.length} nomi sotto i 18 anni, con età, luogo e storia.`,
       crumbs: [['nomi.html', 'I nomi']], k: 'Memoria · Bambini e ragazzi', h1: 'I più giovani',
