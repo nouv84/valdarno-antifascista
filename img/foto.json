@@ -437,5 +437,44 @@
    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
    "pagina": "https://commons.wikimedia.org/wiki/File:Figline_e_Incisa_Valdarno_-_Area_monumentale_Sant%27Andrea_-_%22Pian_d%27Albero%22_-_2023-09-27_11-09-22_001.jpg"
   }
+ ],
+ "giustizia": [
+  {
+   "file": "roma-palazzo-cesi-gaddi.jpg",
+   "w": 1200,
+   "h": 921,
+   "alt": "Palazzo Cesi-Gaddi a Roma, sede della Procura generale militare, dove nel 1994 fu ritrovato l'«armadio della vergogna»",
+   "autore": "Lalupa",
+   "licenza": "CC BY-SA 3.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Ponte_-_palazzo_Cesi_Gaddi_1150658.JPG",
+   "alt_en": "Palazzo Cesi-Gaddi in Rome, seat of the military prosecutor general, where the «cabinet of shame» was found in 1994"
+  }
+ ],
+ "fonti": [
+  {
+   "file": "museo-sanpancrazio-04.jpg",
+   "w": 1200,
+   "h": 800,
+   "alt": "Una sala del Museo della Memoria di San Pancrazio, a Bucine",
+   "autore": "SanPanBucine",
+   "licenza": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Museo_sanpancrazio_04.jpg",
+   "alt_en": "A room of the Museum of Memory at San Pancrazio, Bucine"
+  }
+ ],
+ "progetto": [
+  {
+   "file": "meleto-valdarno-cavriglia-panorama.jpg",
+   "w": 1200,
+   "h": 799,
+   "alt": "Meleto, frazione di Cavriglia, con il Pratomagno sullo sfondo",
+   "autore": "LigaDue",
+   "licenza": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:MeletoValdarnoCavrigliaPanorama1.jpg",
+   "alt_en": "Meleto, a hamlet of Cavriglia, with the Pratomagno in the background"
+  }
  ]
 }
