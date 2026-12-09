@@ -59,6 +59,12 @@ Lina Calzeroni, don Luigi Fabbri, Elena Vanneschi (Bucine); Mario Bonaccini (Le 
   non rispondono da questo ambiente. Per Le Màtole, Loro Ciuffenna e il Focardo non sono emerse nuove
   testimonianze con parole dei testimoni: l'articolo della Nazione del 28 luglio 2026 sul Focardo non ne contiene.
 
+- **Cavriglia, da pub4099** (dicembre 2026): aggiunti il racconto di Filippo Secciani sul nonno Elio, scampato
+  il 4 luglio presso la miniera di Pian di Colle (pp. 45-48), e la deposizione di don Ermanno Grifoni, priore di
+  Montegonzi, citata da Rossella Valentini, «La guerra di Cosimo» (pp. 174-175). Dallo stesso racconto: Cosimo
+  Sabbìa aveva 20 anni ed era un carrettiere di Catania, secondo l'atto di morte del 1951 (pp. 175-176). L'albo
+  diceva «oltre 55» ed è stato corretto. Il maggiore Seiler nominato da Grifoni non è stato confrontato con altre fonti.
+
 ## atlante-note.json
 
 Undici episodi dell'Atlante delle stragi naziste e fasciste:
