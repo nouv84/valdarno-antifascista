@@ -1,0 +1,122 @@
+[
+ {
+  "id": "27-gennaio-giorno-della-memoria",
+  "giorno": "27",
+  "mese": "gennaio",
+  "titolo": "Giorno della Memoria",
+  "dove": "Castelnuovo d'Avane (Camminata della memoria verso Meleto), cimitero della Badiuzza, Cascia di Reggello",
+  "pagina": "deportati.html"
+ },
+ {
+  "id": "7-febbraio-partenza-dei-volontari-del-1945",
+  "giorno": "7",
+  "mese": "febbraio",
+  "titolo": "Partenza dei volontari del 1945",
+  "dove": "San Giovanni Valdarno",
+  "pagina": "guerra.html"
+ },
+ {
+  "id": "10-febbraio-giorno-del-ricordo",
+  "giorno": "10",
+  "mese": "febbraio",
+  "titolo": "Giorno del Ricordo",
+  "dove": "ex campo PG 82, Laterina",
+  "pagina": "luoghi.html"
+ },
+ {
+  "id": "24-aprile-fucilazione-di-santa-lucia",
+  "giorno": "24",
+  "mese": "aprile",
+  "titolo": "Fucilazione di Santa Lucia",
+  "dove": "cippo di Santa Lucia, San Giovanni Valdarno",
+  "pagina": "comune-san-giovanni-valdarno.html"
+ },
+ {
+  "id": "25-aprile-festa-della-liberazione",
+  "giorno": "25",
+  "mese": "aprile",
+  "titolo": "Festa della Liberazione",
+  "dove": "in tutti i Comuni; lapide di piazza Varchi, Montevarchi",
+  "pagina": "cronologia.html"
+ },
+ {
+  "id": "mag-giu-maggio-caduti-di-pian-dalbero",
+  "giorno": "mag–giu",
+  "mese": "maggio",
+  "titolo": "Caduti di Pian d'Albero",
+  "dove": "piazza Elia dalla Costa, Firenze",
+  "pagina": "strage-pian-dalbero.html"
+ },
+ {
+  "id": "2-giugno-festa-della-repubblica",
+  "giorno": "2",
+  "mese": "giugno",
+  "titolo": "Festa della Repubblica",
+  "dove": "in tutti i Comuni",
+  "pagina": "dopo.html"
+ },
+ {
+  "id": "dom-dopo-il-20-giugno-strage-di-pian-dalbero",
+  "giorno": "dom. dopo il 20",
+  "mese": "giugno",
+  "titolo": "Strage di Pian d'Albero",
+  "dove": "Pian d'Albero e Sant'Andrea a Campiglia",
+  "pagina": "strage-pian-dalbero.html"
+ },
+ {
+  "id": "29-giugno-stragi-di-san-pancrazio-civitella-e-cornia",
+  "giorno": "29",
+  "mese": "giugno",
+  "titolo": "Stragi di San Pancrazio, Civitella e Cornia",
+  "dove": "San Pancrazio (Bucine), Civitella; marcia Civitella–San Pancrazio",
+  "pagina": "strage-san-pancrazio.html"
+ },
+ {
+  "id": "4-luglio-stragi-di-cavriglia-lurlo-della-memoria",
+  "giorno": "4",
+  "mese": "luglio",
+  "titolo": "Stragi di Cavriglia, «L'urlo della memoria»",
+  "dove": "Meleto, Castelnuovo dei Sabbioni, Massa, San Martino",
+  "pagina": "strage-cavriglia.html"
+ },
+ {
+  "id": "8-luglio-nicolaj-bujanov",
+  "giorno": "8",
+  "mese": "luglio",
+  "titolo": "Nicolaj Bujanov",
+  "dove": "cippo di Secciano, Cavriglia",
+  "pagina": "partigiani.html"
+ },
+ {
+  "id": "12-luglio-caduti-di-trappola",
+  "giorno": "12",
+  "mese": "luglio",
+  "titolo": "Caduti di Trappola",
+  "dove": "Trappola, Loro Ciuffenna",
+  "pagina": "comune-loro-ciuffenna.html"
+ },
+ {
+  "id": "24-luglio-bianca-pampaloni-e-brunetto-bernardoni",
+  "giorno": "24",
+  "mese": "luglio",
+  "titolo": "Bianca Pampaloni e Brunetto Bernardoni",
+  "dove": "lapide del Matassino, Castelfranco Piandiscò",
+  "pagina": "donne.html"
+ },
+ {
+  "id": "24-luglio-liberazione-di-san-giovanni",
+  "giorno": "24",
+  "mese": "luglio",
+  "titolo": "Liberazione di San Giovanni",
+  "dove": "piazza Masaccio, San Giovanni Valdarno",
+  "pagina": "comune-san-giovanni-valdarno.html"
+ },
+ {
+  "id": "3-agosto-strage-del-focardo",
+  "giorno": "3",
+  "mese": "agosto",
+  "titolo": "Strage del Focardo",
+  "dove": "cimitero della Badiuzza, Rignano sull'Arno",
+  "pagina": "strage-villa-il-focardo.html"
+ }
+]
