@@ -185,9 +185,9 @@ const INTIT = [
   { chi: 'Famiglia Einstein', cosa: 'Una via del paese', comune: 'rignano-sullarno', certa: true,
     nota: 'Il Comune di Rignano ha intitolato una via alla famiglia Einstein (la fonte non indica il nome esatto).', fonte: ['Atlante delle stragi, scheda Troghi', 'https://straginazifasciste.it/wp-content/uploads/schede/TROGHI%20RIGNANO%20SULL%20ARNO%2003.08.1944.pdf'] },
   { chi: 'Carolina Lombroso Calò', cosa: 'La piazza di Cascia e una lapide', comune: 'reggello', anno: '2016', certa: true,
-    nota: 'La piazza porta il suo nome; nel maggio 2016 vi è stata posta una lapide davanti alla casa dell\'arresto, in ricordo di lei e dei figli deportati ad Auschwitz.', fonte: ['Wikipedia (en), Eugenio Calò', 'https://en.wikipedia.org/wiki/Eugenio_Cal%C3%B2'] },
-  { chi: 'Lorenzo Foggi', cosa: 'La stazione dei Carabinieri di Montevarchi; una targa nel cimitero di Levane', comune: 'montevarchi', anno: '2004', certa: true,
-    nota: 'Stazione intitolata nel 2004; l\'11 agosto 2025 l\'Istituto del Nastro Azzurro lo ha ricordato a Levane per gli 80 anni dalla morte.', fonte: ['La Nazione, agosto 2025', 'https://www.lanazione.it/arezzo/cronaca/listituto-del-nastro-azzurro-omaggia-lorenzo-foggi-a-ottantanni-dalla-scomparsa-j10a8h9f'] },
+    nota: 'La piazza porta il suo nome. Nel maggio 2016 vi è stata posta una lapide davanti alla casa dell\'arresto, in ricordo di lei e dei figli deportati ad Auschwitz.', fonte: ['Wikipedia (en), Eugenio Calò', 'https://en.wikipedia.org/wiki/Eugenio_Cal%C3%B2'] },
+  { chi: 'Lorenzo Foggi', cosa: 'La stazione dei Carabinieri di Montevarchi e una targa nel cimitero di Levane', comune: 'montevarchi', anno: '2004', certa: true,
+    nota: 'Stazione intitolata nel 2004. L\'11 agosto 2025 l\'Istituto del Nastro Azzurro lo ha ricordato a Levane per gli 80 anni dalla morte.', fonte: ['La Nazione, agosto 2025', 'https://www.lanazione.it/arezzo/cronaca/listituto-del-nastro-azzurro-omaggia-lorenzo-foggi-a-ottantanni-dalla-scomparsa-j10a8h9f'] },
   { chi: 'Aronne Cavicchi', cosa: 'La sezione ANPI di Figline Valdarno', comune: 'figline-e-incisa-valdarno', certa: true,
     nota: 'Aronne, 14 anni, fu impiccato a Sant\'Andrea a Campiglia con il padre Norberto dopo l\'attacco di Pian d\'Albero.', fonte: ['gonews.it', 'https://www.gonews.it/?p=1118012'] },
   { chi: 'Guido Vestri', cosa: 'Una lapide «In ricordo di Guido Vestri, I sindaco di Montevarchi dopo la Liberazione»', comune: 'montevarchi', certa: true,
@@ -264,7 +264,7 @@ const pdmHtml = sl => {
   const isc = x => x.iscrizione ? `<details class="isc"><summary>${esc(x.iscrizione.split('\n').slice(0, 2).join(' ').slice(0, 70))}…</summary><p>${esc(x.iscrizione).replace(/\n/g, '<br>')}</p></details>` : '';
   return `<p>${L.length === 1 ? 'Una lapide o un monumento censito' : `${L.length} tra lapidi, cippi e monumenti censiti`} nel Comune per la seconda guerra mondiale e la Resistenza, con il testo inciso quando è stato trascritto.</p>` +
     table(['Memoria', 'Dove', 'Testo inciso'], L.map(x => [`<a href="${esc(x.url)}" rel="noopener">${esc(x.titolo)}</a>${x.data ? `<br><span class="src">posata: ${esc(x.data)}</span>` : ''}`, esc([x.frazione, x.indirizzo].filter(Boolean).join(', ')) + (x.luogo ? `<br><span class="src">${esc(x.luogo)}</span>` : ''), isc(x)])) +
-    `<p class="src">Fonte: <a href="https://www.pietredellamemoria.it/" rel="noopener">Pietre della Memoria</a>, censimento delle lapidi e dei monumenti delle guerre del Novecento, con schede compilate da scuole e volontari. Elenco ricavato a dicembre 2026; manca chi non è ancora stato censito: <a href="contatti.html">segnalacelo</a>.</p>`;
+    `<p class="src">Fonte: <a href="https://www.pietredellamemoria.it/" rel="noopener">Pietre della Memoria</a>, censimento delle lapidi e dei monumenti delle guerre del Novecento, con schede compilate da scuole e volontari. Elenco ricavato a dicembre 2026: se manca una lapide non ancora censita, <a href="contatti.html">segnalacela</a>.</p>`;
 };
 const fotoHtml = (key, en) => {
   const fs_ = foto[key]; if (!fs_ || !fs_.length) return '';
@@ -422,7 +422,7 @@ D.F.forEach(f => {
   body += sec(`Volontari nella guerra di Spagna (${D.spagna.length})`, `<ul class="names wide">${D.spagna.map(p => row(p, p[2])).join('')}</ul>`, 'spagna');
   body += sec(`Partigiani caduti (${D.CAD.length})`, `<ul class="names wide">${D.CAD.map(c => `<li id="${slug(c[0])}"><b>${esc(c[0])}</b>${wiki(c[0])}${c[1] ? `, ${esc(c[1])} anni` : ''} <span class="src">${linkForm(c[2]) || esc(c[2])} · ${esc(c[3])}, ${esc(c[4])}${linkComuni(c[4]) ? ' ·' + linkComuni(c[4]) : ''}</span><span>${esc(c[5])}</span>${pdiNote(c)}</li>`).join('')}</ul><p class="src">Le date di nascita vengono dai risultati pubblici della ricerca nello <a href="https://partigianiditalia.cultura.gov.it/" rel="noopener">schedario Partigiani d'Italia</a> (Istituto centrale per gli archivi), che raccoglie le domande di riconoscimento della qualifica di partigiano. Le schede complete si consultano dopo la registrazione al sito.</p>`, 'caduti');
   body += sec(`Nello schedario dei partigiani: ${PDL.length} nati nella valle`, `<p>Oltre ai caduti, lo schedario Partigiani d'Italia conserva le schede di centinaia di persone della valle: partigiani, patrioti, staffette, vittime civili. Gli elenchi completi, Comune per Comune, sono nelle pagine dei Comuni.</p>${table(['Comune', 'Schede', 'Di cui donne'], COMUNI.map(C => { const l = PDL.filter(x => x.comune === C.slug); return [`<a href="comune-${C.slug}.html#s-schedario">${esc(C.nome)}</a>`, String(l.length), String(l.filter(x => x.donna).length)]; }))}<p><b>Donne nello schedario:</b> ${PDL.filter(x => x.donna).map(x => `${esc(x.nome)}${x.batt ? ` «${esc(x.batt)}»` : ''} (${esc(x.luogo)}${x.nato ? ', ' + esc(x.nato) : ''})`).join('; ')}. Sono poche perché molte staffette e partigiane non presentarono mai domanda, o la presentarono altrove: se conosci una storia, <a href="contatti.html">scrivici</a>.</p>${pdlNota}`, 'schedario');
-  body += sec('Cosa resta oggi: vie, piazze, luoghi intitolati', `<p>Che cosa porta oggi il nome di queste persone. Abbiamo inserito solo le intitolazioni documentate da una fonte consultabile; dove la fonte non lo dice in modo esplicito, la voce è segnata «da confermare».</p>${intitTable(INTIT)}${intitInvito}`, 'oggi');
+  body += sec('Cosa resta oggi: vie, piazze, luoghi intitolati', `<p>Che cosa porta oggi il nome di queste persone. Abbiamo inserito solo le intitolazioni documentate da una fonte consultabile. Dove la fonte non lo dice in modo esplicito, la voce è segnata «da confermare».</p>${intitTable(INTIT)}${intitInvito}`, 'oggi');
   body += sec('Sulla stampa', stampaHtml('persone'), 'stampa');
   out['persone.html'] = page({ file: 'persone.html', title: 'Antifascisti, volontari di Spagna e partigiani caduti del Valdarno superiore',
     desc: `I nomi degli antifascisti perseguitati, dei volontari nella guerra di Spagna e dei ${D.CAD.length} partigiani caduti del Valdarno superiore, con date, luoghi e storie.`,
@@ -538,7 +538,7 @@ ${sec('The massacres, in English', cards(enStragi.map(({ S, P, file }) => [file,
 {
   const body = `<p class="big">Valdarno antifascista è un progetto aperto a tutti e senza scopo di lucro. Esiste per una ragione sola: tenere viva la memoria di chi, nel Valdarno superiore, si oppose al fascismo, combatté nella Resistenza o fu ucciso nelle stragi del 1944.</p>
 <h2 class="sub" id="s-perche">Perché</h2>
-<p>Chi ha vissuto quegli anni non c'è quasi più. Restano i nomi sulle lapidi, gli archivi, i libri, le testimonianze raccolte quando era ancora possibile. Questo sito prova a metterli insieme in un posto solo, gratuito e consultabile da chiunque, perché quei nomi non diventino soltanto pietre e perché chi cerca, una studentessa, un insegnante, il nipote di un partigiano, trovi da dove cominciare.</p>
+<p>Chi ha vissuto quegli anni non c'è quasi più. Restano i nomi sulle lapidi, gli archivi, i libri, le testimonianze raccolte quando era ancora possibile. Questo sito prova a metterli insieme in un posto solo, gratuito e consultabile da chiunque, perché quei nomi non diventino soltanto pietre e perché chi cerca (una studentessa, un insegnante, il nipote di un partigiano) trovi da dove cominciare.</p>
 <h2 class="sub" id="s-senza-lucro">Senza scopo di lucro</h2>
 <ul class="fatti">
 <li>Il sito è gratuito e lo resterà: non vende nulla, non chiede abbonamenti, non raccoglie fondi.</li>
@@ -547,10 +547,10 @@ ${sec('The massacres, in English', cards(enStragi.map(({ S, P, file }) => [file,
 </ul>
 <h2 class="sub" id="s-aperto">Aperto a tutti</h2>
 <ul class="fatti">
-<li><b>Puoi usare i testi.</b> Sono in licenza <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it" rel="license noopener">Creative Commons BY-SA 4.0</a>: puoi copiarli, stamparli, portarli in classe o in un'assemblea, citando la fonte.</li>
-<li><b>Puoi contribuire.</b> Un nome che manca, un errore, una fotografia di famiglia, una lettera, il ricordo di un nonno: <a href="contatti.html">scrivici dalla pagina Contatti</a>. Ogni informazione viene verificata e pubblicata con la sua fonte; il tuo nome compare solo se lo vuoi.</li>
-<li><b>Puoi controllare tutto.</b> Ogni dato indica da dove viene: l'Atlante delle stragi naziste e fasciste, la banca dati Partigiani d'Italia, il Casellario politico centrale, i libri e gli archivi elencati nelle <a href="fonti.html">Fonti</a>. Dove le fonti non concordano, il sito lo dice.</li>
-<li><b>Il codice è pubblico.</b> Il sito è fatto di pagine semplici, pubblicate su <a href="https://github.com/nouv84/valdarno-antifascista" rel="noopener">GitHub</a>: chiunque può vederne il funzionamento e riusarlo.</li>
+<li>Puoi usare i testi. Sono in licenza <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it" rel="license noopener">Creative Commons BY-SA 4.0</a>: puoi copiarli, stamparli, portarli in classe o in un'assemblea, citando la fonte.</li>
+<li>Puoi contribuire. Un nome che manca, un errore, una fotografia di famiglia, una lettera, il ricordo di un nonno: <a href="contatti.html">scrivici dalla pagina Contatti</a>. Ogni informazione viene verificata e pubblicata con la sua fonte. Il tuo nome compare solo se lo vuoi.</li>
+<li>Puoi controllare tutto. Ogni dato indica da dove viene: l'Atlante delle stragi naziste e fasciste, la banca dati Partigiani d'Italia, il Casellario politico centrale, i libri e gli archivi elencati nelle <a href="fonti.html">Fonti</a>. Dove le fonti non concordano, il sito lo dice.</li>
+<li>Il codice è pubblico. Il sito è fatto di pagine semplici, pubblicate su <a href="https://github.com/nouv84/valdarno-antifascista" rel="noopener">GitHub</a>: chiunque può vederne il funzionamento e riusarlo.</li>
 </ul>
 <h2 class="sub" id="s-memoria">La memoria è di tutti</h2>
 <p>Il sito è uno strumento a disposizione delle sezioni ANPI, delle scuole, dei Comuni, dei musei e delle famiglie della valle. Se vi serve per una commemorazione, una ricerca o una lezione, usatelo.</p>
@@ -578,7 +578,7 @@ const CONTATTI_CHIAVE = '1048faf3-ff20-4256-b2d0-5add286260fb';
   <button type="submit" class="btn send">Invia il messaggio</button>
   <p class="fstato" role="status" aria-live="polite"></p>
 </form>
-<div class="note"><b>Informativa sui dati.</b> Nome, email e messaggio servono solo per risponderti e per verificare le informazioni che invii. Il sito non li conserva: il modulo li trasmette al servizio Web3Forms, che li inoltra per email ai curatori. Non vengono ceduti a terzi né usati per altri scopi. Puoi chiedere in qualsiasi momento di cancellarli scrivendo con lo stesso modulo. Non pubblicheremo il tuo nome senza il tuo consenso.</div>
+<div class="note"><p class="k">Informativa sui dati</p>Nome, email e messaggio servono solo per risponderti e per verificare le informazioni che invii. Il sito non li conserva: il modulo li trasmette al servizio Web3Forms, che li inoltra per email ai curatori. Non vengono ceduti a terzi né usati per altri scopi. Puoi chiedere in qualsiasi momento di cancellarli scrivendo con lo stesso modulo. Non pubblicheremo il tuo nome senza il tuo consenso.</div>
 <p class="src">Puoi anche rivolgerti alle sezioni ANPI del Valdarno. Le fonti usate dal sito sono nella pagina <a href="fonti.html">Fonti</a>.</p>`;
   let h = page({ file: 'contatti.html', title: 'Contatti: segnala un errore, un nome o un documento · Valdarno antifascista',
     desc: 'Scrivi ai curatori di Valdarno antifascista per segnalare errori, nomi mancanti, documenti, fotografie o testimonianze sulla Resistenza nel Valdarno.',
