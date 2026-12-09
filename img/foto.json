@@ -476,5 +476,18 @@
    "pagina": "https://commons.wikimedia.org/wiki/File:MeletoValdarnoCavrigliaPanorama1.jpg",
    "alt_en": "Meleto, a hamlet of Cavriglia, with the Pratomagno in the background"
   }
+ ],
+ "deportati": [
+  {
+   "file": "pietra-inciampo-margherita-goldfrucht-prister-figline.jpg",
+   "w": 1200,
+   "h": 1193,
+   "alt": "La pietra d'inciampo di Margherita Goldfrucht Prister a Figline, arrestata il 23 dicembre 1943 e uccisa ad Auschwitz",
+   "alt_en": "The stumbling stone for Margherita Goldfrucht Prister in Figline, arrested on 23 December 1943 and murdered in Auschwitz",
+   "autore": "Christian Michelides",
+   "licenza": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Stolperstein_f%C3%BCr_Margherita_Goldfrucht_Prister_(Figline_e_Incisa_Valdarno).jpg"
+  }
  ]
 }
