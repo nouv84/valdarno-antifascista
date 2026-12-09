@@ -1816,5 +1816,11 @@
   "nato": "1928",
   "luogo": null,
   "verificato": true
+ },
+ "13|Benedetti Luigi": {
+  "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d1282b689817c8baa412",
+  "nato": "1898",
+  "luogo": null,
+  "verificato": false
  }
 }
