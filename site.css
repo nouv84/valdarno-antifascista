@@ -758,3 +758,4 @@ details.isc p{font:600 13px/1.6 Archivo,sans-serif;letter-spacing:.04em;text-tra
 #emap .em-ct{paint-order:stroke;stroke:light-dark(#f3eee5,#1d1c1a);stroke-width:3px}
 .kres{font:700 13px Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin:26px 0 6px}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
+figure:has(#emap) .cap{color:var(--mut)}
