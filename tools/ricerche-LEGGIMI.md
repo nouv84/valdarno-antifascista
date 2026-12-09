@@ -91,4 +91,4 @@ pub4039 («Donne in Valdambra»). Inseriti: Enzo Panzieri (San Pancrazio, p. 47)
 La Nazione, e Ruggero Sbardellati (le tre donne uccise vicino a Greti il 9 luglio 1944, pp. 540-541).
 Poi aggiunte in guerra.html: la scheda «Ambra, 2 giugno 1944» (Milena Del Cucina pp. 109-114, Natale Gagliaghi pp. 115-130)
 e Pignano/Montebenichi, 19 febbraio 1946, nella scheda «Bombe e mine» (pp. 529-534).
-Da leggere ancora: Iva Neri (pp. 483-492) e le altre interviste.
+Aggiunta anche Iva Neri (Pietraviva, 7 luglio 1944, pp. 485-491) in testimonianze.json. Da leggere ancora: le altre interviste.
