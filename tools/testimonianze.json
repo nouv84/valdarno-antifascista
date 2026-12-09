@@ -46,12 +46,12 @@
  },
  {
   "slug": "strage-san-pancrazio",
-  "chi": "Enzo Panzieri, «sopravvissuto alla strage»",
-  "citazione": "Enzo Panzieri ha portato la sua testimonianza ai giovani del Servizio Civile durante la Marcia della Pace da Civitella a San Pancrazio del 15 aprile 2025.",
-  "tipo": "parafrasi",
-  "contesto": "L'articolo registra solo che la testimonianza ci fu, senza riportarne le parole. L'articolo del Corriere di Arezzo indicato come pista non è stato trovato",
-  "fonte": "La Nazione (Arezzo), 16 aprile 2025, «Memorie di Resistenza. Marcia della pace straordinaria da Civitella a San Pancrazio»",
-  "url": "https://www.lanazione.it/arezzo/cronaca/memorie-di-resistenza-marcia-della-pace-straordinaria-da-civitella-a-san-pancrazio-gzyd4w8w"
+  "chi": "Enzo Panzieri (nato nel 1943), figlio di Raffaello Panzieri, ucciso a San Pancrazio il 29 giugno 1944 con il nonno Iacopo e lo zio Francesco; poi presidente dell'ANFIM di Bucine",
+  "citazione": "Arturo Fabbri mi raccontava che […] il mio nonno, il mio babbo ed il mio zio Francesco si abbracciarono tutti e tre, insieme entrarono in quella cantina ed insieme caddero sopra ai corpi degli uomini già ammazzati.",
+  "tipo": "citazione",
+  "contesto": "Intervista raccolta nel volume (cap. 3, p. 47). Enzo aveva sette mesi: racconta ciò che gli dissero la madre e Arturo Fabbri, uno dei tre uomini risparmiati. Nella stessa intervista ricorda il sedicenne Temisvaro Rosi, ucciso nel suo letto, e lo zio Ettore, salvo perché nascosto in soffitta. Il 15 aprile 2025 Panzieri ha portato la sua testimonianza alla Marcia della Pace da Civitella a San Pancrazio (La Nazione, 16 aprile 2025)",
+  "fonte": "S. Cerri Vestri, «1944: il fronte in Valdambra», Consiglio regionale della Toscana, 2011",
+  "url": "https://www.consiglio.regione.toscana.it/upload/eda/pubblicazioni/pub3981.pdf"
  },
  {
   "slug": "strage-cavriglia",
@@ -222,5 +222,15 @@
   "contesto": "Ricordo pubblicato nel 2018 (pp. 336-337). Riporta il racconto dello zio Piero (Pietro) Sottani, sopravvissuto. I fratelli Santi, Sabatino e Giovanni furono uccisi",
   "fonte": "P. Secciani (a cura di), «Seconda guerra mondiale 1940-45: racconti di vita», Consiglio regionale della Toscana, 2018",
   "url": "https://www.consiglio.regione.toscana.it/upload/eda/pubblicazioni/pub4099.pdf"
+ },
+ {
+  "slug": "strage-bucine-luglio-1944",
+  "chi": "Ruggero Sbardellati (nato nel 1925), figlio di Anna Calvani, uccisa il 9 luglio 1944 vicino a Greti con Caterina Panzieri Arrigucci ed Ersilia Savelli Riselli",
+  "citazione": "Con le mani si levò un po' di terra, i tre cadaveri erano lì, uno accanto all'altro: la mia mamma, l'Ersilia e la Caterina.",
+  "tipo": "citazione",
+  "contesto": "Episodio a parte, negli stessi giorni della rappresaglia. Intervista raccolta nel volume (cap. 44, pp. 540-541). Le tre donne erano scese dal rifugio nel bosco a prendere patate nel campo della famiglia. Il giorno dopo Ruggero e Dina, sorella di Caterina, chiesero di loro al comando tedesco dell'Asciana: un ufficiale indicò il campo e disse che erano state fucilate e sepolte lì. Oggi un cippo nel bosco, sulla strada per Greti, le ricorda",
+  "nota": "La lapide del cippo dà Caterina Panzieri nata nel 1884 (quindi 60 anni) e scrive «Savelli Ersilia»; l'Atlante delle stragi indica 50 anni e «Salvelli» e colloca l'uccisione al Campo dei Masi",
+  "fonte": "S. Cerri Vestri, «1944: il fronte in Valdambra», Consiglio regionale della Toscana, 2011",
+  "url": "https://www.consiglio.regione.toscana.it/upload/eda/pubblicazioni/pub3981.pdf"
  }
 ]
