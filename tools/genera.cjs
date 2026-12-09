@@ -517,22 +517,122 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !f.start
     const main = st[0][1];
     const geo = sp[0] ? { '@type': 'GeoCoordinates', latitude: sp[0][5], longitude: sp[0][4] } : undefined;
     out[file] = page({ file, alt: `${S.slug}.html`, lang: 'en', title: `${/\d{4}/.test(P.titolo) ? P.titolo : `${P.titolo} (${main.data})`}: victims, history and memory`,
-      desc: `${P.lead} ${nNomi} names, sources and the judicial story.`.slice(0, 300), crumbs: [['en-comuni.html', 'Municipalities']],
+      desc: [`${P.lead} ${nNomi} names, sources and the judicial story.`, `${P.lead} The names of the ${nNomi} victims.`, `${P.titolo} (${main.data}): what happened, the names of the ${nNomi} victims, sources and the judicial story.`].find(d => d.length <= 165) || P.lead, crumbs: [['en-comuni.html', 'Municipalities']],
       k: P.k, h1: P.titolo, lead: esc(P.lead),
       figs: [[String(st.reduce((s, [x]) => s + (x === D.stragi[2] ? 0 : x.n), 0)), 'victims according to the Atlas of Massacres'], [String(nNomi), 'names in the list below'], [main.data.replace(/ 1944$/, ''), '1944']],
       body, ld: { about: { '@type': 'Event', name: P.titolo, startDate: S.data, location: { '@type': 'Place', name: st[0][0].comune, ...(geo ? { geo } : {}) } } } });
     sidx.push([file.replace(/\.html$/, ''), P.titolo, testo(body).slice(0, 3000)]);
   });
 
-  const body = `<p>The eleven municipalities of the Upper Valdarno, between the provinces of Arezzo and Florence. For each one, the number of people killed by Nazi and Fascist violence in 1944 and the date of liberation. The detailed pages, with fallen partisans, persecuted antifascists, the 1946 vote and the places of memory, are in Italian.</p>
-${cards(COMUNI.map(C => { const s = comuneStats[C.slug]; return [`comune-${C.slug}.html`, `Province of ${C.prov === 'Firenze' ? 'Florence' : C.prov}`, C.nome, `${s.vitt} victims in 1944${s.lib ? ` · liberated ${((d) => /–/.test(d) ? d.replace(/^(.+?) – (.+)$/, 'between $1 and $2') : 'on ' + d)(EN.data(s.lib[1]).replace('(capoluogo)', '(main town)'))}` : ''}.${EN.NOTE_COMUNI[C.slug] ? ' ' + EN.NOTE_COMUNI[C.slug] : ''} (Italian page)`]; }))}
-${sec('On the map', omap(COMUNI.map(C => [C.geo[0], C.geo[1], C.nome, `comune-${C.slug}.html`])), 'map')}
+  const body = `<p>The eleven municipalities of the Upper Valdarno, between the provinces of Arezzo and Florence. For each one, the number of people killed by Nazi and Fascist violence in 1944 and the date of liberation. Each page gives the massacres and killings, the liberation, the fallen partisans, the 1946 vote, the places of memory and a timeline; the Italian pages add the names of all the victims and much more.</p>
+${cards(COMUNI.map(C => { const s = comuneStats[C.slug]; return [`en-comune-${C.slug}.html`, `Province of ${C.prov === 'Firenze' ? 'Florence' : C.prov}`, C.nome, `${s.vitt} victims in 1944${s.lib ? ` · liberated ${((d) => /–/.test(d) ? d.replace(/^(.+?) – (.+)$/, 'between $1 and $2') : 'on ' + d)(EN.data(s.lib[1]).replace('(capoluogo)', '(main town)'))}` : ''}.${EN.NOTE_COMUNI[C.slug] ? ' ' + EN.NOTE_COMUNI[C.slug] : ''}`]; }))}
+${sec('On the map', omap(COMUNI.map(C => [C.geo[0], C.geo[1], C.nome, `en-comune-${C.slug}.html`])), 'map')}
 ${sec('The massacres, in English', cards(enStragi.map(({ S, P, file }) => [file, P.k, P.titolo, P.lead])), 'massacres')}
 <p class="src">Victim numbers are the sum of the episodes recorded by the Atlas of Nazi and Fascist Massacres in Italy within each municipality (April–August 1944). Civitella in Val di Chiana, where 146 people were killed on 29 June 1944, lies outside the Valdarno: its massacre is described together with that of <a href="en-strage-san-pancrazio.html">San Pancrazio</a>.</p>`;
   out['en-comuni.html'] = page({ file: 'en-comuni.html', alt: 'comuni.html', lang: 'en', title: 'The municipalities of the Upper Valdarno: Resistance and the 1944 massacres',
     desc: 'The eleven municipalities of the Upper Valdarno (Tuscany) and the Nazi and Fascist massacres of 1944: victims, liberation dates and pages on each massacre, in English.',
     crumbs: [], k: 'Territory · Municipality by municipality', h1: 'The municipalities of the Upper Valdarno', lead: 'Cavriglia, Bucine, Figline e Incisa, Loro Ciuffenna, Montevarchi and the others: what happened in each municipality in 1944.', body, ld: { '@type': 'CollectionPage' } });
   sidx.push(['en-comuni', 'The municipalities of the Upper Valdarno', testo(body).slice(0, 3000)]);
+}
+
+/* ---------- altre pagine in inglese: cronologia, luoghi, Comuni (testi in tools/en2.cjs) ---------- */
+{
+  const E2 = require('./en2.cjs');
+  const hh = x => require('crypto').createHash('md5').update(JSON.stringify(x)).digest('hex').slice(0, 8);
+  // traduzione della riga i dell'array italiano, solo se il testo italiano è ancora quello tradotto
+  const tr = (key, arr, list, i) => { if (E2.SRC[key][i] === hh(arr[i]) && list[i] !== undefined) return list[i]; return null; };
+  const stale = [];
+  for (const [key, arr] of [['ev', D.ev], ['lib', D.lib], ['luoghi', D.luoghi], ['CAL', D.CAL], ['IT', D.IT], ['CAD', D.CAD]])
+    arr.forEach((r, i) => { if (E2.SRC[key][i] !== hh(r)) stale.push(`${key}[${i}]`); });
+  if (stale.length) console.warn('en2.cjs: traduzioni da aggiornare (si mostra l\'italiano):', stale.join(', '));
+  const IT_NOTE = ' <span class="src" lang="it">(in Italian)</span>';
+  const evDate = d => { const s = EN.data(String(d).toLowerCase()).replace(/^primavera/, 'spring'); return s.charAt(0).toUpperCase() + s.slice(1); };
+  const evEn = i => { const t = tr('ev', D.ev, E2.EV, i); return t ? esc(t) : `<span lang="it">${esc(D.ev[i][2])}</span>`; };
+  const evRowsEn = kws => D.ev.map((e, i) => [e, i]).filter(([e]) => !kws || has(e[2], kws)).map(([e, i]) => [evDate(e[0]), evEn(i), e[1] === 'stragi']);
+  const MESI_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const calEn = i => { const c = D.CAL[i], t = tr('CAL', D.CAL, E2.CAL, i); return t ? [`${t[0]} ${MESI_EN[c[0]]}`, `<b>${esc(t[1])}</b> · ${esc(t[2])}`] : [`${c[1]} ${MESI_EN[c[0]]}`, `<span lang="it"><b>${esc(c[2])}</b> · ${esc(c[3])}</span>`]; };
+  const luogoEn = i => { const l = D.luoghi[i], t = tr('luoghi', D.luoghi, E2.LUOGHI, i); return [`<b>${esc(l[0])}</b>`, esc(l[1].replace('Firenze', 'Florence').replace('Comuni del Pratomagno', 'Pratomagno municipalities')), t ? esc(t[0]) : `<span lang="it">${esc(l[2])}</span>`, t ? esc(t[1]) : esc(l[3])]; };
+  const libEn = r => { const i = D.lib.indexOf(r), t = tr('lib', D.lib, E2.LIB, i); return `<p><b>${esc(EN.data(r[1]).replace('(capoluogo)', '(main town)'))}</b>${t ? '. ' + esc(t) : r[2] ? `. <span lang="it">${esc(r[2])}</span>` : ''}</p>`; };
+  const cadEn = c => { const i = D.CAD.indexOf(c), t = tr('CAD', D.CAD, E2.CAD, i);
+    return [`<b>${esc(c[0])}</b>`, esc(c[1].replace(' c.', ' approx.')), t ? esc(t[0]) : `<span lang="it">${esc(c[2])}</span>`, `${esc(EN.data(c[3]))}<br><span class="src">${esc(c[4].replace('luogo da verificare', 'place to be verified').replace('Firenze', 'Florence'))}</span>`, t ? esc(t[1]) : `<span lang="it">${esc(c[5])}</span>`]; };
+  const enStr = slugS => fs.existsSync(path.join(ROOT, `en-${slugS}.html`)) || out[`en-${slugS}.html`];
+  const altriEn = [['en.html', 'English', 'English summary', 'Antifascism and the Resistance in the Upper Valdarno, 1919–1946.'],
+    ['en-comuni.html', 'English', 'The municipalities', 'The eleven municipalities of the Upper Valdarno and the 1944 massacres.'],
+    ['en-cronologia.html', 'English', 'Timeline', 'From the miners\' leagues of 1917 to the last survivors.'],
+    ['en-luoghi.html', 'English', 'Places of memory', 'Memorials, anniversaries and six itineraries.']];
+
+  /* cronologia */
+  {
+    const per = [['ventennio', 'The Fascist years, 1917–1939', 'From the miners\' leagues and the uprising of 1921 to the Special Tribunal and the Spanish Civil War.'],
+      ['guerra', 'War and Resistance, 1940–1945', 'The war, the partisan brigades, the massacres of summer 1944 and the liberation of the valley.'],
+      ['dopo', 'After the war, 1945–2023', 'The first free elections, the Republic, the trials that never took place and the memory of the massacres.']];
+    let body = `<p>The main events of antifascism and the Resistance in the Upper Valdarno, in date order. Massacres of civilians are marked in red. The <a href="cronologia.html" hreflang="it">Italian timeline</a> can be filtered by period and searched by place or name.</p>`;
+    for (const [k, t, d] of per) {
+      const rows = D.ev.map((e, i) => [e, i]).filter(([e]) => e[1] === k || (k === 'guerra' && e[1] === 'stragi')).map(([e, i]) => [evDate(e[0]), evEn(i), e[1] === 'stragi']);
+      body += sec(t, `<p>${esc(d)}</p>${tl(rows)}`, k);
+    }
+    body += sec('Read more', cards(altriEn.filter(c => c[0] !== 'en-cronologia.html')), 'more');
+    out['en-cronologia.html'] = page({ file: 'en-cronologia.html', alt: 'cronologia.html', lang: 'en', title: 'Timeline of antifascism and the Resistance in the Valdarno, 1917–2023',
+      desc: 'Timeline of the Upper Valdarno, Tuscany: miners\' strikes, Fascist violence, the partisan brigades, the massacres of 1944, the liberation and the trials.',
+      crumbs: [], k: 'Timeline · 1917–2023', h1: 'Timeline', lead: 'Miners, Fascist squads, partisans and the massacres of 1944: a century of the valley\'s history, date by date.', body, ld: { '@type': 'CollectionPage' } });
+    sidx.push(['en-cronologia', 'Timeline', testo(body).slice(0, 3000)]);
+  }
+
+  /* luoghi della memoria */
+  {
+    let body = `<p>Memorials, plaques and museums of the Upper Valdarno and the surrounding hills, the anniversaries celebrated each year and six itineraries to visit them. Ceremonies are in Italian and open to everyone; dates may change from year to year, so check with the municipality or the local ANPI section.</p>`;
+    body += sec('On the map', omap(ptsLuoghi(D.luoghi.map((l, i) => i))), 'map');
+    body += sec('The places', table(['Place', 'Municipality', 'What is remembered', 'Anniversary'], D.luoghi.map((l, i) => luogoEn(i))), 'places');
+    body += sec('Calendar of anniversaries', table(['Date', 'Ceremony'], D.CAL.map((c, i) => calEn(i))), 'calendar');
+    body += sec('Six itineraries', D.IT.map((r, i) => { const t = tr('IT', D.IT, E2.IT, i) || [r[0], r[1], r[3]];
+      return `<h3>${i + 1}. ${esc(t[0])}</h3><p class="src">${esc(t[1])}</p><p>${esc(t[2])}</p><p class="src">Stops: ${r[2].map(j => esc(D.luoghi[j][0])).join(' → ')}</p>`; }).join(''), 'itineraries');
+    body += sec('Read more', cards(altriEn.filter(c => c[0] !== 'en-luoghi.html')), 'more');
+    out['en-luoghi.html'] = page({ file: 'en-luoghi.html', alt: 'luoghi.html', lang: 'en', title: 'Places of memory in the Valdarno: memorials, anniversaries, itineraries',
+      desc: 'Memorials, museums and plaques of the Resistance and the 1944 massacres in the Upper Valdarno, Tuscany: map, calendar of anniversaries and six itineraries.',
+      crumbs: [], k: 'Memory · Places and itineraries', h1: 'Places of memory', lead: 'Where the valley remembers: memorials, museums, plaques and the paths that link them.', body, ld: { '@type': 'CollectionPage' } });
+    sidx.push(['en-luoghi', 'Places of memory', testo(body).slice(0, 3000)]);
+  }
+
+  /* Comuni */
+  COMUNI.forEach(C => {
+    const kw = [...C.alias, ...C.fraz];
+    const inC = s => inComune(s, C);
+    const ep = D.episodi.filter(e => inC(e[1]));
+    const vitt = ep.reduce((s, e) => s + (+e[2] || 0), 0);
+    const lib = D.lib.filter(r => has(r[0], C.alias));
+    const voto = D.voto.filter(r => has(r[0], C.alias));
+    const cad = D.CAD.filter(c => inC(c[4]));
+    const li = D.luoghi.map((l, i) => i).filter(i => has(D.luoghi[i][1], C.alias));
+    const F = D.F.filter(f => inC(f[2]));
+    const SS = stragePer[C.slug] || [];
+    const ptsSP = D.SP.filter(r => inC(r[1] + ', ' + r[2])).map(r => { const S = STRAGI.find(S => S.idx.includes(r[6])); return [r[5], r[4], `${r[1]}: ${r[3]} victims, ${EN.data(r[0])} 1944`, S ? `en-${S.slug}.html` : '']; });
+    const pts = [...ptsSP, ...ptsLuoghi(li)];
+    const prov = C.prov === 'Firenze' ? 'Florence' : C.prov;
+    const file = `en-comune-${C.slug}.html`;
+    let body = '';
+    if (E2.NOTE[C.slug]) body += `<p class="src">${esc(E2.NOTE[C.slug])}</p>\n`;
+    body += fotoHtml('comune-' + C.slug, true);
+    if (SS.length) body += sec('The massacres of 1944', cards(SS.map(S => { const m = D.stragi[S.idx[0]], P = EN.PAGINE[S.slug], t = EN.STRAGI[S.idx[0]];
+      return [`en-${S.slug}.html`, t ? t.data : EN.data(m.data), P ? P.titolo : S.titolo, `${m.n} victims.${t && t.nota ? ' ' + t.nota.charAt(0).toUpperCase() + t.nota.slice(1) + '.' : ''}`]; })), 'massacres');
+    body += sec(`Killings recorded: ${ep.length} ${ep.length === 1 ? 'episode' : 'episodes'}, ${vitt} victims`, ep.length ? `<p>The episodes of Nazi and Fascist violence recorded by the Atlas of Nazi and Fascist Massacres in Italy within the municipality, from mass shootings to the killing of single farmers. The names of the victims are on the <a href="comune-${C.slug}.html#s-vittime" hreflang="it">Italian page</a>.</p>` + table(['Date', 'Place', 'Victims'], ep.map(([d, l, n, id]) => [esc(d.includes('1944') ? 'May 1944' : d.replace('.', '/') + '/1944'), id ? `<a href="https://www.straginazifasciste.it/?page_id=38&amp;id_strage=${esc(id)}" rel="noopener" lang="it">${esc(l)}</a>` : esc(l), n === 'd' ? '<span class="src">duplicate</span>' : n ? esc(n) : '<span class="src">n/a</span>'])) : '', 'episodes');
+    body += sec('Where', omap(pts), 'map');
+    body += sec('The liberation', lib.map(libEn).join(''), 'liberation');
+    body += sec('Fallen partisans', table(['Name', 'Age', 'Unit', 'Date and place', 'How they died'], cad.map(cadEn)), 'fallen');
+    body += sec('Partisan units in the area', cards(F.map(f => [`formazione-${slug(f[0])}.html`, f[1], f[0], 'Italian page: events, fallen and timeline of the unit.'])), 'units');
+    body += sec('The vote of 2 June 1946', voto.length ? table(['Municipality', 'Republic', 'Monarchy', 'PCI', 'PSIUP', 'DC'], voto.map(r => [esc(r[0]), ...r.slice(1).map((v, i) => (i === 0 ? '<b>' : '') + v.toFixed(2) + '%' + (i === 0 ? '</b>' : ''))])) + '<p class="src">Institutional referendum and Constituent Assembly. PCI: Communist Party; PSIUP: Socialist Party; DC: Christian Democrats.</p>' : '', 'vote');
+    body += sec('Places of memory', table(['Place', 'Municipality', 'What is remembered', 'Anniversary'], li.map(luogoEn)) + (() => { const cr = D.CAL.map((c, i) => i).filter(i => has(D.CAL[i][2] + ' ' + D.CAL[i][3], kw)); return cr.length ? '<h3>Anniversaries</h3>' + table(['Date', 'Ceremony'], cr.map(calEn)) : ''; })(), 'places');
+    body += sec('Timeline', tl(evRowsEn(kw)), 'timeline');
+    body += sec('In Italian', `<p>The <a href="comune-${C.slug}.html" hreflang="it">Italian page on ${esc(C.nome)}</a> also lists the names of all the victims, the antifascists persecuted by the regime, the volunteers in the Spanish Civil War, the partisans in the national records, plaques and monuments, streets named after the Resistance and press articles.</p>`, 'italian');
+    body += sec('Read more', cards([[`comune-${C.slug}.html`, 'Italiano', C.nome, 'The full Italian page.'], ...altriEn.filter(c => c[0] !== 'en.html')]) + `<p class="src">Other municipalities: ${COMUNI.filter(o => o !== C).map(o => `<a href="en-comune-${o.slug}.html">${esc(o.nome)}</a>`).join(' · ')}.</p>`, 'more');
+    const libTxt = lib[0] ? EN.data(lib[0][1]).replace('(capoluogo)', '(main town)') : '';
+    const libFr = libTxt ? (/–/.test(libTxt) ? libTxt.replace(/^(.+?) – (.+)$/, 'liberated between $1 and $2') : 'liberated on ' + libTxt) : '';
+    out[file] = page({ file, alt: `comune-${C.slug}.html`, lang: 'en', title: `${C.nome}: antifascism, Resistance and the 1944 massacres`,
+      desc: `${C.nome} (${prov}) under Fascism, in the Resistance and in the massacres of 1944${libFr ? ', ' + libFr : ''}: ${ep.length ? `${vitt} victims in ${ep.length} ${ep.length === 1 ? 'episode' : 'episodes'}, ` : ''}fallen partisans, memorials.`,
+      crumbs: [['en-comuni.html', 'Municipalities']], k: `Municipality · Province of ${prov}`, h1: C.nome,
+      lead: esc(`${C.nome}, province of ${prov}: ${ep.length ? `${vitt} people killed by Nazi and Fascist violence in 1944` : 'the war and the Resistance'}${libFr ? `, ${libFr}` : ''}.`),
+      body, ld: { about: { '@type': 'Place', name: C.nome, geo: { '@type': 'GeoCoordinates', latitude: C.geo[0], longitude: C.geo[1] } } } });
+    sidx.push([file.replace(/\.html$/, ''), `${C.nome} (English)`, testo(body).slice(0, 3000)]);
+  });
 }
 
 /* il progetto: chi siamo, perché, come partecipare */
@@ -602,7 +702,7 @@ ${cards([['index.html', 'Home', 'Valdarno antifascista', 'La memoria della valle
 
 /* ---------- scrittura ---------- */
 for (const f of fs.readdirSync(ROOT)) if (/\.html$/.test(f) && fs.readFileSync(path.join(ROOT, f), 'utf8').includes(MARK) && !out[f]) fs.unlinkSync(path.join(ROOT, f));
-for (const [f, h] of Object.entries(out)) fs.writeFileSync(path.join(ROOT, f), h);
+for (const [f, h] of Object.entries(out)) fs.writeFileSync(path.join(ROOT, f), f.startsWith('en') ? h.replace(/>Apri →</g, '>Open →<') : h);
 
 /* sitemap */
 const all = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && f !== '404.html').sort((a, b) => (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a.localeCompare(b)));
@@ -629,5 +729,14 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html'))) {
   n = n.replace(/<link rel="stylesheet" href="museo\.css[^"]*">\n?/, '');
   if (!n.includes('<!--tema-->')) n = n.replace('<link rel="stylesheet" href="site.css', `<!--tema--><script>try{const r=document.documentElement,q=new URLSearchParams(location.search).get('grafica');if(q)localStorage.setItem('grafica',q);if(localStorage.getItem('grafica')==='classica')delete r.dataset.grafica;if(localStorage.getItem('tema')==='scuro')r.dataset.theme='dark'}catch(e){}</script><!--/tema-->\n<link rel="stylesheet" href="site.css`);
   n = n.replace(/(<link rel="stylesheet" href="site\.css[^"]*">)/, `$1\n<link rel="stylesheet" href="museo.css?v=${VER('museo.css')}">`);
+  // lingua: il pulsante EN/IT porta alla stessa pagina nell'altra lingua, se esiste
+  const pair = f === 'index.html' ? 'en.html' : f === 'en.html' ? 'index.html' : f.startsWith('en-') ? f.slice(3) : fs.existsSync(path.join(ROOT, 'en-' + f)) ? 'en-' + f : '';
+  const isEn = /^<!DOCTYPE html>\s*<html lang="en"/i.test(n) || f.startsWith('en');
+  n = n.replace(/<a href="[^"]*" lang="(?:en|it)"[^>]*class="enl"[^>]*>(?:EN|IT)<\/a>/, isEn ? `<a href="${pair || 'index.html'}" lang="it" hreflang="it" class="enl" title="Italiano">IT</a>` : `<a href="${pair || 'en.html'}" lang="en" hreflang="en" class="enl" title="English">EN</a>`);
+  if (pair && f !== '404.html' && !n.includes('hreflang="x-default"')) {
+    const [it, en] = isEn ? [pair, f] : [f, pair];
+    const u = x => x === 'index.html' ? B : B + x;
+    n = n.replace(/(<link rel="canonical"[^>]*>)/, `$1\n<link rel="alternate" hreflang="it" href="${u(it)}">\n<link rel="alternate" hreflang="en" href="${u(en)}">\n<link rel="alternate" hreflang="x-default" href="${u(it)}">`);
+  }
   if (n !== h) fs.writeFileSync(p, n);
 }
