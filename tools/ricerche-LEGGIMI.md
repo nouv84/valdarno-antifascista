@@ -43,6 +43,17 @@ Note importanti:
   (Pietre della Memoria, sulle impiccagioni del 15 luglio 1944 in piazza Garibaldi a Loro Ciuffenna, episodio
   diverso dall'11–12 luglio).
 
+### Aggiunte di dicembre 2026 (volumi del Consiglio regionale)
+
+Letti per intero i PDF pub3973 (Ensoli, Bucine), pub4099 (Secciani, racconti di vita) e pub3995 (Nassini),
+scaricati da www.consiglio.regione.toscana.it/upload/eda/pubblicazioni/. Aggiunte 6 voci: Giulio Vanneschi,
+Lina Calzeroni, don Luigi Fabbri, Elena Vanneschi (Bucine); Mario Bonaccini (Le Màtole); Nello Brogi (San Giustino).
+- **Ernesto Poggi** non è un testimone: secondo il riassunto dell'inchiesta britannica nel volume di Ensoli (pp. 27-28)
+  sopravvisse all'uccisione dei compagni a Capannole l'8 luglio, il 9 fu costretto a fare da guida ai tedeschi
+  e fu ucciso a Ristolli. Le due notizie dell'Atlante sono quindi coerenti; la voce resta esclusa.
+- In pub3995 c'è il racconto di Iva Neri di Ambra (padre ucciso il 7 luglio 1944), citato da S. Cerri Vestri,
+  «1944: il fronte in Valdambra»: non inserito perché il collegamento con l'episodio va verificato.
+
 ## atlante-note.json
 
 Undici episodi dell'Atlante delle stragi naziste e fasciste:
