@@ -232,22 +232,20 @@ q.addEventListener('input',run);const p=new URLSearchParams(location.search).get
     // per ogni data del calendario: gruppi dell'albo da leggere e pagina collegata
     const ALBO = { 3: [8], 7: [2], 8: [1, 11], 9: [0], 14: [9] };
     const PAG = { 0: 'deportati', 1: 'guerra', 2: 'luoghi', 3: 'comune-san-giovanni-valdarno', 4: 'cronologia', 5: 'strage-pian-dalbero', 6: 'dopo', 7: 'strage-pian-dalbero', 8: 'strage-san-pancrazio', 9: 'strage-cavriglia', 10: 'partigiani', 11: 'comune-loro-ciuffenna', 12: 'donne', 13: 'comune-san-giovanni-valdarno', 14: 'strage-villa-il-focardo' };
-    const IMG = fs.existsSync(path.join(ROOT, 'img', 'anniversari')) ? fs.readdirSync(path.join(ROOT, 'img', 'anniversari')) : [];
     const items = D.CAL.map((c, i) => ({ c, i, id: 'a-' + slug(`${c[1]} ${MESI[c[0]]} ${c[2]}`).slice(0, 60) }));
-    const body = `<p>Le date in cui la valle ricorda, mese per mese. Per ogni anniversario trovi la pagina con la storia, l'immagine da condividere e, per le stragi, l'elenco dei nomi da leggere durante la cerimonia, pronto da stampare. Le date delle cerimonie possono cambiare da un anno all'altro: controlla con il Comune o con la sezione ANPI.</p>` +
+    const body = `<p>Le date in cui la valle ricorda, mese per mese. Per ogni anniversario trovi la pagina con la storia e, per le stragi, l'elenco dei nomi da leggere durante la cerimonia, pronto da stampare. Le date delle cerimonie possono cambiare da un anno all'altro: controlla con il Comune o con la sezione ANPI.</p>` +
       items.map(({ c, i, id }) => {
         const g = (ALBO[i] || []).map(k => D.people[k]).filter(Boolean);
-        const img = IMG.find(f => f.startsWith(id.slice(2) + '.'));
         const pg = linkPg(PAG[i]);
         return `<h2 class="sub" id="${id}">${esc(/^\d+$/.test(c[1]) ? c[1] + ' ' + MESI[c[0]] : String(c[1]).startsWith('dom.') ? 'Domenica dopo il ' + c[1].replace('dom. dopo il ', '') + ' ' + MESI[c[0]] : 'Tra maggio e giugno')} · ${esc(c[2])}</h2>
-<p>${esc(cap(c[3]))}.${pg ? ` <a href="${pg}">La storia</a>.` : ''}</p>${img ? `<p><a class="btn" href="img/anniversari/${img}" download>Scarica l'immagine da condividere</a></p>` : ''}` +
+<p>${esc(cap(c[3]))}.${pg ? ` <a href="${pg}">La storia</a>.` : ''}</p>` +
           (g.length ? `<details class="grp leggi" id="${id}-nomi"><summary><b>I nomi da leggere</b> <span class="src">· ${g.reduce((s, x) => s + x.list.length, 0)} nomi</span></summary><div class="leggibox"><p class="k">${esc(c[2])}</p>${g.map(x => `<h3>${esc(x.t)}</h3><ol class="leggi">${x.list.map(p => `<li>${esc(p.n)}${p.a ? `, ${esc(p.a)} anni` : ''}</li>`).join('')}</ol>`).join('')}<p class="src">Fonte: Atlante delle stragi naziste e fasciste in Italia e lapidi locali. valdarnoantifascista · ${esc(id)}</p></div><p><button type="button" class="btn" data-stampa="${id}-nomi">Stampa l'elenco</button></p></details>` : '');
       }).join('\n') +
       `<script>document.addEventListener('click',e=>{const b=e.target.closest('[data-stampa]');if(!b)return;const d=document.getElementById(b.dataset.stampa);d.open=true;document.body.dataset.stampa=b.dataset.stampa;d.classList.add('stampa-qui');window.print();setTimeout(()=>{d.classList.remove('stampa-qui');delete document.body.dataset.stampa},500)});</script>`;
-    out['anniversari.html'] = page({ file: 'anniversari.html', title: 'Anniversari e commemorazioni nel Valdarno: date, nomi da leggere, immagini',
-      desc: 'Il calendario delle commemorazioni della Resistenza e delle stragi del 1944 nel Valdarno, con gli elenchi dei nomi da leggere e le immagini da condividere.',
+    out['anniversari.html'] = page({ file: 'anniversari.html', title: 'Anniversari e commemorazioni nel Valdarno: date e nomi da leggere',
+      desc: 'Il calendario delle commemorazioni della Resistenza e delle stragi del 1944 nel Valdarno, con gli elenchi dei nomi da leggere.',
       crumbs: [['luoghi.html', 'Luoghi']], k: 'Memoria · Calendario', h1: 'Anniversari',
-      lead: 'Dal Giorno della Memoria al Focardo: le date della valle, con i nomi da leggere e le immagini per ricordarle.', body, cls: 'p-anniv' });
+      lead: 'Dal Giorno della Memoria al Focardo: le date della valle, con i nomi da leggere.', body, cls: 'p-anniv' });
     add('anniversari.html', 'Anniversari', body.replace(/<script[\s\S]*?<\/script>/g, ''));
     return items.map(({ c, i, id }) => ({ id: id.slice(2), giorno: c[1], mese: MESI[c[0]], titolo: c[2], dove: c[3], pagina: linkPg(PAG[i]) }));
   }
