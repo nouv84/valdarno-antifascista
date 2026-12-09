@@ -44,6 +44,7 @@
 [data-grafica=museo] .figs div{border:0;border-top:1px solid var(--line);background:none;padding:14px 16px 0 0}
 [data-grafica=museo] .figs div+div{padding-left:16px;border-left:1px solid var(--soft)}
 [data-grafica=museo] .figs strong{font:700 clamp(46px,5.4vw,80px)/.9 var(--sans);letter-spacing:-.05em;color:var(--red)}
+[data-grafica=museo] .figs strong.lungo{font-size:clamp(30px,4.2vw,64px)}
 [data-grafica=museo] .figs span{font-size:13px;line-height:1.4;color:var(--ink)}
 [data-grafica=museo] .tag.dv{border:1px solid var(--red)}
 /* intestazioni delle pagine interne */

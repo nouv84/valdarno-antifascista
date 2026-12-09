@@ -1,3 +1,8 @@
+const libFig = d => { let m = d.match(/^(\d+)(?: o (\d+))? (\w+) 1944/);
+  if (m) return [m[2] ? `${m[1]}/${m[2]}` : m[1], m[2] ? `liberazione, ${m[1]} o ${m[2]} ${m[3]} 1944 (data incerta)` : `liberazione, ${m[3]} 1944`];
+  m = d.match(/^(\d+) (\w+) – (\d+) (\w+) 1944/);
+  if (m) return [m[1], `liberazione, dal ${m[1]} ${m[2]} al ${m[3]} ${m[4]} 1944`];
+  return [d.replace(/ 1944.*$/, ''), 'liberazione, 1944']; };
 // Genera le pagine delle stragi, dei Comuni, delle formazioni e delle persone
 // a partire dai dati di site.js, poi aggiorna sitemap.xml e search-index.js.
 // Uso, dalla cartella del sito:  node tools/genera.cjs
@@ -137,7 +142,7 @@ ${SBOX}
     <p class="k">${esc(k)}</p>
     <h1>${esc(h1)}</h1>
     <p class="lead">${lead}</p>${figs && figs.length ? `
-    <div class="figs">${figs.map(([n, t]) => `<div><strong>${esc(n)}</strong><span>${esc(t)}</span></div>`).join('')}</div>` : ''}
+    <div class="figs">${figs.map(([n, t]) => `<div><strong${String(n).length > 3 ? ' class="lungo"' : ''}>${esc(n)}</strong><span>${esc(t)}</span></div>`).join('')}</div>` : ''}
   </div>
 </header>
 <section class="band">
@@ -379,7 +384,7 @@ COMUNI.forEach(C => {
   out[file] = page({ file, title: `${C.nome}: antifascismo, Resistenza e stragi del 1944`, desc, crumbs: [['comuni.html', 'Comuni']],
     k: `Comune · provincia di ${C.prov}`, h1: `${C.nome} tra fascismo e Resistenza`,
     lead: esc(`La storia di ${C.nome} e delle sue frazioni dal 1919 al 1946: le vittime del 1944, i partigiani, gli antifascisti perseguitati, la liberazione e i luoghi dove oggi si ricorda.`),
-    figs: [[String(vitt), 'vittime di violenze naziste e fasciste nel 1944 (Atlante delle stragi)'], [lib[0] ? lib[0][1].replace(/ 1944.*$/, '') : '—', 'liberazione, 1944'], [String(cad.length + pers.length + sp.length), 'antifascisti e partigiani ricordati in questa pagina']],
+    figs: [[String(vitt), 'vittime di violenze naziste e fasciste nel 1944 (Atlante delle stragi)'], (lib[0] ? libFig(lib[0][1]) : ['—', 'liberazione, 1944']), [String(cad.length + pers.length + sp.length), 'antifascisti e partigiani ricordati in questa pagina']],
     body, ld: { about: { '@type': 'City', name: C.nome, geo: { '@type': 'GeoCoordinates', latitude: C.geo[0], longitude: C.geo[1] }, containedInPlace: { '@type': 'AdministrativeArea', name: `Provincia di ${C.prov}` } } } });
   sidx.push([`comune-${C.slug}`, `${C.nome} tra fascismo e Resistenza`, testo(body).slice(0, 4000)]);
 });
