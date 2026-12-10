@@ -175,6 +175,10 @@ const wiki = k => WIKI[k] ? ` <a class="wpl" href="${WP + WIKI[k]}" rel="noopene
 const PDI = JSON.parse(fs.readFileSync(path.join(__dirname, 'pdi.json'), 'utf8'));
 // tutte le schede dello schedario con luogo di nascita nella valle (tools/pdi-luoghi.json)
 // e le vittime delle stragi che hanno una scheda omonima (tools/pdi-albo.json, chiave "gruppo|nome")
+const CPCL = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, 'cpc.json'), 'utf8'));
+const CPC_HOME = 'http://dati.acs.beniculturali.it/CPC/';
+const cpcList = list => `<ul class="names wide pdl">${list.map(x => `<li id="cpc-${esc(x.id.toLowerCase())}"><b>${esc(x.n)}</b>${x.a ? ` <span class="src">(${esc(x.a)})</span>` : ''} <span>${esc([x.p, x.m].filter(Boolean).join(', '))}${x.l ? ` · nascita: ${esc(x.l)}` : ''}${x.r ? ` · residenza: ${esc(x.r)}` : ''}${x.o ? ` · <i>${esc(x.o)}</i>` : ''}${x.h ? ` · <a href="${esc(x.h)}">${esc(x.t)} →</a>` : ''}</span> <span class="src">busta ${esc(x.b)}, ${esc(x.e)}${x.s ? ', con scheda biografica' : ''}</span></li>`).join('')}</ul>`;
+const cpcNota = `<p class="src">Fonte: <a href="${CPC_HOME}" rel="noopener">Casellario politico centrale</a>, Archivio centrale dello Stato, Roma, consultato per luogo di nascita. Per ogni persona sono riportati i dati scritti sulla copertina del fascicolo: il «colore politico», il mestiere e la residenza sono quelli annotati dalla polizia, spesso anni prima o dopo i fatti. Le annotazioni dicono quali provvedimenti subì: <i>ammonito</i>, <i>diffidato</i>, <i>confinato</i>, <i>denunciato al Tribunale speciale</i>; <i>iscritto alla Rubrica di frontiera</i> vuol dire che doveva essere fermato se tornava in Italia; <i>radiato</i> che la polizia smise di sorvegliarlo. Non abbiamo inserito alcune schede in cui il Comune di nascita è indicato con una provincia diversa. Gli omonimi non sono necessariamente la stessa persona.</p>`;
 const PDL = JSON.parse(fs.readFileSync(path.join(__dirname, 'pdi-luoghi.json'), 'utf8'));
 const PDA = JSON.parse(fs.readFileSync(path.join(__dirname, 'pdi-albo.json'), 'utf8'));
 const PDI_HOME = 'https://partigianiditalia.cultura.gov.it/';
@@ -345,8 +349,7 @@ COMUNI.forEach(C => {
   const vitt = ep.reduce((s, e) => s + (+e[2] || 0), 0);
   const lib = D.lib.filter(r => has(r[0], C.alias));
   const voto = D.voto.filter(r => has(r[0], C.alias));
-  const cpc = D.cpc.filter(r => has(r[0], C.alias));
-  const pers = D.pers.filter((p, i, a) => inC(p[1]) && a.findIndex(q => q[0] === p[0]) === i);
+    const pers = D.pers.filter((p, i, a) => inC(p[1]) && a.findIndex(q => q[0] === p[0]) === i);
   const sp = D.spagna.filter(p => inC(p[1]));
   const cad = D.CAD.filter(c => inC(c[4]));
   const li = D.luoghi.map((l, i) => i).filter(i => has(D.luoghi[i][1], C.alias));
@@ -367,7 +370,9 @@ COMUNI.forEach(C => {
   body += sec('La liberazione', lib.length ? lib.map(r => `<p><b>${esc(r[1])}</b>. ${esc(r[2])}</p>`).join('') : '', 'liberazione');
   body += sec('Partigiani caduti', table(['Nome', 'Età', 'Formazione', 'Data e luogo', 'Come morì'], cad.map(c => [`<b>${esc(c[0])}</b>${wiki(c[0])}`, esc(c[1]), linkForm(c[2]) || esc(c[2]), `${esc(c[3])}<br><span class="src">${esc(c[4])}</span>`, esc(c[5]) + (pdiNote(c) ? '<br>' + pdiNote(c) : '')])), 'caduti');
   body += sec('Le formazioni partigiane della zona', cards(F.map(f => [`formazione-${slug(f[0])}.html`, f[1], f[0], f[2]])), 'formazioni');
-  body += sec('Antifascisti perseguitati dal regime', table(['Nome', 'Nascita', 'Cosa accadde'], pers.map(p => [`<b>${esc(p[0])}</b>${wiki(p[0])}`, esc(p[1]), esc(p[2])])) + (cpc.length ? `<p class="src">Nel Casellario politico centrale ci sono <b>${cpc[0][1]}</b> fascicoli di antifascisti nati a ${esc(cpc[0][0])} (${esc(cpc[0][2])}). Vedi <a href="ventennio.html">Ventennio</a>.</p>` : ''), 'perseguitati');
+  const cpcl = CPCL.filter(x => x.c === C.slug);
+  body += sec('Antifascisti perseguitati dal regime', table(['Nome', 'Nascita', 'Cosa accadde'], pers.map(p => [`<b>${esc(p[0])}</b>${wiki(p[0])}`, esc(p[1]), esc(p[2])])) + (cpcl.length ? `<p class="src">L'elenco completo dei ${cpcl.length} schedati nel Casellario politico centrale è <a href="#s-casellario">più sotto</a>. Vedi anche <a href="ventennio.html">Ventennio</a>.</p>` : ''), 'perseguitati');
+  body += sec(`Schedati nel Casellario politico centrale: ${cpcl.length}`, cpcl.length ? `<p>Durante il fascismo la polizia teneva un fascicolo su chiunque fosse considerato un «sovversivo»: anarchici, socialisti, comunisti, repubblicani, antifascisti di ogni tendenza, molti emigrati all'estero per lavoro o per sfuggire alle violenze. Questi sono ${cpcl.length === 1 ? "l'unico nato" : `i ${cpcl.length} nati`} a ${esc(C.nome)} che hanno un fascicolo nel Casellario politico centrale. ${(() => { const k = {}; cpcl.forEach(x => x.p.split(', ').filter(Boolean).forEach(t => k[t] = (k[t] || 0) + 1)); const e = Object.entries(k).sort((a, b) => b[1] - a[1]).filter(([, n]) => n > 1).slice(0, 4); return e.length ? 'Secondo le etichette della polizia: ' + e.map(([t, n]) => `${n} ${t === 'anarchico' ? 'anarchici' : t === 'comunista' ? 'comunisti' : t === 'socialista' ? 'socialisti' : t === 'antifascista' ? 'antifascisti' : t === 'repubblicano' ? 'repubblicani' : t}`).join(', ') + '.' : ''; })()}</p>${cpcList(cpcl)}${cpcNota}` : '', 'casellario');
   { const pp = PIETRE.filter(x => x.comune === C.nome);
     body += sec("Pietre d'inciampo", pp.length ? `<p>Le pietre d'inciampo sono piccole targhe d'ottone posate davanti all'ultima casa scelta liberamente dai deportati nei Lager nazisti. ${pp.length === 1 ? 'Qui ne è stata posata una' : `Qui ne sono state posate ${pp.length}`}, ${esc(pp[0].indirizzo)}, il ${(([y, m, d]) => `${+d} ${['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'][m - 1]} ${y}`)(pp[0].data_posa.split('-'))}.</p>` + table(['Nome', 'Iscrizione'], pp.map(x => [`<b>${esc(x.nome)}</b><br><span class="src">${esc(x.nascita_morte.replace(/ \(.*\)$/, ''))}</span>`, `<span class="iscr">${esc(x.iscrizione)}</span>`])) + `<p class="src">Fonte: <a href="${esc(pp[0].url)}" rel="noopener">${esc(pp[0].fonte)}</a>, che rimanda alla pagina del Comune. La storia degli ebrei sfollati nella valle è nella pagina <a href="deportati.html">Deportati</a>.</p>` : '', 'pietre'); }
   body += sec('Volontari nella guerra di Spagna', table(['Nome', 'Nascita', 'In Spagna e dopo'], sp.map(p => [`<b>${esc(p[0])}</b>`, esc(p[1]), esc(p[2])])), 'spagna');
@@ -661,7 +666,7 @@ ${sec('The massacres, in English', cards(enStragi.map(({ S, P, file }) => [file,
 }
 
 /* pagine di approfondimento (tools/extra.cjs) */
-const ANNIV = require('./extra.cjs')({ D, page, sec, table, cards, esc, out, sidx, testo, COMUNI, inComune, has, STRAGI, comuneStats, PDL, PIETRE, ROOT, slug });
+const ANNIV = require('./extra.cjs')({ D, page, sec, table, cards, esc, out, sidx, testo, COMUNI, inComune, has, STRAGI, comuneStats, PDL, PIETRE, ROOT, slug, CPCL });
 fs.writeFileSync(path.join(__dirname, 'anniversari.json'), JSON.stringify(ANNIV, null, 1));
 require('./extra2.cjs')({ D, page, sec, table, esc, out, sidx, testo, COMUNI, inComune, comuneStats, ROOT, slug, B });
 
