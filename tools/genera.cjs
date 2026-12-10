@@ -747,11 +747,11 @@ const CONTATTI_CHIAVE = '1048faf3-ff20-4256-b2d0-5add286260fb';
   <div class="frow"><label for="c-pagina">Pagina a cui ti riferisci <span class="src">(facoltativo)</span></label><input id="c-pagina" name="pagina" maxlength="200" placeholder="per esempio: La strage di Cavriglia"></div>
   <div class="frow"><label for="c-msg">Messaggio</label><textarea id="c-msg" name="message" rows="7" required maxlength="5000"></textarea></div>
   <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <div class="frow fcheck"><input type="checkbox" id="c-ok" required><label for="c-ok">Ho letto l'informativa qui sotto e acconsento all'uso dei miei dati per ricevere una risposta.</label></div>
+  <div class="frow fcheck"><input type="checkbox" id="c-ok" required><label for="c-ok">Ho letto l'informativa e acconsento all'uso dei miei dati per ricevere una risposta, compreso l'inoltro tramite Web3Forms, servizio con sede fuori dall'Unione europea.</label></div>
   <button type="submit" class="btn send">Invia il messaggio</button>
   <p class="fstato" role="status" aria-live="polite"></p>
 </form>
-<div class="note"><p class="k">Informativa sui dati</p>Nome, email e messaggio servono solo per risponderti e per verificare le informazioni che invii. Il sito non li conserva: il modulo li trasmette al servizio Web3Forms, che li inoltra per email ai curatori. Non vengono ceduti a terzi né usati per altri scopi. Puoi chiedere in qualsiasi momento di cancellarli scrivendo con lo stesso modulo. Non pubblicheremo il tuo nome senza il tuo consenso.</div>
+<div class="note"><p class="k">Informativa sui dati</p>Nome, email e messaggio servono solo per risponderti e per verificare le informazioni che invii. Il sito non li conserva: il modulo li trasmette al servizio Web3Forms, che li inoltra per email ai curatori. Non vengono ceduti ad altri né usati per altri scopi, e il tuo nome non compare sul sito senza il tuo consenso. Titolare del trattamento, conservazione dei messaggi e diritti (accesso, correzione, cancellazione, reclamo al Garante) sono spiegati nella pagina <a href="privacy.html">Privacy</a>.</div>
 <p class="src">Puoi anche rivolgerti alle sezioni ANPI del Valdarno. Le fonti usate dal sito sono nella pagina <a href="fonti.html">Fonti</a>.</p>`;
   let h = page({ file: 'contatti.html', title: 'Contatti: segnala un errore, un nome o un documento · Valdarno antifascista',
     desc: 'Scrivi ai curatori di Valdarno antifascista per segnalare errori, nomi mancanti, documenti, fotografie o testimonianze sulla Resistenza nel Valdarno.',
@@ -759,6 +759,28 @@ const CONTATTI_CHIAVE = '1048faf3-ff20-4256-b2d0-5add286260fb';
   h = h.replace('<script src="mappa.js"></script>', '<script src="contatti.js"></script>');
   out['contatti.html'] = h;
   sidx.push(['contatti', 'Contatti', 'Segnala un errore, un nome mancante, documenti, fotografie, testimonianze']);
+}
+
+/* privacy: informativa ai sensi degli artt. 13 e 14 del GDPR */
+{
+  const body = sec('Chi è il titolare', `<p>Titolari del trattamento dei dati personali raccolti da questo sito sono <b>i curatori di Valdarno antifascista</b>, un progetto di memoria storica senza scopo di lucro. Per qualsiasi domanda sui tuoi dati puoi scrivere dal modulo della pagina <a href="contatti.html">Contatti</a>, scegliendo «Altro».</p>`, 'titolare') +
+  sec('Che cosa raccoglie il sito quando lo visiti', `<p>Niente che serva a riconoscerti. Il sito non usa cookie, non misura le visite, non ha pulsanti dei social network e non carica caratteri, video o script da altri siti.</p>
+<ul class="fatti"><li>Le pagine sono pubblicate con GitHub Pages, un servizio di GitHub (gruppo Microsoft, Stati Uniti). Come ogni server web, GitHub riceve l'indirizzo IP di chi visita il sito e può registrarlo per motivi di sicurezza, secondo la sua <a href="https://docs.github.com/it/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">informativa</a>. GitHub aderisce al quadro UE-USA sulla protezione dei dati (Data Privacy Framework).</li>
+<li>Le mappe non si caricano da sole: compaiono solo se premi «Mostra la mappa». A quel punto il tuo browser scarica le tessere della mappa dai server di OpenStreetMap, che ricevono il tuo indirizzo IP secondo la loro <a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">informativa</a>.</li>
+<li>Se scegli il tema scuro o un filtro nella ricerca, il sito lo ricorda nella memoria del tuo browser (<i>localStorage</i>), senza inviarlo a nessuno. Puoi cancellarlo dalle impostazioni del browser. Per questi dati tecnici non serve il consenso.</li>
+<li>Molte pagine rimandano ad archivi e siti di altri (schede, articoli, video). Quando li apri valgono le loro regole.</li></ul>`, 'visita') +
+  sec('Il modulo di contatto', `<p>Se ci scrivi dalla pagina <a href="contatti.html">Contatti</a> raccogliamo nome, email, la pagina a cui ti riferisci e il messaggio, più gli eventuali documenti o ricordi che decidi di mandarci.</p>
+<ul class="fatti"><li>Li usiamo per risponderti e per verificare le informazioni che ci segnali prima di usarle nel sito.</li>
+<li>La base giuridica è il tuo consenso (art. 6, par. 1, lett. a del GDPR), che dai spuntando la casella del modulo e che puoi ritirare quando vuoi.</li>
+<li>Il modulo invia i dati a <a href="https://web3forms.com/privacy" rel="noopener">Web3Forms</a>, che li inoltra per email ai curatori. Web3Forms ha sede fuori dall'Unione europea: il trasferimento avviene sulla base del tuo consenso esplicito (art. 49, par. 1, lett. a del GDPR). I messaggi arrivano poi nella casella di posta dei curatori, gestita da un fornitore di posta elettronica. Nessuno li vende, li cede ad altri o li usa per pubblicità.</li>
+<li>Teniamo i messaggi finché servono a rispondere e a verificare le informazioni, e comunque non oltre due anni. Se un'informazione viene pubblicata, sul sito resta la fonte, non i tuoi dati.</li>
+<li>Il tuo nome compare sul sito solo se ce lo chiedi o se sei d'accordo. Altrimenti scriviamo, per esempio, «segnalazione di un lettore».</li></ul>`, 'modulo') +
+  sec('Le persone di cui parla il sito', `<p>Il sito racconta fatti del 1919-1946 e nomina vittime, partigiani, antifascisti, deportati e responsabili delle violenze, quasi tutti morti da molti anni. I dati vengono da fonti pubbliche o già pubblicate (archivi, libri, lapidi, giornali) e sono trattati per scopi di ricerca storica, secondo l'art. 89 del GDPR, gli artt. 101-103 del Codice in materia di protezione dei dati personali e le Regole deontologiche per il trattamento a fini di ricerca storica. Non pubblichiamo indirizzi, né dati di familiari o corrispondenti trovati nei documenti d'archivio.</p><p>Se sei un familiare, o una persona citata, e vuoi correggere un dato, aggiungere un'informazione o chiedere di togliere qualcosa, scrivici: valutiamo ogni richiesta, anche quelle degli eredi previste dall'art. 2-terdecies del Codice.</p>`, 'persone') +
+  sec('I tuoi diritti', `<p>Puoi chiedere in qualsiasi momento di sapere quali dati abbiamo su di te, di correggerli, di cancellarli, di limitarne l'uso, di riceverne una copia o di opporti al loro trattamento (artt. 15-22 del GDPR). Basta scrivere dal modulo della pagina <a href="contatti.html">Contatti</a>. Se pensi che i tuoi dati siano trattati in modo scorretto puoi presentare reclamo al <a href="https://www.garanteprivacy.it/" rel="noopener">Garante per la protezione dei dati personali</a>.</p><p class="src">Informativa aggiornata a dicembre 2026.</p>`, 'diritti');
+  out['privacy.html'] = page({ file: 'privacy.html', title: 'Privacy · Valdarno antifascista',
+    desc: 'Come Valdarno antifascista tratta i dati personali: niente cookie né statistiche, il modulo di contatto, le mappe, i dati storici e i tuoi diritti.',
+    crumbs: [], k: 'Il progetto · Privacy', h1: 'Privacy', lead: 'Il sito non usa cookie e non traccia le visite. Qui spieghiamo quali dati passano comunque, e perché.', body });
+  sidx.push(['privacy', 'Privacy', 'Informativa sui dati personali: cookie, modulo di contatto, mappe, diritti']);
 }
 
 /* pagina non trovata: i link relativi devono funzionare a qualunque profondità,
