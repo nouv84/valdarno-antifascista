@@ -1,4 +1,4 @@
-/* VOICE: sobria, civile, da lapide e da archivio; nessuna retorica, i fatti e i nomi.
+button,input,select,textarea{font-family:inherit}/* VOICE: sobria, civile, da lapide e da archivio; nessuna retorica, i fatti e i nomi.
    IDEA: il registro di un archivio della Resistenza, con manifesto del CLN in apertura.
    PICTURE: carta schematica della valle dell'Arno tra Pratomagno e Chianti, con i luoghi delle stragi.
    COLOUR and TYPE: nero di lignite, bianco pietra, rosso del fazzoletto partigiano; Archivo stretto da manifesto + Source Serif.
@@ -63,7 +63,7 @@ a{color:var(--red)}
 .btn{font-size:15px;font-weight:600;min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-input[type=search]{font:16px "Source Serif 4",serif;min-height:44px;padding:0 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);flex:1 1 220px}
+input[type=search]{font:16px Archivo,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);flex:1 1 220px}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:14px;color:var(--mut)}
@@ -543,7 +543,7 @@ footer{padding-bottom:0}
 .cform input:focus,.cform select:focus,.cform textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px var(--glow)}
 .fcheck{grid-template-columns:auto 1fr;align-items:start;gap:10px}
 .fcheck input{width:20px;height:20px;margin-top:3px;accent-color:var(--red)}
-.fcheck label{font:400 15px/1.45 "Source Serif 4",serif}
+.fcheck label{font:400 15px/1.45 Archivo,sans-serif}
 .cform .send{justify-self:start;background:var(--red);border-color:var(--red);color:#fff;padding:0 22px}
 .cform .send:disabled{opacity:.5;cursor:not-allowed}
 .hp{position:absolute;left:-9999px}
