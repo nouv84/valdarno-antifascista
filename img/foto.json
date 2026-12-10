@@ -26,8 +26,8 @@
    "file": "tomba-abdon-borgheresi-valente-rossini.jpg",
    "w": 1000,
    "h": 1333,
-   "alt": "La lastra della tomba di Abdon Borgheresi (Figline 1929 - Meleto 1944), che ricorda anche il cognato Valente Rossini (Meleto 1910-1944), il cui corpo fu bruciato nell'eccidio; ritratti e nomi dei familiari sono sfocati",
-   "alt_en": "The tomb stone of Abdon Borgheresi (Figline 1929 - Meleto 1944), which also remembers his brother-in-law Valente Rossini (Meleto 1910-1944), whose body was burned in the massacre; portraits and relatives' names are blurred",
+   "alt": "La lastra della tomba di Abdon Borgheresi (Figline 1929 - Meleto 1944) nel cimitero monumentale della Misericordia di Figline, che ricorda anche il cognato Valente Rossini (Meleto 1910-1944), il cui corpo fu bruciato nell'eccidio; ritratti e nomi dei familiari sono sfocati",
+   "alt_en": "The tomb stone of Abdon Borgheresi (Figline 1929 - Meleto 1944) in the Misericordia monumental cemetery at Figline, which also remembers his brother-in-law Valente Rossini (Meleto 1910-1944), whose body was burned in the massacre; portraits and relatives' names are blurred",
    "autore": "segnalazione di un lettore",
    "licenza": "CC BY-SA 4.0",
    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
@@ -188,6 +188,28 @@
    "licurl": "http://www.gnu.org/copyleft/fdl.html",
    "pagina": "https://commons.wikimedia.org/wiki/File:Monumento_Caduti_Resistenza_1.jpg",
    "alt_en": "The monument to the fallen of the Resistance in Figline Valdarno"
+  },
+  {
+   "file": "tomba-bianca-pampaloni.jpg",
+   "w": 812,
+   "h": 1260,
+   "alt": "La lapide sulla tomba di Bianca Pampaloni nel cimitero monumentale della Misericordia di Figline, «di anni 32, trucidata barbaramente da un soldato tedesco il 24 luglio 1944», con la fascia tricolore del Comune; il ritratto è sfocato",
+   "alt_en": "The headstone of Bianca Pampaloni in the Misericordia monumental cemetery at Figline, «aged 32, barbarously murdered by a German soldier on 24 July 1944», with the town's tricolour sash; the portrait is blurred",
+   "autore": "segnalazione di un lettore",
+   "licenza": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": ""
+  },
+  {
+   "file": "tomba-abdon-borgheresi-valente-rossini.jpg",
+   "w": 1000,
+   "h": 1333,
+   "alt": "La lastra della tomba di Abdon Borgheresi (Figline 1929 - Meleto 1944) nel cimitero monumentale della Misericordia di Figline, che ricorda anche il cognato Valente Rossini (Meleto 1910-1944), il cui corpo fu bruciato nell'eccidio; ritratti e nomi dei familiari sono sfocati",
+   "alt_en": "The tomb stone of Abdon Borgheresi (Figline 1929 - Meleto 1944) in the Misericordia monumental cemetery at Figline, which also remembers his brother-in-law Valente Rossini (Meleto 1910-1944), whose body was burned in the massacre; portraits and relatives' names are blurred",
+   "autore": "segnalazione di un lettore",
+   "licenza": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": ""
   }
  ],
  "comune-montevarchi": [
@@ -263,8 +285,8 @@
    "file": "tomba-bianca-pampaloni.jpg",
    "w": 812,
    "h": 1260,
-   "alt": "La lapide sulla tomba di Bianca Pampaloni, «di anni 32, trucidata barbaramente da un soldato tedesco il 24 luglio 1944», con la fascia tricolore del Comune; il ritratto è sfocato",
-   "alt_en": "The headstone of Bianca Pampaloni, «aged 32, barbarously murdered by a German soldier on 24 July 1944», with the town's tricolour sash; the portrait is blurred",
+   "alt": "La lapide sulla tomba di Bianca Pampaloni nel cimitero monumentale della Misericordia di Figline, «di anni 32, trucidata barbaramente da un soldato tedesco il 24 luglio 1944», con la fascia tricolore del Comune; il ritratto è sfocato",
+   "alt_en": "The headstone of Bianca Pampaloni in the Misericordia monumental cemetery at Figline, «aged 32, barbarously murdered by a German soldier on 24 July 1944», with the town's tricolour sash; the portrait is blurred",
    "autore": "segnalazione di un lettore",
    "licenza": "CC BY-SA 4.0",
    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
