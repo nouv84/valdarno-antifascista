@@ -123,3 +123,8 @@ Ensoli pub3973, deposizioni SIB 1945: usate Speranza Dell'Amico (pp. 72-73), Mar
 
 ## Giuseppe Franci (Bucine 1916 – San Giovanni Valdarno 1986)
 Scheda biografica segnalata all'utente da un lettore (dicembre 2026), con lo stile delle schede della banca dati AICVAS/INSMLI «Antifascisti e combattenti volontari in Spagna». Inserito nell'elenco dei volontari di Spagna. Da confrontare con la scheda online appena il sito antifascistispagna.it è raggiungibile (da qui non si risolve).
+
+## S. Cerri Vestri, «Donne in Valdambra» (pub4039) e «Come eravamo» (pub4005)
+Letti i passi sulla guerra (dicembre 2026). Da pub4039: Vittoria Serafini (già inserita), Maria Mecatti (pp. 186, 194-196: fucilazione di Ambra, San Pancrazio, sfollamento; il cugino Azelio Mecatti, Albo IMI 11621, aggiunto a Bucine fra i nati fuori dalla valle), Lorena Cortesi (pp. 279-280). Non usati: la violenza su «Catera» a Rapolano/Cornia (p. 226, racconto di seconda mano, fuori dalla valle).
+Da pub4005: Modesta Rossi (già inserita, dal racconto di Elide Rossi); Fortunato Caldelli (pp. 163, 170-174: prigionieri alleati, quadrimotore caduto a Sogna non identificato, attestato Alexander) aggiunto nella scheda di Laterina. Non usato: il padre di un intervistato che il 29 giugno 1944 forò al ponte del Bichi e non arrivò a San Pancrazio (p. 54 circa).
+Pista aperta: l'elenco dei caduti del Gruppo «Friuli» su combattentiliberazione.it risponde 403 agli strumenti automatici.
