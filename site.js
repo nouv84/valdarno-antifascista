@@ -154,7 +154,7 @@ const ev=[
  ["16 lug 1944","guerra","Liberazione di Arezzo."],
  ["24 lug 1944","guerra","Liberazione di San Giovanni Valdarno e Cavriglia."],
  ["11 ago 1944","guerra","Liberazione di Firenze, con le brigate partigiane della Divisione Arno."],
- ["7 feb 1945","guerra","105 partigiani di San Giovanni partono volontari nel Gruppo di combattimento Friuli."],
+ ["7 feb 1945","guerra","105 partigiani di San Giovanni partono volontari nel Gruppo di combattimento Friuli (il 7 febbraio secondo la stampa locale, l'8 nel discorso della sindaca per la cerimonia del 2021)."],
  ["25 apr 1945","guerra","Insurrezione generale e Liberazione dell'Italia del nord."],
  ["1 gen 1948","dopo","Entra in vigore la Costituzione repubblicana e antifascista."],
  ["1994","dopo","Ritrovato l'«armadio della vergogna»: 695 fascicoli sulle stragi."],
