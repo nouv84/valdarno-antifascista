@@ -232,6 +232,8 @@ const INTIT = [
     nota: 'Stazione intitolata nel 2004. L\'11 agosto 2025 l\'Istituto del Nastro Azzurro lo ha ricordato a Levane per gli 80 anni dalla morte.', fonte: ['La Nazione, agosto 2025', 'https://www.lanazione.it/arezzo/cronaca/listituto-del-nastro-azzurro-omaggia-lorenzo-foggi-a-ottantanni-dalla-scomparsa-j10a8h9f'] },
   { chi: 'Aronne Cavicchi', cosa: 'La sezione ANPI di Figline Valdarno', comune: 'figline-e-incisa-valdarno', certa: true,
     nota: 'Aronne, 14 anni, fu impiccato a Sant\'Andrea a Campiglia con il padre Norberto dopo l\'attacco di Pian d\'Albero.', fonte: ['gonews.it', 'https://www.gonews.it/?p=1118012'] },
+  { chi: 'Aronne Cavicchi e la sua famiglia', cosa: 'La scuola primaria di Figline, in via Martiri Cavicchi', comune: 'figline-e-incisa-valdarno', certa: true,
+    nota: 'La via ricorda i Cavicchi uccisi a Pian d\'Albero: Aronne, il padre Norberto e il nonno Giuseppe. La scuola primaria che vi si trova è intitolata ad Aronne, e nel giardino una lastra lo ricorda «morto con i suoi familiari a soli 12 anni per mano nazista il 20 Giugno 1944». L\'Atlante delle stragi gli dà 14 anni.', fonte: ['Pietre della Memoria, scheda 5706', 'https://www.pietredellamemoria.it/pietre/lapide-ad-aronne-cavicchi-a-figline-valdarno/'] },
   { chi: 'Guido Vestri', cosa: 'Una lapide «In ricordo di Guido Vestri, I sindaco di Montevarchi dopo la Liberazione»', comune: 'montevarchi', certa: true,
     nota: '', fonte: ['Wikimedia Commons, foto della lapide', 'https://commons.wikimedia.org/wiki/File:In_ricordo_di_Guido_Vestri.jpg'] },
   { chi: 'Nicolaj Bujanov', cosa: 'Un cippo a Cavriglia', comune: 'cavriglia', certa: true,
