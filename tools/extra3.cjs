@@ -6,7 +6,7 @@ module.exports = function extra3(X) {
   const VESTRI = (pg) => `Foto: famiglia Vestri, fotografi a Montevarchi, <a href="${pg}" rel="noopener">pubblico dominio, via Wikimedia Commons</a>.`;
 
   const body =
-`<p>Il regime non stava solo nei palazzi di Roma. Stava nei paesi: nella Casa del Fascio in piazza, nel cinema costruito con l'anno dell'era fascista sulla facciata, nella caserma dove si portavano gli arrestati, nel distretto dove si andava per la leva. Questa pagina raccoglie i luoghi del Valdarno superiore legati al fascismo e alla guerra di cui abbiamo trovato notizie sicure. Molti mancano ancora: se conosci la storia di un edificio del tuo paese, <a href="contatti.html">scrivici</a>.</p>
+`<p>Il regime stava anche nei paesi: nella Casa del Fascio in piazza, nel cinema costruito con l'anno dell'era fascista sulla facciata, nella caserma dove si portavano gli arrestati, nel distretto dove si andava per la leva. Questa pagina raccoglie i luoghi del Valdarno superiore legati al fascismo e alla guerra di cui abbiamo trovato notizie sicure. Molti mancano ancora: se conosci la storia di un edificio del tuo paese, <a href="contatti.html">scrivici</a>.</p>
 ` +
 sec('Le Case del Fascio', `<p>Ogni paese aveva la sua Casa del Fascio, sede del Partito nazionale fascista e delle sue organizzazioni. Dopo la Liberazione questi edifici passarono allo Stato e quasi tutti cambiarono uso: uffici, scuole, biblioteche, a volte Case del Popolo.</p>
 <h3>Montevarchi: il Palazzo del Littorio</h3>
