@@ -2,7 +2,7 @@
 // squadrismo, leva, il campo di Laterina, bombardamenti). Testi scritti a mano, ogni fatto con la sua fonte.
 module.exports = function extra3(X) {
   const { page, sec, esc, out, sidx, testo, cards } = X;
-  const fig = (file, w, h, alt, cred) => `<div class="fotos n1"><figure><img src="img/${file}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async"><figcaption class="cap">${esc(alt)}. ${cred}</figcaption></figure></div>`;
+  const fig = (file, w, h, alt, cred) => `<div class="fotos n1${h > w ? ' alta' : ''}"><figure><img src="img/${file}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async"><figcaption class="cap">${esc(alt)}. ${cred}</figcaption></figure></div>`;
   const VESTRI = (pg) => `Foto: famiglia Vestri, fotografi a Montevarchi, <a href="${pg}" rel="noopener">pubblico dominio, via Wikimedia Commons</a>.`;
 
   const body =
@@ -22,6 +22,10 @@ ${fig('palomar-san-giovanni-valdarno.jpg', 1200, 916, "L'ex Casa del Fascio di S
 <h3>Figline: la Casa del Fascio di via Locchi</h3>
 <p>L'edificio di via Locchi, a Figline, fu la Casa del Fascio. Nel dopoguerra divenne Casa del Popolo e dal 1979 ospita la Biblioteca comunale «Marsilio Ficino».</p>
 <p class="src">Fonte: Comune di Figline e Incisa Valdarno, <a href="https://comunefiv.it/wp-content/uploads/2026/04/Carta-dei-servizi-2026.pdf" rel="noopener">Carta dei servizi delle biblioteche 2026</a>.</p>
+<h3>Figline: la Casa del Combattente</h3>
+${fig('casa-combattente-figline.jpg', 911, 1200, 'La Casa del Combattente di Figline, in via Frittelli', 'Foto: Walter Giannetti (ritagliata), <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener">CC BY-SA 4.0</a>, <a href="https://commons.wikimedia.org/wiki/File:Casa_del_Combattente_(Figline_Valdarno).jpg" rel="noopener">Wikimedia Commons</a>.')}
+<p>Sulla regionale che attraversa Figline, in via Frittelli, c'è la Casa del Combattente, costruita negli anni Trenta su progetto dell'architetto senese Ezio Cerpi. Le Case del Combattente erano le sedi delle associazioni degli ex combattenti della Grande guerra, che il regime aveva inquadrato. Quella di Figline ha torre, merli e bifore in stile medievale. Il finto bugnato della facciata copre in parte un muro di mattoni rossi. Oggi è un edificio privato e si vede solo da fuori.</p>
+<p class="src">Fonte: Feel Florence, <a href="https://www.feelflorence.it/it/node/38189" rel="noopener">Casa del Combattente</a>.</p>
 <h3>Montevarchi: il cinema Impero</h3>
 ${fig('cinema-impero-montevarchi-1937.jpg', 1200, 895, "Il cinema-teatro Impero di Montevarchi poco dopo la costruzione: sulla facciata si legge «XV», l'anno quindicesimo dell'era fascista, cioè il 1937", VESTRI('https://commons.wikimedia.org/wiki/File:Imperocinemamontevarchi.jpg'))}
 <p>Il cinema-teatro Impero, in via Pascoli, fu costruito nel 1937; il nome richiamava l'«Impero» proclamato nel maggio 1936 dopo la guerra d'Etiopia. È un edificio razionalista, chiuso dal 1989. Oggi è del Comune, che nel 2025 ha avviato il progetto per farne un polo culturale.</p>
@@ -43,7 +47,7 @@ sec('Bombe, mine e ponti', `${fig('bucine-toscana-viaduct-bombed-1944.jpg', 1200
 sec('Per continuare', cards([['ventennio.html', 'Storia', 'Il Ventennio', 'Lo squadrismo, i perseguitati, il Casellario politico.'], ['guerra.html', 'Storia', 'Guerra e Resistenza', 'Dall\'8 settembre alla Liberazione.'], ['luoghi.html', 'Memoria', 'Luoghi della memoria', 'Sacrari, cippi, lapidi e itinerari.']]));
 
   out['luoghi-regime.html'] = page({ file: 'luoghi-regime.html', title: 'I luoghi del regime e della guerra nel Valdarno: Case del Fascio, leva, campi, bombe',
-    desc: 'Le Case del Fascio di Montevarchi, San Giovanni e Figline, il cinema Impero, i luoghi dello squadrismo, la leva e il distretto militare, il campo PG 82 di Laterina, i bombardamenti: con foto d\'epoca e fonti.',
+    desc: 'Le Case del Fascio di Montevarchi, San Giovanni e Figline, la Casa del Combattente di Figline, il cinema Impero, i luoghi dello squadrismo, la leva e il distretto militare, il campo PG 82 di Laterina, i bombardamenti: con foto d\'epoca e fonti.',
     crumbs: [['ventennio.html', 'Ventennio']], k: 'Storia · Luoghi', h1: 'I luoghi del regime e della guerra',
     lead: 'Dove stava il fascismo nei paesi della valle, e che cosa sono diventati quei luoghi.', body });
   sidx.push(['luoghi-regime', 'I luoghi del regime e della guerra', testo(body).slice(0, 4000)]);
