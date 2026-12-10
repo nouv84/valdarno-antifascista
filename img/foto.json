@@ -89,6 +89,39 @@
    "licenza": "Pubblico dominio",
    "licurl": "https://creativecommons.org/publicdomain/mark/1.0/",
    "pagina": "https://commons.wikimedia.org/wiki/File:Bucine_Toscana_viaduct_bombed_1944.jpg"
+  },
+  {
+   "file": "monumento-caduti-rapale-bucine.jpg",
+   "w": 798,
+   "h": 1200,
+   "alt": "La lapide ai caduti delle due guerre sulle mura del castello di Rapale, con i nomi dei cinque caduti del 1940-1945",
+   "alt_en": "The memorial to the dead of both world wars on the castle walls of Rapale",
+   "autore": "LigaDue",
+   "licenza": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:RapaleBucineMonumentoAiCaduti1.jpg"
+  },
+  {
+   "file": "monumento-caduti-sogna-bucine.jpg",
+   "w": 798,
+   "h": 1200,
+   "alt": "Il monumento a tutti i caduti di Sogna, nei giardini pubblici",
+   "alt_en": "The memorial to all the dead of Sogna, in the public gardens",
+   "autore": "LigaDue",
+   "licenza": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:BucineSognaMonumentoAiCaduti2.jpg"
+  },
+  {
+   "file": "cippo-caduti-montebenichi-bucine.jpg",
+   "w": 877,
+   "h": 1200,
+   "alt": "Il cippo del 1978 ai caduti di Montebenichi, nei giardini vicino alla chiesa",
+   "alt_en": "The 1978 memorial stone to the dead of Montebenichi",
+   "autore": "Sailko",
+   "licenza": "CC BY 3.0",
+   "licurl": "https://creativecommons.org/licenses/by/3.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Montebenichi,_monumento_ai_caduti.jpg"
   }
  ],
  "comune-figline-e-incisa-valdarno": [
@@ -600,6 +633,19 @@
    "licenza": "CC BY-SA 4.0",
    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
    "pagina": ""
+  }
+ ],
+ "comune-loro-ciuffenna": [
+  {
+   "file": "monumento-caduti-anciolina-loro-ciuffenna.jpg",
+   "w": 800,
+   "h": 1200,
+   "alt": "Il monumento ai caduti dell'Anciolina, con la lapide dei caduti delle due guerre",
+   "alt_en": "The war memorial of Anciolina, with the names of the dead of both world wars",
+   "autore": "LigaDue",
+   "licenza": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:LoroCiuffennaAnciolinaMonumentoAiCaduti2.jpg"
   }
  ]
 }
