@@ -14,7 +14,7 @@ const logo = fs.readFileSync(path.join(ROOT, 'logo.svg'), 'utf8');
 const html = ({ k, h1, num, lab }) => `<!DOCTYPE html><html><head><meta charset="utf-8">
 <link rel="stylesheet" href="../fonts/fonts.css"><style>
 *{box-sizing:border-box}
-body{margin:0;width:1200px;height:630px;background:#1d1c1a;color:#ebe7df;font-family:'Source Serif 4',serif;position:relative;overflow:hidden}
+body{margin:0;width:1200px;height:630px;background:#1d1c1a;color:#ebe7df;font-family:Archivo,sans-serif;position:relative;overflow:hidden}
 body::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 420px at 95% 0%,rgba(179,36,28,.35),transparent 65%)}
 .bar{position:absolute;left:0;right:0;bottom:0;height:16px;background:#b3241c}
 .brand{position:absolute;left:72px;top:56px;display:flex;align-items:center;gap:16px}
