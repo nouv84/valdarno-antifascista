@@ -415,7 +415,17 @@
   "data": "01/11/1945",
   "iscrizione": "PER\nI\nCADUTI\nDELLA\nLIBERTA'\n1-11-1945",
   "lat": 43.620288,
-  "lon": 11.557723
+  "lon": 11.557723,
+  "foto": "memo-cippo-ai-caduti-per-la-liberta-4519.jpg",
+  "fotocred": {
+   "w": 1200,
+   "h": 800,
+   "autore": "Giovanni Baldini",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0/",
+   "pagina": "https://memo.anpi.it/monumenti/4519/cippo-ai-caduti-per-la-liberta/",
+   "fonte": "MEMO, ANPI"
+  }
  },
  {
   "comune": "castelfranco-piandisco",
@@ -491,9 +501,20 @@
   "indirizzo": "Piazza del municipio",
   "luogo": "Parete esterna del municipio",
   "data": "00/08/2004",
-  "iscrizione": "\"NOI CHE CREDIAMO CHE GLI UOMINI\nABBIANO DIRITTO ALLA VITA\nALLA LIBERTA'\nALLA RICERCA DELLA FELICITA'\nLA COMUNITA' DI PIANDISCO'\nPOSE\nAGOSTO 1944-2004",
+  "iscrizione": "\"NOI CREDIAMO CHE GLI UOMINI\nABBIANO DIRITTO ALLA VITA\nALLA LIBERTA'\nALLA RICERCA DELLA FELICITA'\nLA COMUNITA' DI PIANDISCO'\nPOSE\nAGOSTO 1944-2004",
   "lat": 43.641435,
-  "lon": 11.547264
+  "lon": 11.547264,
+  "foto": "memo-lapide-per-il-sessantesimo-4528.jpg",
+  "fotocred": {
+   "w": 1200,
+   "h": 800,
+   "autore": "Giovanni Baldini",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0/",
+   "pagina": "https://memo.anpi.it/monumenti/4528/lapide-per-il-sessantesimo/",
+   "fonte": "MEMO, ANPI"
+  },
+  "verifica": "Nella foto di MEMO la prima riga dice «Noi crediamo», senza «che»: l'abbiamo corretta. Le parole riprendono la Dichiarazione d'indipendenza degli Stati Uniti del 1776."
  },
  {
   "comune": "castelfranco-piandisco",
@@ -1208,6 +1229,29 @@
   }
  },
  {
+  "comune": "cavriglia",
+  "titolo": "Lastre ai caduti e dispersi della guerra 1940-45 e agli internati morti nei lager",
+  "url": "https://memo.anpi.it/monumenti/145/monumento-ai-caduti/",
+  "frazione": "Cavriglia",
+  "indirizzo": "Viale Principe di Piemonte",
+  "luogo": "Su un basamento in pietra nel giardino davanti al palazzo comunale",
+  "data": "1995",
+  "iscrizione": "guerra\nMCMXL - MCMXLV\ncaduti\nBARBIERI VITTORIO\nBENUCCI PIETRO\nFINOCCHI GINO\nMUGNAI ATTILIO\nPASQUINI BRUNO\nTRONI ANTONIO\n\ndispersi\nBALÒ ELIO\nMADDII BRUNO\nMIGLIORINI PIETRO\nPETRONI VASCO\nRENZI UGO\nVANNI ROLANDO\nVITICCHI GIOVANNI\n---\ncomune di cavriglia\ndecorato al valor militare\nil comune di cavriglia in\nricordo dei suoi martiri,\naffinché il loro sacrificio sia\nmonito per le generazioni\nfuture e strumento per\nl'affermazione di una\ncultura di pace.\n\n30 novembre 2001\n2a festa della toscana\n---\n50° anniversario della liberazione\n\nin memoria dei\n40000 soldati italiani\ncaduti nei campi di\nconcentramento nazisti\n\ncavriglia, luglio 1995\nassociazione ex internati\ncombattenti e reduci\ncomune di cavriglia",
+  "lat": 43.521978,
+  "lon": 11.488579,
+  "verifica": "Le lastre sono di date diverse: quella agli internati del luglio 1995, quella del Comune del 30 novembre 2001. Il numero di 40000 soldati morti nei lager è quello scritto sulla lastra.",
+  "foto": "memo-monumento-ai-caduti-145.jpg",
+  "fotocred": {
+   "w": 1200,
+   "h": 904,
+   "autore": "Giovanni Baldini",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0/",
+   "pagina": "https://memo.anpi.it/monumenti/145/monumento-ai-caduti/",
+   "fonte": "MEMO, ANPI"
+  }
+ },
+ {
   "comune": "figline-e-incisa-valdarno",
   "titolo": "La Pace – Figline Valdarno",
   "url": "https://www.pietredellamemoria.it/pietre/la-pace-figline-valdarno/",
@@ -1790,7 +1834,17 @@
   "data": "Il cippo, posto sul luogo della morte di Videschi, fu spostato il 22 agosto 2022. Il 10 novembre 2024 il cippo fu collocato all'interno del cimitero.",
   "iscrizione": "Sul cippo:\nA\nV . A\nM. 7.8.1944\nQ R P\nAbbreviazioni presenti nel testo:\nV . A - \"Videschi Anna\"\nM. - \"morta\"\nQ R P - \"questo ricordo pose\"\nNell'ossario:\n(foto in rilievo)\n(mazzo di fiori in rilievo)\nAnna\nVideschi\n1931 - 1944",
   "lat": 43.585414,
-  "lon": 11.685837
+  "lon": 11.685837,
+  "foto": "memo-cippo-a-videschi-4923.jpg",
+  "fotocred": {
+   "w": 904,
+   "h": 1200,
+   "autore": "Marco Fanti",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0/",
+   "pagina": "https://memo.anpi.it/monumenti/4923/cippo-a-videschi/",
+   "fonte": "MEMO, ANPI"
+  }
  },
  {
   "comune": "loro-ciuffenna",
