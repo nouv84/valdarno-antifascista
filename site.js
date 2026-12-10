@@ -300,7 +300,7 @@ const lib=[
  ["Terranuova Bracciolini","22 luglio 1944","Centro storico minato nella notte 21–22, uccisioni nelle frazioni fino al 25 luglio"],
  ["San Giovanni Valdarno","24 luglio 1944","Truppe angloamericane sostenute dalla Resistenza, festa in piazza Masaccio"],
  ["Cavriglia","24 luglio 1944","Venti giorni dopo le stragi del 4 luglio (il 23 luglio secondo la biografia di Priamo Bigiandi)"],
- ["Figline Valdarno","27 o 29 luglio 1944","Il Comune celebra il 27, la Regione indica il 29"],
+ ["Figline Valdarno","27 o 29 luglio 1944","Il Comune celebra il 27, la Regione indica il 29. Secondo Valdarno Post Restone è liberata il 25 luglio e Lucolena il 26; il 27 due blindati inglesi dell'8ª Armata, arrivati da San Giovanni, raggiungono piazza Marsilio Ficino, e il grosso delle truppe entra il giorno dopo, mentre i tedeschi, attestati fra Pian di Rona e Montanino, cannoneggiano ancora il paese"],
  ["Castelfranco di Sopra","2 agosto 1944","Oggi Castelfranco Piandiscò. Una pattuglia britannica arriva il 30 luglio, il fronte passa fra il 2 e il 4 agosto. Il 1° agosto le SS avevano ucciso il parroco di Pulicciano"],
  ["Rignano sull'Arno","3 agosto 1944","Lo stesso giorno della strage della famiglia Einstein al Focardo"],
  ["Pian di Scò","4 agosto 1944",""],
