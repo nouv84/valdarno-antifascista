@@ -1162,6 +1162,52 @@
   }
  },
  {
+  "comune": "cavriglia",
+  "titolo": "Lapide a don Angelo Pompei",
+  "url": "https://memo.anpi.it/monumenti/7295/lapide-a-pompei/",
+  "frazione": "Meleto",
+  "indirizzo": "Viale Barberino",
+  "luogo": "Murata su una facciata. Posizione dalla scheda MEMO; la via è ricavata dalle coordinate con OpenStreetMap",
+  "data": "2004",
+  "iscrizione": "Il lume di Cristo brilla tra le genti\nin questa notte buia\ncome lampada dell'Agnello\nche rischiara\nil volto mite del Popolo Santo\nla schiera dei suoi novi amici\ndove per l'eterno risiede\nl'anima del Sacerdote\nDon Angelo Pompei.\nPadre amoroso\nd'ogni creatura che patì lo strazio\ne l'eccidio di Meleto.\ncommossi dalla sua profondissima\ncarità cristiana\ni figli di questa terra\nvollero tramandare\nun inno di ringraziamento\ne di lode a Dio\nM. Lippi\nIL POPOLO DI MELETO\nNEL XXV ANNIVERSARIO DELLA MORTE\nA.D. XII OTTOBRE MM IV",
+  "lat": 43.569474,
+  "lon": 11.464017,
+  "verifica": "Trascrizione fatta sulla foto di MEMO. Il XXV anniversario della morte nel 2004 porta la morte di don Pompei al 1979: dalla lapide non si capisce se fosse a Meleto già nel 1944.",
+  "foto": "memo-lapide-a-pompei.jpg",
+  "fotocred": {
+   "w": 904,
+   "h": 1200,
+   "autore": "Giovanni Baldini",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0/",
+   "pagina": "https://memo.anpi.it/monumenti/7295/lapide-a-pompei/",
+   "fonte": "MEMO, ANPI"
+  }
+ },
+ {
+  "comune": "cavriglia",
+  "titolo": "Cippo dell'aia Melani",
+  "url": "https://memo.anpi.it/monumenti/7305/cippo-dellaia-melani/",
+  "frazione": "Meleto",
+  "indirizzo": "Via Pietro Nenni",
+  "luogo": "Stele in pietra con una mano in bronzo, contro un muro. Posizione dalla scheda MEMO; la via è ricavata dalle coordinate con OpenStreetMap",
+  "data": "1999",
+  "iscrizione": "meleto\n[?]\nvi accolgano gli angeli\nin paradiso\ndal sangue di cristo\nrifiorito\n\nm. lippi\n4 luglio\n1944-1999",
+  "lat": 43.569986,
+  "lon": 11.467415,
+  "verifica": "Opera di M. Lippi, per il 55° anniversario della strage. Una parola della seconda riga non si legge nelle foto di MEMO.",
+  "foto": "memo-cippo-dell-aia-melani.jpg",
+  "fotocred": {
+   "w": 1076,
+   "h": 1200,
+   "autore": "Giovanni Baldini",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0/",
+   "pagina": "https://memo.anpi.it/monumenti/7305/cippo-dellaia-melani/",
+   "fonte": "MEMO, ANPI"
+  }
+ },
+ {
   "comune": "figline-e-incisa-valdarno",
   "titolo": "La Pace – Figline Valdarno",
   "url": "https://www.pietredellamemoria.it/pietre/la-pace-figline-valdarno/",
@@ -1921,6 +1967,29 @@
    "licenza": "CC BY 4.0",
    "licurl": "https://creativecommons.org/licenses/by/4.0/",
    "pagina": "https://memo.anpi.it/monumenti/6934/targa-per-la-distruzione-di-rocca-ricciarda/",
+   "fonte": "MEMO, ANPI"
+  }
+ },
+ {
+  "comune": "loro-ciuffenna",
+  "titolo": "Graffiti della vedetta partigiana",
+  "url": "https://memo.anpi.it/monumenti/5125/graffiti-della-vedetta-partigiana/",
+  "frazione": "Anciolina",
+  "indirizzo": "Strada comunale dell'Anciolina",
+  "luogo": "Lettere incise su uno sperone di roccia; una targhetta li segnala. Posizione dalla scheda MEMO; la via è ricavata dalle coordinate con OpenStreetMap",
+  "data": "",
+  "iscrizione": "vedetta partigiana\ngraffiti\n1944\n---\n02t\np\n5\npo\nw x\nre\nx\nr\ne\ndr\nrs",
+  "lat": 43.598657,
+  "lon": 11.679887,
+  "verifica": "Le lettere incise nella roccia non formano parole leggibili: MEMO le trascrive una per una. Non sappiamo chi le abbia incise né che cosa significhino.",
+  "foto": "memo-graffiti-della-vedetta-partigiana.jpg",
+  "fotocred": {
+   "w": 1200,
+   "h": 904,
+   "autore": "Marco Fanti",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0/",
+   "pagina": "https://memo.anpi.it/monumenti/5125/graffiti-della-vedetta-partigiana/",
    "fonte": "MEMO, ANPI"
   }
  },
