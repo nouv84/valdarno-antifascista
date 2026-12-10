@@ -146,7 +146,7 @@ const ev=[
  ["8 lug 1944","guerra","Il partigiano Nicolaj Bujanov muore combattendo vicino a Secciano per difendere i sopravvissuti."],
  ["4–11 lug 1944","stragi","Altre uccisioni nel comune di Cavriglia, fino a Le Màtole: 192 vittime civili secondo le commemorazioni ufficiali."],
  ["12 lug 1950","dopo","Il Tribunale militare di Roma assolve il generale Wilhelm Schmalz, comandante della «Göring»."],
- ["7 lug 1991","dopo","Medaglia d'argento al valor militare alla memoria di don Bagiardi e don Fondelli."],
+ ["25 giu 1990","dopo","Decreti di medaglia al valor militare alla memoria per i parroci uccisi il 4 luglio 1944: d'oro per don Giovanni Fondelli (Meleto), d'argento per don Ferrante Bagiardi (Castelnuovo dei Sabbioni)."],
  ["1999","dopo","La procura militare della Spezia apre un procedimento per Cavriglia contro Rudolf Groner, già morto."],
  ["21 ott 2008","dopo","La Cassazione conferma la responsabilità civile della Germania per Civitella."],
  ["3 feb 2012","dopo","La Corte internazionale di giustizia dell'Aja accoglie il ricorso della Germania sull'immunità."],
