@@ -318,7 +318,8 @@ STRAGI.forEach((S, si) => {
   const sp = D.SP.filter(r => S.idx.includes(r[6]));
   const pts = [...sp.map(r => [r[5], r[4], `${r[1]} (${r[0]} 1944)`]), ...ptsLuoghi(S.luoghi)];
   S.comuni.forEach(c => (stragePer[c] = stragePer[c] || []).push(S));
-  const desc = `${S.titolo} (${main.data}, ${main.comune.replace(/ \(\w+\)$/, '')}): cosa accadde, ${main.n} vittime con i loro nomi, i responsabili, i processi, i luoghi della memoria e le fonti.`.replace(/\s+/g, ' ');
+  const cNome = main.comune.replace(/ \(\w+\)$/, ''), dTit = /\d{4}/.test(S.titolo) ? (S.titolo.includes(cNome) ? S.titolo : `${S.titolo} (${cNome})`) : `${S.titolo} (${main.data}, ${main.comune.replace(/ \(\w+\)$/, '')})`;
+  const desc = [`${dTit}: cosa accadde, ${main.n} vittime con i loro nomi, i responsabili, i processi, i luoghi della memoria e le fonti.`, `${dTit}: cosa accadde, ${main.n} vittime con i loro nomi, i responsabili, i processi e le fonti.`, `${dTit}: cosa accadde, i nomi delle ${main.n} vittime, i processi e le fonti.`].map(d => d.replace(/\s+/g, ' ')).find(d => d.length <= 160) || `${dTit}: i nomi delle ${main.n} vittime e le fonti.`;
   const jt = D.JT.filter(r => has(r[0], S.kw));
   let body = '';
   body += st.map((x, i) => `<article class="strage" id="s-${slug(x.nome)}"><div class="when">${esc(x.data)} · ${esc(x.comune)}</div>${st.length > 1 ? `<h2>${esc(x.nome)}</h2>` : ''}<div class="n">${x.n}<small>vittime${x.nota ? ' · ' + esc(x.nota) : ''}</small></div><p>${esc(x.testo)}</p>${x.diverg ? `<p class="src"><b>Divergenze:</b> ${esc(x.diverg)}</p>` : ''}<p class="src"><b>Fonti:</b> ${esc(x.fonti)}</p></article>`).join('\n');
@@ -341,7 +342,7 @@ STRAGI.forEach((S, si) => {
   ]) + `<p class="src">Altre stragi: ${altri.map(o => `<a href="${o.slug}.html">${esc(o.titolo)}</a>`).join(' · ')}.</p>`);
   const file = S.slug + '.html';
   const geo = sp[0] ? { '@type': 'GeoCoordinates', latitude: sp[0][5], longitude: sp[0][4] } : undefined;
-  out[file] = page({ file, alt: 'en-' + file, title: `${/\d{4}/.test(S.titolo) ? S.titolo : `${S.titolo} (${main.data})`}: vittime, storia e memoria`, desc, crumbs: [['stragi.html', 'Le stragi']],
+  out[file] = page({ file, alt: 'en-' + file, title: [`${/\d{4}/.test(S.titolo) ? S.titolo : `${S.titolo} (${main.data})`}: vittime, storia e memoria`, `${/\d{4}/.test(S.titolo) ? S.titolo : `${S.titolo} (${main.data})`}: vittime e memoria`].find(t => t.length <= 70) || (/\d{4}/.test(S.titolo) ? S.titolo : `${S.titolo} (${main.data})`), desc, crumbs: [['stragi.html', 'Le stragi']],
     k: S.k, h1: S.titolo, lead: esc(`${main.comune}, ${main.data}. ` + (sp.length > 1 ? sp.map(r => `${r[1]}: ${r[7].charAt(0).toLowerCase() + r[7].slice(1)}`).join(' ') : (sp[0] ? sp[0][7] : st[0].testo.split(/(?<=\.) /)[0]))),
     figs: [[String(st.reduce((s, x) => s + (x === D.stragi[2] ? 0 : x.n), 0)), 'vittime secondo l\'Atlante delle stragi'], [String(nNomi), 'nomi nell\'elenco qui sotto'], dataFig(main.data, false)],
     body, ld: { about: { '@type': 'Event', name: S.titolo, startDate: S.data, location: { '@type': 'Place', name: main.comune, ...(geo ? { geo } : {}) } } } });
@@ -401,8 +402,9 @@ COMUNI.forEach(C => {
   body += sec('Sulla stampa', stampaHtml('comune-' + C.slug), 'stampa');
   body += sec('Per continuare', cards([['comuni.html', 'Comuni', 'Tutti i Comuni', 'Gli altri Comuni del Valdarno superiore.'], ['nomi.html', 'Albo', 'I nomi', 'Tutte le vittime delle stragi della valle.'], ['luoghi.html', 'Memoria', 'Luoghi', 'Sacrari, cippi, lapidi e itinerari.']]));
   const file = `comune-${C.slug}.html`;
-  const desc = `${C.nome} tra fascismo, Resistenza e stragi del 1944${lib[0] ? `, liberata ${libIt(lib[0][1])}` : ''}: ${ep.length ? `${vitt} vittime in ${ep.length} ${ep.length === 1 ? 'episodio' : 'episodi'}, ` : ''}partigiani, antifascisti, luoghi della memoria e cronologia.`;
-  out[file] = page({ file, title: `${C.nome}: antifascismo, Resistenza e stragi del 1944`, desc, crumbs: [['comuni.html', 'Comuni']],
+  const cLib = lib[0] ? `, liberata ${libIt(lib[0][1])}` : '', cEp = ep.length ? `${vitt} vittime in ${ep.length} ${ep.length === 1 ? 'episodio' : 'episodi'}, ` : '';
+  const desc = [`${C.nome} tra fascismo, Resistenza e stragi del 1944${cLib}: ${cEp}partigiani, antifascisti, luoghi della memoria e cronologia.`, `${C.nome} tra fascismo, Resistenza e stragi del 1944${cLib}: ${cEp}partigiani, antifascisti e luoghi della memoria.`, `${C.nome} dal fascismo al 1944${cLib}: ${cEp}partigiani, antifascisti e luoghi della memoria.`].find(d => d.length <= 160) || `${C.nome}${cLib}: ${cEp}partigiani e luoghi della memoria.`;
+  out[file] = page({ file, title: [`${C.nome}: antifascismo, Resistenza e stragi del 1944`, `${C.nome}: Resistenza e stragi del 1944`].find(t => t.length <= 65), desc, crumbs: [['comuni.html', 'Comuni']],
     k: `Comune · provincia di ${C.prov}`, h1: `${C.nome} tra fascismo e Resistenza`,
     lead: esc(`La storia di ${C.nome} e delle sue frazioni dal 1919 al 1946: le vittime del 1944, i partigiani, gli antifascisti perseguitati, la liberazione e i luoghi dove oggi si ricorda.`),
     figs: [[String(vitt), 'vittime di violenze naziste e fasciste nel 1944 (Atlante delle stragi)'], (lib[0] ? libFig(lib[0][1]) : ['—', 'liberazione, 1944']), [String(cad.length + pers.length + sp.length), 'antifascisti e partigiani ricordati in questa pagina']],
@@ -416,8 +418,8 @@ COMUNI.forEach(C => {
 ${cards(COMUNI.map(C => { const s = comuneStats[C.slug]; return [`comune-${C.slug}.html`, `Provincia di ${C.prov}`, C.nome, `${s.vitt} vittime nel 1944${s.lib ? ` · liberata ${libIt(s.lib[1])}` : ''}.`]; }))}
 ${sec('Sulla mappa', omap(COMUNI.map(C => [C.geo[0], C.geo[1], C.nome, `comune-${C.slug}.html`])))}
 <p class="src">I numeri delle vittime sono la somma degli episodi registrati dall'Atlante delle stragi nel territorio di ciascun Comune (aprile–agosto 1944). Civitella in Val di Chiana, dove il 29 giugno 1944 furono uccise 146 persone, è fuori dal Valdarno: la sua strage è raccontata con quella di <a href="strage-san-pancrazio.html">San Pancrazio</a>.</p>`;
-  out['comuni.html'] = page({ file: 'comuni.html', alt: 'en-comuni.html', title: 'I Comuni del Valdarno superiore: Resistenza e stragi del 1944, Comune per Comune',
-    desc: 'Cavriglia, Bucine, Figline e Incisa, Loro Ciuffenna, Montevarchi, San Giovanni, Terranuova, Reggello e gli altri Comuni del Valdarno: vittime del 1944, partigiani, liberazione e luoghi della memoria.',
+  out['comuni.html'] = page({ file: 'comuni.html', alt: 'en-comuni.html', title: 'I Comuni del Valdarno superiore: Resistenza e stragi del 1944',
+    desc: 'Cavriglia, Bucine, Figline e Incisa, Loro Ciuffenna, Montevarchi e gli altri Comuni del Valdarno: vittime del 1944, partigiani, liberazione, memoria.',
     crumbs: [], k: 'Memoria · Territorio', h1: 'I Comuni', lead: 'La storia della valle, paese per paese.', body, ld: { '@type': 'CollectionPage' } });
   sidx.push(['comuni', 'I Comuni', testo(body)]);
 }
@@ -458,7 +460,7 @@ D.F.forEach(f => {
   body += sec(`Nello schedario dei partigiani: ${PDL.length} nati nella valle`, `<p>Oltre ai caduti, lo schedario Partigiani d'Italia conserva le schede di centinaia di persone della valle: partigiani, patrioti, staffette, vittime civili. Gli elenchi completi, Comune per Comune, sono nelle pagine dei Comuni.</p>${table(['Comune', 'Schede', 'Di cui donne'], COMUNI.map(C => { const l = PDL.filter(x => x.comune === C.slug); return [`<a href="comune-${C.slug}.html#s-schedario">${esc(C.nome)}</a>`, String(l.length), String(l.filter(x => x.donna).length)]; }))}<p><b>Donne nello schedario:</b> ${PDL.filter(x => x.donna).map(x => `${esc(x.nome)}${x.batt ? ` «${esc(x.batt)}»` : ''} (${esc(x.luogo)}${x.nato ? ', ' + esc(x.nato) : ''})`).join('; ')}. Sono poche perché molte staffette e partigiane non presentarono mai domanda, o la presentarono altrove: se conosci una storia, <a href="contatti.html">scrivici</a>.</p>${pdlNota}`, 'schedario');
   body += sec('Cosa resta oggi: vie, piazze, luoghi intitolati', `<p>Che cosa porta oggi il nome di queste persone. Abbiamo inserito solo le intitolazioni documentate da una fonte consultabile. Dove la fonte non lo dice in modo esplicito, la voce è segnata «da confermare».</p>${intitTable(INTIT)}${intitInvito}`, 'oggi');
   body += sec('Sulla stampa', stampaHtml('persone'), 'stampa');
-  out['persone.html'] = page({ file: 'persone.html', title: 'Antifascisti, volontari di Spagna e partigiani caduti del Valdarno superiore',
+  out['persone.html'] = page({ file: 'persone.html', title: 'Antifascisti, volontari di Spagna, partigiani caduti del Valdarno',
     desc: `I nomi degli antifascisti perseguitati, dei volontari nella guerra di Spagna e dei ${D.CAD.length} partigiani caduti del Valdarno superiore, con date, luoghi e storie.`,
     crumbs: [], k: 'Memoria · Persone', h1: 'Persone', lead: 'Chi si oppose al fascismo, chi andò a combattere in Spagna, chi cadde nella Resistenza.', body, ld: { '@type': 'CollectionPage' } });
   sidx.push(['persone', 'Persone', testo(body).slice(0, 6000)]);
@@ -560,8 +562,8 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !f.start
     ]) + `<p class="src">Other massacres: ${enStragi.filter(o => o.S !== S).map(o => `<a href="${o.file}">${esc(o.P.titolo)}</a>`).join(' · ')}.</p>`, 'more');
     const main = st[0][1];
     const geo = sp[0] ? { '@type': 'GeoCoordinates', latitude: sp[0][5], longitude: sp[0][4] } : undefined;
-    out[file] = page({ file, alt: `${S.slug}.html`, lang: 'en', title: `${/\d{4}/.test(P.titolo) ? P.titolo : `${P.titolo} (${main.data})`}: victims, history and memory`,
-      desc: [`${P.lead} ${nNomi} names, sources and the judicial story.`, `${P.lead} The names of the ${nNomi} victims.`, `${P.titolo} (${main.data}): what happened, the names of the ${nNomi} victims, sources and the judicial story.`].find(d => d.length <= 165) || P.lead, crumbs: [['en-comuni.html', 'Municipalities']],
+    out[file] = page({ file, alt: `${S.slug}.html`, lang: 'en', title: [`${/\d{4}/.test(P.titolo) ? P.titolo : `${P.titolo} (${main.data})`}: victims, history and memory`, `${/\d{4}/.test(P.titolo) ? P.titolo : `${P.titolo} (${main.data})`}: victims and memory`].find(t => t.length <= 70) || (/\d{4}/.test(P.titolo) ? P.titolo : `${P.titolo} (${main.data})`),
+      desc: [`${P.lead} ${nNomi} names, sources and the judicial story.`, `${P.lead} The names of the ${nNomi} victims.`, `${/\d{4}/.test(P.titolo) ? P.titolo : `${P.titolo} (${main.data})`}: what happened, the names of the ${nNomi} victims, sources and the judicial story.`].find(d => d.length <= 165) || P.lead, crumbs: [['en-comuni.html', 'Municipalities']],
       k: P.k, h1: P.titolo, lead: esc(P.lead),
       figs: [[String(st.reduce((s, [x]) => s + (x === D.stragi[2] ? 0 : x.n), 0)), 'victims according to the Atlas of Massacres'], [String(nNomi), 'names in the list below'], dataFig(main.data, false)],
       body, ld: { about: { '@type': 'Event', name: P.titolo, startDate: S.data, location: { '@type': 'Place', name: st[0][0].comune, ...(geo ? { geo } : {}) } } } });
@@ -573,8 +575,8 @@ ${cards(COMUNI.map(C => { const s = comuneStats[C.slug]; return [`en-comune-${C.
 ${sec('On the map', omap(COMUNI.map(C => [C.geo[0], C.geo[1], C.nome, `en-comune-${C.slug}.html`])), 'map')}
 ${sec('The massacres, in English', cards(enStragi.map(({ S, P, file }) => [file, P.k, P.titolo, P.lead])), 'massacres')}
 <p class="src">Victim numbers are the sum of the episodes recorded by the Atlas of Nazi and Fascist Massacres in Italy within each municipality (April–August 1944). Civitella in Val di Chiana, where 146 people were killed on 29 June 1944, lies outside the Valdarno: its massacre is described together with that of <a href="en-strage-san-pancrazio.html">San Pancrazio</a>.</p>`;
-  out['en-comuni.html'] = page({ file: 'en-comuni.html', alt: 'comuni.html', lang: 'en', title: 'The municipalities of the Upper Valdarno: Resistance and the 1944 massacres',
-    desc: 'The eleven municipalities of the Upper Valdarno (Tuscany) and the Nazi and Fascist massacres of 1944: victims, liberation dates and pages on each massacre, in English.',
+  out['en-comuni.html'] = page({ file: 'en-comuni.html', alt: 'comuni.html', lang: 'en', title: 'Upper Valdarno municipalities: Resistance and the 1944 massacres',
+    desc: 'The eleven municipalities of the Upper Valdarno (Tuscany) and the Nazi and Fascist massacres of 1944: victims, liberation dates, a page for each massacre.',
     crumbs: [], k: 'Territory · Municipality by municipality', h1: 'The municipalities of the Upper Valdarno', lead: 'Cavriglia, Bucine, Figline e Incisa, Loro Ciuffenna, Montevarchi and the others: what happened in each municipality in 1944.', body, ld: { '@type': 'CollectionPage' } });
   sidx.push(['en-comuni', 'The municipalities of the Upper Valdarno', testo(body).slice(0, 3000)]);
 }
@@ -631,7 +633,7 @@ ${sec('The massacres, in English', cards(enStragi.map(({ S, P, file }) => [file,
     body += sec('Six itineraries', D.IT.map((r, i) => { const t = tr('IT', D.IT, E2.IT, i) || [r[0], r[1], r[3]];
       return `<h3>${i + 1}. ${esc(t[0])}</h3><p class="src">${esc(t[1])}</p><p>${esc(t[2])}</p><p class="src">Stops: ${r[2].map(j => esc(D.luoghi[j][0])).join(' → ')}</p>`; }).join(''), 'itineraries');
     body += sec('Read more', cards(altriEn.filter(c => c[0] !== 'en-luoghi.html')), 'more');
-    out['en-luoghi.html'] = page({ file: 'en-luoghi.html', alt: 'luoghi.html', lang: 'en', title: 'Places of memory in the Valdarno: memorials, anniversaries, itineraries',
+    out['en-luoghi.html'] = page({ file: 'en-luoghi.html', alt: 'luoghi.html', lang: 'en', title: 'Places of memory in the Valdarno: memorials and itineraries',
       desc: 'Memorials, museums and plaques of the Resistance and the 1944 massacres in the Upper Valdarno, Tuscany: map, calendar of anniversaries and six itineraries.',
       crumbs: [], k: 'Memory · Places and itineraries', h1: 'Places of memory', lead: 'Where the valley remembers: memorials, museums, plaques and the paths that link them.', body, ld: { '@type': 'CollectionPage' } });
     sidx.push(['en-luoghi', 'Places of memory', testo(body).slice(0, 3000)]);
@@ -670,8 +672,8 @@ ${sec('The massacres, in English', cards(enStragi.map(({ S, P, file }) => [file,
     body += sec('Read more', cards([[`comune-${C.slug}.html`, 'Italiano', C.nome, 'The full Italian page.'], ...altriEn.filter(c => c[0] !== 'en.html')]) + `<p class="src">Other municipalities: ${COMUNI.filter(o => o !== C).map(o => `<a href="en-comune-${o.slug}.html">${esc(o.nome)}</a>`).join(' · ')}.</p>`, 'more');
     const libTxt = lib[0] ? EN.data(lib[0][1]).replace('(capoluogo)', '(main town)') : '';
     const libFr = libTxt ? (/–/.test(libTxt) ? libTxt.replace(/^(.+?) – (.+)$/, 'liberated between $1 and $2') : 'liberated on ' + libTxt) : '';
-    out[file] = page({ file, alt: `comune-${C.slug}.html`, lang: 'en', title: `${C.nome}: antifascism, Resistance and the 1944 massacres`,
-      desc: `${C.nome} (${prov}) under Fascism, in the Resistance and in the massacres of 1944${libFr ? ', ' + libFr : ''}: ${ep.length ? `${vitt} victims in ${ep.length} ${ep.length === 1 ? 'episode' : 'episodes'}, ` : ''}fallen partisans, memorials.`,
+    out[file] = page({ file, alt: `comune-${C.slug}.html`, lang: 'en', title: [`${C.nome}: antifascism, Resistance and the 1944 massacres`, `${C.nome}: Resistance and the 1944 massacres`].find(t => t.length <= 65),
+      desc: [`${C.nome} (${prov}) under Fascism, in the Resistance and in the massacres of 1944${libFr ? ', ' + libFr : ''}: ${ep.length ? `${vitt} victims in ${ep.length} ${ep.length === 1 ? 'episode' : 'episodes'}, ` : ''}fallen partisans, memorials.`, `${C.nome} (${prov}) from Fascism to 1944${libFr ? ', ' + libFr : ''}: ${ep.length ? `${vitt} victims in ${ep.length} ${ep.length === 1 ? 'episode' : 'episodes'}, ` : ''}fallen partisans, memorials.`].find(d => d.length <= 160) || `${C.nome} (${prov})${libFr ? ', ' + libFr : ''}: fallen partisans, memorials.`,
       crumbs: [['en-comuni.html', 'Municipalities']], k: `Municipality · Province of ${prov}`, h1: C.nome,
       lead: esc(`${C.nome}, province of ${prov}: ${ep.length ? `${vitt} people killed by Nazi and Fascist violence in 1944` : 'the war and the Resistance'}${libFr ? `, ${libFr}` : ''}.`),
       body, ld: { about: { '@type': 'Place', name: C.nome, geo: { '@type': 'GeoCoordinates', latitude: C.geo[0], longitude: C.geo[1] } } } });
@@ -731,7 +733,7 @@ function glossa(h) {
 <h2 class="sub" id="s-memoria">La memoria è di tutti</h2>
 <p>Il sito è uno strumento a disposizione delle sezioni ANPI, delle scuole, dei Comuni, dei musei e delle famiglie della valle. Se vi serve per una commemorazione, una ricerca o una lezione, usatelo.</p>
 <p class="pmotto">«Ora e sempre Resistenza»</p>`;
-  out['progetto.html'] = page({ file: 'progetto.html', title: 'Il progetto: un archivio aperto e senza scopo di lucro · Valdarno antifascista',
+  out['progetto.html'] = page({ file: 'progetto.html', title: 'Il progetto: un archivio aperto e senza scopo di lucro',
     desc: 'Valdarno antifascista è un progetto aperto a tutti e senza scopo di lucro per tenere viva la memoria dell\'antifascismo e della Resistenza nel Valdarno superiore.',
     crumbs: [], k: 'Il progetto', h1: 'Il progetto', lead: 'Un archivio aperto a tutti, senza scopo di lucro, per tenere viva la memoria.', body, ld: { '@type': 'AboutPage' } });
   sidx.push(['progetto', 'Il progetto', testo(body)]);
@@ -756,7 +758,7 @@ const CONTATTI_CHIAVE = '1048faf3-ff20-4256-b2d0-5add286260fb';
 </form>
 <div class="note"><p class="k">Informativa sui dati</p>Nome, email e messaggio servono solo per risponderti e per verificare le informazioni che invii. Il sito non li conserva: il modulo li trasmette al servizio Web3Forms, che li inoltra per email ai curatori. Non vengono ceduti ad altri né usati per altri scopi, e il tuo nome non compare sul sito senza il tuo consenso. Titolare del trattamento, conservazione dei messaggi e diritti (accesso, correzione, cancellazione, reclamo al Garante) sono spiegati nella pagina <a href="privacy.html">Privacy</a>.</div>
 <p class="src">Puoi anche rivolgerti alle sezioni ANPI del Valdarno. Le fonti usate dal sito sono nella pagina <a href="fonti.html">Fonti</a>.</p>`;
-  let h = page({ file: 'contatti.html', title: 'Contatti: segnala un errore, un nome o un documento · Valdarno antifascista',
+  let h = page({ file: 'contatti.html', title: 'Contatti: segnala un errore, un nome o un documento',
     desc: 'Scrivi ai curatori di Valdarno antifascista per segnalare errori, nomi mancanti, documenti, fotografie o testimonianze sulla Resistenza nel Valdarno.',
     crumbs: [], k: 'Il progetto · Contatti', h1: 'Contatti', lead: 'Questo è un archivio aperto: aiutaci a completarlo.', body });
   h = h.replace('<script src="mappa.js"></script>', '<script src="contatti.js"></script>');
@@ -792,8 +794,9 @@ const CONTATTI_CHIAVE = '1048faf3-ff20-4256-b2d0-5add286260fb';
   const body = `<p>L'indirizzo che hai aperto non esiste, o la pagina è stata spostata. Puoi cercare un nome, un paese o una data, oppure ripartire da una di queste pagine.</p>
 <p><button type="button" class="btn hsearch" data-search>Cerca nel sito</button></p>
 ${cards([['index.html', 'Home', 'Valdarno antifascista', 'La memoria della valle, 1919–1946.'], ['stragi.html', 'Capitolo 4', 'Le stragi', 'La guerra ai civili nell\'estate del 1944.'], ['nomi.html', 'Albo', 'I nomi', 'Le vittime delle stragi, una per una.'], ['comuni.html', 'Territorio', 'I Comuni', 'La storia della valle, paese per paese.']])}`;
-  let h = page({ file: '404.html', title: 'Pagina non trovata · Valdarno antifascista', desc: 'Pagina non trovata.', crumbs: [], k: 'Errore 404', h1: 'Pagina non trovata', lead: 'Questa pagina non c\'è, ma la storia della valle sì.', body });
+  let h = page({ file: '404.html', title: 'Pagina non trovata · Valdarno antifascista', desc: 'Questa pagina non esiste. Da qui si torna alla storia del Valdarno antifascista: ventennio, Resistenza, stragi del 1944, nomi e luoghi della memoria.', crumbs: [], k: 'Errore 404', h1: 'Pagina non trovata', lead: 'Questa pagina non c\'è, ma la storia della valle sì.', body });
   h = h.replace(/<link rel="canonical"[^>]*>\n/, '').replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<meta name="robots" content="noindex">\n<script>document.write('<base href="' + (location.pathname.indexOf('/valdarno-antifascista/') === 0 ? '/valdarno-antifascista/' : '/') + '">')</script>`);
+  h = h.replace('og/404.jpg', 'og/index.jpg');
   out['404.html'] = h;
 }
 
