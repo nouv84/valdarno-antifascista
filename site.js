@@ -311,7 +311,7 @@ const lib=[
 $id('libT').innerHTML=lib.map(r=>`<tr>${r.map((c,i)=>`<td${i===1?' style="white-space:nowrap"':''}>${esc(c)}</td>`).join('')}</tr>`).join('');
 
 /* episodi */
-$id('epN').textContent=episodi.length;
+$id('epN').textContent=episodi.filter(e=>e[2]!=='d').length;
 const qe=$id('qe');
 const renderEp=()=>{const t=qe.value.trim().toLowerCase();const rows=episodi.filter(e=>!t||e[1].toLowerCase().includes(t));
  $id('epT').innerHTML=rows.map(([d,l,n,id])=>`<tr><td style="white-space:nowrap">${esc(d.includes('1944')?'maggio 1944':d.replace('.','/')+'/1944')}</td><td>${id?`<a href="https://www.straginazifasciste.it/?page_id=38&amp;id_strage=${esc(id)}" rel="noopener">${esc(l)}</a>`:esc(l)}</td><td class="num">${n==='d'?'<span class="src">doppione</span>':n?esc(n):'<span class="src">n.d.</span>'}</td></tr>`).join('');
@@ -381,7 +381,7 @@ let st=mesi.map((ms,k)=>{const t=Date.UTC(1944,3+k,1);return `<span class="mo" s
 st+=Object.entries(byDay).map(([t,v])=>{const d=new Date(+t);const lab=`${d.getUTCDate()} ${mesi[d.getUTCMonth()-3]}: ${v.n} ${v.n===1?'vittima':'vittime'} · ${v.l.join(', ')}`;
  return `<i class="${v.n>=20?'big':''}" style="left:${((+t-D0)/864e5/span*100).toFixed(2)}%;height:${(8+Math.sqrt(v.n/mxd)*92).toFixed(1)}%" title="${esc(lab)}" tabindex="0" aria-label="${esc(lab)}"></i>`}).join('');
 $id('strip').innerHTML=`<div class="track">${st}</div>`;
-$id('stripTot').textContent=`${Object.keys(byDay).length} giorni con uccisioni, ${tot} vittime registrate nei Comuni del Valdarno superiore (esclusa Civitella, in Val di Chiana). Passa sopra una barra per i dettagli.`;
+$id('stripTot').textContent=`${Object.keys(byDay).length} giorni con uccisioni e ${tot} vittime con una data precisa nei Comuni del Valdarno superiore (esclusa Civitella, in Val di Chiana). Passa sopra una barra per i dettagli.`;
 /* timeline verticale */
 const meseDi=d=>/ago/.test(d)?'Agosto':/lug/.test(d)?'Luglio':/giu/.test(d)?'Giugno':'Aprile';
 let cur='',h='';
