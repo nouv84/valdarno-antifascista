@@ -645,12 +645,15 @@ if(box){
   people.forEach(g=>g.list.forEach(p=>idx.push({p:'nomi',t:p.n,s:[p.a?p.a+' anni':'',p.x,g.t].filter(Boolean).join(' · ')})));
   ev.forEach(e=>idx.push({p:'cronologia',t:e[0],s:e[2]}));
   luoghi.forEach(l=>idx.push({p:'luoghi',t:l[0],s:l[1]+' · '+l[2]}));
+  const CL={c:'Partigiano caduto',s:'Schedario partigiani',p:'Perseguitato',e:'Spagna',i:'Pietra d\'inciampo',d:'Deportato'};
+  (window.COGNOMI||[]).forEach(r=>{if(r[1]!=='v')idx.push({p:'',l:CL[r[1]]||'',h:r[3],t:r[0],s:r[2]})});
   idx.forEach(r=>r.n=norm(r.t+' '+r.s));return idx};
  const go=()=>{const q=norm(inp.value.trim());if(q.length<2){out.innerHTML='<p class="src">Scrivi almeno due lettere: un cognome, un paese, una data.</p>';return}
-  const ws=q.split(/\s+/);const r=build().filter(x=>ws.every(w=>x.n.includes(w))).slice(0,60);
-  out.innerHTML=r.length?`<p class="src">${r.length===60?'Primi 60 risultati':r.length+(r.length===1?' risultato':' risultati')}</p><ul>${r.map(x=>`<li><a href="${x.p}.html" data-q="${esc(inp.value.trim())}"><span class="pg">${esc(PNx(x.p))}</span><b>${esc(x.t)}</b><span>${esc(x.s.slice(0,160))}${x.s.length>160?'…':''}</span></a></li>`).join('')}</ul>`:'<p class="src">Nessun risultato. Prova con un\'altra parola.</p>'};
+  const ws=q.split(/\s+/);const tn=x=>x.tn||(x.tn=norm(x.t));const r=build().filter(x=>ws.every(w=>x.n.includes(w))).map((x,i)=>[ws.every(w=>(' '+tn(x)).includes(' '+w))?0:ws.every(w=>tn(x).includes(w))?1:2,i,x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(a=>a[2]).slice(0,60);
+  out.innerHTML=r.length?`<p class="src">${r.length===60?'Primi 60 risultati':r.length+(r.length===1?' risultato':' risultati')}</p><ul>${r.map(x=>`<li><a href="${esc(x.h||x.p+'.html')}" data-q="${esc(inp.value.trim())}"><span class="pg">${esc(x.l||PNx(x.p))}</span><b>${esc(x.t)}</b><span>${esc(x.s.slice(0,160))}${x.s.length>160?'…':''}</span></a></li>`).join('')}</ul>`:'<p class="src">Nessun risultato. Prova con un\'altra parola.</p>'};
  const show=()=>{box.hidden=false;document.body.style.overflow='hidden';
   if(!window.SIDX&&!document.getElementById('sidx')){const sc=document.createElement('script');sc.id='sidx';sc.src='search-index.js';sc.onload=()=>{idx=null;go()};document.head.appendChild(sc)}
+  if(!window.COGNOMI&&!document.getElementById('scog')){const sc=document.createElement('script');sc.id='scog';sc.src='cognomi.js';sc.onload=()=>{idx=null;go()};document.head.appendChild(sc)}
   setTimeout(()=>inp.focus(),30);go()};
  const hide=()=>{box.hidden=true;document.body.style.overflow=''};
  openB.forEach(b=>b.addEventListener('click',show));
