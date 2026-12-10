@@ -282,12 +282,14 @@ const VIDEO_NOTA = '<p class="src">I link portano a YouTube e ad altri siti este
 const videoHtml = pg => { const l = VIDEO.filter(v => v.pagine.includes(pg)); return l.length ? `<ul class="stampa video">${l.map(videoLi).join('')}</ul>${VIDEO_NOTA}` : ''; };
 const stampaHtml = pg => { const l = stampaOrd(STAMPA.filter(a => a.pagina === pg)); return l.length ? `<ul class="stampa">${l.map(stampaLi).join('')}</ul><p class="src">Articoli pubblicati online da altre testate: i link portano ai loro siti, che potrebbero spostarli o rimuoverli. Ne conosci altri? <a href="contatti.html">Segnalaceli</a>.</p>` : ''; };
 
+const pmFoto = x => { const c = x.fotocred; if (!c) return '';
+  return `<figure class="pmf"><a href="img/${esc(x.foto)}"><img src="img/${esc(x.foto)}" alt="${esc(x.titolo)}" width="${c.w}" height="${c.h}" loading="lazy" decoding="async"></a><figcaption class="src">Foto: ${esc(c.autore)}, <a href="${esc(c.licurl)}" rel="noopener">${esc(c.licenza)}</a>, da <a href="${esc(c.pagina)}" rel="noopener">${esc(c.fonte)}</a></figcaption></figure>`; };
 const pdmDi = sl => PDM.filter(x => x.comune === sl);
 const pdmHtml = sl => {
   const L = pdmDi(sl); if (!L.length) return '';
   const isc = x => x.iscrizione ? `<details class="isc"><summary>${esc(x.iscrizione.split('\n').slice(0, 2).join(' ').slice(0, 70))}…</summary><p>${esc(x.iscrizione).replace(/\n/g, '<br>')}</p>${x.verifica ? `<p class="src">${esc(x.verifica)}</p>` : ''}</details>` : '';
   return `<p>${L.length === 1 ? 'Una lapide o un monumento censito' : `${L.length} tra lapidi, cippi e monumenti censiti`} nel Comune per la seconda guerra mondiale e la Resistenza, con il testo inciso quando è stato trascritto.</p>` +
-    table(['Memoria', 'Dove', 'Testo inciso'], L.map(x => [`<a href="${esc(x.url)}" rel="noopener">${esc(x.titolo)}</a>${x.data ? `<br><span class="src">posata: ${esc(x.data)}</span>` : ''}`, esc([x.frazione, x.indirizzo].filter(Boolean).join(', ')) + (x.luogo ? `<br><span class="src">${esc(x.luogo)}</span>` : ''), isc(x)])) +
+    table(['Memoria', 'Dove', 'Testo inciso'], L.map(x => [`<a href="${esc(x.url)}" rel="noopener">${esc(x.titolo)}</a>${x.data ? `<br><span class="src">posata: ${esc(x.data)}</span>` : ''}${pmFoto(x)}`, esc([x.frazione, x.indirizzo].filter(Boolean).join(', ')) + (x.luogo ? `<br><span class="src">${esc(x.luogo)}</span>` : ''), isc(x)])) +
     `<p class="src">Fonte: <a href="https://www.pietredellamemoria.it/" rel="noopener">Pietre della Memoria</a>, censimento delle lapidi e dei monumenti delle guerre del Novecento, con schede compilate da scuole e volontari. Elenco ricavato a dicembre 2026: se manca una lapide non ancora censita, <a href="contatti.html">segnalacela</a>.</p>`;
 };
 const fotoHtml = (key, en) => {
