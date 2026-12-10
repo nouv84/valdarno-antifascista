@@ -452,7 +452,7 @@ const C=[
  ["Zamboni Enea","21","partigiano, nato a Terranuova il 3 marzo 1923","18 giugno 1944","Le Ville, Terranuova","fucilato dai tedeschi"],
  ["Biancalani Angelo","19","Brigata «Lanciotto»","29 giugno 1944","Cetica, Castel San Niccolò (Pratomagno)","caduto nella battaglia di Cetica (nome dal monumento di Cetica). Secondo lo schedario «Partigiani d'Italia», nato il 26 settembre 1924"],
  ["Bruschi Remo","","Brigata «Lanciotto»","29 giugno 1944","Cetica, Castel San Niccolò (Pratomagno)","caduto nella battaglia di Cetica (nome dal monumento di Cetica)"],
- ["Bruschi Renato","20","Brigata «Lanciotto»","29 giugno 1944","Cetica, Castel San Niccolò (Pratomagno)","caduto nella battaglia di Cetica (nome dal monumento di Cetica). Secondo lo schedario «Partigiani d'Italia», nato il 11 novembre 1923"],
+ ["Bruschi Renato","20","Brigata «Lanciotto»","29 giugno 1944","Cetica, Castel San Niccolò (Pratomagno)","caduto nella battaglia di Cetica (nome dal monumento di Cetica). Secondo lo schedario «Partigiani d'Italia», nato l'11 novembre 1923"],
  ["Corsinovi Rino","19","Brigata «Lanciotto»","29 giugno 1944","Cetica, Castel San Niccolò (Pratomagno)","caduto nella battaglia di Cetica (nome dal monumento di Cetica). Secondo lo schedario «Partigiani d'Italia», nato il 25 marzo 1925"],
  ["D'Amico Angelo","","Brigata «Lanciotto»","29 giugno 1944","Cetica, Castel San Niccolò (Pratomagno)","caduto nella battaglia di Cetica (nome dal monumento di Cetica)"],
  ["Di Falco Mario","19","Brigata «Lanciotto»","29 giugno 1944","Cetica, Castel San Niccolò (Pratomagno)","caduto nella battaglia di Cetica (nome dal monumento di Cetica). Secondo lo schedario «Partigiani d'Italia», nato il 30 gennaio 1925"],
