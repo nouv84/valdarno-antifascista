@@ -238,6 +238,8 @@ const INTIT = [
     nota: 'Esiste una via con il suo nome completo a Terranuova, ma non abbiamo trovato una fonte che dica esplicitamente che è dedicata a lui.', fonte: ['La Nazione', 'https://www.lanazione.it/arezzo/cronaca/ristrutturazione-incrocio-a-terranuova-bracciolini-6a8a291f'] },
   { chi: 'Eugenio Calò', cosa: 'Vie ad Arezzo e a Firenze, una scuola a Quarata (Arezzo)', fuori: 'Arezzo, Firenze', certa: true,
     nota: 'Medaglia d\'oro al valor militare, marito di Carolina Lombroso.', fonte: ['Wikipedia (en), Eugenio Calò', 'https://en.wikipedia.org/wiki/Eugenio_Cal%C3%B2'] },
+  { chi: 'Modesta Rossi', cosa: 'Una scuola materna e un\'aula della facoltà di Lettere e Filosofia (Università di Siena, sede di Arezzo); la canzone «Storia di Modesta Rossi» della Casa del Vento (2004)', fuori: 'Arezzo', certa: true,
+    nota: 'Staffetta della banda «Renzino», nata a San Martino d\'Ambra (Bucine), medaglia d\'oro al valor militare. La biografia dice che le sono intitolate «fra le altre» queste cose: l\'elenco è incompleto.', fonte: ['L. Gigli, Società Storica Aretina', 'https://www.societastoricaretina.org/biografie/GLRossiModesta04102008.pdf'] },
   { chi: 'Terzilio Cardinali', cosa: 'Una via a Roma e strade in Albania, tra cui a Peshkopi', fuori: 'Roma, Albania', certa: true,
     nota: '', fonte: ['Wikisource, Donne e uomini della Resistenza', 'https://it.wikisource.org/wiki/Donne_e_Uomini_della_Resistenza/Terzilio_Cardinali'] },
   { chi: 'Licio Nencetti', cosa: 'Piazza Licio Nencetti a Talla (Casentino)', fuori: 'Talla', certa: true,
