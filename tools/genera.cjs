@@ -64,7 +64,9 @@ const COMUNI = [
   { slug: 'montevarchi', nome: 'Montevarchi', prov: 'Arezzo', geo: [43.524, 11.57], alias: ['Montevarchi'],
     fraz: ['Levane', 'Ucerano', 'Monticello', 'Moncioni', 'Mercatale Valdarno'] },
   { slug: 'san-giovanni-valdarno', nome: 'San Giovanni Valdarno', prov: 'Arezzo', geo: [43.565, 11.53], alias: ['San Giovanni Valdarno', 'San Giovanni'],
-    fraz: ['Santa Lucia', 'Ponte alle Forche', 'Porcellino'] },
+    fraz: ['Santa Lucia', 'Ponte alle Forche', 'Porcellino'],
+    archivio: `<p>Il 25 aprile 2020 il Comune ha pubblicato sulla sua <a href="https://www.facebook.com/comunesangiovannivaldarno/posts/pfbid0cftUmFCzVNWSZiuFyLUVuCDQcxkVE9wZyU2nCr1YQGw3PUgUcBQmMcYgGXeshEypl">pagina Facebook</a> cinque fotografie di soldati tedeschi in città, scattate dalla loro parte prima della Liberazione del 24 luglio 1944. Tre sono all'incrocio di corso Italia, riconoscibile dalla targa della via e dal tabernacolo sull'angolo, dove oggi c'è la stazione dei carabinieri: i soldati stanno al riparo di un muretto e dello spigolo delle case, e la strada è piena di fumo. Nelle altre due si vedono un cannone semovente fermo lungo un grande edificio industriale e due soldati davanti a un ingresso con il cartello «Ospedale», tra calcinacci e persiane scardinate.</p>
+<p>Il post, scritto per i 75 anni della Liberazione, le presenta come «alcuni frammenti dei giorni di guerra a San Giovanni Valdarno» e non dice da dove vengano. Le fonti trovate finora non dicono chi le abbia scattate, in quale giorno, né se lo scontro di corso Italia sia reale o messo in posa per il fotografo. Anche i luoghi delle ultime due immagini restano da riconoscere.</p>` },
   { slug: 'terranuova-bracciolini', nome: 'Terranuova Bracciolini', prov: 'Arezzo', geo: [43.55, 11.585], alias: ['Terranuova'],
     fraz: ['Traiana', 'Campogialli', 'Persignano', 'Penna', 'Cicogna', 'Malva'] },
   { slug: 'castelfranco-piandisco', nome: 'Castelfranco Piandiscò', prov: 'Arezzo', geo: [43.62, 11.56], alias: ['Castelfranco', 'Pian di Scò', 'Piandiscò'],
