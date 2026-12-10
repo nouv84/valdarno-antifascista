@@ -1,4 +1,5 @@
-[{"n":"Aldinucci Santi Giustino","a":"1900","c":"bucine","l":"","r":"Bucine","p":"comunista","m":"","o":"iscritto alla Rubrica di frontiera","b":"56","e":"1938–1941","s":0,"id":"A01472"},
+[
+{"n":"Aldinucci Santi Giustino","a":"1900","c":"bucine","l":"","r":"Bucine","p":"comunista","m":"","o":"iscritto alla Rubrica di frontiera","b":"56","e":"1938–1941","s":0,"id":"A01472"},
 {"n":"Alpini Guido","a":"1882","c":"bucine","l":"","r":"Francia","p":"comunista","m":"bracciante, cementista","o":"iscritto alla Rubrica di frontiera","b":"78","e":"1927–1940","s":0,"id":"A02090"},
 {"n":"Bartalini Sabatino Enrico","a":"1881","c":"bucine","l":"","r":"San Giovanni Valdarno","p":"anarchico","m":"bracciante","o":"","b":"365","e":"1901–1917","s":1,"id":"B03905"},
 {"n":"Battagli Angelo Giovanni","a":"1893","c":"bucine","l":"","r":"Francia","p":"anarchico","m":"operaio, elettricista","o":"iscritto alla Rubrica di frontiera","b":"404","e":"1928–1943","s":0,"id":"B04921"},
@@ -103,7 +104,7 @@
 {"n":"Secciani Gino","a":"1901","c":"cavriglia","l":"","r":"Bruxelles","p":"comunista","m":"minatore, esercente latteria","o":"iscritto alla Rubrica di frontiera","b":"4725","e":"1931–1942","s":0,"id":"S05020"},
 {"n":"Sforazzini Ermellina","a":"1905","c":"cavriglia","l":"","r":"Parigi","p":"antifascista","m":"","o":"","b":"4784","e":"1937–1942","s":0,"id":"S06365"},
 {"n":"Sforazzini Gisella","a":"1901","c":"cavriglia","l":"","r":"Parigi","p":"socialista","m":"","o":"","b":"4784","e":"1937–1942","s":0,"id":"S06366"},
-{"n":"Tanzini Dino","a":"1914","c":"cavriglia","l":"","r":"San Giovanni Valdarno","p":"antifascista","m":"","o":"","b":"5025","e":"1938–1941","s":0,"id":"T00791"},
+{"n":"Tanzini Dino","a":"1914","c":"cavriglia","l":"","r":"San Giovanni Valdarno","p":"antifascista","m":"","o":"","b":"5025","e":"1938–1941","s":0,"id":"T00791","x":"Negli archivi Arolsen: nato a San Giovanni il 14 giugno 1914, nel luglio 1946 è registrato come profugo nel campo UNRRA di Mittenwald, in Baviera","xu":"https://collections.arolsen-archives.org/en/document/69425847"},
 {"n":"Tramonti Quintilio","a":"1895","c":"cavriglia","l":"","r":"Cavriglia","p":"comunista","m":"muratore","o":"iscritto alla Rubrica di frontiera","b":"5193","e":"1931–1942","s":0,"id":"T04728"},
 {"n":"Trefoloni Alfredo","a":"1893","c":"cavriglia","l":"","r":"Francia","p":"socialista","m":"operaio","o":"","b":"5204","e":"1930–1939","s":0,"id":"T04967"},
 {"n":"Troni Angelo","a":"1899","c":"cavriglia","l":"","r":"Francia","p":"comunista","m":"esercente osteria","o":"iscritto alla Rubrica di frontiera","b":"5228","e":"1935–1942","s":0,"id":"T05527"},
@@ -124,7 +125,7 @@
 {"n":"Becattini Raffaello","a":"1872","c":"figline-e-incisa-valdarno","l":"Figline","r":"Savona","p":"anarchico","m":"spazzino","o":"","b":"426","e":"1905–1934","s":1,"id":"B05482"},
 {"n":"Becattini Tommaso","a":"1874","c":"figline-e-incisa-valdarno","l":"Figline","r":"Figline Valdarno","p":"anarchico","m":"vetraio, venditore ambulante","o":"","b":"426","e":"1912–1940","s":1,"id":"B05483"},
 {"n":"Becchi Domizio","a":"1889","c":"figline-e-incisa-valdarno","l":"Figline","r":"Figline Valdarno","p":"socialista","m":"venditore ambulante","o":"radiato","b":"428","e":"1916–1938","s":0,"id":"B05544"},
-{"n":"Benini Enrico","a":"1885","c":"figline-e-incisa-valdarno","l":"Figline","r":"Figline Valdarno","p":"anarchico","m":"pollaiolo","o":"radiato","b":"500","e":"1912–1941","s":1,"id":"B07393"},
+{"n":"Benini Enrico","a":"1885","c":"figline-e-incisa-valdarno","l":"Figline","r":"Figline Valdarno","p":"anarchico","m":"pollaiolo","o":"radiato","b":"500","e":"1912–1941","s":1,"id":"B07393","x":"Negli archivi Arolsen: nato a Figline il 27 ottobre 1885, durante la guerra lavora in Germania alla fabbrica di esplosivi Eibia, alloggiato nel campo di Benefeld","xu":"https://collections.arolsen-archives.org/en/document/70624889"},
 {"n":"Benini Iacopo","a":"1887","c":"figline-e-incisa-valdarno","l":"Figline","r":"Figline Valdarno","p":"anarchico","m":"fabbro","o":"radiato","b":"500","e":"1911–1933","s":1,"id":"B07405"},
 {"n":"Benini Vittorio","a":"1893","c":"figline-e-incisa-valdarno","l":"Figline","r":"Figline Valdarno","p":"anarchico","m":"canapaio","o":"","b":"500","e":"1914–1937","s":0,"id":"B07414"},
 {"n":"Berti Gino","a":"1887","c":"figline-e-incisa-valdarno","l":"Figline","r":"Figline Valdarno","p":"socialista","m":"commesso","o":"iscritto alla Rubrica di frontiera","b":"557","e":"1930–1939","s":0,"id":"B08984"},
@@ -466,7 +467,7 @@
 {"n":"Beni Angiolino","a":"1901","c":"san-giovanni-valdarno","l":"","r":"Francia","p":"comunista","m":"bracciante, autista","o":"iscritto alla Rubrica di frontiera","b":"498","e":"1929–1940","s":0,"id":"B07346"},
 {"n":"Benvenuti Ettore","a":"1889","c":"san-giovanni-valdarno","l":"","r":"Genova","p":"comunista","m":"marittimo","o":"","b":"507","e":"1922–1938","s":0,"id":"B07592"},
 {"n":"Bernini Arturo","a":"1894","c":"san-giovanni-valdarno","l":"","r":"San Giovanni Valdarno","p":"anarchico","m":"bracciante","o":"radiato","b":"539","e":"1915–1939","s":0,"id":"B08504"},
-{"n":"Bernini Quintilio","a":"1904","c":"san-giovanni-valdarno","l":"","r":"Belgio","p":"socialista","m":"carrettiere","o":"radiato","b":"540","e":"1926–1941","s":0,"id":"B08530"},
+{"n":"Bernini Quintilio","a":"1904","c":"san-giovanni-valdarno","l":"","r":"Belgio","p":"socialista","m":"carrettiere","o":"radiato","b":"540","e":"1926–1941","s":0,"id":"B08530","x":"Negli archivi Arolsen: nato a San Giovanni il 7 maggio 1904, durante la guerra lavoratore civile nel circondario di Mühldorf, in Baviera","xu":"https://collections.arolsen-archives.org/en/document/70028580"},
 {"n":"Bianchi Bianco","a":"1889","c":"san-giovanni-valdarno","l":"","r":"San Giovanni Valdarno","p":"anarchico","m":"impiegato","o":"","b":"613","e":"1919–1942","s":0,"id":"B10554"},
 {"n":"Bianchi Osvaldo","a":"1892","c":"san-giovanni-valdarno","l":"","r":"San Giovanni Valdarno","p":"anarchico","m":"macellaio","o":"detenuto politico","b":"621","e":"1932–1941","s":1,"id":"B10761"},
 {"n":"Bianchi Osvaldo Secondo","a":"1894","c":"san-giovanni-valdarno","l":"","r":"Sesto San Giovanni","p":"socialista","m":"capo tecnico ditta Breda","o":"radiato","b":"621","e":"1915–1928","s":1,"id":"B10760"},
@@ -643,4 +644,5 @@
 {"n":"Raffaelli Federico","a":"1891","c":"terranuova-bracciolini","l":"","r":"Francia","p":"comunista","m":"bracciante","o":"","b":"4194","e":"1929–1932","s":0,"id":"R00345"},
 {"n":"Squarci Gregorio","a":"1880","c":"terranuova-bracciolini","l":"","r":"Terranuova Bracciolini","p":"anarchico","m":"falegname","o":"radiato","b":"4925","e":"1919–1942","s":0,"id":"S09806"},
 {"n":"Trefoloni Gabriele","a":"1902","c":"terranuova-bracciolini","l":"","r":"Terranuova Bracciolini","p":"comunista","m":"operaio","o":"radiato","b":"5204","e":"1931–1943","s":0,"id":"T04969"},
-{"n":"Venuti Quintilia","a":"1893","c":"terranuova-bracciolini","l":"","r":"Castelfranco","p":"antifascista","m":"casalinga","o":"denunciato per offese al capo del Governo, radiato","b":"5364","e":"1930–1930","s":0,"id":""}]
+{"n":"Venuti Quintilia","a":"1893","c":"terranuova-bracciolini","l":"","r":"Castelfranco","p":"antifascista","m":"casalinga","o":"denunciato per offese al capo del Governo, radiato","b":"5364","e":"1930–1930","s":0,"id":""}
+]
