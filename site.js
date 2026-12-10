@@ -241,7 +241,8 @@ $id('votoT').innerHTML=voto.map(r=>`<tr><td>${esc(r[0])}</td>${r.slice(1).map((v
 
 /* casellario */
 const cpc=[["San Giovanni Valdarno",158,"anarchici 83, comunisti 40, socialisti 23, antifascisti 9"],["Figline Valdarno",151,"anarchici 82, socialisti 29, comunisti 21, antifascisti 11, repubblicani 5"],["Montevarchi",79,"socialisti 24, anarchici 21, antifascisti 16, comunisti 12"],["Cavriglia",64,"comunisti 33, antifascisti 16, socialisti 9, anarchici 6"],["Terranuova Bracciolini",39,"comunisti 21, socialisti 9, anarchici 5"],["Loro Ciuffenna",35,"comunisti 20"],["Reggello",32,"socialisti 12, anarchici 9, comunisti 7"],["Bucine",26,"comunisti 10, antifascisti 8, anarchici 6"],["Castelfranco di Sopra",19,"comunisti 10"],["Incisa in Val d'Arno",19,"socialisti 9, comunisti 8"],["Laterina",9,""],["Rignano sull'Arno",8,""],["Pian di Scò",7,""],["Pergine Valdarno",7,""]];
-$id('cpcT').innerHTML=cpc.map(r=>`<tr><td>${esc(r[0])}</td><td style="text-align:right">${r[1]}</td><td>${esc(r[2])}</td></tr>`).join('');
+const cpcS={'San Giovanni Valdarno':'san-giovanni-valdarno','Figline Valdarno':'figline-e-incisa-valdarno','Montevarchi':'montevarchi','Cavriglia':'cavriglia','Terranuova Bracciolini':'terranuova-bracciolini','Loro Ciuffenna':'loro-ciuffenna','Reggello':'reggello','Bucine':'bucine','Castelfranco di Sopra':'castelfranco-piandisco','Incisa in Val d\'Arno':'figline-e-incisa-valdarno','Laterina':'laterina-pergine-valdarno','Rignano sull\'Arno':'rignano-sullarno','Pian di Scò':'castelfranco-piandisco','Pergine Valdarno':'laterina-pergine-valdarno'};
+$id('cpcT').innerHTML=cpc.map(r=>`<tr><td>${cpcS[r[0]]?`<a href="comune-${cpcS[r[0]]}.html#s-casellario">${esc(r[0])}</a>`:esc(r[0])}</td><td style="text-align:right">${r[1]}</td><td>${esc(r[2])}</td></tr>`).join('');
 
 /* Spagna */
 const spagna=[
@@ -264,7 +265,7 @@ const spagna=[
  ["Giuseppe Franci","Bucine, 1916","Infermiere, comunista. Renitente alla leva, espatria a Marsiglia nel 1937 e a maggio arriva ad Albacete: autista di sanità nella XI Brigata «Thälmann», poi dal marzo 1938 nella XII Brigata Garibaldi. Madrid, Teruel, Ebro. Internato ad Argelès, Gurs, Mont-Louis e Le Vernet, consegnato all'Italia nel 1941 e incarcerato per diserzione, poi arruolato in una compagnia di sorvegliati e ferito a Foggia nel 1943. Durante l'occupazione tedesca fa da collegamento fra i partigiani e gli inglesi a San Leonino e aiuta i prigionieri alleati evasi dal campo di Laterina: l'Allied Screening Commission lo ringrazia. Muore a San Giovanni Valdarno nel 1986."],
  ["Mario Zaccabri","Terranuova Bracciolini, 1908","Brigata Garibaldi, ferito sull'Ebro. Il Casellario lo dice nato a Cavriglia."],
  ["Vittorio Luzzi","Castelfranco di Sopra, 1901","Battaglione Garibaldi dall'ottobre 1936, delegato politico di compagnia, ferito due volte."],
- ["Gualtiero Livi","Loro Ciuffenna, 1903","Colonna Ascaso. Internato ad Argelès e Gurs, consegnato alla polizia italiana nel 1940, confinato alle Tremiti."],
+ ["Gualtiero Livi","Loro Ciuffenna, 1903","Colonna Ascaso. Internato ad Argelès e Gurs, consegnato alla polizia italiana nel 1940, confinato alle Tremiti. Il Casellario politico centrale lo dice nato nel 1909."],
  ["Oliviero Bonatti","Figline (Gaville), 1897","Gruppo di Guido Picelli, poi Battaglione Garibaldi, nella difesa di Madrid."],
  ["Fosco Focardi","Incisa in Val d'Arno, 1910 (una fonte francese dice Firenze)","Commissario politico della XII Brigata internazionale dall'ottobre 1936 al febbraio 1938. Poi comandante dei FTP a Parigi («Cerbère»), arrestato nell'ottobre 1942 e condannato a morte il 24 febbraio 1943, ma non giustiziato: deportato a Mauthausen e Gusen, liberato dagli americani il 5 maggio 1945. Muore in Francia nel 1991."]
 ];
