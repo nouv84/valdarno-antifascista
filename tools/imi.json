@@ -36,7 +36,8 @@
 "Stalag VI C",
 "Stalag VI A",
 "Stalag VI D"
-]
+],
+"arol": 76920674
 },
 {
 "id": "50708",
@@ -196,7 +197,8 @@
 "causa": "Malattia",
 "lager": [
 "Stalag XI A"
-]
+],
+"arol": 121782457
 },
 {
 "id": "169568",
@@ -230,7 +232,8 @@
 "md": "31-12-1943",
 "ml": "Fronte Tedesco",
 "causa": "",
-"lager": []
+"lager": [],
+"arol": 71184767
 },
 {
 "id": "10878",
@@ -249,7 +252,8 @@
 "causa": "",
 "lager": [
 "Stalag VI A"
-]
+],
+"arol": 76807341
 },
 {
 "id": "62522",
@@ -444,7 +448,8 @@
 "causa": "Malattia",
 "lager": [
 "Stalag IV F"
-]
+],
+"arol": 70991802
 },
 {
 "id": "55871",
@@ -690,7 +695,8 @@
 "Stalag X B",
 "Stalag XI B",
 "Stalag XI B/Z"
-]
+],
+"arol": 76921382
 },
 {
 "id": "10891",
@@ -707,7 +713,8 @@
 "md": "18-02-1945",
 "ml": "",
 "causa": "",
-"lager": []
+"lager": [],
+"arol": 76746837
 },
 {
 "id": "66573",
@@ -761,7 +768,8 @@
 "lager": [
 "Stalag IV B",
 "Stalag IV F"
-]
+],
+"arol": 70991567
 },
 {
 "id": "23288",
@@ -837,7 +845,9 @@
 "md": "08-01-1945",
 "ml": "Fronte Tedesco",
 "causa": "",
-"lager": []
+"lager": [],
+"arol": 130431526,
+"nota": "Negli archivi di Arolsen risulta deportato nel campo di concentramento di Dachau, dove entrò il 22 settembre 1943 come lavoratore (matricola 53710), e trasferito il 21 luglio 1944 a Flossenbürg (matricola 13243), dove morì il 9 gennaio 1945"
 },
 {
 "id": "66622",
@@ -871,7 +881,8 @@
 "md": "01-03-1945",
 "ml": "Fronte Tedesco",
 "causa": "",
-"lager": []
+"lager": [],
+"arol": 76824152
 },
 {
 "id": "11029",
@@ -925,7 +936,8 @@
 "md": "07-04-1945",
 "ml": "Fronte Tedesco",
 "causa": "",
-"lager": []
+"lager": [],
+"arol": 76847775
 },
 {
 "id": "65351",
@@ -942,7 +954,8 @@
 "md": "05-10-1944",
 "ml": "Fronte Tedesco",
 "causa": "",
-"lager": []
+"lager": [],
+"arol": 71045793
 },
 {
 "id": "10912",
@@ -995,7 +1008,8 @@
 "md": "15-11-1944",
 "ml": "Forelkrug Ueber Paderborn (nord Reno-westfalia)/Fronte Tedesco",
 "causa": "",
-"lager": []
+"lager": [],
+"arol": 76801014
 },
 {
 "id": "65544",
@@ -1032,7 +1046,8 @@
 "lager": [
 "Stalag VI A",
 "Stalag VI D"
-]
+],
+"arol": 122197277
 },
 {
 "id": "10914",
@@ -1053,7 +1068,8 @@
 "Stalag II B",
 "Stalag VI D",
 "Stalag VI C/Z: Fullen"
-]
+],
+"arol": 76885212
 },
 {
 "id": "49756",
@@ -1143,7 +1159,8 @@
 "causa": "Malattia",
 "lager": [
 "Stalag IV D"
-]
+],
+"arol": 76848745
 },
 {
 "id": "71101",
@@ -1333,7 +1350,8 @@
 "lager": [
 "Stalag VI C",
 "Stalag VI J"
-]
+],
+"arol": 76922179
 },
 {
 "id": "10932",
@@ -1352,7 +1370,8 @@
 "causa": "",
 "lager": [
 "Stalag VI J/Z"
-]
+],
+"arol": 76892081
 },
 {
 "id": "66674",
@@ -1405,7 +1424,8 @@
 "causa": "",
 "lager": [
 "Kahla"
-]
+],
+"arol": 77111354
 },
 {
 "id": "11119",
@@ -1422,7 +1442,8 @@
 "md": "08-05-1944",
 "ml": "Fronte Tedesco",
 "causa": "",
-"lager": []
+"lager": [],
+"arol": 76705101
 },
 {
 "id": "24867",
@@ -1493,7 +1514,8 @@
 "lager": [
 "Stalag XII A",
 "Stalag VI D"
-]
+],
+"arol": 76737771
 },
 {
 "id": "53894",
@@ -1527,7 +1549,8 @@
 "md": "11-09-1944",
 "ml": "Fronte Polacco",
 "causa": "",
-"lager": []
+"lager": [],
+"arol": 71181658
 },
 {
 "id": "67992",
@@ -1564,7 +1587,8 @@
 "lager": [
 "Stalag I B",
 "Stalag  IV D"
-]
+],
+"arol": 77122317
 },
 {
 "id": "67733",
@@ -1618,7 +1642,8 @@
 "lager": [
 "Stalag II A",
 "Stalag VI D"
-]
+],
+"arol": 76872764
 },
 {
 "id": "61037",
@@ -1637,7 +1662,8 @@
 "causa": "",
 "lager": [
 "st. Johann Tirolo"
-]
+],
+"arol": 70057878
 },
 {
 "id": "11122",
@@ -1847,7 +1873,8 @@
 "md": "02-05-1945",
 "ml": "Ebensee/ Gmunden/Fronte Austriaco",
 "causa": "",
-"lager": []
+"lager": [],
+"arol": 1282046
 },
 {
 "id": "10953",
@@ -1917,7 +1944,8 @@
 "causa": "Malattia",
 "lager": [
 "Stalag VII A"
-]
+],
+"arol": 76806481
 },
 {
 "id": "63113",
@@ -1988,7 +2016,8 @@
 "lager": [
 "Stalag XVIII C",
 "Stalag VI G"
-]
+],
+"arol": 70994090
 },
 {
 "id": "10973",
@@ -2044,7 +2073,8 @@
 "md": "08-07-1944",
 "ml": "Fronte Tedesco",
 "causa": "",
-"lager": []
+"lager": [],
+"arol": 70991365
 },
 {
 "id": "50652",
@@ -2063,7 +2093,8 @@
 "causa": "",
 "lager": [
 "Stalag VIII A"
-]
+],
+"arol": 70016746
 },
 {
 "id": "16832",
@@ -2202,6 +2233,8 @@
 "md": "31-12-1944",
 "ml": "Amburgo/Fronte Tedesco",
 "causa": "",
-"lager": []
+"lager": [],
+"arol": 3658520,
+"nota": "Secondo l'ufficio del lavoro di Amburgo morì sotto un bombardamento e fu sepolto il 20 gennaio 1945 in una fossa comune nel cimitero nuovo di Harburg"
 }
 ]
