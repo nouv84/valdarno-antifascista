@@ -9,7 +9,7 @@ const LIB = [
   'The old town was mined during the night of 21–22 July; killings in the outlying villages until 25 July',
   'Anglo-American troops supported by the Resistance; celebrations in piazza Masaccio',
   'Twenty days after the massacres of 4 July (23 July according to the biography of Priamo Bigiandi)',
-  'The municipality celebrates the 27th, the Region gives the 29th',
+  'The municipality celebrates the 27th, the Region gives the 29th. According to Valdarno Post, Restone was liberated on 25 July and Lucolena on 26 July; on the 27th two British armoured cars of the Eighth Army, coming from San Giovanni, reached piazza Marsilio Ficino, and the bulk of the troops entered the next day, while the Germans, dug in between Pian di Rona and Montanino, were still shelling the town',
   'Today Castelfranco Piandiscò. A British patrol arrived on 30 July and the front passed between 2 and 4 August. On 1 August the SS had killed the parish priest of Pulicciano',
   'The same day as the massacre of the Einstein family at the Focardo',
   '',
