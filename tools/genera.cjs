@@ -714,7 +714,7 @@ function glossa(h) {
 
 /* il progetto: chi siamo, perché, come partecipare */
 {
-  const body = `<p class="big">Valdarno antifascista è un progetto aperto a tutti e senza scopo di lucro. Esiste per una ragione sola: tenere viva la memoria di chi, nel Valdarno superiore, si oppose al fascismo, combatté nella Resistenza o fu ucciso nelle stragi del 1944.</p>
+  const body = `<p class="big">Valdarno antifascista è un progetto aperto a tutti e senza scopo di lucro. Raccoglie le storie di chi, nel Valdarno superiore, si oppose al fascismo, combatté nella Resistenza o fu ucciso nelle stragi del 1944.</p>
 <h2 class="sub" id="s-perche">Perché</h2>
 <p>Chi ha vissuto quegli anni non c'è quasi più. Restano i nomi sulle lapidi, gli archivi, i libri, le testimonianze raccolte quando era ancora possibile. Questo sito prova a metterli insieme in un posto solo, gratuito e consultabile da chiunque, perché quei nomi non diventino soltanto pietre e perché chi cerca (una studentessa, un insegnante, il nipote di un partigiano) trovi da dove cominciare.</p>
 <h2 class="sub" id="s-senza-lucro">Senza scopo di lucro</h2>
@@ -735,7 +735,7 @@ function glossa(h) {
 <p class="pmotto">«Ora e sempre Resistenza»</p>`;
   out['progetto.html'] = page({ file: 'progetto.html', title: 'Il progetto: un archivio aperto e senza scopo di lucro',
     desc: 'Valdarno antifascista è un progetto aperto a tutti e senza scopo di lucro per tenere viva la memoria dell\'antifascismo e della Resistenza nel Valdarno superiore.',
-    crumbs: [], k: 'Il progetto', h1: 'Il progetto', lead: 'Un archivio aperto a tutti, senza scopo di lucro, per tenere viva la memoria.', body, ld: { '@type': 'AboutPage' } });
+    crumbs: [], k: 'Il progetto', h1: 'Il progetto', lead: 'Un archivio aperto a tutti e senza scopo di lucro sull\'antifascismo e la Resistenza nel Valdarno superiore.', body, ld: { '@type': 'AboutPage' } });
   sidx.push(['progetto', 'Il progetto', testo(body)]);
 }
 
