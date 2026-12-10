@@ -320,7 +320,9 @@ const VIDEO_NOTA = '<p class="src">I link portano a YouTube e ad altri siti este
 const videoHtml = pg => { const l = VIDEO.filter(v => v.pagine.includes(pg)); return l.length ? `<ul class="stampa video">${l.map(videoLi).join('')}</ul>${VIDEO_NOTA}` : ''; };
 const stampaHtml = pg => { const l = stampaOrd(STAMPA.filter(a => a.pagina === pg)); return l.length ? `<ul class="stampa">${l.map(stampaLi).join('')}</ul><p class="src">Articoli pubblicati online da altre testate: i link portano ai loro siti, che potrebbero spostarli o rimuoverli. Ne conosci altri? <a href="contatti.html">Segnalaceli</a>.</p>` : ''; };
 
-const pmFoto = x => { const c = x.fotocred; if (!c) return '';
+const FOTO_FILE = {}; for (const v of Object.values(foto)) if (Array.isArray(v)) for (const f of v) FOTO_FILE[f.file] = f;
+const pmFoto = x => { const c = x.fotocred; if (!c) { const f = x.foto && FOTO_FILE[x.foto]; if (!f) return '';
+  return `<figure class="pmf"><a href="img/${esc(f.file)}"><img src="img/${esc(f.file)}" alt="${esc(f.alt)}" width="${f.w}" height="${f.h}" loading="lazy" decoding="async"></a><figcaption class="src">Foto: ${esc(f.autore)}, <a href="${esc(f.licurl || f.pagina)}" rel="noopener">${esc(f.licenza)}</a>, ${f.pagina ? `da <a href="${esc(f.pagina)}" rel="noopener">Wikimedia Commons</a>` : 'concessa al sito'}</figcaption></figure>`; }
   return `<figure class="pmf"><a href="img/${esc(x.foto)}"><img src="img/${esc(x.foto)}" alt="${esc(x.titolo)}" width="${c.w}" height="${c.h}" loading="lazy" decoding="async"></a><figcaption class="src">Foto: ${esc(c.autore)}, <a href="${esc(c.licurl)}" rel="noopener">${esc(c.licenza)}</a>, da <a href="${esc(c.pagina)}" rel="noopener">${esc(c.fonte)}</a></figcaption></figure>`; };
 const pdmDi = sl => PDM.filter(x => x.comune === sl);
 const pdmHtml = sl => {
