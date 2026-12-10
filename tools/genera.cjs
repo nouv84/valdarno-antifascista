@@ -744,7 +744,7 @@ const CONTATTI_CHIAVE = '1048faf3-ff20-4256-b2d0-5add286260fb';
 <form class="cform" id="cform" data-key="${esc(CONTATTI_CHIAVE)}" novalidate>
   <div class="frow"><label for="c-nome">Nome e cognome</label><input id="c-nome" name="name" autocomplete="name" required maxlength="120"></div>
   <div class="frow"><label for="c-email">La tua email <span class="src">(per poterti rispondere)</span></label><input id="c-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
-  <div class="frow"><label for="c-tipo">Di che cosa si tratta</label><select id="c-tipo" name="tipo"><option>Segnalo un errore</option><option>Segnalo un nome mancante</option><option>Ho documenti, foto o testimonianze</option><option>Scuole e didattica</option><option>Altro</option></select></div>
+  <div class="frow"><label for="c-tipo">Di che cosa si tratta</label><select id="c-tipo" name="tipo"><option>Segnalo un errore</option><option>Segnalo un nome mancante</option><option>Ho documenti, foto o testimonianze</option><option>Ho una foto di un luogo della mappa</option><option>Scuole e didattica</option><option>Altro</option></select></div>
   <div class="frow"><label for="c-pagina">Pagina a cui ti riferisci <span class="src">(facoltativo)</span></label><input id="c-pagina" name="pagina" maxlength="200" placeholder="per esempio: La strage di Cavriglia"></div>
   <div class="frow"><label for="c-msg">Messaggio</label><textarea id="c-msg" name="message" rows="7" required maxlength="5000"></textarea></div>
   <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
