@@ -3,6 +3,15 @@
   const f = document.getElementById('cform');
   if (!f) return;
   const stato = f.querySelector('.fstato'), btn = f.querySelector('button[type=submit]');
+  // arrivo dalla mappa delle foto che cerchiamo (pagina Cosa manca): contatti.html?foto=Luogo
+  try {
+    const luogo = new URLSearchParams(location.search).get('foto');
+    if (luogo) {
+      f.tipo.value = 'Ho una foto di un luogo della mappa';
+      f.pagina.value = luogo.slice(0, 200);
+      if (!f.message.value) f.message.placeholder = 'Dicci quando hai scattato la foto e con quale nome vuoi che compaia (oppure «segnalazione di un lettore»). Ti risponderemo per email: potrai mandarci la foto rispondendo.';
+    }
+  } catch (e) {}
   const key = f.dataset.key;
   if (!key) {
     stato.textContent = 'Il modulo sarà attivo a breve. Nel frattempo puoi rivolgerti alle sezioni ANPI del Valdarno.';
