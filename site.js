@@ -132,7 +132,7 @@ const ev=[
  ["13 mar 1944","guerra","A Cascia di Reggello vengono arrestati Carolina Lombroso Calò e i figli Elena, Renzo e Alberto: moriranno ad Auschwitz il 23 maggio."],
  ["6 giu 1944","guerra","Sei distaccamenti si uniscono nella 22ª bis Brigata Garibaldi «Vittorio Sinigaglia», con base a Monte Scalari."],
  ["10 giu 1944","guerra","La formazione «Chiatti» distrugge un'autocolonna tedesca a Badia a Coltibuono."],
- ["24 mar 1946","dopo","Prime elezioni comunali libere, con il voto alle donne. Sindaci: Bigiandi a Cavriglia (al primo consiglio, il 2 aprile, riferisce il sindaco Leonardo Lusanna, con ogni probabilità quello uscente), Guido Vestri a Montevarchi, Rolando Gragnoli a San Giovanni, Bruno Morbidelli a Terranuova."],
+ ["24 mar 1946","dopo","Prime elezioni comunali libere, con il voto alle donne. Sindaci: Bigiandi a Cavriglia (al primo consiglio, il 2 aprile, riferisce il sindaco uscente Leonardo Lusanna, che firmava già come sindaco nel novembre 1944), Guido Vestri a Montevarchi, Rolando Gragnoli a San Giovanni, Bruno Morbidelli a Terranuova."],
  ["20 ott 1946","dopo","Rignano sull'Arno: dopo il voto d'autunno è eletto sindaco Ferdinando Castiglioni Sessi, del Blocco democratico."],
  ["2 giu 1946","dopo","Referendum e Assemblea costituente: nasce la Repubblica, che vince in tutti i Comuni della valle, con l'87% a Cavriglia."],
  ["18 apr 1948","dopo","Priamo Bigiandi, minatore condannato nel 1923, è eletto deputato."],
