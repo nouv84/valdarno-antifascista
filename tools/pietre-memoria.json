@@ -1817,9 +1817,11 @@
   "indirizzo": "Via del Cimitero",
   "luogo": "Cimitero",
   "data": "",
-  "iscrizione": "Sulla lapide in bronzo: Ai caduti in guerra.\nSulla lastra in marmo: A ricordo del loro sacrificio nella speranza di un futuro migliore.\n\"AI CADUTI DELLA RESISTENZA\"\nCONTI ANGIOLO\nCARDINALI TERZILIO medaglia d'oro\nMONCIATTI LORENZO\nCORSI ALESSANDRO\nFABBRINI RENATO\nNICOLAJ BUJANOV medaglia d'oro\nSIMONTI RINO\nFAILLI VARO",
+  "iscrizione": "Sulla lapide in bronzo: Ai caduti in guerra.\nSulla lastra in marmo: A ricordo del loro sacrificio nella speranza di un futuro migliore.\n\"AI CADUTI NELLA RESISTENZA\"\nCONTI ANGIOLO\nCARDINALI TERZILIO medaglia d'oro\nMONCIATTI LORENZO\nCORSI ALESSANDRO\nFABBRINI RENATO\nNICOLAJ BUJANOV medaglia d'oro\nSIMONTI RINO\nFAILLI VARO",
   "lat": 43.550438,
-  "lon": 11.534437
+  "lon": 11.534437,
+  "foto": "sacrario-caduti-resistenza-cimitero-san-giovanni-valdarno.jpg",
+  "verifica": "Nomi e ordine ricontrollati su fotografie del 10 dicembre 2026. La scritta ai piedi della statua dice «Ai caduti nella Resistenza», non «della» come nella trascrizione di Pietre della Memoria. Le otto lastre portano solo cognome e nome, senza date né luoghi di morte; sotto Cardinali e Bujanov c'è «medaglia d'oro». Qui il nome è scritto Terzilio, sulle lastre del 1960 in piazza Cavour Tersilio."
  },
  {
   "comune": "san-giovanni-valdarno",
