@@ -46,8 +46,8 @@ sec('Bombe, mine e ponti', `${fig('bucine-toscana-viaduct-bombed-1944.jpg', 1200
 <p class="src">Fonte: <a href="https://www.pietredellamemoria.it/pietre/lastra-commerative-in-memoria-delle-vittime-civili-della-seconda-guerra-mondiale-montevarchi/" rel="noopener">Pietre della memoria, lapide alle vittime civili di Montevarchi</a>.</p>`, 'bombe') +
 sec('Per continuare', cards([['ventennio.html', 'Storia', 'Il Ventennio', 'Lo squadrismo, i perseguitati, il Casellario politico.'], ['guerra.html', 'Storia', 'Guerra e Resistenza', 'Dall\'8 settembre alla Liberazione.'], ['luoghi.html', 'Memoria', 'Luoghi della memoria', 'Sacrari, cippi, lapidi e itinerari.']]));
 
-  out['luoghi-regime.html'] = page({ file: 'luoghi-regime.html', title: 'I luoghi del regime e della guerra nel Valdarno: Case del Fascio, leva, campi, bombe',
-    desc: 'Le Case del Fascio di Montevarchi, San Giovanni e Figline, la Casa del Combattente di Figline, il cinema Impero, i luoghi dello squadrismo, la leva e il distretto militare, il campo PG 82 di Laterina, i bombardamenti: con foto d\'epoca e fonti.',
+  out['luoghi-regime.html'] = page({ file: 'luoghi-regime.html', title: 'I luoghi del regime e della guerra nel Valdarno',
+    desc: 'Case del Fascio, cinema Impero, luoghi dello squadrismo, distretto militare, campo PG 82 di Laterina e bombardamenti nel Valdarno, con foto d\'epoca e fonti.',
     crumbs: [['ventennio.html', 'Ventennio']], k: 'Storia · Luoghi', h1: 'I luoghi del regime e della guerra',
     lead: 'Dove stava il fascismo nei paesi della valle, e che cosa sono diventati quei luoghi.', body });
   sidx.push(['luoghi-regime', 'I luoghi del regime e della guerra', testo(body).slice(0, 4000)]);
