@@ -645,7 +645,7 @@ if(box){
   people.forEach(g=>g.list.forEach(p=>idx.push({p:'nomi',t:p.n,s:[p.a?p.a+' anni':'',p.x,g.t].filter(Boolean).join(' · ')})));
   ev.forEach(e=>idx.push({p:'cronologia',t:e[0],s:e[2]}));
   luoghi.forEach(l=>idx.push({p:'luoghi',t:l[0],s:l[1]+' · '+l[2]}));
-  const CL={c:'Partigiano caduto',s:'Schedario partigiani',p:'Perseguitato',e:'Spagna',i:'Pietra d\'inciampo',d:'Deportato'};
+  const CL={c:'Partigiano caduto',s:'Schedario partigiani',p:'Perseguitato',e:'Spagna',i:'Pietra d\'inciampo',d:'Deportato',k:'Casellario politico'};
   (window.COGNOMI||[]).forEach(r=>{if(r[1]!=='v')idx.push({p:'',l:CL[r[1]]||'',h:r[3],t:r[0],s:r[2]})});
   idx.forEach(r=>r.n=norm(r.t+' '+r.s));return idx};
  const go=()=>{const q=norm(inp.value.trim());if(q.length<2){out.innerHTML='<p class="src">Scrivi almeno due lettere: un cognome, un paese, una data.</p>';return}
