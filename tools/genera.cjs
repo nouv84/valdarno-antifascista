@@ -291,7 +291,7 @@ const pdmHtml = sl => {
 };
 const fotoHtml = (key, en) => {
   const fs_ = Array.isArray(key) ? key : foto[key]; if (!fs_ || !fs_.length) return '';
-  return `<div class="fotos n${fs_.length}">${fs_.map(f => { const alt = en && f.alt_en ? f.alt_en : f.alt; return `<figure><img src="img/${esc(f.file)}" alt="${esc(alt)}" width="${f.w}" height="${f.h}" loading="lazy" decoding="async"><figcaption class="cap">${esc(alt)}. ${en ? 'Photo' : 'Foto'}: ${esc(f.autore)}, <a href="${esc(f.licurl || f.pagina)}" rel="noopener">${esc(f.licenza)}</a>, ${en ? 'from' : 'da'} <a href="${esc(f.pagina)}" rel="noopener">Wikimedia Commons</a>.</figcaption></figure>`; }).join('')}</div>`;
+  return `<div class="fotos n${fs_.length}">${fs_.map(f => { const alt = en && f.alt_en ? f.alt_en : f.alt; return `<figure><img src="img/${esc(f.file)}" alt="${esc(alt)}" width="${f.w}" height="${f.h}" loading="lazy" decoding="async"><figcaption class="cap">${esc(alt)}. ${en ? 'Photo' : 'Foto'}: ${esc(f.autore)}, <a href="${esc(f.licurl || f.pagina)}" rel="noopener">${esc(f.licenza)}</a>, ${f.pagina ? `${en ? 'from' : 'da'} <a href="${esc(f.pagina)}" rel="noopener">Wikimedia Commons</a>` : (en ? 'given to this site' : 'concessa al sito')}.</figcaption></figure>`; }).join('')}</div>`;
 };
 const cards = items => `<div class="chgrid">${items.map(([h, kk, b, d]) => `<a class="ch" href="${h}"><span class="kk">${esc(kk)}</span><b>${esc(b)}</b><span class="d">${esc(d)}</span><span class="go">Apri →</span></a>`).join('')}</div>`;
 const evRows = kws => D.ev.filter(e => has(e[2], kws)).map(e => [e[0], esc(e[2]), e[1] === 'stragi']);
