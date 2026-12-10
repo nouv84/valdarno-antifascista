@@ -1999,7 +1999,17 @@
   "data": "",
   "iscrizione": "A ricordo dei Vigili del fuoco\nBrig. Righeschi Consalvo\nVigile scelto Baldi Libero\nVigile scelto Centi Amerigo\nqui uccisi\nil 19-7-1944\nper eventi bellici",
   "lat": 43.543506,
-  "lon": 11.545653
+  "lon": 11.545653,
+  "foto": "memo-cippo-ai-pompieri-righeschi-baldi-centi-quercio.jpg",
+  "fotocred": {
+   "w": 800,
+   "h": 600,
+   "autore": "Alessandro Bargellini",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0/",
+   "pagina": "https://memo.anpi.it/monumenti/7847/cippo-a-righeschi-baldi-e-centi/",
+   "fonte": "MEMO, ANPI"
+  }
  },
  {
   "comune": "montevarchi",
@@ -2384,7 +2394,7 @@
   "lat": 43.578063,
   "lon": 11.508563,
   "foto": "cippo-caduti-liberta-porcellino-san-giovanni-valdarno.jpg",
-  "verifica": "Fotografia del 10 dicembre 2026: sul lato fotografato l'obelisco porta solo la scritta, sormontata da una stella; non ci sono nomi né date."
+  "verifica": "Fotografia del 10 dicembre 2026: sul fronte l'obelisco porta solo la scritta, sormontata da una stella. Anche la scheda di MEMO dell'ANPI, con foto del 2026, trascrive soltanto questa scritta, e in una delle sue foto il fianco sinistro appare liscio."
  },
  {
   "comune": "san-giovanni-valdarno",
