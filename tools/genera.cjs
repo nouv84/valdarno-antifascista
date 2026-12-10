@@ -183,7 +183,7 @@ ${FOOT}
 /* ---------- blocchi ---------- */
 // voci di Wikipedia in italiano verificate (esistono e parlano di questa persona o di questo fatto)
 const WP = 'https://it.wikipedia.org/wiki/';
-const WIKI = { 'Pulvio Zocchi': 'Pulvio_Zocchi', 'Priamo Bigiandi': 'Priamo_Bigiandi', 'Attilio Sassi': 'Attilio_Sassi', 'Otello Gaggi': 'Otello_Gaggi',
+const WIKI = { 'Martino Martini': 'Martino_Martini_(politico)', 'Pulvio Zocchi': 'Pulvio_Zocchi', 'Priamo Bigiandi': 'Priamo_Bigiandi', 'Attilio Sassi': 'Attilio_Sassi', 'Otello Gaggi': 'Otello_Gaggi',
   'Bujanov Nicolaj': 'Nikolaj_Bujanov', 'Calò Eugenio': 'Eugenio_Cal%C3%B2', 'Nencetti Licio': 'Licio_Nencetti', 'Cardinali Terzilio': 'Terzilio_Cardinali',
   'strage-cavriglia': 'Strage_di_Cavriglia', 'strage-villa-il-focardo': 'Strage_della_famiglia_Einstein', 'strage-san-pancrazio': 'Eccidio_di_Civitella',
   '23-brigata-pio-borri': '23%C2%AA_Brigata_Garibaldi_%22Pio_Borri%22' };
