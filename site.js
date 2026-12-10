@@ -654,6 +654,7 @@ if(box){
   setTimeout(()=>inp.focus(),30);go()};
  const hide=()=>{box.hidden=true;document.body.style.overflow=''};
  openB.forEach(b=>b.addEventListener('click',show));
+ const hq=document.querySelector('form.hq');if(hq)hq.addEventListener('submit',e=>{e.preventDefault();inp.value=hq.querySelector('input').value;show()});
  box.querySelector('.sclose').addEventListener('click',hide);
  box.addEventListener('click',e=>{if(e.target===box)hide()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)hide();if(e.key==='/'&&box.hidden&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();show()}});
