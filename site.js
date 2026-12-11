@@ -304,11 +304,11 @@ const lib=[
  ["San Giovanni Valdarno","24 luglio 1944","Truppe angloamericane sostenute dalla Resistenza, festa in piazza Masaccio"],
  ["Cavriglia","24 luglio 1944","Venti giorni dopo le stragi del 4 luglio (il 23 luglio secondo la biografia di Priamo Bigiandi)"],
  ["Figline Valdarno","27 o 29 luglio 1944","Il Comune celebra il 27, la Regione indica il 29. Secondo Valdarno Post Restone è liberata il 25 luglio e Lucolena il 26; il 27 due blindati inglesi dell'8ª Armata, arrivati da San Giovanni, raggiungono piazza Marsilio Ficino, e il grosso delle truppe entra il giorno dopo, mentre i tedeschi, attestati fra Pian di Rona e Montanino, cannoneggiano ancora il paese"],
- ["Castelfranco di Sopra","2 agosto 1944","Oggi Castelfranco Piandiscò. Una pattuglia britannica arriva il 30 luglio, il fronte passa fra il 2 e il 4 agosto. Il 1° agosto le SS avevano ucciso il parroco di Pulicciano"],
- ["Rignano sull'Arno","3 agosto 1944","Lo stesso giorno della strage della famiglia Einstein al Focardo"],
+ ["Castelfranco di Sopra","2 agosto 1944","Oggi Castelfranco Piandiscò. Il 30 luglio, verso le 14, una pattuglia inglese entra da Porta Campana. I tedeschi bombardano il paese dalla montagna fino a mezzogiorno del giorno dopo e un ufficiale inglese muore vicino al vecchio palazzo comunale. In ritirata fanno saltare il ponte di Mandri. Il fronte passa fra il 2 e il 4 agosto, e il 2 agosto una riunione a San Giovanni nomina Daniele Filippini primo sindaco. Il 1° agosto le SS avevano ucciso il parroco di Pulicciano"],
+ ["Rignano sull'Arno","3 agosto 1944","Lo stesso giorno della strage della famiglia Einstein al Focardo. Una pattuglia della «Sinigaglia» prende contatto con gli inglesi a San Polo. Nel pomeriggio i reparti della «Hermann Göring» attaccano la brigata con mitragliatrici e lanciafiamme; la sera la brigata si accampa presso il comando inglese"],
  ["Pian di Scò","4 agosto 1944",""],
  ["Incisa in Val d'Arno","5 agosto 1944","Truppe britanniche in avanzata verso Monte Masso"],
- ["Reggello","9 agosto 1944 (capoluogo)","Il territorio resta sul fronte fino a fine agosto, con la 334ª divisione tedesca"],
+ ["Reggello","9 agosto 1944 (capoluogo)","Secondo gli archivi del Comune, l'8ª Armata britannica libera il Montanino il 3 agosto ed entra a Cascia il 5. Il territorio resta sul fronte fino a fine agosto, con la 334ª divisione tedesca"],
  ["Loro Ciuffenna","27 luglio – 15 agosto 1944","Gli Alleati entrano in piazza Garibaldi il 27 luglio, mentre le frazioni del Pratomagno sono liberate più tardi (Gorgiti 5 agosto, Trappola 10 agosto), l'ultima il 15 agosto con la Brigata «Mameli»"]
 ];
 $id('libT').innerHTML=lib.map(r=>`<tr>${r.map((c,i)=>`<td${i===1?' style="white-space:nowrap"':''}>${esc(c)}</td>`).join('')}</tr>`).join('');
