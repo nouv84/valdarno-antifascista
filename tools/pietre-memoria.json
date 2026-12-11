@@ -1293,9 +1293,10 @@
   "indirizzo": "Via Martiri Cavicchi",
   "luogo": "Cortile della scuola",
   "data": "",
-  "iscrizione": "In onore di Aronne Cavicchi\nmorto con i suoi familiari\na soli 12 anni per mano nazista\nil 20 Giugno 1944'",
+  "iscrizione": "In ricordo di\nARONNE CAVICCHI\nMorto con i suoi familiari\na soli 12 anni per mano nazista\nil 20 Giugno 1944",
   "lat": 43.620312,
-  "lon": 11.477187
+  "lon": 11.477187,
+  "verifica": "Trascrizione controllata sulla foto della scheda di Pietre della Memoria: la prima riga è «In ricordo di», non «In onore di». Aronne era nato il 26 giugno 1929 e aveva 14 anni."
  },
  {
   "comune": "figline-e-incisa-valdarno",
