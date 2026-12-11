@@ -1354,7 +1354,9 @@
   "data": "1919",
   "iscrizione": "IN QUESTA CASA NACQUE VITTORIO LOCCHI / IL POETA DI SANTA GORIZIA / MDCCCLXXXIX / MCMXVII",
   "lat": 43.615792,
-  "lon": 11.475195
+  "lon": 11.475195,
+  "verifica": "Testo controllato sulla foto di un lettore, dicembre 2026: è completo. L'erma copre in parte «di», le ultime lettere della data di nascita e una lettera di quella di morte.",
+  "foto": "lapide-locchi-figline.jpg"
  },
  {
   "comune": "figline-e-incisa-valdarno",
