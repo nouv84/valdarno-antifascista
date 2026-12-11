@@ -701,14 +701,6 @@
   "nome": "Grassi Giorgio",
   "batt": null,
   "luogo": "Figline Valdarno",
-  "nato": "",
-  "comune": "figline-e-incisa-valdarno",
-  "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf6c788153c893090481c9e"
- },
- {
-  "nome": "Grassi Giorgio",
-  "batt": null,
-  "luogo": "Figline Valdarno",
   "nato": "18 dicembre 1924",
   "comune": "figline-e-incisa-valdarno",
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d25e2b689817c8bae08b"
@@ -828,7 +820,7 @@
  {
   "nome": "Toti Wilde",
   "batt": null,
-  "luogo": "Figline Valdarno, 192 giu. 17",
+  "luogo": "Figline Valdarno",
   "nato": "",
   "comune": "figline-e-incisa-valdarno",
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d3cc2b689817c8bb27f6",
@@ -1587,15 +1579,6 @@
   "nato": "",
   "comune": "reggello",
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d22c2b689817c8bad6e0"
- },
- {
-  "nome": "Gabbrielli Maria",
-  "batt": null,
-  "luogo": "Reggello",
-  "nato": "9 aprile 1918",
-  "comune": "reggello",
-  "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d22c2b689817c8bad6dc",
-  "donna": true
  },
  {
   "nome": "Gai Alviero",
