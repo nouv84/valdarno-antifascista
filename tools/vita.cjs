@@ -1,7 +1,15 @@
 // Pagina generata: vita-quotidiana.html (la vita di tutti i giorni nel Valdarno in guerra, 1940-1946).
 // Testi scritti a mano dalle testimonianze pubblicate; ogni sezione ha la sua fonte.
 module.exports = function vita(X) {
-  const { page, sec, out, sidx, testo } = X;
+  const { page, out, sidx, testo } = X;
+  // Ogni sezione mostra la foto iniziale (se c'è) e il primo paragrafo; il resto si apre con un clic.
+  const fold = h => {
+    const m = h.match(/^\s*(?:<div class="fotos[\s\S]*?<\/figure><\/div>\s*)?<p>[\s\S]*?<\/p>/);
+    if (!m) return h;
+    const resto = h.slice(m[0].length).trim();
+    return resto ? `${m[0]}\n<details class="piu"><summary>Continua a leggere</summary>\n${resto}\n</details>` : h;
+  };
+  const sec = (t, h, id) => X.sec(t, fold(h), id);
   const CR = 'https://www.consiglio.regione.toscana.it/upload/eda/pubblicazioni/';
   const CE = `S. Cerri Vestri, <i>Come eravamo. Interviste in Valdambra</i>, Consiglio regionale della Toscana, 2013 (<a href="${CR}pub4005.pdf" rel="noopener">PDF</a>)`;
   const DV = `S. Cerri Vestri, <i>Donne in Valdambra</i>, 2ª ed., Consiglio regionale della Toscana, 2017 (<a href="${CR}pub4039.pdf" rel="noopener">PDF</a>)`;
