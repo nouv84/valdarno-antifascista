@@ -270,23 +270,27 @@ const pdiNote = c => { const p = PDI[c[0]]; if (!p) return '';
 const INTIT = [
   { chi: 'Priamo Bigiandi', cosa: 'Una strada del villaggio di Camonti', comune: 'cavriglia', anno: '1972', certa: true,
     nota: 'La giunta di Cavriglia decide nel 1972 di intitolargli una strada del nuovo villaggio di Camonti.', fonte: ['Toscana Novecento, scheda biografica', 'https://www.toscananovecento.it/wp-content/uploads/2014/03/GSBigiandiPriamo310305.pdf'] },
-  { chi: 'Famiglia Einstein', cosa: 'Una via del paese', comune: 'rignano-sullarno', certa: true,
+  { ll: [43.7208008, 11.450413], chi: 'Famiglia Einstein', cosa: 'Via Famiglia Einstein, a Bombone', comune: 'rignano-sullarno', certa: true,
     nota: 'Il Comune di Rignano ha intitolato una via alla famiglia Einstein (la fonte non indica il nome esatto).', fonte: ['Atlante delle stragi, scheda Troghi', 'https://straginazifasciste.it/wp-content/uploads/schede/TROGHI%20RIGNANO%20SULL%20ARNO%2003.08.1944.pdf'] },
-  { chi: 'Carolina Lombroso Calò', cosa: 'La piazza di Cascia e una lapide', comune: 'reggello', anno: '2016', certa: true,
+  { ll: [43.5811035, 11.6795763], chi: 'Don Dante Ricci', cosa: 'La piazzetta don Dante, a Pratovalle', comune: 'loro-ciuffenna', certa: true,
+    nota: 'Un cartello ricorda il parroco di Faeto e Pratovalle, «ucciso l\'11 luglio 1944 da una pattuglia delle SS, per non avere svelato i nomi delle persone da lui protette». È sepolto nel cimitero di Pratovalle.', fonte: ['A Piccoli Passi Arezzo, «Sentieri partigiani in Pratomagno: Pratovalle», 2024', 'https://apiccolipassiarezzo.com/posts/pratomagno-pratovalle/'] },
+  { ll: [43.7208881, 11.4499689], chi: 'Nina Mazzetti, Luce e Cicci Einstein', cosa: 'Il giardino Nina Mazzetti, Luce e Cicci Einstein, a Bombone', comune: 'rignano-sullarno', certa: true,
+    nota: 'Il nome del giardino ricorda per esteso le tre donne della famiglia uccise al Focardo il 3 agosto 1944.', fonte: ['OpenStreetMap', 'https://www.openstreetmap.org/search?query=Giardino%20Nina%20Mazzetti%20Luce%20e%20Cicci%20Einstein'] },
+  { ll: [43.6759937, 11.5291327], chi: 'Carolina Lombroso Calò', cosa: 'La piazza di Cascia e una lapide', comune: 'reggello', anno: '2016', certa: true,
     nota: 'La piazza porta il suo nome. Nel maggio 2016 vi è stata posta una lapide davanti alla casa dell\'arresto, in ricordo di lei e dei figli deportati ad Auschwitz.', fonte: ['Wikipedia (en), Eugenio Calò', 'https://en.wikipedia.org/wiki/Eugenio_Cal%C3%B2'] },
   { chi: 'Lorenzo Foggi', cosa: 'La stazione dei Carabinieri di Montevarchi e una targa nel cimitero di Levane', comune: 'montevarchi', anno: '2004', certa: true,
     nota: 'Stazione intitolata nel 2004. L\'11 agosto 2025 l\'Istituto del Nastro Azzurro lo ha ricordato a Levane per gli 80 anni dalla morte.', fonte: ['La Nazione, agosto 2025', 'https://www.lanazione.it/arezzo/cronaca/listituto-del-nastro-azzurro-omaggia-lorenzo-foggi-a-ottantanni-dalla-scomparsa-j10a8h9f'] },
   { chi: 'Aronne Cavicchi', cosa: 'La sezione ANPI di Figline Valdarno', comune: 'figline-e-incisa-valdarno', certa: true,
     nota: 'Aronne, 14 anni, fu impiccato a Sant\'Andrea a Campiglia con il padre Norberto dopo l\'attacco di Pian d\'Albero.', fonte: ['gonews.it', 'https://www.gonews.it/?p=1118012'] },
-  { chi: 'Aronne Cavicchi e la sua famiglia', cosa: 'La scuola primaria di Figline, in via Martiri Cavicchi', comune: 'figline-e-incisa-valdarno', certa: true,
+  { ll: [43.6193196, 11.4789203], chi: 'Aronne Cavicchi e la sua famiglia', cosa: 'La scuola primaria di Figline, in via Martiri Cavicchi', comune: 'figline-e-incisa-valdarno', certa: true,
     nota: 'La via ricorda i Cavicchi uccisi a Pian d\'Albero: Aronne, il padre Norberto e il nonno Giuseppe. La scuola primaria che vi si trova è intitolata ad Aronne, e nel giardino una lastra lo ricorda «morto con i suoi familiari a soli 12 anni per mano nazista il 20 Giugno 1944». La scheda dell\'Atlante delle stragi e la banca dati Partigiani d\'Italia lo dicono nato il 26 giugno 1929: aveva 14 anni, e ne avrebbe compiuti 15 sei giorni dopo.', fonte: ['Pietre della Memoria, scheda 5706', 'https://www.pietredellamemoria.it/pietre/lapide-ad-aronne-cavicchi-a-figline-valdarno/'] },
   { chi: 'Guido Vestri', cosa: 'Una lapide «In ricordo di Guido Vestri, I sindaco di Montevarchi dopo la Liberazione»', comune: 'montevarchi', certa: true,
     nota: '', fonte: ['Wikimedia Commons, foto della lapide', 'https://commons.wikimedia.org/wiki/File:In_ricordo_di_Guido_Vestri.jpg'] },
   { chi: 'Nicolaj Bujanov', cosa: 'Un cippo a Cavriglia', comune: 'cavriglia', certa: true,
     nota: 'Partigiano sovietico, medaglia d\'oro, caduto a Secciano l\'8 luglio 1944. La descrizione della foto su Wikimedia Commons colloca il cippo in un parco a lui intitolato.', fonte: ['Wikimedia Commons, foto del cippo', 'https://commons.wikimedia.org/wiki/File:Cippo_a_Bujanov.jpg'] },
-  { chi: 'Ezio Rotondi', cosa: 'Piazza Ezio Rotondi, a Moncioni', comune: 'montevarchi', certa: false,
+  { ll: [43.4853639, 11.5091045], chi: 'Ezio Rotondi', cosa: 'Piazza Ezio Rotondi, a Moncioni', comune: 'montevarchi', certa: false,
     nota: 'Esiste una piazza con il suo nome completo nel suo Comune, ma non abbiamo trovato una fonte che dica esplicitamente che è dedicata a lui.', fonte: ['indirizzario delle Poste', 'https://www.impresaitalia.info/kk05349190/poste-italiane-spa/montevarchi.aspx'] },
-  { chi: 'Gino Fabbri «Lampo»', cosa: 'Via Gino Fabbri', comune: 'terranuova-bracciolini', certa: false,
+  { ll: [43.555626, 11.5958713], chi: 'Gino Fabbri «Lampo»', cosa: 'Via Gino Fabbri', comune: 'terranuova-bracciolini', certa: false,
     nota: 'Esiste una via con il suo nome completo a Terranuova, ma non abbiamo trovato una fonte che dica esplicitamente che è dedicata a lui.', fonte: ['La Nazione', 'https://www.lanazione.it/arezzo/cronaca/ristrutturazione-incrocio-a-terranuova-bracciolini-6a8a291f'] },
   { chi: 'Eugenio Calò', cosa: 'Vie ad Arezzo e a Firenze, una scuola a Quarata (Arezzo)', fuori: 'Arezzo, Firenze', certa: true,
     nota: 'Medaglia d\'oro al valor militare, marito di Carolina Lombroso.', fonte: ['Wikipedia (en), Eugenio Calò', 'https://en.wikipedia.org/wiki/Eugenio_Cal%C3%B2'] },
@@ -294,7 +298,7 @@ const INTIT = [
     nota: 'Staffetta della banda «Renzino», nata a San Martino d\'Ambra (Bucine), medaglia d\'oro al valor militare. La biografia dice che le sono intitolate «fra le altre» queste cose: l\'elenco è incompleto.', fonte: ['L. Gigli, Società Storica Aretina', 'https://www.societastoricaretina.org/biografie/GLRossiModesta04102008.pdf'] },
   { chi: 'Terzilio Cardinali', cosa: 'Una via a Roma e strade in Albania, tra cui a Peshkopi', fuori: 'Roma, Albania', certa: true,
     nota: '', fonte: ['Wikisource, Donne e uomini della Resistenza', 'https://it.wikisource.org/wiki/Donne_e_Uomini_della_Resistenza/Terzilio_Cardinali'] },
-  { chi: 'Licio Nencetti', cosa: 'Piazza Licio Nencetti a Talla (Casentino)', fuori: 'Talla', certa: true,
+  { ll: [43.6019254, 11.7886891], chi: 'Licio Nencetti', cosa: 'Piazza Licio Nencetti a Talla (Casentino)', fuori: 'Talla', certa: true,
     nota: '', fonte: ['Visit Tuscany, Talla', 'https://www.visittuscany.com/it/localita/talla/'] },
 ];
 const intitTable = list => list.length ? table(['Persona', 'Che cosa porta il suo nome', 'Dove', 'Fonte'], list.map(x => [`<b>${esc(x.chi)}</b>`,
@@ -486,7 +490,7 @@ COMUNI.forEach(C => {
   const pdl = PDL.filter(x => x.comune === C.slug);
   body += sec(`Nello schedario dei partigiani: ${pdl.length} nati nel Comune`, pdl.length ? `<p>Le persone nate a ${esc(C.nome)} che hanno una scheda nello schedario delle commissioni per il riconoscimento dei partigiani. Tra loro ci sono combattenti, patrioti che aiutarono la Resistenza e anche vittime civili.</p>${pdlList(pdl)}${pdlNota}` : '', 'schedario');
   body += sec('Lapidi, cippi e monumenti', pdmHtml(C.slug), 'lapidi');
-  body += sec('Nomi che restano: vie e luoghi intitolati', INTIT.some(x => x.comune === C.slug) ? intitTable(INTIT.filter(x => x.comune === C.slug)) + intitInvito : '', 'intitolazioni');
+  { const ni = INTIT.filter(x => x.comune === C.slug).length; if (ni) body += sec('Nomi che restano', `<p>${ni === 1 ? 'Una via o un luogo del Comune porta' : `${ni} vie e luoghi del Comune portano`} il nome di persone ricordate nel sito: sono nella pagina <a href="cosa-resta.html">Cosa resta</a>, con la mappa della valle.</p>`, 'intitolazioni'); }
   body += sec('Luoghi della memoria', table(['Luogo', 'Comune', 'Cosa si ricorda', 'Ricorrenza'], luoghiRows(li)) + (calRows(kw).length ? '<h3>Anniversari</h3>' + table(['Data', 'Cerimonia'], calRows(kw)) : ''), 'luoghi');
   body += sec('Cronologia', tl(evRows(kw)), 'cronologia');
   body += sec('Video e documentari', videoHtml('comune-' + C.slug), 'video');
@@ -555,12 +559,34 @@ D.F.forEach(f => {
   body += sec(`Volontari nella guerra di Spagna (${D.spagna.reduce((a, p) => a + (/ e [A-Z]/.test(p[0]) ? 2 : 1), 0)})`, `<ul class="names wide">${D.spagna.map(p => row(p, p[2])).join('')}</ul>`, 'spagna');
   body += sec(`Partigiani caduti (${D.CAD.reduce((a, c) => a + (/^Sette /.test(c[0]) ? 7 : 1), 0)})`, `<ul class="names wide">${D.CAD.map(c => `<li id="${slug(c[0])}"><b>${esc(c[0])}</b>${wiki(c[0])}${c[1] ? `, ${esc(c[1])} anni` : ''} <span class="src">${linkForm(c[2]) || esc(c[2])} · ${esc(c[3])}, ${esc(c[4])}${linkComuni(c[4]) ? ' ·' + linkComuni(c[4]) : ''}</span><span>${esc(c[5])}</span>${pdiNote(c)}</li>`).join('')}</ul><p class="src">Le date di nascita vengono dai risultati pubblici della ricerca nello <a href="https://partigianiditalia.cultura.gov.it/" rel="noopener">schedario Partigiani d'Italia</a> (Istituto centrale per gli archivi), che raccoglie le domande di riconoscimento della qualifica di partigiano. Le schede complete si consultano dopo la registrazione al sito.</p>`, 'caduti');
   body += sec(`Nello schedario dei partigiani: ${PDL.length} nati nella valle`, `<p>Oltre ai caduti, lo schedario Partigiani d'Italia conserva le schede di centinaia di persone della valle: partigiani, patrioti, staffette, vittime civili. Gli elenchi completi, Comune per Comune, sono nelle pagine dei Comuni.</p>${table(['Comune', 'Schede', 'Di cui donne'], COMUNI.map(C => { const l = PDL.filter(x => x.comune === C.slug); return [`<a href="comune-${C.slug}.html#s-schedario">${esc(C.nome)}</a>`, String(l.length), String(l.filter(x => x.donna).length)]; }))}<p><b>Donne nello schedario:</b> ${PDL.filter(x => x.donna).map(x => `${esc(x.nome)}${x.batt ? ` «${esc(x.batt)}»` : ''} (${esc(x.luogo)}${x.nato ? ', ' + esc(x.nato) : ''})`).join('; ')}. Sono poche perché molte staffette e partigiane non presentarono mai domanda, o la presentarono altrove: se conosci una storia, <a href="contatti.html">scrivici</a>.</p>${pdlNota}`, 'schedario');
-  body += sec('Cosa resta oggi: vie, piazze, luoghi intitolati', `<p>Che cosa porta oggi il nome di queste persone. Abbiamo inserito solo le intitolazioni documentate da una fonte consultabile. Dove la fonte non lo dice in modo esplicito, la voce è segnata «da confermare».</p>${intitTable(INTIT)}${intitInvito}`, 'oggi');
+  body += sec('Cosa resta oggi', `<p>Le vie, le piazze, le scuole e i luoghi che portano il nome di queste persone sono nella pagina <a href="cosa-resta.html">Cosa resta</a>, con una mappa.</p>`, 'oggi');
   body += sec('Sulla stampa', stampaHtml('persone'), 'stampa');
   out['persone.html'] = page({ file: 'persone.html', title: 'Antifascisti, volontari di Spagna, partigiani caduti del Valdarno',
     desc: `I nomi degli antifascisti perseguitati, dei volontari nella guerra di Spagna e dei ${D.CAD.reduce((a, c) => a + (/^Sette /.test(c[0]) ? 7 : 1), 0)} partigiani caduti del Valdarno superiore, con date, luoghi e storie.`,
     crumbs: [], k: 'Memoria · Persone', h1: 'Persone', lead: 'Chi si oppose al fascismo, chi andò a combattere in Spagna, chi cadde nella Resistenza.', body, ld: { '@type': 'CollectionPage' } });
   sidx.push(['persone', 'Persone', testo(body).slice(0, 6000)]);
+  // pagina «Cosa resta»: intitolazioni documentate e luoghi con lo stesso nome trovati su OpenStreetMap
+  {
+    const osmF = path.join(__dirname, 'intitolazioni-osm.json');
+    const OSM = fs.existsSync(osmF) ? JSON.parse(fs.readFileSync(osmF, 'utf8')) : {};
+    const voci = Array.isArray(OSM.voci) ? OSM.voci : [];
+    const gen = Array.isArray(OSM.generiche) ? OSM.generiche : [];
+    const nomeC = s => (COMUNI.find(c => c.slug === s) || {}).nome || '';
+    const pts = [...INTIT.filter(x => x.ll).map(x => [x.ll[0], x.ll[1], `${x.chi}: ${x.cosa}`, 'cosa-resta.html#s-intitolazioni']),
+      ...voci.map(v => [v.lat, v.lon, `${v.nome} (stesso nome di ${v.chi}, dedica da confermare)`, v.pagina || 'cosa-resta.html#s-da-confermare']),
+      ...gen.filter(v => v.lat).map(v => [v.lat, v.lon, `${v.nome}, ${v.loc}`, 'cosa-resta.html#s-resistenza'])];
+    let b = `<p>Che cosa porta oggi, nella valle, il nome delle persone ricordate nel sito: vie, piazze, scuole, circoli, giardini. Le intitolazioni documentate hanno una fonte che dice per chi sono. Le altre sono luoghi che portano lo stesso nome e cognome di una persona del sito: probabilmente sono dedicati a lei, ma nessuna fonte che abbiamo trovato lo dice, e restano da confermare.</p>`;
+    b += sec('Sulla mappa', omap(pts) + `<p class="src">${pts.length} luoghi. Posizioni da <a href="https://www.openstreetmap.org/" rel="noopener">OpenStreetMap</a> (dati © i contributori di OpenStreetMap, licenza ODbL). Le intitolazioni senza un luogo preciso, come i premi, non sono sulla mappa.</p>`, 'mappa');
+    b += sec('Intitolazioni documentate', fotoHtml([{ file: 'piazzetta-don-dante-pratovalle.jpg', w: 1000, h: 863, alt: 'Il cartello della piazzetta don Dante a Pratovalle, con la foto di don Dante Ricci', autore: 'Francesco', licenza: 'CC BY 4.0', licurl: 'https://creativecommons.org/licenses/by/4.0/', pagina: 'https://apiccolipassiarezzo.com/posts/pratomagno-pratovalle/', fonte: 'A Piccoli Passi Arezzo' }]) + intitTable(INTIT), 'intitolazioni');
+    if (voci.length) b += sec('Stesso nome, dedica da confermare', `<p>Luoghi della valle che su OpenStreetMap hanno lo stesso nome e cognome di una persona del sito. La dedica non è confermata: può trattarsi di un omonimo.</p>` + table(['Luogo', 'Comune', 'Persona del sito con lo stesso nome'], voci.map(v => [`<b>${esc(v.nome)}</b>${v.tipo ? `<br><span class="src">${esc(v.tipo)}</span>` : ''}`, esc(v.comuneNome || nomeC(v.comune)), v.pagina ? `<a href="${esc(v.pagina)}">${esc(v.chi)}</a>` : esc(v.chi)])) + `<p class="src">Ricerca su OpenStreetMap (servizio Nominatim), ${esc(OSM.data || 'dicembre 2026')}, nome per nome, nell'area del Valdarno superiore.</p>`, 'da-confermare');
+    if (gen.length) b += sec('Vie e piazze della Resistenza e della Liberazione', `<p>In ogni Comune della valle c'è almeno una via o una piazza dedicata alla Resistenza, ai martiri della libertà o al 25 aprile.</p>` + table(['Comune', 'Via o piazza', 'Dove'], gen.map(v => [esc(v.comune), `<b>${esc(v.nome)}</b>${v.nota ? `<br><span class="src">${v.nota}</span>` : ''}`, esc(v.loc)])) + `<p class="src">Ricerca su OpenStreetMap (servizio Nominatim), dicembre 2026, Comune per Comune. Via Alessandro Sinigaglia è una segnalazione di un lettore.</p>`, 'resistenza');
+    b += intitInvito;
+    out['cosa-resta.html'] = page({ file: 'cosa-resta.html', title: 'Cosa resta: vie e piazze intitolate ad antifascisti del Valdarno',
+      desc: 'Le vie, le piazze, le scuole e i luoghi del Valdarno superiore che portano il nome di partigiani, antifascisti e vittime ricordati nel sito, con una mappa.',
+      crumbs: [], k: 'Memoria · Cosa resta', h1: 'Cosa resta', lead: 'Vie, piazze, scuole e luoghi che portano il nome di chi è ricordato nel sito.', body: b, ld: { '@type': 'CollectionPage' } });
+    sidx.push(['cosa-resta', 'Cosa resta', testo(b).slice(0, 6000)]);
+  }
+
 }
 
 
@@ -610,7 +636,7 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !f.start
   const hf = (foto.index || [])[0];
   const hb = hf ? `<!--hbg--><div class="hbg" aria-hidden="true"><img src="img/${hf.file}" alt="" width="${hf.w}" height="${hf.h}" fetchpriority="high" decoding="async"></div><p class="hcred">Foto: ${esc(hf.alt)} · ${cred(hf)}</p><!--/hbg-->` : '<!--hbg--><!--/hbg-->';
   h = /<!--hbg-->[\s\S]*?<!--\/hbg-->/.test(h) ? h.replace(/<!--hbg-->[\s\S]*?<!--\/hbg-->/, hb) : h.replace('<header class="band hero">', '<header class="band hero">' + hb);
-  const ALT = { comuni: ['comune-laterina-pergine-valdarno', 0], luoghi: ['comune-cavriglia', 1], persone: ['partigiani', 1], episodi: ['comune-montevarchi', 1], cronologia: ['comune-figline-e-incisa-valdarno', 0], 'vita-quotidiana': ['comune-san-giovanni-valdarno', 0] };
+  const ALT = { comuni: ['comune-laterina-pergine-valdarno', 0], luoghi: ['comune-cavriglia', 1], persone: ['partigiani', 1], episodi: ['comune-montevarchi', 1], cronologia: ['comune-figline-e-incisa-valdarno', 0], 'vita-quotidiana': ['comune-san-giovanni-valdarno', 0], 'cosa-resta': ['comune-montevarchi', 0] };
   const usate = [];
   h = h.replace(/(<a class="ch[^"]*" href="([a-z-]+)\.html">)(?:<!--cov-->[\s\S]*?<!--\/cov-->)?/g, (m, a, k) => {
     const [kk, i] = foto[k] ? [k, 0] : (ALT[k] || [k, 0]);
@@ -934,7 +960,7 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html'))) {
   // menu: lo stesso in tutte le pagine, con la voce della pagina corrente evidenziata
   {
     const G = [['Storia', [['ventennio.html', 'Ventennio'], ['luoghi-regime.html', 'Luoghi del regime'], ['guerra.html', 'Guerra e Resistenza'], ['partigiani.html', 'Partigiani'], ['stragi.html', 'Le stragi'], ['estate-1944.html', "L'estate del 1944"], ['numeri.html', 'Le stragi in numeri'], ['deportati.html', 'Deportati'], ['dopo.html', 'Il dopoguerra'], ['giustizia.html', 'Giustizia'], ['reparti.html', 'I reparti responsabili'], ['donne.html', 'Le donne'], ['giovani.html', 'I più giovani'], ['vita-quotidiana.html', 'La vita quotidiana']]],
-      ['Memoria', [['nomi.html', 'I nomi'], ['comuni.html', 'Comuni'], ['cognomi.html', 'Cerca un cognome'], ['persone.html', 'Persone'], ['episodi.html', 'Episodi'], ['luoghi.html', 'Luoghi'], ['voci.html', 'Voci e opere'], ['cronologia.html', 'Cronologia'], ['anniversari.html', 'Anniversari'], ['percorsi.html', 'Percorsi da scaricare']]],
+      ['Memoria', [['nomi.html', 'I nomi'], ['comuni.html', 'Comuni'], ['cognomi.html', 'Cerca un cognome'], ['persone.html', 'Persone'], ['episodi.html', 'Episodi'], ['luoghi.html', 'Luoghi'], ['cosa-resta.html', 'Cosa resta'], ['voci.html', 'Voci e opere'], ['cronologia.html', 'Cronologia'], ['anniversari.html', 'Anniversari'], ['percorsi.html', 'Percorsi da scaricare']]],
       ['Fonti', [['fonti.html', 'Fonti e bibliografia'], ['documenti.html', "Documenti d'archivio"], ['domande.html', 'Domande e risposte'], ['ricercatori.html', 'Cosa manca'], ['glossario.html', 'Glossario'], ['insegnanti.html', 'Per insegnanti'], ['raccogliere-testimonianze.html', 'Raccogliere una testimonianza']]]];
     const links = G.map(([t, l]) => `<div class="grpn${l.some(([h]) => h === f) ? ' cur' : ''}"><button type="button" aria-expanded="false">${t} <span aria-hidden="true">▾</span></button><div class="menu">${l.map(([h, n]) => `<a href="${h}"${h === f ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</div></div>`).join('');
     n = n.replace(/(<div class="links">)[\s\S]*?(?=<a href="[^"]*" lang="(?:en|it)")/, `$1${links}`);
