@@ -65,4 +65,31 @@ sec('Per continuare', cards([['ventennio.html', 'Storia', 'Il Ventennio', 'Lo sq
     crumbs: [['fonti.html', 'Fonti']], k: 'Fonti · Aggiornamenti', h1: 'Novità',
     lead: `Le ultime aggiunte al sito. Aggiornato al ${dIt(giorni[0])}.`, body: bodyN });
   sidx.push(['novita', 'Novità', testo(bodyN).slice(0, 2000)]);
+
+  // guida per raccogliere una testimonianza orale
+  const DOM = [
+    'Dove abitavi tra il 1943 e il 1944? Con chi vivevi, e che lavoro facevano in famiglia?',
+    'Che cosa ricordi dell\'8 settembre 1943? Che cosa si diceva in casa?',
+    'Avete avuto sfollati in casa, o siete sfollati voi? Dove siete andati e per quanto tempo?',
+    'Che cosa si mangiava? Come si trovavano il pane, il sale, l\'olio?',
+    'Ti ricordi i tedeschi in paese? Dove stavano, che cosa facevano?',
+    'Conoscevi qualcuno che era partigiano, o che li aiutava portando cibo o notizie?',
+    'Ti ricordi i bombardamenti, le mine, i giorni del passaggio del fronte? Dove eravate?',
+    'Chi hai visto arrivare quando i tedeschi se ne sono andati? Che cosa è successo quel giorno?',
+    'Hai conosciuto qualcuno che fu ucciso, arrestato o portato via? Che cosa si raccontava di lui o di lei?',
+    'Che cosa si diceva dei fascisti del paese, prima e dopo?',
+    'Come è stato il dopoguerra: il lavoro, la scuola, il primo voto?',
+    'In casa ci sono ancora foto, lettere, tessere o documenti di quegli anni?',
+  ];
+  const bodyT = `<p>Chi era bambino o ragazzo nel Valdarno tra il 1943 e il 1945 oggi ha più di ottant'anni. Ogni racconto che nessuno registra si perde. Per raccoglierlo non serve essere storici: bastano un telefono, un pomeriggio e la pazienza di ascoltare. Questa pagina spiega come fare e come mandarci il racconto, se chi lo ha fatto è d'accordo.</p>` +
+    sec('Prima di cominciare', `<ul class="fatti"><li>Chiedi il permesso e spiega a che cosa serve la registrazione. All'inizio registra anche il consenso, con parole semplici: il nome, la data di oggi e la frase «sono d'accordo che questa conversazione sia registrata».</li><li>Scegli un posto tranquillo, senza televisione accesa. Metti il telefono in modalità aereo, appoggiato vicino a chi parla e non in mano. Fai una prova di pochi secondi e riascoltala.</li><li>Un'ora basta. Se il racconto è lungo o faticoso, è meglio tornare un altro giorno.</li></ul>`) +
+    sec('Come fare le domande', `<ul class="fatti"><li>Fai domande aperte, a cui non si risponde con un sì o con un no. Poi lascia parlare. Le pause vanno bene: spesso il ricordo arriva dopo.</li><li>Comincia dalla vita di tutti i giorni, la casa e la famiglia. Le cose difficili vengono da sole, quando la persona è pronta.</li><li>Chiedi i nomi dei luoghi, dei poderi, delle persone. Per le date aiutati con i punti fermi: era estate? Prima o dopo il passaggio del fronte? Si mieteva già?</li><li>Non correggere e non suggerire le risposte, anche se hai letto una versione diversa. Le differenze ci interessano.</li><li>Se la persona si commuove o non vuole parlare di qualcosa, fermati.</li></ul>`) +
+    sec('Domande che puoi fare', `<p>Non vanno fatte tutte e non in quest'ordine: servono a ripartire quando il racconto si ferma.</p><ol class="fatti">${DOM.map(d => `<li>${esc(d)}</li>`).join('')}</ol>`) +
+    sec('Dopo l\'intervista', `<ul class="fatti"><li>Scrivi su un foglio chi parla, l'anno e il luogo di nascita, dove abitava nel 1944, la data dell'intervista e chi era presente.</li><li>Fotografa le foto e i documenti di famiglia uno per uno, interi, dritti e con buona luce, senza flash.</li><li>Conserva il file originale della registrazione. Non metterlo sui social senza il consenso di chi ha parlato.</li><li>Una copia può andare anche alla sezione ANPI del paese o alla biblioteca comunale, che spesso raccolgono memorie.</li></ul>`) +
+    sec('Come mandarcela', `<p><a href="contatti.html?testimonianza=1">Scrivici dal modulo</a> e raccontaci in due righe di chi è la testimonianza. Ti rispondiamo per email, e rispondendo puoi mandarci la registrazione, le foto e il foglio con i dati.</p><p>Ascoltiamo il racconto e lo confrontiamo con i documenti. Sul sito ne pubblichiamo solo le parti che chi ha parlato accetta di far leggere, con il nome che preferisce oppure con le sole iniziali. I nomi di altri privati citati nel racconto, dei minori e delle vittime di violenze non li pubblichiamo. Si può chiedere di togliere una testimonianza in ogni momento.</p>`, 'manda');
+  out['raccogliere-testimonianze.html'] = page({ file: 'raccogliere-testimonianze.html', title: 'Raccogliere una testimonianza sulla guerra nel Valdarno',
+    desc: 'Come registrare il racconto di un nonno o di un anziano sulla guerra e la Resistenza nel Valdarno: consenso, domande, foto dei documenti e come mandarcelo.',
+    crumbs: [['fonti.html', 'Fonti']], k: 'Fonti · Memoria orale', h1: 'Raccogliere una testimonianza',
+    lead: 'Come registrare il racconto di chi ha vissuto la guerra nella valle, e come mandarcelo.', body: bodyT });
+  sidx.push(['raccogliere-testimonianze', 'Raccogliere una testimonianza', testo(bodyT).slice(0, 3000)]);
 };
