@@ -831,7 +831,7 @@ function glossa(h) {
 /* contatti: il modulo invia a Web3Forms, che inoltra il messaggio per email.
    Nel sito compare solo la chiave d'accesso del modulo (pubblica per natura),
    mai l'indirizzo email di chi lo riceve. La chiave si mette in CONTATTI_CHIAVE. */
-const CONTATTI_CHIAVE = 'cbd9c8b7-eb60-44ff-811d-f5a0f5e6a371';
+const CONTATTI_CHIAVE = '1048faf3-ff20-4256-b2d0-5add286260fb';
 {
   const body = `<p>Hai trovato un errore, conosci un nome che manca, hai documenti, fotografie, lettere o una testimonianza? Scrivici. Ogni dato nuovo verrà verificato e pubblicato con la sua fonte.</p>
 <form class="cform" id="cform" data-key="${esc(CONTATTI_CHIAVE)}" novalidate>
