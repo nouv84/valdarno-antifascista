@@ -194,7 +194,7 @@ ${perC.map(([C, l]) => `<details class="grp"><summary><b>${esc(C.nome)}</b> <spa
       ['104° reggimento Panzergrenadier', 'Esercito tedesco (Heer)',
         `<p>Su ufficiali di questo reggimento ha indagato nel 2005 la Zentrale Stelle di Ludwigsburg per la strage del Focardo (3 agosto), dove furono uccise la moglie e le figlie di Robert Einstein. I testimoni avevano parlato di SS, ma le ricerche dello storico Carlo Gentile non hanno trovato SS nella zona. Nessun processo.</p>`, [7], ['strage-villa-il-focardo']],
       ['4ª divisione paracadutisti', 'Luftwaffe',
-        `<p>Un suo reparto di sanità, la Fallschirm-Sanitätsabteilung 4, attaccò il 20 giugno il casolare di Pian d'Albero e impiccò 18 prigionieri a Sant'Andrea a Campiglia. Nessun procedimento risulta mai aperto.</p>`, [0], ['strage-pian-dalbero']],
+        `<p>Un suo reparto di sanità, la Fallschirm-Sanitätsabteilung 4, attaccò il 20 giugno il casolare di Pian d'Albero e impiccò 18 prigionieri a Sant'Andrea a Campiglia. La scheda dell'Atlante delle stragi conosce un solo nome fra i militari tedeschi, Wilhelm Lohmeier, sottufficiale di sanità nato nel 1921 e ferito gravemente nello scontro: degli altri trentaquattro non si sa niente. Nessun procedimento risulta mai aperto.</p>`, [0], ['strage-pian-dalbero']],
       ['334ª divisione di fanteria', 'Esercito tedesco (Heer)',
         `<p>Teneva il fronte sopra Reggello nell'agosto 1944, quando una ventina di civili furono uccisi in un mese, tra loro la dodicenne Marisa Ciari. I fascicoli sono alla procura militare della Spezia.</p>`, [8], ['comune-reggello']],
       ['Guardia nazionale repubblicana', 'Fascisti italiani della Repubblica sociale',
