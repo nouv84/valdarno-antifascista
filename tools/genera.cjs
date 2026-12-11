@@ -379,7 +379,10 @@ const evRows = kws => D.ev.filter(e => has(e[2], kws)).map(e => [e[0], esc(e[2])
 const jRows = kws => D.J.filter(j => has(j[1], kws)).map(j => [j[0], esc(j[1]), false]);
 const calRows = kws => D.CAL.filter(c => has(c[2] + ' ' + c[3], kws)).map(c => [`${c[1]} ${['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'][c[0]]}`, `<b>${esc(c[2])}</b> · ${esc(c[3])}`]);
 const opereRows = kws => D.O.filter(o => has(o.join(' '), kws)).map(o => [esc(o[0]), `<b>${esc(o[1])}</b><br><span class="src">${esc(o[2])}</span>`, esc(o[3])]);
-const luoghiRows = list => list.map(i => D.luoghi[i]).filter(Boolean).map(l => [`<b>${esc(l[0])}</b>`, esc(l[1]) , esc(l[2]), esc(l[3])]);
+/* luoghi con una sezione dedicata in un'altra pagina: il nome diventa un collegamento */
+const LUOGO_LINK = { 'Ex campo PG 82': ['deportati.html#campo-laterina', 'en-deportati.html#s-laterina'] };
+const luogoNome = (n, en) => LUOGO_LINK[n] ? `<b><a href="${LUOGO_LINK[n][en ? 1 : 0]}">${esc(n)}</a></b>` : `<b>${esc(n)}</b>`;
+const luoghiRows = list => list.map(i => D.luoghi[i]).filter(Boolean).map(l => [luogoNome(l[0]), esc(l[1]) , esc(l[2]), esc(l[3])]);
 const ptsLuoghi = list => list.filter(i => D.LC[i]).map(i => [D.LC[i][1], D.LC[i][0], D.luoghi[i][0]]);
 
 const out = {}; // file -> html
@@ -682,7 +685,7 @@ ${sec('The massacres, in English', cards(enStragi.map(({ S, P, file }) => [file,
   const evRowsEn = kws => D.ev.map((e, i) => [e, i]).filter(([e]) => !kws || has(e[2], kws)).map(([e, i]) => [evDate(e[0]), evEn(i), e[1] === 'stragi']);
   const MESI_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const calEn = i => { const c = D.CAL[i], t = tr('CAL', D.CAL, E2.CAL, i); return t ? [`${t[0]} ${MESI_EN[c[0]]}`, `<b>${esc(t[1])}</b> · ${esc(t[2])}`] : [`${c[1]} ${MESI_EN[c[0]]}`, `<span lang="it"><b>${esc(c[2])}</b> · ${esc(c[3])}</span>`]; };
-  const luogoEn = i => { const l = D.luoghi[i], t = tr('luoghi', D.luoghi, E2.LUOGHI, i); return [`<b>${esc(l[0])}</b>`, esc(l[1].replace('Firenze', 'Florence').replace('Comuni del Pratomagno', 'Pratomagno municipalities')), t ? esc(t[0]) : `<span lang="it">${esc(l[2])}</span>`, t ? esc(t[1]) : esc(l[3])]; };
+  const luogoEn = i => { const l = D.luoghi[i], t = tr('luoghi', D.luoghi, E2.LUOGHI, i); return [luogoNome(l[0], true), esc(l[1].replace('Firenze', 'Florence').replace('Comuni del Pratomagno', 'Pratomagno municipalities')), t ? esc(t[0]) : `<span lang="it">${esc(l[2])}</span>`, t ? esc(t[1]) : esc(l[3])]; };
   const libEn = r => { const i = D.lib.indexOf(r), t = tr('lib', D.lib, E2.LIB, i); return `<p><b>${esc(EN.data(r[1]).replace('(capoluogo)', '(main town)'))}</b>${t ? '. ' + esc(t) : r[2] ? `. <span lang="it">${esc(r[2])}</span>` : ''}</p>`; };
   const cadEn = c => { const i = D.CAD.indexOf(c), t = tr('CAD', D.CAD, E2.CAD, i);
     return [`<b>${esc(c[0])}</b>`, esc(c[1].replace(' c.', ' approx.')), t ? esc(t[0]) : `<span lang="it">${esc(c[2])}</span>`, `${esc(EN.data(c[3]))}<br><span class="src">${esc(c[4].replace('luogo da verificare', 'place to be verified').replace('Firenze', 'Florence'))}</span>`, t ? esc(t[1]) : `<span lang="it">${esc(c[5])}</span>`]; };
