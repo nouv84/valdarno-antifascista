@@ -66,15 +66,6 @@
    "tipo": ""
   },
   {
-   "nome": "Piazzetta don Dante Ricci",
-   "comuneNome": "Loro Ciuffenna",
-   "chi": "don Dante Ricci",
-   "pagina": "strage-loro-ciuffenna-luglio-1944.html",
-   "lat": 43.5811035,
-   "lon": 11.6795763,
-   "tipo": ""
-  },
-  {
    "nome": "Via Aligi Barducci",
    "comuneNome": "San Giovanni Valdarno",
    "chi": "Aligi Barducci «Potente»",
@@ -145,6 +136,183 @@
    "lat": 43.403388,
    "lon": 11.769992,
    "tipo": ""
+  }
+ ],
+ "generiche": [
+  {
+   "nome": "Via XXV Aprile",
+   "loc": "Pogi",
+   "comune": "Bucine",
+   "lat": 43.4774418,
+   "lon": 11.6180828
+  },
+  {
+   "nome": "Via Martiri della Libertà",
+   "loc": "Cavriglia",
+   "comune": "Cavriglia",
+   "lat": 43.5219947,
+   "lon": 11.4898516
+  },
+  {
+   "nome": "Via Ventuno Luglio",
+   "loc": "Cavriglia",
+   "comune": "Cavriglia",
+   "lat": 43.5231884,
+   "lon": 11.4915629,
+   "nota": "La data ricorda con ogni probabilità la liberazione di Cavriglia: le fonti che usiamo la collocano tra il 20 e il 24 luglio 1944."
+  },
+  {
+   "nome": "Via XXV Aprile",
+   "loc": "Castelnuovo dei Sabbioni",
+   "comune": "Cavriglia",
+   "lat": 43.5436151,
+   "lon": 11.4545401
+  },
+  {
+   "nome": "Via della Resistenza",
+   "loc": "Castelnuovo dei Sabbioni",
+   "comune": "Cavriglia",
+   "lat": 43.5400007,
+   "lon": 11.4517155
+  },
+  {
+   "nome": "Piazza 25 Aprile",
+   "loc": "Figline Valdarno",
+   "comune": "Figline e Incisa Valdarno",
+   "lat": 43.6157833,
+   "lon": 11.4751017
+  },
+  {
+   "nome": "Via Venticinque Aprile",
+   "loc": "Incisa in Val d'Arno",
+   "comune": "Figline e Incisa Valdarno",
+   "lat": 43.6561241,
+   "lon": 11.4460785
+  },
+  {
+   "nome": "Via della Resistenza",
+   "loc": "Figline Valdarno",
+   "comune": "Figline e Incisa Valdarno",
+   "lat": 43.6152863,
+   "lon": 11.4762765
+  },
+  {
+   "nome": "Piazza Martiri della Libertà",
+   "loc": "Ponticino",
+   "comune": "Laterina Pergine Valdarno",
+   "lat": 43.4800153,
+   "lon": 11.7177831
+  },
+  {
+   "nome": "Via Venticinque Aprile",
+   "loc": "Ponticino",
+   "comune": "Laterina Pergine Valdarno",
+   "lat": 43.4818397,
+   "lon": 11.7227112
+  },
+  {
+   "nome": "Via XXV Aprile",
+   "loc": "Montalto",
+   "comune": "Laterina Pergine Valdarno",
+   "lat": 43.4979959,
+   "lon": 11.6663961
+  },
+  {
+   "nome": "Via 25 Aprile",
+   "loc": "San Giustino Valdarno",
+   "comune": "Loro Ciuffenna",
+   "lat": 43.5508007,
+   "lon": 11.7029426
+  },
+  {
+   "nome": "Via Martiri della Libertà",
+   "loc": "Loro Ciuffenna",
+   "comune": "Loro Ciuffenna",
+   "lat": 43.5946513,
+   "lon": 11.6326469
+  },
+  {
+   "nome": "Via Martiri della Libertà",
+   "loc": "Montevarchi",
+   "comune": "Montevarchi",
+   "lat": 43.5308623,
+   "lon": 11.5646381
+  },
+  {
+   "nome": "Via XXV Aprile",
+   "loc": "Levanella",
+   "comune": "Montevarchi",
+   "lat": 43.5318795,
+   "lon": 11.5741907
+  },
+  {
+   "nome": "Via della Resistenza",
+   "loc": "Levane",
+   "comune": "Montevarchi",
+   "lat": 43.5062505,
+   "lon": 11.6205925
+  },
+  {
+   "nome": "Via Venticinque Aprile",
+   "loc": "Reggello",
+   "comune": "Reggello",
+   "lat": 43.6988489,
+   "lon": 11.4693673
+  },
+  {
+   "nome": "Via della Resistenza",
+   "loc": "Tosi",
+   "comune": "Reggello",
+   "lat": 43.7513315,
+   "lon": 11.5308503
+  },
+  {
+   "nome": "Piazza Venticinque Aprile",
+   "loc": "Rignano sull'Arno",
+   "comune": "Rignano sull'Arno",
+   "lat": 43.7224959,
+   "lon": 11.4533447
+  },
+  {
+   "nome": "Piazza dei Martiri della Libertà",
+   "loc": "Rignano sull'Arno",
+   "comune": "Rignano sull'Arno",
+   "lat": 43.7232214,
+   "lon": 11.4546743
+  },
+  {
+   "nome": "Piazza della Resistenza Antifascista",
+   "loc": "Rignano sull'Arno",
+   "comune": "Rignano sull'Arno",
+   "lat": 43.7144882,
+   "lon": 11.3956622
+  },
+  {
+   "nome": "Via Martiri della Libertà",
+   "loc": "San Giovanni Valdarno",
+   "comune": "San Giovanni Valdarno",
+   "lat": 43.5539966,
+   "lon": 11.5316795
+  },
+  {
+   "nome": "Via Venticinque Aprile",
+   "loc": "San Giovanni Valdarno",
+   "comune": "San Giovanni Valdarno",
+   "lat": 43.5617741,
+   "lon": 11.5356929
+  },
+  {
+   "nome": "Via della Resistenza",
+   "loc": "San Giovanni Valdarno",
+   "comune": "San Giovanni Valdarno",
+   "lat": 43.5681263,
+   "lon": 11.5392488
+  },
+  {
+   "nome": "Via Alessandro Sinigaglia",
+   "loc": "Figline Valdarno",
+   "comune": "Figline e Incisa Valdarno",
+   "nota": "Ricorda Alessandro Sinigaglia, nome di battaglia «Vittorio», ucciso a Firenze nel febbraio 1944, a cui è intitolata la <a href=\"formazione-brigata-vittorio-sinigaglia.html\">Brigata Sinigaglia</a>. Non è ancora su OpenStreetMap, quindi manca dalla mappa."
   }
  ]
 }
