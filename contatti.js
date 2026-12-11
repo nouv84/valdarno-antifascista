@@ -11,6 +11,10 @@
       f.pagina.value = luogo.slice(0, 200);
       if (!f.message.value) f.message.placeholder = 'Dicci quando hai scattato la foto e con quale nome vuoi che compaia (oppure «segnalazione di un lettore»). Ti risponderemo per email: potrai mandarci la foto rispondendo.';
     }
+    if (new URLSearchParams(location.search).get('testimonianza')) {
+      f.tipo.value = 'Ho documenti, foto o testimonianze';
+      if (!f.message.value) f.message.placeholder = 'Di chi è la testimonianza, dove abitava nel 1944 e com\'è stata registrata. Ti risponderemo per email: potrai mandarci i file rispondendo.';
+    }
   } catch (e) {}
   const key = f.dataset.key;
   if (!key) {
