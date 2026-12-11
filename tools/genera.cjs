@@ -301,6 +301,33 @@ const INTIT = [
   { ll: [43.6019254, 11.7886891], chi: 'Licio Nencetti', cosa: 'Piazza Licio Nencetti a Talla (Casentino)', fuori: 'Talla', certa: true,
     nota: '', fonte: ['Visit Tuscany, Talla', 'https://www.visittuscany.com/it/localita/talla/'] },
 ];
+/* traduzioni inglesi di INTIT, nello stesso ordine: [cosa, nota] */
+const INTIT_EN = [
+  ['A street in the Camonti village', 'In 1972 the Cavriglia council decided to name a street of the new Camonti village after him.'],
+  ['Via Famiglia Einstein, at Bombone', 'The municipality of Rignano named a street after the Einstein family (the source does not give the exact name).'],
+  ['The piazzetta don Dante, at Pratovalle', 'A sign remembers the parish priest of Faeto and Pratovalle, «killed on 11 July 1944 by an SS patrol, for not revealing the names of the people he was protecting». He is buried in the Pratovalle cemetery.'],
+  ['The Nina Mazzetti, Luce and Cicci Einstein garden, at Bombone', 'The garden bears the full names of the three women of the family killed at Il Focardo on 3 August 1944.'],
+  ['The square of Cascia and a plaque', 'The square bears her name. In May 2016 a plaque was placed in front of the house where she was arrested, in memory of her and of her children deported to Auschwitz.'],
+  ['The Carabinieri station of Montevarchi and a plaque in the Levane cemetery', 'Station named in 2004. On 11 August 2025 the Istituto del Nastro Azzurro remembered him at Levane, eighty years after his death.'],
+  ['The ANPI section of Figline Valdarno', 'Aronne, aged 14, was hanged at Sant\'Andrea a Campiglia with his father Norberto after the attack on Pian d\'Albero.'],
+  ['The primary school of Figline, in via Martiri Cavicchi', 'The street remembers the Cavicchi killed at Pian d\'Albero: Aronne, his father Norberto and his grandfather Giuseppe. The primary school in the street is named after Aronne, and a stone in the garden remembers him as «killed with his family by the Nazis on 20 June 1944, only 12 years old». The Atlas of massacres and the Partigiani d\'Italia database give his date of birth as 26 June 1929: he was 14, and would have turned 15 six days later.'],
+  ['A plaque «In memory of Guido Vestri, first mayor of Montevarchi after the Liberation»', ''],
+  ['A memorial stone at Cavriglia', 'Soviet partisan, gold medal for military valour, killed at Secciano on 8 July 1944. The description of the photo on Wikimedia Commons places the stone in a park named after him.'],
+  ['Piazza Ezio Rotondi, at Moncioni', 'A square with his full name exists in his municipality, but we have found no source saying explicitly that it is dedicated to him.'],
+  ['Via Gino Fabbri', 'A street with his full name exists at Terranuova, but we have found no source saying explicitly that it is dedicated to him.'],
+  ['Streets in Arezzo and Florence, a school at Quarata (Arezzo)', 'Gold medal for military valour, husband of Carolina Lombroso.'],
+  ['A nursery school and a lecture room of the Faculty of Letters (University of Siena, Arezzo campus); the song «Storia di Modesta Rossi» by Casa del Vento (2004)', 'Courier of the «Renzino» band, born at San Martino d\'Ambra (Bucine), gold medal for military valour. Her biography says these things are named after her «among others»: the list is incomplete.'],
+  ['A street in Rome and streets in Albania, including at Peshkopi', ''],
+  ['Piazza Licio Nencetti at Talla (Casentino)', ''],
+];
+const NAZ_EN = { 'Don Giovanni Minzoni': 'Parish priest of Argenta, killed by Fascist squads on 23 August 1923.',
+  'Giacomo Matteotti': 'Socialist member of parliament, kidnapped and killed by a Fascist squad in Rome on 10 June 1924.',
+  'Giovanni Amendola': 'Liberal member of parliament, died in Cannes in 1926 from the beatings of Fascist squads. A street called only «Amendola» may also remember his son Giorgio, Communist leader and partisan.',
+  'Piero Gobetti': 'Publisher and writer from Turin, died in exile in Paris in 1926 after attacks by Fascist squads.',
+  'Antonio Gramsci': 'Founder of the Communist Party of Italy, sentenced by the Special Tribunal, died in Rome in 1937 after eleven years in prison.',
+  'Carlo e Nello Rosselli': 'Carlo founded Giustizia e Libertà. The two brothers were killed in France on 9 June 1937 by Cagoule hitmen acting for the Fascist regime.',
+  'Fratelli Cervi': 'Seven brothers shot by the Fascists at Reggio Emilia on 28 December 1943.',
+  'Bruno Buozzi': 'Socialist trade unionist, killed by the Germans at La Storta, on the edge of Rome, on 4 June 1944.' };
 const intitTable = list => list.length ? table(['Persona', 'Che cosa porta il suo nome', 'Dove', 'Fonte'], list.map(x => [`<b>${esc(x.chi)}</b>`,
   `${esc(x.cosa)}${x.anno ? ` (${esc(x.anno)})` : ''}${x.certa ? '' : ' <span class="tag dv">da confermare</span>'}${x.nota ? `<br><span class="src">${esc(x.nota)}</span>` : ''}`,
   x.comune ? `<a href="comune-${x.comune}.html">${esc(COMUNI.find(c => c.slug === x.comune).nome)}</a>` : esc(x.fuori) + ' <span class="src">(fuori dal Valdarno)</span>',
@@ -735,7 +762,8 @@ ${sec('The massacres, in English', cards(enStragi.map(({ S, P, file }) => [file,
     ['en-luoghi.html', 'English', 'Places of memory', 'Memorials, anniversaries and six itineraries.'],
     ['en-donne.html', 'English', 'Women', 'Couriers, witnesses, victims and the first vote of 1946.'],
     ['en-deportati.html', 'English', 'Deportees and internees', 'Auschwitz, Mauthausen, the military internees and the Laterina camp.'],
-    ['en-dopo.html', 'English', 'After the war', 'Reconstruction, the 1946 vote, the mines and the memory of the massacres.']];
+    ['en-dopo.html', 'English', 'After the war', 'Reconstruction, the 1946 vote, the mines and the memory of the massacres.'],
+    ['en-cosa-resta.html', 'English', 'What remains', 'Streets, squares and schools named after antifascists, partisans and victims.']];
 
   /* cronologia */
   {
@@ -767,6 +795,33 @@ ${sec('The massacres, in English', cards(enStragi.map(({ S, P, file }) => [file,
       desc: 'Memorials, museums and plaques of the Resistance and the 1944 massacres in the Upper Valdarno, Tuscany: map, calendar of anniversaries and six itineraries.',
       crumbs: [], k: 'Memory · Places and itineraries', h1: 'Places of memory', lead: 'Where the valley remembers: memorials, museums, plaques and the paths that link them.', body, ld: { '@type': 'CollectionPage' } });
     sidx.push(['en-luoghi', 'Places of memory', testo(body).slice(0, 3000)]);
+  }
+
+  /* cosa resta */
+  {
+    const OSM = JSON.parse(fs.readFileSync(path.join(__dirname, 'intitolazioni-osm.json'), 'utf8'));
+    const voci = OSM.voci || [], gen = OSM.generiche || [], naz = OSM.nazionali || [];
+    const nomeC = s => (COMUNI.find(c => c.slug === s) || {}).nome || '';
+    const pts = [...INTIT.filter(x => x.ll).map(x => [x.ll[0], x.ll[1], `${x.chi}: ${INTIT_EN[INTIT.indexOf(x)][0]}`, 'en-cosa-resta.html#s-documented']),
+      ...voci.map(v => [v.lat, v.lon, `${v.nome} (same name as ${v.chi}, dedication to be confirmed)`, 'en-cosa-resta.html#s-to-confirm']),
+      ...gen.filter(v => v.lat).map(v => [v.lat, v.lon, `${v.nome}, ${v.loc}`, 'en-cosa-resta.html#s-resistance']),
+      ...naz.filter(v => v.lat).map(v => [v.lat, v.lon, `${v.nome}, ${v.loc}`, 'en-cosa-resta.html#s-antifascists'])];
+    let body = `<p>What in the valley still bears the names of the people remembered on this site: streets, squares, schools, clubs, gardens. Documented dedications have a source that says whom they are for. The others are places with the same first name and surname as a person on the site: they are probably named after them, but no source we have found says so, and they remain to be confirmed. Street names are given in Italian, as they appear on the signs.</p>`;
+    body += sec('On the map', omap(pts) + `<p class="src">${pts.length} places. Positions from <a href="https://www.openstreetmap.org/" rel="noopener">OpenStreetMap</a> (data © OpenStreetMap contributors, ODbL licence). Dedications without a precise place, such as prizes, are not on the map.</p>`, 'map');
+    body += sec('Documented dedications', table(['Person', 'What bears the name', 'Where', 'Source'], INTIT.map((x, i) => { const t = INTIT_EN[i];
+      return [`<b>${esc(x.chi)}</b>`, `${esc(t[0])}${x.anno ? ` (${esc(x.anno)})` : ''}${x.certa ? '' : ' <span class="tag dv">to be confirmed</span>'}${t[1] ? `<br><span class="src">${esc(t[1])}</span>` : ''}`,
+        x.comune ? `<a href="${enStr('comune-' + x.comune) ? 'en-' : ''}comune-${x.comune}.html">${esc(nomeC(x.comune))}</a>` : esc(x.fuori) + ' <span class="src">(outside the Valdarno)</span>',
+        `<a href="${esc(x.fonte[1])}" rel="noopener" hreflang="it">${esc(x.fonte[0])}</a>`]; })), 'documented');
+    if (voci.length) body += sec('Same name, dedication to be confirmed', `<p>Places in the valley that on OpenStreetMap bear the same first name and surname as a person on the site. The dedication is not confirmed: it may be someone else with the same name.</p>` + table(['Place', 'Municipality', 'Person on the site with the same name'], voci.map(v => [`<b>${esc(v.nome)}</b>`, esc(v.comuneNome || nomeC(v.comune)), v.pagina ? `<a href="${esc(v.pagina)}" hreflang="it">${esc(v.chi)}</a>` : esc(v.chi)])), 'to-confirm');
+    if (gen.length) body += sec('Streets and squares of the Resistance and the Liberation', `<p>Every municipality in the valley has at least one street or square named after the Resistance, the Liberation, the martyrs of freedom (Martiri della Libertà) or 25 April, the day Italy celebrates its liberation.</p>` + table(['Municipality', 'Street or square', 'Where'], gen.map(v => [esc(v.comune), `<b>${esc(v.nome)}</b>`, esc(v.loc)])), 'resistance');
+    if (naz.length) { const chi = [...new Set(naz.map(v => v.chi))];
+      body += sec('Antifascists from all over Italy', `<p>Many streets in the valley remember antifascists from all over Italy, killed by the Fascists or the Germans, or dead after years in prison. They are listed by person, in date order.</p>` + table(['Person', 'Streets and squares'], chi.map(c => { const l = naz.filter(v => v.chi === c); return [`<b>${esc(c)}</b><br><span class="src">${esc(NAZ_EN[c] || l[0].bio)}</span>`, l.map(v => `${esc(v.nome)} (${esc(v.loc === v.comune ? v.comune : v.loc + ', ' + v.comune)})`).join('<br>')]; })), 'antifascists'); }
+    body += `<p class="src">Searches on OpenStreetMap (Nominatim service), December 2026, municipality by municipality. Do you know of other streets, schools, clubs, prizes or plaques named after these people? <a href="contatti.html" hreflang="it">Let us know</a>, with a photo or a reference.</p>`;
+    body += sec('Read more', cards(altriEn.filter(c => c[0] !== 'en-cosa-resta.html')), 'more');
+    out['en-cosa-resta.html'] = page({ file: 'en-cosa-resta.html', alt: 'cosa-resta.html', lang: 'en', title: 'What remains: Valdarno streets named after antifascists',
+      desc: 'Streets, squares, schools and gardens of the Upper Valdarno, Tuscany, named after partisans, antifascists and victims of 1944, with a map.',
+      crumbs: [], k: 'Memory · What remains', h1: 'What remains', lead: 'Streets, squares, schools and gardens that bear the names of partisans, antifascists and victims.', body, ld: { '@type': 'CollectionPage' } });
+    sidx.push(['en-cosa-resta', 'What remains', testo(body).slice(0, 3000)]);
   }
 
   /* Comuni */
