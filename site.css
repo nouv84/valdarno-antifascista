@@ -857,3 +857,8 @@ figure.chartfig .cap{color:var(--mut)}
 .piega.chiusa+.piega-b{display:inline-block}
 .piega-b{font:600 15px var(--sans);color:var(--red);background:none;border:0;padding:6px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 }
+details.piu{margin:0 0 8px}
+details.piu>summary{display:inline-block;cursor:pointer;list-style:none;font:600 12px/1 var(--sans,Archivo,sans-serif);letter-spacing:.12em;text-transform:uppercase;color:var(--red,#c41f17);border:1px solid currentColor;padding:9px 12px;margin:4px 0 14px}
+details.piu>summary::-webkit-details-marker{display:none}
+details.piu>summary::after{content:" ↓"}
+details.piu[open]>summary{display:none}
