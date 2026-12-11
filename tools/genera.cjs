@@ -445,7 +445,7 @@ STRAGI.forEach((S, si) => {
   let body = '';
   body += st.map((x, i) => `<article class="strage" id="s-${slug(x.nome)}"><div class="when">${esc(x.data)} · ${esc(x.comune)}</div>${st.length > 1 ? `<h2>${esc(x.nome)}</h2>` : ''}<div class="n">${x.n}<small>vittime${x.nota ? ' · ' + esc(x.nota) : ''}</small></div><p>${esc(x.testo)}</p>${x.diverg ? `<p class="src"><b>Divergenze:</b> ${esc(x.diverg)}</p>` : ''}<p class="src"><b>Fonti:</b> ${esc(x.fonti)}</p></article>`).join('\n');
   body += fotoHtml(S.slug);
-  if (WIKI[S.slug]) body += `<p class="src">Su Wikipedia: <a href="${WP + WIKI[S.slug]}" rel="noopener">${decodeURIComponent(WIKI[S.slug]).replace(/_/g, ' ')}</a>.</p>`;
+  if (WIKI[S.slug]) body += `<p class="src">Su Wikipedia: <a href="${WP + WIKI[S.slug]}" rel="noopener">${decodeURIComponent(WIKI[S.slug]).replace(/_/g, ' ').replace(/"([^"]*)"/g, '«$1»')}</a>.</p>`;
   body += sec('Dove', omap(pts) + (pts.length ? '' : ''), 'dove');
   body += sec(`Le vittime: ${nNomi} nomi`, `<p>Gli elenchi nominativi dell'Atlante delle stragi naziste e fasciste in Italia, con età e, dove la fonte lo dice, mestiere o circostanze. Tutte le vittime della valle sono nell'<a href="nomi.html">albo dei nomi</a>.</p>` + (groups.some(g => g.list.some(p => PDA[`${D.people.indexOf(g)}|${p.n}`])) ? `<p class="src">Alcune vittime hanno una scheda nello <a href="${PDI_HOME}" rel="noopener">schedario Partigiani d'Italia</a>: dopo la guerra le famiglie o i Comuni chiesero per loro il riconoscimento. Il collegamento compare quando nome ed età coincidono; «omonimo da verificare» quando manca l'età o la data di nascita e il confronto non è possibile.</p>` : '') + groups.map(g => names(g, groups.length === 1 && g.list.length < 60)).join(''), 'vittime');
   body += sec('Testimonianze', testiHtml(S.slug), 'testimonianze');
@@ -558,7 +558,7 @@ D.F.forEach(f => {
   const cs = comuneDi(f[2]);
   let body = '';
   body += `<dl class="scheda"><div><dt>Tipo</dt><dd>${esc(f[1])}</dd></div><div><dt>Zona</dt><dd>${esc(f[2])}${cs.length ? `<br><span class="src">Comuni: ${cs.map(c => `<a href="comune-${c.slug}.html">${esc(c.nome)}</a>`).join(', ')}</span>` : ''}</dd></div><div><dt>Comando</dt><dd>${esc(f[6] || 'non noto')}</dd></div><div><dt>Forza</dt><dd>${esc(f[7] || 'non nota')}</dd></div></dl>`;
-  if (WIKI[s]) body += `<p class="src">Su Wikipedia: <a href="${WP + WIKI[s]}" rel="noopener">${decodeURIComponent(WIKI[s]).replace(/_/g, ' ')}</a>.</p>`;
+  if (WIKI[s]) body += `<p class="src">Su Wikipedia: <a href="${WP + WIKI[s]}" rel="noopener">${decodeURIComponent(WIKI[s]).replace(/_/g, ' ').replace(/"([^"]*)"/g, '«$1»')}</a>.</p>`;
   body += fotoHtml('formazione-' + s);
   body += sec('Fatti principali', `<ul class="fatti">${f[8].split(/;\s*/).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`);
   if (FEXTRA[s]) body += sec(FEXTRA[s][0], FEXTRA[s][1]);
