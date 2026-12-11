@@ -849,3 +849,11 @@ figure.chartfig .cap{color:var(--mut)}
 .mp-fiume{font:italic 13px Georgia,serif;fill:var(--mut)}
 .mappa-prof svg.mp-k{display:inline-block;width:12px;height:12px;vertical-align:-1px}
 .mp-arno{stroke:var(--mut);stroke-opacity:.35}
+/* home da telefono: «Perché qui» piegato, si apre con «Leggi di più» */
+.piega-b{display:none}
+@media(max-width:700px){
+.piega.chiusa>p:first-child{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:6px}
+.piega.chiusa>p:not(:first-child){display:none}
+.piega.chiusa+.piega-b{display:inline-block}
+.piega-b{font:600 15px var(--sans);color:var(--red);background:none;border:0;padding:6px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+}
