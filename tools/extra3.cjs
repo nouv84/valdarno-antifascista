@@ -52,20 +52,6 @@ sec('Per continuare', cards([['ventennio.html', 'Storia', 'Il Ventennio', 'Lo sq
     lead: 'Dove stava il fascismo nei paesi della valle, e che cosa sono diventati quei luoghi.', body });
   sidx.push(['luoghi-regime', 'I luoghi del regime e della guerra', testo(body).slice(0, 4000)]);
 
-  // pagina Novità: le aggiunte al sito, dalla più recente, da tools/novita.json
-  const NOV = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, 'novita.json'), 'utf8'));
-  const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
-  const dIt = d => { const [y, m, g] = d.split('-').map(Number); return `${g === 1 ? '1º' : g} ${MESI[m - 1]} ${y}`; };
-  const giorni = [...new Set(NOV.map(n => n.d))].sort().reverse();
-  const bodyN = `<p>Il sito cresce ogni settimana: documenti d'archivio, schede, fotografie e correzioni. Qui c'è l'elenco delle aggiunte più importanti, dalla più recente. Ogni voce porta alla pagina dove si trova, con la sua fonte.</p>` +
-    giorni.map(g => `<h3>${dIt(g)}</h3><ul class="fatti">${NOV.filter(n => n.d === g).map(n => `<li>${esc(n.t)} <a href="${esc(n.l)}">Vai alla pagina</a></li>`).join('')}</ul>`).join('') +
-    `<p class="src">Hai un documento, una foto o una correzione? <a href="contatti.html">Scrivici</a>: le novità vengono anche da chi legge.</p>`;
-  out['novita.html'] = page({ file: 'novita.html', title: 'Novità: le ultime aggiunte al sito Valdarno antifascista',
-    desc: 'Le ultime aggiunte al sito sulla Resistenza e le stragi del 1944 nel Valdarno: documenti d\'archivio, schede, foto e correzioni, dalla più recente.',
-    crumbs: [['fonti.html', 'Fonti']], k: 'Fonti · Aggiornamenti', h1: 'Novità',
-    lead: `Le ultime aggiunte al sito. Aggiornato al ${dIt(giorni[0])}.`, body: bodyN });
-  sidx.push(['novita', 'Novità', testo(bodyN).slice(0, 2000)]);
-
   // guida per raccogliere una testimonianza orale
   const DOM = [
     'Dove abitavi tra il 1943 e il 1944? Con chi vivevi, e che lavoro facevano in famiglia?',
