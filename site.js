@@ -714,3 +714,8 @@ addEventListener('afterprint',()=>document.querySelectorAll('details[data-pr]').
   b.addEventListener('click', () => { const d = r.dataset.theme !== 'dark'; if (d) r.dataset.theme = 'dark'; else delete r.dataset.theme; try { localStorage.setItem('tema', d ? 'scuro' : 'chiaro'); } catch (e) {} set(); });
   set(); s.before(b);
 })();
+
+// Home da telefono: «Perché qui» piegato, con «Leggi di più».
+(()=>{if(typeof document==='undefined'||typeof matchMedia==='undefined')return;const d=document.getElementById('piega-t0');if(!d||!matchMedia('(max-width:700px)').matches)return;
+d.classList.add('chiusa');const b=document.createElement('button');b.type='button';b.className='piega-b';b.textContent='Leggi di più';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','piega-t0');
+b.onclick=()=>{d.classList.remove('chiusa');b.remove()};d.after(b)})();
