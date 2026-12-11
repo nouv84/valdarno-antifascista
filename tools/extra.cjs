@@ -226,6 +226,7 @@ ${perC.map(([C, l]) => `<details class="grp"><summary><b>${esc(C.nome)}</b> <spa
       ['Poggio alle Valli, Cavriglia', '7-8 luglio 1944', 3434, '', '', ''],
       ['Corneto, Cavriglia', '8 luglio 1944', 3194, '', '', ''],
       ['Le Matole, Cavriglia', '11 luglio 1944', 3237, '', '', 'strage-le-matole'],
+      ['Nerbino, Figline e Incisa Valdarno', '2 agosto 1944', 2386, 'NERBINO%20FIGLINE%20E%20INCISA%20VALDARNO%2002.08.1944.pdf', 'Francesco Fusi', ''],
       ['Cascia, Reggello (Giunti)', '3 agosto 1944', 2315, '', '', ''],
       ['Cascia, Reggello (Gonnelli)', '3 agosto 1944', 2316, '', '', ''],
       ["Troghi, Villa Il Focardo, Rignano sull'Arno", '3 agosto 1944', 2550, 'TROGHI%20RIGNANO%20SULL%20ARNO%2003.08.1944.pdf', 'Francesco Fusi', 'strage-villa-il-focardo'],
