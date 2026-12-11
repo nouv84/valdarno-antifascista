@@ -14,6 +14,7 @@ const fs = require('fs'), path = require('path');
 const D = require('./dati.cjs')();
 const EN = require('./en.cjs');
 const ROOT = path.resolve(__dirname, '..');
+require('./mappa-profughi.cjs')(ROOT);
 const B = 'https://valdarnoantifascista.it/';
 const SITE = 'Valdarno antifascista';
 const MARK = '<!-- generata da tools/genera.cjs -->';
