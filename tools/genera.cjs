@@ -513,7 +513,7 @@ D.F.forEach(f => {
   const cad = D.CAD.filter(c => has(c[2] + ' ' + c[5], kw));
   const cs = comuneDi(f[2]);
   let body = '';
-  body += `<dl class="scheda"><div><dt>Tipo</dt><dd>${esc(f[1])}</dd></div><div><dt>Zona</dt><dd>${esc(f[2])}${cs.length ? `<br><span class="src">Comuni: ${cs.map(c => `<a href="comune-${c.slug}.html">${esc(c.nome)}</a>`).join(', ')}</span>` : ''}</dd></div><div><dt>Comando</dt><dd>${esc(f[6])}</dd></div><div><dt>Forza</dt><dd>${esc(f[7])}</dd></div></dl>`;
+  body += `<dl class="scheda"><div><dt>Tipo</dt><dd>${esc(f[1])}</dd></div><div><dt>Zona</dt><dd>${esc(f[2])}${cs.length ? `<br><span class="src">Comuni: ${cs.map(c => `<a href="comune-${c.slug}.html">${esc(c.nome)}</a>`).join(', ')}</span>` : ''}</dd></div><div><dt>Comando</dt><dd>${esc(f[6] || 'non noto')}</dd></div><div><dt>Forza</dt><dd>${esc(f[7] || 'non nota')}</dd></div></dl>`;
   if (WIKI[s]) body += `<p class="src">Su Wikipedia: <a href="${WP + WIKI[s]}" rel="noopener">${decodeURIComponent(WIKI[s]).replace(/_/g, ' ')}</a>.</p>`;
   body += fotoHtml('formazione-' + s);
   body += sec('Fatti principali', `<ul class="fatti">${f[8].split(/;\s*/).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`);

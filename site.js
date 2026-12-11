@@ -171,26 +171,26 @@ const luoghi=[
  ["San Pancrazio","Bucine","Sacrario dell'eccidio, Giardino delle Rose, Museo della Memoria","29 giugno"],
  ["Civitella in Val di Chiana","Civitella in Val di Chiana","Strage del 29 giugno 1944; Sala della Memoria in piazza dei Martiri, curata da «Civitella Ricorda»","29 giugno"],
  ["Castelnuovo d'Avane","Cavriglia","Sacrario e installazione «Abitare la memoria» con nomi e volti delle vittime; partenza della Camminata della memoria verso Meleto","27 gennaio"],
- ["Poggio alla Croce","Figline e Incisa Valdarno, Greve","Partenza del Sentiero della Memoria (11 km, 2021) verso Pian d'Albero","—"],
+ ["Poggio alla Croce","Figline e Incisa Valdarno, Greve","Partenza del Sentiero della Memoria (11 km, 2021) verso Pian d'Albero",""],
  ["Castelnuovo dei Sabbioni","Cavriglia","Tempietto sacrario (1946) sul luogo della strage, lapide a don Bagiardi, Museo delle Miniere e del Territorio MINE (2012)","4 luglio"],
  ["Meleto","Cavriglia","Le quattro aie della strage (targhe del 2021), stele del 1984, tomba comune, lapide a don Fondelli, Percorso della Memoria (2025)","4 luglio"],
  ["Massa dei Sabbioni e San Martino","Cavriglia","Cappella ai caduti, edicola ai caduti di San Martino in Pianfranzese","4 luglio"],
- ["Le Màtole","Cavriglia","Cippi sul luogo della fucilazione dell'11 luglio 1944","—"],
- ["Montegonzi, pineta della Forra","Cavriglia","Cippo con lapide al partigiano Cosimo Sabbi","—"],
- ["Ponte Orenaccio","Loro Ciuffenna","Monumento sul luogo della fucilazione del 6 luglio 1944","—"],
- ["San Giustino Valdarno","Loro Ciuffenna","Cippo con i nomi delle vittime del 3 luglio 1944","—"],
- ["Via di Perelli e San Leolino","Bucine","Cippo per cinque vittime del 7 luglio, monumento ai caduti di San Leolino","—"],
+ ["Le Màtole","Cavriglia","Cippi sul luogo della fucilazione dell'11 luglio 1944",""],
+ ["Montegonzi, pineta della Forra","Cavriglia","Cippo con lapide al partigiano Cosimo Sabbi",""],
+ ["Ponte Orenaccio","Loro Ciuffenna","Monumento sul luogo della fucilazione del 6 luglio 1944",""],
+ ["San Giustino Valdarno","Loro Ciuffenna","Cippo con i nomi delle vittime del 3 luglio 1944",""],
+ ["Via di Perelli e San Leolino","Bucine","Cippo per cinque vittime del 7 luglio, monumento ai caduti di San Leolino",""],
  ["Cimitero della Badiuzza","Rignano sull'Arno","Tomba degli Einstein con la stele in acciaio posta nel 1979","3 agosto e 27 gennaio"],
  ["Cascia","Reggello","Lapide (2016) e piazza intitolata a Carolina Lombroso Calò e ai suoi figli, uccisi ad Auschwitz","27 gennaio"],
  ["Ex campo PG 82","Laterina","Campo per prigionieri alleati, poi campo profughi istriani e dalmati","10 febbraio"],
  ["Secciano","Cavriglia","Cippo a Nicolaj Bujanov, medaglia d'oro al valor militare","8 luglio"],
  ["Piazza Varchi","Montevarchi","Lapide (2011) con i nomi dei civili uccisi da bombardamenti, mine e rappresaglie","25 aprile"],
- ["Uomo di Sasso e Secchieta","Reggello","Comando e ospedale da campo della Brigata «Lanciotto», estate 1944","—"],
+ ["Uomo di Sasso e Secchieta","Reggello","Comando e ospedale da campo della Brigata «Lanciotto», estate 1944",""],
  ["Trappola","Loro Ciuffenna","Cippo davanti alla chiesa con i dieci nomi dei caduti dell'11–15 luglio 1944; stele per Varo Failli a Montelori","12 luglio"],
- ["Croce del Pratomagno","Loro Ciuffenna","Cippo «Il fiore del partigiano», completato il 5 ottobre 2024 con un papavero in ferro battuto","—"],
+ ["Croce del Pratomagno","Loro Ciuffenna","Cippo «Il fiore del partigiano», completato il 5 ottobre 2024 con un papavero in ferro battuto",""],
  ["Cippo di Santa Lucia","San Giovanni Valdarno","Fucilazione di Paolini, Berton, Fiscoletti (24 aprile 1944)","24 aprile"],
  ["Piazza Masaccio","San Giovanni Valdarno","Anniversario della Liberazione (ANPI Valdarno e Comune)","24 luglio"],
- ["Croce del Pratomagno","Comuni del Pratomagno","Cippo dedicato alle brigate partigiane del Pratomagno (ANPI Arezzo)","—"]
+ ["Croce del Pratomagno","Comuni del Pratomagno","Cippo dedicato alle brigate partigiane del Pratomagno (ANPI Arezzo)",""]
 ];
 
 /* mappa */
@@ -290,7 +290,7 @@ const pers=[
  ["Mario Del Riccio","San Giovanni Valdarno, 1903","Carpentiere metallurgico, comunista, schedato dal 1931 e confinato a Lipari. Nel 1944 deportato da San Vittore con il Trasporto 81, evade prima di arrivare a Flossenbürg."],
  ["Elvira Rapaccini","Montevarchi, 1890","Arrestata e deferita al Tribunale speciale, nel 1937 il suo caso passa alla magistratura ordinaria."],
  ["Guido Mazzoni","Figline Valdarno, 1902","Dirigente comunista toscano, arrestato nel 1938. Tribunale speciale, 29 aprile 1939: 7 anni, scontati a Castelfranco Emilia. Liberato nell'agosto 1943, comandante partigiano e poi deputato."],
- ["Dino Senti","—","Vetraio, condannato dal Tribunale speciale a 8 anni per una sottoscrizione per gli esuli in Francia. Nel 1943 rappresenta i comunisti nel CLN di Figline. Nel novembre è cercato in casa dalla banda Carità."]
+ ["Dino Senti","","Vetraio, condannato dal Tribunale speciale a 8 anni per una sottoscrizione per gli esuli in Francia. Nel 1943 rappresenta i comunisti nel CLN di Figline. Nel novembre è cercato in casa dalla banda Carità."]
 ];
 $id('persT').innerHTML=pers.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
 
@@ -419,13 +419,13 @@ const hover=(sel)=>{const all=()=>document.querySelectorAll(sel);all().forEach(e
 if(document.getElementById('pmap')){
 const F=[
  ["Brigata «Vittorio Sinigaglia»","22ª bis Garibaldi","Monti del Chianti, Monte Scalari, sopra Figline e Incisa",11.40,43.655,46,"Angiolo Gracci «Gracco»; commissario Sirio Ungherelli «Gianni»","400–500 a giugno 1944","Nasce il 6 giugno 1944 da sei distaccamenti; 14 giugno libera al Burchio un centinaio di uomini del Genio ferrovieri; 20 giugno attacco tedesco a Pian d'Albero; entra a Firenze ad agosto"],
- ["Formazione «Chiatti»","5ª compagnia della Sinigaglia","Boschi di Cavriglia sopra Secciano",11.475,43.52,28,"Guelfo Billi; commissario Libero Santoni","—","10 giugno 1944 distrugge un'autocolonna a Badia a Coltibuono; 8 luglio cade Nicolaj Bujanov a Secciano"],
- ["Banda «Renzino»","poi 24ª Brigata «Bande esterne»","Colline di Civitella, fra Val d'Ambra e Val di Chiana",11.69,43.435,30,"Edoardo Succhielli","—","18 giugno 1944 scontro al dopolavoro di Civitella; 21 giugno attacco sotto Cornia; 23 giugno battaglia di Montaltuzzo; staffetta Modesta Rossi"],
+ ["Formazione «Chiatti»","5ª compagnia della Sinigaglia","Boschi di Cavriglia sopra Secciano",11.475,43.52,28,"Guelfo Billi; commissario Libero Santoni","","10 giugno 1944 distrugge un'autocolonna a Badia a Coltibuono; 8 luglio cade Nicolaj Bujanov a Secciano"],
+ ["Banda «Renzino»","poi 24ª Brigata «Bande esterne»","Colline di Civitella, fra Val d'Ambra e Val di Chiana",11.69,43.435,30,"Edoardo Succhielli","","18 giugno 1944 scontro al dopolavoro di Civitella; 21 giugno attacco sotto Cornia; 23 giugno battaglia di Montaltuzzo; staffetta Modesta Rossi"],
  ["Brigata «Mameli»","repubblicana e cattolica","Valdarno aretino e Pratomagno, Loro Ciuffenna",11.635,43.6,34,"Rodolfo Chiosi «Foscolo» (San Giovanni Valdarno, 1906–1993)","117–240 secondo le fonti","Governa Loro Ciuffenna prima degli Alleati; 13 luglio evacua Rocca Ricciarda; ad agosto libera le frazioni del Pratomagno"],
- ["Raggruppamento «Monte Amiata»","bande del Pratomagno aretino","San Giustino, Pratovalle, Anciolina",11.695,43.585,30,"Raul Ballocci","—","21–30 giugno 1944 attacchi alle colonne tedesche da San Giustino; 11 luglio Pratovalle e Anciolina"],
+ ["Raggruppamento «Monte Amiata»","bande del Pratomagno aretino","San Giustino, Pratovalle, Anciolina",11.695,43.585,30,"Raul Ballocci","","21–30 giugno 1944 attacchi alle colonne tedesche da San Giustino; 11 luglio Pratovalle e Anciolina"],
  ["Brigata «Lanciotto»","Divisione Garibaldi «Arno»","Secchieta e Pratomagno fiorentino, Reggello, Consuma",11.585,43.71,36,"Divisione di Aligi Barducci «Potente»","circa 200 a maggio 1944","23 maggio arriva dal Monte Giovi; 29 giugno combatte a Cetica; comando e ospedale all'Uomo di Sasso; ad agosto entra a Firenze"],
- ["Formazione «Perseo»","Pratomagno fiorentino","Vallombrosa",11.54,43.725,18,"Giuseppe Politi «Braccioforte»","—","24 agosto 1944 combatte i tedeschi a Vallombrosa"],
- ["23ª Brigata «Pio Borri»","distaccamento «Licio Nencetti»","Crinale aretino del Pratomagno, verso Talla",11.735,43.635,26,"—","—","Licio Nencetti catturato alla Croce del Pratomagno e fucilato a Talla il 26 maggio 1944"]
+ ["Formazione «Perseo»","Pratomagno fiorentino","Vallombrosa",11.54,43.725,18,"Giuseppe Politi «Braccioforte»","","24 agosto 1944 combatte i tedeschi a Vallombrosa"],
+ ["23ª Brigata «Pio Borri»","distaccamento «Licio Nencetti»","Crinale aretino del Pratomagno, verso Talla",11.735,43.635,26,"","","Licio Nencetti catturato alla Croce del Pratomagno e fucilato a Talla il 26 maggio 1944"]
 ];
 const cols=['#e8564c','#f0a35e','#d6c15a','#8fc27a','#6fb7a8','#6f9bb8','#a58fd0','#d58fb8'];
 let s=baseMap('p');
