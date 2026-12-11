@@ -840,3 +840,12 @@ figure.chartfig .cap{color:var(--mut)}
 .fr-leg{list-style:none;margin:8px 0 0;padding:0;font-size:14px;display:flex;flex-wrap:wrap;gap:4px 16px}
 .fr-leg li{display:flex;align-items:center;gap:6px}
 #fmap .fr-n,#fmap .fr-d,#fmap .fr-alt{paint-order:stroke;stroke:light-dark(#f3eee5,#1d1c1a);stroke-width:3px;stroke-linejoin:round}
+.mappa-prof{margin:16px 0;max-width:640px}
+.mappa-prof svg{width:100%;height:auto;display:block}
+.mp-a{fill:var(--red);fill-opacity:.55;stroke:var(--card);stroke-width:2}
+.mp-c{fill:none;stroke:var(--red);stroke-width:2.5;stroke-dasharray:5 3}
+.mp-l{font:600 13px Archivo,sans-serif;fill:var(--ink)}
+.mp-n{font-weight:400;fill:var(--mut)}
+.mp-fiume{font:italic 13px Georgia,serif;fill:var(--mut)}
+.mappa-prof svg.mp-k{display:inline-block;width:12px;height:12px;vertical-align:-1px}
+.mp-arno{stroke:var(--mut);stroke-opacity:.35}
