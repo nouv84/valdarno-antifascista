@@ -689,7 +689,10 @@ ${sec('The massacres, in English', cards(enStragi.map(({ S, P, file }) => [file,
   const altriEn = [['en.html', 'English', 'English summary', 'Antifascism and the Resistance in the Upper Valdarno, 1919–1946.'],
     ['en-comuni.html', 'English', 'The municipalities', 'The eleven municipalities of the Upper Valdarno and the 1944 massacres.'],
     ['en-cronologia.html', 'English', 'Timeline', 'From the miners\' leagues of 1917 to the last survivors.'],
-    ['en-luoghi.html', 'English', 'Places of memory', 'Memorials, anniversaries and six itineraries.']];
+    ['en-luoghi.html', 'English', 'Places of memory', 'Memorials, anniversaries and six itineraries.'],
+    ['en-donne.html', 'English', 'Women', 'Couriers, witnesses, victims and the first vote of 1946.'],
+    ['en-deportati.html', 'English', 'Deportees and internees', 'Auschwitz, Mauthausen, the military internees and the Laterina camp.'],
+    ['en-dopo.html', 'English', 'After the war', 'Reconstruction, the 1946 vote, the mines and the memory of the massacres.']];
 
   /* cronologia */
   {
@@ -770,6 +773,7 @@ const ANNIV = require('./extra.cjs')({ D, page, sec, table, cards, esc, out, sid
 fs.writeFileSync(path.join(__dirname, 'anniversari.json'), JSON.stringify(ANNIV, null, 1));
 require('./extra2.cjs')({ D, page, sec, table, esc, out, sidx, testo, COMUNI, inComune, comuneStats, ROOT, slug, B });
 require('./extra3.cjs')({ page, sec, esc, out, sidx, testo, cards });
+require('./en3.cjs')({ page, sec, esc, out, sidx, testo, cards });
 
 /* collegamenti al glossario (idempotente: toglie i vecchi e li rimette) */
 function glossa(h) {
