@@ -926,12 +926,14 @@
   "titolo": "Cippo a ricordo 40° anniversario dell’eccidio nazista di Meleto",
   "url": "https://www.pietredellamemoria.it/pietre/cippo-per-il-40-anniversario-delleccidio-nazista-di-meleto/",
   "frazione": "Meleto",
-  "indirizzo": "Via Diga",
-  "luogo": "Cimitero",
+  "indirizzo": "Viale Barberino",
+  "luogo": "Cimitero di Meleto",
   "data": "1984",
-  "iscrizione": "40° anniversario eccidio nazista 1944-1984",
-  "lat": 43.574585,
-  "lon": 11.493673
+  "iscrizione": "40°\nanniversario\neccidio\nnazista\n1944 - 1984",
+  "lat": 43.567102,
+  "lon": 11.465398,
+  "foto": "cippo-40-anniversario-meleto.jpg",
+  "verifica": "Fotografia di un lettore, dicembre 2026. Il censimento colloca il cippo nel cimitero di via Diga, ma si trova nel cimitero di Meleto, in un riquadro più basso dietro la cappella, lo stesso delle foto della scheda."
  },
  {
   "comune": "cavriglia",
@@ -941,7 +943,7 @@
   "indirizzo": "Viale Barberino",
   "luogo": "Interno del Cimitero",
   "data": "",
-  "iscrizione": "Affratellati dal dolore e dalla morte attendono insieme la ressurrezione e la gloria\nArtini Pietro                                                Martini Cesare\nBaldi Gabriello                                           Marziali Bruno\nBottai Antonio                                            Meacci Giustino\nBrogi Azelio                                                Melani Brunetto\nCoccoloni Ferdinando                                Melani Luigi\nCorsi Ezio                                                   Melani Virgilio\nCuccoli Mario                                             Mugnai Luigi\nChianni Antonio                                          Nocini Pietro\nChianni Bruno                                             Pratellesi Pasquale\nFabbri Mario                                               Rossini Giovanni\nForasti Umberto                                          Rossini Francesco\nFreccioni Antonio                                        Rossini Valente\nGornelli Armando                                       Salami Giocondo\nInnocenti Arduino                                        Sottani Giuseppe\nInnocenti Luigi                                            Turchi Angiolo\nMalvisi Giustino\n4. Lug. 1944",
+  "iscrizione": "Affratellati dal dolore e dalla morte attendono insieme la resurrezione e la gloria\nArtini Pietro                                                Martini Cesare\nBaldi Gabbriello                                           Marziali Bruno\nBottai Antonio                                            Meacci Giustino\nBrogi Azelio                                                Melani Brunetto\nCoccoloni Ferdinando                                Melani Luigi\nCorsi Ezio                                                   Melani Virgilio\nCuccoli Mario                                             Mugnai Luigi\nChianni Antonio                                          Nocini Pietro\nChianni Bruno                                             Pratellesi Pasquale\nFabbri Mario                                               Rossini Giovanni\nForasti Umberto                                          Rossini Francesco\nFreccioni Antonio                                        Rossini Valente\nGonnelli Armando                                       Salami Giocondo\nInnocenti Arduino                                        Sottani Giuseppe\nInnocenti Luigi                                            Turchi Angiolo\nMalvisi Giustino\n4. Lug. 1944",
   "lat": 43.567062,
   "lon": 11.465438,
   "foto": "memo-cippo-alle-vittime-civili-delleccidio-del-4-luglio-1944-meleto-valdarn.jpg",
@@ -953,7 +955,22 @@
    "licurl": "https://creativecommons.org/licenses/by/4.0/",
    "pagina": "https://memo.anpi.it/monumenti/140/sacrario-delle-vittime-delleccidio-di-meleto/",
    "fonte": "MEMO, ANPI"
-  }
+  },
+  "verifica": "Trascrizione controllata sulle foto di un lettore, dicembre 2026: la lapide porta 31 nomi e i ritratti delle vittime. Rispetto al censimento sono incisi «resurrezione», «Gabbriello» e «Gonnelli Armando»."
+ },
+ {
+  "comune": "cavriglia",
+  "titolo": "Tomba di Giovanni Quartucci e Andrea «Ofelio» Camici",
+  "url": "strage-cavriglia.html#s-vittime",
+  "frazione": "Meleto",
+  "indirizzo": "Viale Barberino",
+  "luogo": "Cimitero di Meleto",
+  "data": "",
+  "iscrizione": "La madre il figlio la nuora\nricordano\nGiovanni Quartucci\nn. 25. 3. 1884\nOfelio Camici\nn. 4. 11. 1908\nsposo padre marito amabile\nche la morte non separò\nma unì nell'amore in Cristo\n4 lug. 1944",
+  "lat": 43.567112,
+  "lon": 11.465498,
+  "foto": "tomba-quartucci-camici-meleto.jpg",
+  "verifica": "Tomba non censita, segnalata e fotografata da un lettore nel dicembre 2026; la prima riga è consumata e la lettura è incerta. Le date di nascita corrispondono alle età dell'albo delle vittime del 4 luglio: Giovanni Quartucci, 60 anni, e Camici Andrea detto «Ofelio», artigiano fabbro, 35 anni."
  },
  {
   "comune": "cavriglia",
@@ -979,15 +996,17 @@
  },
  {
   "comune": "cavriglia",
-  "titolo": "Lapide al parroco di Meleto don Giovanni Fondelli fucilato dai nazisti",
+  "titolo": "Tomba di don Giovanni Fondelli e Gino Benini",
   "url": "https://www.pietredellamemoria.it/pietre/tomba-di-don-giovanni-fondelli-e-cino-benini-a-meleto/",
   "frazione": "Meleto",
-  "indirizzo": "Via Diga",
-  "luogo": "Cimitero",
+  "indirizzo": "Viale Barberino",
+  "luogo": "Cimitero di Meleto",
   "data": "",
-  "iscrizione": "Per diciannove anni D.Giovanni Fondelli parroco di Meleto confessò la fede colla vita e le opere ucciso il 4.lug.1944 per il suo popolo e col suo popolo  la morte lo innalzò vessillo vivente di amor sacerdotale\n:::\nLa sorella coi figli ricorda lo sposo amato Cino Benini trucidato insieme.",
-  "lat": 43.573528,
-  "lon": 11.494212
+  "iscrizione": "Per diciannove anni\nD. Giovanni Fondelli\nparroco di Meleto\nconfessò la fede colla vita e le opere\nucciso il 4 lug. 1944\nper il suo popolo e col suo popolo\nla morte lo inalzò vessillo vivente\ndi amore sacerdotale\n---\nLa sorella coi figli\nricorda lo sposo amato\nGino Benini\ntrucidato insieme",
+  "lat": 43.567122,
+  "lon": 11.465468000000001,
+  "foto": "tomba-fondelli-benini-meleto.jpg",
+  "verifica": "Trascrizione fatta sulle foto di un lettore, dicembre 2026. Sulla lapide il nome è «Gino Benini», come nell'albo delle vittime, e non «Cino» come trascrive il censimento. «Inalzò» è inciso con una sola n. La tomba, con la croce e i ritratti dei due uccisi, è nel cimitero di Meleto davanti alla cappella, non nel cimitero di via Diga."
  },
  {
   "comune": "cavriglia",
@@ -1047,15 +1066,17 @@
  },
  {
   "comune": "cavriglia",
-  "titolo": "Monumento a Loris Panichi e Pasquale Navarrini di Meleto",
+  "titolo": "Tombe di Loris Panichi e Pasquale Navarrini",
   "url": "https://www.pietredellamemoria.it/pietre/tombe-ai-caduti-loris-panichi-e-pasquale-navarrini-di-meleto/",
   "frazione": "Meleto",
-  "indirizzo": "Via Diga",
-  "luogo": "Cimitero",
+  "indirizzo": "Viale Barberino",
+  "luogo": "Cimitero di Meleto",
   "data": "1945",
-  "iscrizione": "Nella prima tomba è scritto: \"Loris Panichi n.9. 3. 1925 - m. 10. 4. 1945\".\nNella seconda: \"Pasquale Navarrini n.10. 5. 1924 -  m. 26. 3 1945\".\nNel libro: \"In memoria dei prodi che sacrificarono la loro giovinezza per la patria nella guerra di Liberazione\".",
-  "lat": 43.573473,
-  "lon": 11.49401
+  "iscrizione": "(lastra di sinistra)\nLoris Panichi\nn. 9. 3. 1925\nm. 10. 4. 1945\n(lastra di destra)\nPasquale Navarrini\nn. 10. 5. 1924\nm. 26. 3. 1945\n(libro di pietra in testa alle tombe)\nIn memoria dei prodi\nche sacrificarono\nla loro giovinezza\nper la patria\nnella guerra\ndi Liberazione",
+  "lat": 43.567132,
+  "lon": 11.465418000000001,
+  "foto": "tombe-panichi-navarrini-meleto.jpg",
+  "verifica": "Trascrizione fatta sulle foto di un lettore, dicembre 2026: le date coincidono con quelle del censimento. Le due lastre sono nel cimitero di Meleto, nel vialetto davanti alla cappella, e non nel cimitero di via Diga. Con queste date Navarrini aveva 20 anni quando morì, mentre la lastra ai partigiani sul palazzo comunale di Cavriglia gliene dà 21."
  },
  {
   "comune": "cavriglia",
@@ -2827,7 +2848,7 @@
   "lat": 43.578063,
   "lon": 11.508563,
   "foto": "cippo-caduti-liberta-porcellino-san-giovanni-valdarno.jpg",
-  "verifica": "Fotografia del 10 dicembre 2026: sul fronte l'obelisco porta solo la scritta, sormontata da una stella. Anche la scheda di MEMO dell'ANPI, con foto del 2026, trascrive soltanto questa scritta, e in una delle sue foto il fianco sinistro appare liscio."
+  "verifica": "Fotografia del 10 dicembre 2026: sul fronte l'obelisco porta solo la scritta, sormontata da una stella. Anche la scheda di MEMO dell'ANPI, con foto del 2026, trascrive soltanto questa scritta, Le foto di un lettore dell'11 dicembre 2026 confermano che i due fianchi e il retro sono lisci, senza scritte."
  },
  {
   "comune": "san-giovanni-valdarno",
