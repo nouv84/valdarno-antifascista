@@ -42,7 +42,8 @@
       stato.textContent = 'Grazie! Il messaggio è stato inviato. Ti risponderemo appena possibile.';
     } catch (err) {
       stato.className = 'fstato err';
-      stato.textContent = 'Il messaggio non è partito. Riprova tra qualche minuto.';
+      const motivo = String((err && err.message) || '').slice(0, 200);
+      stato.textContent = 'Il messaggio non è partito. Riprova tra qualche minuto.' + (motivo ? ` (Dettaglio tecnico: ${motivo})` : '');
     } finally { btn.disabled = false; }
   });
 })();
