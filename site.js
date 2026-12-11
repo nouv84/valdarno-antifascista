@@ -309,7 +309,7 @@ const lib=[
  ["Pian di Scò","4 agosto 1944",""],
  ["Incisa in Val d'Arno","5 agosto 1944","Truppe britanniche in avanzata verso Monte Masso"],
  ["Reggello","9 agosto 1944 (capoluogo)","Secondo gli archivi del Comune, l'8ª Armata britannica libera il Montanino il 3 agosto ed entra a Cascia il 5. Il territorio resta sul fronte fino a fine agosto, con la 334ª divisione tedesca"],
- ["Loro Ciuffenna","27 luglio – 15 agosto 1944","Gli Alleati entrano in piazza Garibaldi il 27 luglio, mentre le frazioni del Pratomagno sono liberate più tardi (Gorgiti 5 agosto, Trappola 10 agosto), l'ultima il 15 agosto con la Brigata «Mameli»"]
+ ["Loro Ciuffenna","27 luglio – 15 agosto 1944","Gli Alleati entrano in piazza Garibaldi il 27 luglio, mentre le frazioni del Pratomagno sono liberate più tardi (Gorgiti 5 agosto, Trappola 10 agosto), l'ultima il 15 agosto con la Brigata «Mameli». Secondo il racconto di Rodolfo Chiosi, fondatore della «Mameli», il 26 luglio i partigiani consegnano al Borro quattro prigionieri tedeschi alla 1ª Brigata delle Guardie britanniche; il 27 arriva in paese il 3° battaglione Grenadier Guards, che il 28 avanza e lascia il posto al 1st Derbyshire Yeomanry. La «Mameli» sostiene di aver liberato Loro tre giorni prima e collabora con i britannici fino al 28 agosto"]
 ];
 $id('libT').innerHTML=lib.map(r=>`<tr>${r.map((c,i)=>`<td${i===1?' style="white-space:nowrap"':''}>${esc(c)}</td>`).join('')}</tr>`).join('');
 
