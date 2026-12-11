@@ -116,6 +116,7 @@
 @media(max-width:600px){[data-grafica=museo] .dfigs strong{font-size:34px}}
 [data-grafica=museo] .ora{background:#c41f17}
 [data-grafica=museo] h1,[data-grafica=museo] .p-index .hero h1,[data-grafica=museo] .phero h1{line-height:.88;letter-spacing:-.05em;padding-bottom:.04em}
+[data-grafica=museo] .p-index .hero h1{line-height:.95}
 [data-grafica=museo] .stampa{border-top:0}
 [data-grafica=museo] .stampa li{border-bottom:1px solid var(--soft);display:grid;grid-template-columns:minmax(0,1fr);padding:18px 0}
 [data-grafica=museo] .stampa li>a{font:700 clamp(19px,1.6vw,23px)/1.2 var(--sans);letter-spacing:-.015em;color:var(--ink);text-decoration:none}
