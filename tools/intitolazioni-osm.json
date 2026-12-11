@@ -147,6 +147,13 @@
    "lon": 11.6180828
   },
   {
+   "nome": "Via della Liberazione",
+   "loc": "Bucine",
+   "comune": "Bucine",
+   "lat": 43.4700372,
+   "lon": 11.6134205
+  },
+  {
    "nome": "Via Martiri della Libertà",
    "loc": "Cavriglia",
    "comune": "Cavriglia",
@@ -181,6 +188,12 @@
    "comune": "Figline e Incisa Valdarno",
    "lat": 43.6157833,
    "lon": 11.4751017
+  },
+  {
+   "nome": "Via Alessandro Sinigaglia",
+   "loc": "Figline Valdarno",
+   "comune": "Figline e Incisa Valdarno",
+   "nota": "Ricorda Alessandro Sinigaglia, nome di battaglia «Vittorio», ucciso a Firenze nel febbraio 1944, a cui è intitolata la <a href=\"formazione-brigata-vittorio-sinigaglia.html\">Brigata Sinigaglia</a>. Non è ancora su OpenStreetMap, quindi manca dalla mappa."
   },
   {
    "nome": "Via Venticinque Aprile",
@@ -309,10 +322,472 @@
    "lon": 11.5392488
   },
   {
-   "nome": "Via Alessandro Sinigaglia",
-   "loc": "Figline Valdarno",
+   "nome": "Piazza Liberazione",
+   "loc": "Terranuova Bracciolini",
+   "comune": "Terranuova Bracciolini",
+   "lat": 43.5531402,
+   "lon": 11.5882533
+  }
+ ],
+ "nazionali": [
+  {
+   "chi": "Don Giovanni Minzoni",
+   "bio": "Parroco di Argenta, ucciso dagli squadristi il 23 agosto 1923.",
+   "nome": "Via Don Minzoni",
+   "loc": "Pergine",
+   "comune": "Laterina Pergine Valdarno",
+   "lat": 43.5006488,
+   "lon": 11.6660467
+  },
+  {
+   "chi": "Don Giovanni Minzoni",
+   "bio": "Parroco di Argenta, ucciso dagli squadristi il 23 agosto 1923.",
+   "nome": "Via don Giovanni Minzoni",
+   "loc": "San Giustino",
+   "comune": "Loro Ciuffenna",
+   "lat": 43.5529584,
+   "lon": 11.7081041
+  },
+  {
+   "chi": "Don Giovanni Minzoni",
+   "bio": "Parroco di Argenta, ucciso dagli squadristi il 23 agosto 1923.",
+   "nome": "Via Don Minzoni",
+   "loc": "Montevarchi",
+   "comune": "Montevarchi",
+   "lat": 43.5297977,
+   "lon": 11.5656802
+  },
+  {
+   "chi": "Don Giovanni Minzoni",
+   "bio": "Parroco di Argenta, ucciso dagli squadristi il 23 agosto 1923.",
+   "nome": "Lungarno Don Giovanni Minzoni",
+   "loc": "San Giovanni Valdarno",
+   "comune": "San Giovanni Valdarno",
+   "lat": 43.5685339,
+   "lon": 11.5326605
+  },
+  {
+   "chi": "Don Giovanni Minzoni",
+   "bio": "Parroco di Argenta, ucciso dagli squadristi il 23 agosto 1923.",
+   "nome": "Via Don Giovanni Minzoni",
+   "loc": "Terranuova Bracciolini",
+   "comune": "Terranuova Bracciolini",
+   "lat": 43.5497556,
+   "lon": 11.583409
+  },
+  {
+   "chi": "Giacomo Matteotti",
+   "bio": "Deputato socialista, rapito e ucciso da una squadra fascista a Roma il 10 giugno 1924.",
+   "nome": "Via Giacomo Matteotti",
+   "loc": "Bucine",
+   "comune": "Bucine",
+   "lat": 43.47541,
+   "lon": 11.6165938
+  },
+  {
+   "chi": "Giacomo Matteotti",
+   "bio": "Deputato socialista, rapito e ucciso da una squadra fascista a Roma il 10 giugno 1924.",
+   "nome": "Piazza Matteotti",
+   "loc": "Castelfranco Piandiscò",
+   "comune": "Castelfranco Piandiscò",
+   "lat": 43.6262625,
+   "lon": 11.5166813
+  },
+  {
+   "chi": "Giacomo Matteotti",
+   "bio": "Deputato socialista, rapito e ucciso da una squadra fascista a Roma il 10 giugno 1924.",
+   "nome": "Corso Giacomo Matteotti",
+   "loc": "Figline",
    "comune": "Figline e Incisa Valdarno",
-   "nota": "Ricorda Alessandro Sinigaglia, nome di battaglia «Vittorio», ucciso a Firenze nel febbraio 1944, a cui è intitolata la <a href=\"formazione-brigata-vittorio-sinigaglia.html\">Brigata Sinigaglia</a>. Non è ancora su OpenStreetMap, quindi manca dalla mappa."
+   "lat": 43.6192811,
+   "lon": 11.4707524
+  },
+  {
+   "chi": "Giacomo Matteotti",
+   "bio": "Deputato socialista, rapito e ucciso da una squadra fascista a Roma il 10 giugno 1924.",
+   "nome": "Lungarno Giacomo Matteotti",
+   "loc": "Incisa",
+   "comune": "Figline e Incisa Valdarno",
+   "lat": 43.6610503,
+   "lon": 11.4489252
+  },
+  {
+   "chi": "Giacomo Matteotti",
+   "bio": "Deputato socialista, rapito e ucciso da una squadra fascista a Roma il 10 giugno 1924.",
+   "nome": "Via Giacomo Matteotti",
+   "loc": "Pergine",
+   "comune": "Laterina Pergine Valdarno",
+   "lat": 43.4988649,
+   "lon": 11.6638998
+  },
+  {
+   "chi": "Giacomo Matteotti",
+   "bio": "Deputato socialista, rapito e ucciso da una squadra fascista a Roma il 10 giugno 1924.",
+   "nome": "Via Giacomo Matteotti",
+   "loc": "Ponticino",
+   "comune": "Laterina Pergine Valdarno",
+   "lat": 43.4817455,
+   "lon": 11.711546
+  },
+  {
+   "chi": "Giacomo Matteotti",
+   "bio": "Deputato socialista, rapito e ucciso da una squadra fascista a Roma il 10 giugno 1924.",
+   "nome": "Piazza Giacomo Matteotti",
+   "loc": "Loro Ciuffenna",
+   "comune": "Loro Ciuffenna",
+   "lat": 43.59302,
+   "lon": 11.6316769
+  },
+  {
+   "chi": "Giacomo Matteotti",
+   "bio": "Deputato socialista, rapito e ucciso da una squadra fascista a Roma il 10 giugno 1924.",
+   "nome": "Via Giacomo Matteotti",
+   "loc": "San Giustino",
+   "comune": "Loro Ciuffenna",
+   "lat": 43.5548431,
+   "lon": 11.7046953
+  },
+  {
+   "chi": "Giacomo Matteotti",
+   "bio": "Deputato socialista, rapito e ucciso da una squadra fascista a Roma il 10 giugno 1924.",
+   "nome": "Viale Giacomo Matteotti",
+   "loc": "Montevarchi",
+   "comune": "Montevarchi",
+   "lat": 43.530178,
+   "lon": 11.5753264
+  },
+  {
+   "chi": "Giacomo Matteotti",
+   "bio": "Deputato socialista, rapito e ucciso da una squadra fascista a Roma il 10 giugno 1924.",
+   "nome": "Piazza Giacomo Matteotti",
+   "loc": "Reggello",
+   "comune": "Reggello",
+   "lat": 43.6825133,
+   "lon": 11.533909
+  },
+  {
+   "chi": "Giacomo Matteotti",
+   "bio": "Deputato socialista, rapito e ucciso da una squadra fascista a Roma il 10 giugno 1924.",
+   "nome": "Via Giacomo Matteotti",
+   "loc": "Rignano sull'Arno",
+   "comune": "Rignano sull'Arno",
+   "lat": 43.7229149,
+   "lon": 11.4518646
+  },
+  {
+   "chi": "Giacomo Matteotti",
+   "bio": "Deputato socialista, rapito e ucciso da una squadra fascista a Roma il 10 giugno 1924.",
+   "nome": "Piazzale Matteotti",
+   "loc": "San Giovanni Valdarno",
+   "comune": "San Giovanni Valdarno",
+   "lat": 43.5664436,
+   "lon": 11.5280099
+  },
+  {
+   "chi": "Giacomo Matteotti",
+   "bio": "Deputato socialista, rapito e ucciso da una squadra fascista a Roma il 10 giugno 1924.",
+   "nome": "Via Giacomo Matteotti",
+   "loc": "Terranuova Bracciolini",
+   "comune": "Terranuova Bracciolini",
+   "lat": 43.5482104,
+   "lon": 11.5844025
+  },
+  {
+   "chi": "Giovanni Amendola",
+   "bio": "Deputato liberale, morto a Cannes nel 1926 per le conseguenze delle percosse squadriste. Una via che dice solo «Amendola» può ricordare anche il figlio Giorgio, dirigente comunista e partigiano.",
+   "nome": "Via Giovanni Amendola",
+   "loc": "Bucine",
+   "comune": "Bucine",
+   "lat": 43.4957446,
+   "lon": 11.622474
+  },
+  {
+   "chi": "Giovanni Amendola",
+   "bio": "Deputato liberale, morto a Cannes nel 1926 per le conseguenze delle percosse squadriste. Una via che dice solo «Amendola» può ricordare anche il figlio Giorgio, dirigente comunista e partigiano.",
+   "nome": "Via Giovanni Amendola",
+   "loc": "Figline",
+   "comune": "Figline e Incisa Valdarno",
+   "lat": 43.6222834,
+   "lon": 11.4948696
+  },
+  {
+   "chi": "Giovanni Amendola",
+   "bio": "Deputato liberale, morto a Cannes nel 1926 per le conseguenze delle percosse squadriste. Una via che dice solo «Amendola» può ricordare anche il figlio Giorgio, dirigente comunista e partigiano.",
+   "nome": "Via Giovanni Amendola",
+   "loc": "Incisa",
+   "comune": "Figline e Incisa Valdarno",
+   "lat": 43.6584277,
+   "lon": 11.4463973
+  },
+  {
+   "chi": "Giovanni Amendola",
+   "bio": "Deputato liberale, morto a Cannes nel 1926 per le conseguenze delle percosse squadriste. Una via che dice solo «Amendola» può ricordare anche il figlio Giorgio, dirigente comunista e partigiano.",
+   "nome": "Via Giovanni Amendola",
+   "loc": "San Giustino",
+   "comune": "Loro Ciuffenna",
+   "lat": 43.5509033,
+   "lon": 11.7046201
+  },
+  {
+   "chi": "Giovanni Amendola",
+   "bio": "Deputato liberale, morto a Cannes nel 1926 per le conseguenze delle percosse squadriste. Una via che dice solo «Amendola» può ricordare anche il figlio Giorgio, dirigente comunista e partigiano.",
+   "nome": "Via Amendola",
+   "loc": "Montevarchi",
+   "comune": "Montevarchi",
+   "lat": 43.5310406,
+   "lon": 11.5742066
+  },
+  {
+   "chi": "Giovanni Amendola",
+   "bio": "Deputato liberale, morto a Cannes nel 1926 per le conseguenze delle percosse squadriste. Una via che dice solo «Amendola» può ricordare anche il figlio Giorgio, dirigente comunista e partigiano.",
+   "nome": "Piazza Giovanni Amendola",
+   "loc": "Troghi",
+   "comune": "Rignano sull'Arno",
+   "lat": 43.7147641,
+   "lon": 11.3961246
+  },
+  {
+   "chi": "Piero Gobetti",
+   "bio": "Editore e scrittore torinese, morto esule a Parigi nel 1926 dopo le aggressioni squadriste.",
+   "nome": "Via Piero Gobetti",
+   "loc": "San Giovanni Valdarno",
+   "comune": "San Giovanni Valdarno",
+   "lat": 43.5618031,
+   "lon": 11.5364127
+  },
+  {
+   "chi": "Antonio Gramsci",
+   "bio": "Fondatore del Partito comunista d'Italia, condannato dal Tribunale speciale, morto a Roma nel 1937 dopo undici anni di carcere.",
+   "nome": "Via Antonio Gramsci",
+   "loc": "Bucine",
+   "comune": "Bucine",
+   "lat": 43.504192,
+   "lon": 11.6095915
+  },
+  {
+   "chi": "Antonio Gramsci",
+   "bio": "Fondatore del Partito comunista d'Italia, condannato dal Tribunale speciale, morto a Roma nel 1937 dopo undici anni di carcere.",
+   "nome": "Via Antonio Gramsci",
+   "loc": "Cavriglia",
+   "comune": "Cavriglia",
+   "lat": 43.5284463,
+   "lon": 11.464927
+  },
+  {
+   "chi": "Antonio Gramsci",
+   "bio": "Fondatore del Partito comunista d'Italia, condannato dal Tribunale speciale, morto a Roma nel 1937 dopo undici anni di carcere.",
+   "nome": "Via Antonio Gramsci",
+   "loc": "Figline",
+   "comune": "Figline e Incisa Valdarno",
+   "lat": 43.6201184,
+   "lon": 11.4728482
+  },
+  {
+   "chi": "Antonio Gramsci",
+   "bio": "Fondatore del Partito comunista d'Italia, condannato dal Tribunale speciale, morto a Roma nel 1937 dopo undici anni di carcere.",
+   "nome": "Via Antonio Gramsci",
+   "loc": "San Giustino",
+   "comune": "Loro Ciuffenna",
+   "lat": 43.5523787,
+   "lon": 11.7025107
+  },
+  {
+   "chi": "Antonio Gramsci",
+   "bio": "Fondatore del Partito comunista d'Italia, condannato dal Tribunale speciale, morto a Roma nel 1937 dopo undici anni di carcere.",
+   "nome": "Via Antonio Gramsci",
+   "loc": "Montevarchi",
+   "comune": "Montevarchi",
+   "lat": 43.5293471,
+   "lon": 11.5669387
+  },
+  {
+   "chi": "Antonio Gramsci",
+   "bio": "Fondatore del Partito comunista d'Italia, condannato dal Tribunale speciale, morto a Roma nel 1937 dopo undici anni di carcere.",
+   "nome": "Via Antonio Gramsci",
+   "loc": "Reggello",
+   "comune": "Reggello",
+   "lat": 43.6815431,
+   "lon": 11.5339748
+  },
+  {
+   "chi": "Antonio Gramsci",
+   "bio": "Fondatore del Partito comunista d'Italia, condannato dal Tribunale speciale, morto a Roma nel 1937 dopo undici anni di carcere.",
+   "nome": "Via Antonio Gramsci",
+   "loc": "Rignano sull'Arno",
+   "comune": "Rignano sull'Arno",
+   "lat": 43.7230978,
+   "lon": 11.4525863
+  },
+  {
+   "chi": "Antonio Gramsci",
+   "bio": "Fondatore del Partito comunista d'Italia, condannato dal Tribunale speciale, morto a Roma nel 1937 dopo undici anni di carcere.",
+   "nome": "Viale Antonio Gramsci",
+   "loc": "San Giovanni Valdarno",
+   "comune": "San Giovanni Valdarno",
+   "lat": 43.572097,
+   "lon": 11.5251871
+  },
+  {
+   "chi": "Antonio Gramsci",
+   "bio": "Fondatore del Partito comunista d'Italia, condannato dal Tribunale speciale, morto a Roma nel 1937 dopo undici anni di carcere.",
+   "nome": "Via Antonio Gramsci",
+   "loc": "Terranuova Bracciolini",
+   "comune": "Terranuova Bracciolini",
+   "lat": 43.5482672,
+   "lon": 11.585937
+  },
+  {
+   "chi": "Carlo e Nello Rosselli",
+   "bio": "Carlo fondò Giustizia e Libertà. I due fratelli furono uccisi in Francia il 9 giugno 1937 da sicari della Cagoule su mandato fascista.",
+   "nome": "Via Fratelli Rosselli",
+   "loc": "Bucine",
+   "comune": "Bucine",
+   "lat": 43.4704172,
+   "lon": 11.6142105
+  },
+  {
+   "chi": "Carlo e Nello Rosselli",
+   "bio": "Carlo fondò Giustizia e Libertà. I due fratelli furono uccisi in Francia il 9 giugno 1937 da sicari della Cagoule su mandato fascista.",
+   "nome": "Via Fratelli Rosselli",
+   "loc": "Castelfranco Piandiscò",
+   "comune": "Castelfranco Piandiscò",
+   "lat": 43.625058,
+   "lon": 11.4870919
+  },
+  {
+   "chi": "Carlo e Nello Rosselli",
+   "bio": "Carlo fondò Giustizia e Libertà. I due fratelli furono uccisi in Francia il 9 giugno 1937 da sicari della Cagoule su mandato fascista.",
+   "nome": "Via Fratelli Rosselli",
+   "loc": "Figline",
+   "comune": "Figline e Incisa Valdarno",
+   "lat": 43.6241108,
+   "lon": 11.4851288
+  },
+  {
+   "chi": "Carlo e Nello Rosselli",
+   "bio": "Carlo fondò Giustizia e Libertà. I due fratelli furono uccisi in Francia il 9 giugno 1937 da sicari della Cagoule su mandato fascista.",
+   "nome": "Via Fratelli Rosselli",
+   "loc": "Incisa",
+   "comune": "Figline e Incisa Valdarno",
+   "lat": 43.6547686,
+   "lon": 11.4511708
+  },
+  {
+   "chi": "Carlo e Nello Rosselli",
+   "bio": "Carlo fondò Giustizia e Libertà. I due fratelli furono uccisi in Francia il 9 giugno 1937 da sicari della Cagoule su mandato fascista.",
+   "nome": "Via Carlo Rosselli",
+   "loc": "Pergine",
+   "comune": "Laterina Pergine Valdarno",
+   "lat": 43.4980815,
+   "lon": 11.6647022
+  },
+  {
+   "chi": "Carlo e Nello Rosselli",
+   "bio": "Carlo fondò Giustizia e Libertà. I due fratelli furono uccisi in Francia il 9 giugno 1937 da sicari della Cagoule su mandato fascista.",
+   "nome": "Via Fratelli Rosselli",
+   "loc": "Gropina",
+   "comune": "Loro Ciuffenna",
+   "lat": 43.5816026,
+   "lon": 11.6260086
+  },
+  {
+   "chi": "Carlo e Nello Rosselli",
+   "bio": "Carlo fondò Giustizia e Libertà. I due fratelli furono uccisi in Francia il 9 giugno 1937 da sicari della Cagoule su mandato fascista.",
+   "nome": "Via Fratelli Rosselli",
+   "loc": "Montevarchi",
+   "comune": "Montevarchi",
+   "lat": 43.5303837,
+   "lon": 11.5743707
+  },
+  {
+   "chi": "Carlo e Nello Rosselli",
+   "bio": "Carlo fondò Giustizia e Libertà. I due fratelli furono uccisi in Francia il 9 giugno 1937 da sicari della Cagoule su mandato fascista.",
+   "nome": "Via Fratelli Rosselli",
+   "loc": "San Giovanni Valdarno",
+   "comune": "San Giovanni Valdarno",
+   "lat": 43.5711228,
+   "lon": 11.535303
+  },
+  {
+   "chi": "Fratelli Cervi",
+   "bio": "Sette fratelli fucilati dai fascisti a Reggio Emilia il 28 dicembre 1943.",
+   "nome": "Via Fratelli Cervi",
+   "loc": "Bucine",
+   "comune": "Bucine",
+   "lat": 43.4765134,
+   "lon": 11.5613152
+  },
+  {
+   "chi": "Fratelli Cervi",
+   "bio": "Sette fratelli fucilati dai fascisti a Reggio Emilia il 28 dicembre 1943.",
+   "nome": "Via Fratelli Cervi",
+   "loc": "Figline",
+   "comune": "Figline e Incisa Valdarno",
+   "lat": 43.6209397,
+   "lon": 11.4794548
+  },
+  {
+   "chi": "Fratelli Cervi",
+   "bio": "Sette fratelli fucilati dai fascisti a Reggio Emilia il 28 dicembre 1943.",
+   "nome": "Via Fratelli Cervi",
+   "loc": "Incisa",
+   "comune": "Figline e Incisa Valdarno",
+   "lat": 43.6583336,
+   "lon": 11.4469876
+  },
+  {
+   "chi": "Fratelli Cervi",
+   "bio": "Sette fratelli fucilati dai fascisti a Reggio Emilia il 28 dicembre 1943.",
+   "nome": "Via Fratelli Cervi",
+   "loc": "Gropina",
+   "comune": "Loro Ciuffenna",
+   "lat": 43.582512,
+   "lon": 11.6259719
+  },
+  {
+   "chi": "Fratelli Cervi",
+   "bio": "Sette fratelli fucilati dai fascisti a Reggio Emilia il 28 dicembre 1943.",
+   "nome": "Lungarno Sette Fratelli Cervi",
+   "loc": "San Giovanni Valdarno",
+   "comune": "San Giovanni Valdarno",
+   "lat": 43.5693635,
+   "lon": 11.5349204
+  },
+  {
+   "chi": "Bruno Buozzi",
+   "bio": "Sindacalista socialista, ucciso dai tedeschi a La Storta, alle porte di Roma, il 4 giugno 1944.",
+   "nome": "Via Bruno Buozzi",
+   "loc": "Gropina",
+   "comune": "Loro Ciuffenna",
+   "lat": 43.5879914,
+   "lon": 11.6278622
+  },
+  {
+   "chi": "Bruno Buozzi",
+   "bio": "Sindacalista socialista, ucciso dai tedeschi a La Storta, alle porte di Roma, il 4 giugno 1944.",
+   "nome": "Via Bruno Buozzi",
+   "loc": "Montevarchi",
+   "comune": "Montevarchi",
+   "lat": 43.5301726,
+   "lon": 11.5653131
+  },
+  {
+   "chi": "Bruno Buozzi",
+   "bio": "Sindacalista socialista, ucciso dai tedeschi a La Storta, alle porte di Roma, il 4 giugno 1944.",
+   "nome": "Via Bruno Buozzi",
+   "loc": "Reggello",
+   "comune": "Reggello",
+   "lat": 43.6290531,
+   "lon": 11.480966
+  },
+  {
+   "chi": "Bruno Buozzi",
+   "bio": "Sindacalista socialista, ucciso dai tedeschi a La Storta, alle porte di Roma, il 4 giugno 1944.",
+   "nome": "Via Bruno Buozzi",
+   "loc": "San Giovanni Valdarno",
+   "comune": "San Giovanni Valdarno",
+   "lat": 43.5612449,
+   "lon": 11.5307995
   }
  ]
 }
