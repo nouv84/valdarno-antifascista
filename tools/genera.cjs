@@ -486,7 +486,7 @@ COMUNI.forEach(C => {
   const pdl = PDL.filter(x => x.comune === C.slug);
   body += sec(`Nello schedario dei partigiani: ${pdl.length} nati nel Comune`, pdl.length ? `<p>Le persone nate a ${esc(C.nome)} che hanno una scheda nello schedario delle commissioni per il riconoscimento dei partigiani. Tra loro ci sono combattenti, patrioti che aiutarono la Resistenza e anche vittime civili.</p>${pdlList(pdl)}${pdlNota}` : '', 'schedario');
   body += sec('Lapidi, cippi e monumenti', pdmHtml(C.slug), 'lapidi');
-  body += sec('Nomi che restano: vie e luoghi intitolati', INTIT.some(x => x.comune === C.slug) ? intitTable(INTIT.filter(x => x.comune === C.slug)) + intitInvito : '', 'intitolazioni');
+  { const ni = INTIT.filter(x => x.comune === C.slug).length; if (ni) body += sec('Nomi che restano', `<p>${ni === 1 ? 'Una via o un luogo del Comune porta' : `${ni} vie e luoghi del Comune portano`} il nome di persone ricordate nel sito: sono nella pagina <a href="cosa-resta.html">Cosa resta</a>, con la mappa della valle.</p>`, 'intitolazioni'); }
   body += sec('Luoghi della memoria', table(['Luogo', 'Comune', 'Cosa si ricorda', 'Ricorrenza'], luoghiRows(li)) + (calRows(kw).length ? '<h3>Anniversari</h3>' + table(['Data', 'Cerimonia'], calRows(kw)) : ''), 'luoghi');
   body += sec('Cronologia', tl(evRows(kw)), 'cronologia');
   body += sec('Video e documentari', videoHtml('comune-' + C.slug), 'video');
@@ -555,12 +555,31 @@ D.F.forEach(f => {
   body += sec(`Volontari nella guerra di Spagna (${D.spagna.reduce((a, p) => a + (/ e [A-Z]/.test(p[0]) ? 2 : 1), 0)})`, `<ul class="names wide">${D.spagna.map(p => row(p, p[2])).join('')}</ul>`, 'spagna');
   body += sec(`Partigiani caduti (${D.CAD.reduce((a, c) => a + (/^Sette /.test(c[0]) ? 7 : 1), 0)})`, `<ul class="names wide">${D.CAD.map(c => `<li id="${slug(c[0])}"><b>${esc(c[0])}</b>${wiki(c[0])}${c[1] ? `, ${esc(c[1])} anni` : ''} <span class="src">${linkForm(c[2]) || esc(c[2])} · ${esc(c[3])}, ${esc(c[4])}${linkComuni(c[4]) ? ' ·' + linkComuni(c[4]) : ''}</span><span>${esc(c[5])}</span>${pdiNote(c)}</li>`).join('')}</ul><p class="src">Le date di nascita vengono dai risultati pubblici della ricerca nello <a href="https://partigianiditalia.cultura.gov.it/" rel="noopener">schedario Partigiani d'Italia</a> (Istituto centrale per gli archivi), che raccoglie le domande di riconoscimento della qualifica di partigiano. Le schede complete si consultano dopo la registrazione al sito.</p>`, 'caduti');
   body += sec(`Nello schedario dei partigiani: ${PDL.length} nati nella valle`, `<p>Oltre ai caduti, lo schedario Partigiani d'Italia conserva le schede di centinaia di persone della valle: partigiani, patrioti, staffette, vittime civili. Gli elenchi completi, Comune per Comune, sono nelle pagine dei Comuni.</p>${table(['Comune', 'Schede', 'Di cui donne'], COMUNI.map(C => { const l = PDL.filter(x => x.comune === C.slug); return [`<a href="comune-${C.slug}.html#s-schedario">${esc(C.nome)}</a>`, String(l.length), String(l.filter(x => x.donna).length)]; }))}<p><b>Donne nello schedario:</b> ${PDL.filter(x => x.donna).map(x => `${esc(x.nome)}${x.batt ? ` «${esc(x.batt)}»` : ''} (${esc(x.luogo)}${x.nato ? ', ' + esc(x.nato) : ''})`).join('; ')}. Sono poche perché molte staffette e partigiane non presentarono mai domanda, o la presentarono altrove: se conosci una storia, <a href="contatti.html">scrivici</a>.</p>${pdlNota}`, 'schedario');
-  body += sec('Cosa resta oggi: vie, piazze, luoghi intitolati', `<p>Che cosa porta oggi il nome di queste persone. Abbiamo inserito solo le intitolazioni documentate da una fonte consultabile. Dove la fonte non lo dice in modo esplicito, la voce è segnata «da confermare».</p>${intitTable(INTIT)}${intitInvito}`, 'oggi');
+  body += sec('Cosa resta oggi', `<p>Le vie, le piazze, le scuole e i luoghi che portano il nome di queste persone sono nella pagina <a href="cosa-resta.html">Cosa resta</a>, con una mappa.</p>`, 'oggi');
   body += sec('Sulla stampa', stampaHtml('persone'), 'stampa');
   out['persone.html'] = page({ file: 'persone.html', title: 'Antifascisti, volontari di Spagna, partigiani caduti del Valdarno',
     desc: `I nomi degli antifascisti perseguitati, dei volontari nella guerra di Spagna e dei ${D.CAD.reduce((a, c) => a + (/^Sette /.test(c[0]) ? 7 : 1), 0)} partigiani caduti del Valdarno superiore, con date, luoghi e storie.`,
     crumbs: [], k: 'Memoria · Persone', h1: 'Persone', lead: 'Chi si oppose al fascismo, chi andò a combattere in Spagna, chi cadde nella Resistenza.', body, ld: { '@type': 'CollectionPage' } });
   sidx.push(['persone', 'Persone', testo(body).slice(0, 6000)]);
+  // pagina «Cosa resta»: intitolazioni documentate e luoghi con lo stesso nome trovati su OpenStreetMap
+  {
+    const osmF = path.join(__dirname, 'intitolazioni-osm.json');
+    const OSM = fs.existsSync(osmF) ? JSON.parse(fs.readFileSync(osmF, 'utf8')) : {};
+    const voci = Array.isArray(OSM.voci) ? OSM.voci : [];
+    const nomeC = s => (COMUNI.find(c => c.slug === s) || {}).nome || '';
+    const pts = [...INTIT.filter(x => x.ll).map(x => [x.ll[0], x.ll[1], `${x.chi}: ${x.cosa}`, 'cosa-resta.html#s-intitolazioni']),
+      ...voci.map(v => [v.lat, v.lon, `${v.nome} (stesso nome di ${v.chi}, dedica da confermare)`, v.pagina || 'cosa-resta.html#s-da-confermare'])];
+    let b = `<p>Che cosa porta oggi, nella valle, il nome delle persone ricordate nel sito: vie, piazze, scuole, circoli, giardini. Le intitolazioni documentate hanno una fonte che dice per chi sono. Le altre sono luoghi che portano lo stesso nome e cognome di una persona del sito: probabilmente sono dedicati a lei, ma nessuna fonte che abbiamo trovato lo dice, e restano da confermare.</p>`;
+    b += sec('Sulla mappa', omap(pts) + `<p class="src">${pts.length} luoghi. Posizioni da <a href="https://www.openstreetmap.org/" rel="noopener">OpenStreetMap</a> (dati © i contributori di OpenStreetMap, licenza ODbL). Le intitolazioni senza un luogo preciso, come i premi, non sono sulla mappa.</p>`, 'mappa');
+    b += sec('Intitolazioni documentate', intitTable(INTIT), 'intitolazioni');
+    if (voci.length) b += sec('Stesso nome, dedica da confermare', `<p>Luoghi della valle che su OpenStreetMap hanno lo stesso nome e cognome di una persona del sito. La dedica non è confermata: può trattarsi di un omonimo.</p>` + table(['Luogo', 'Comune', 'Persona del sito con lo stesso nome'], voci.map(v => [`<b>${esc(v.nome)}</b>${v.tipo ? `<br><span class="src">${esc(v.tipo)}</span>` : ''}`, esc(v.comuneNome || nomeC(v.comune)), v.pagina ? `<a href="${esc(v.pagina)}">${esc(v.chi)}</a>` : esc(v.chi)])) + `<p class="src">Ricerca su OpenStreetMap (servizio Nominatim), ${esc(OSM.data || 'dicembre 2026')}, nome per nome, nell'area del Valdarno superiore.</p>`, 'da-confermare');
+    b += intitInvito;
+    out['cosa-resta.html'] = page({ file: 'cosa-resta.html', title: 'Cosa resta: vie, piazze e scuole intitolate a partigiani e antifascisti del Valdarno',
+      desc: 'Le vie, le piazze, le scuole e i luoghi del Valdarno superiore che portano il nome di partigiani, antifascisti e vittime ricordati nel sito, con una mappa.',
+      crumbs: [], k: 'Memoria · Cosa resta', h1: 'Cosa resta', lead: 'Vie, piazze, scuole e luoghi che portano il nome di chi è ricordato nel sito.', body: b, ld: { '@type': 'CollectionPage' } });
+    sidx.push(['cosa-resta', 'Cosa resta', testo(b).slice(0, 6000)]);
+  }
+
 }
 
 
@@ -934,7 +953,7 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html'))) {
   // menu: lo stesso in tutte le pagine, con la voce della pagina corrente evidenziata
   {
     const G = [['Storia', [['ventennio.html', 'Ventennio'], ['luoghi-regime.html', 'Luoghi del regime'], ['guerra.html', 'Guerra e Resistenza'], ['partigiani.html', 'Partigiani'], ['stragi.html', 'Le stragi'], ['estate-1944.html', "L'estate del 1944"], ['numeri.html', 'Le stragi in numeri'], ['deportati.html', 'Deportati'], ['dopo.html', 'Il dopoguerra'], ['giustizia.html', 'Giustizia'], ['reparti.html', 'I reparti responsabili'], ['donne.html', 'Le donne'], ['giovani.html', 'I più giovani'], ['vita-quotidiana.html', 'La vita quotidiana']]],
-      ['Memoria', [['nomi.html', 'I nomi'], ['comuni.html', 'Comuni'], ['cognomi.html', 'Cerca un cognome'], ['persone.html', 'Persone'], ['episodi.html', 'Episodi'], ['luoghi.html', 'Luoghi'], ['voci.html', 'Voci e opere'], ['cronologia.html', 'Cronologia'], ['anniversari.html', 'Anniversari'], ['percorsi.html', 'Percorsi da scaricare']]],
+      ['Memoria', [['nomi.html', 'I nomi'], ['comuni.html', 'Comuni'], ['cognomi.html', 'Cerca un cognome'], ['persone.html', 'Persone'], ['episodi.html', 'Episodi'], ['luoghi.html', 'Luoghi'], ['cosa-resta.html', 'Cosa resta'], ['voci.html', 'Voci e opere'], ['cronologia.html', 'Cronologia'], ['anniversari.html', 'Anniversari'], ['percorsi.html', 'Percorsi da scaricare']]],
       ['Fonti', [['fonti.html', 'Fonti e bibliografia'], ['documenti.html', "Documenti d'archivio"], ['domande.html', 'Domande e risposte'], ['ricercatori.html', 'Cosa manca'], ['glossario.html', 'Glossario'], ['insegnanti.html', 'Per insegnanti'], ['raccogliere-testimonianze.html', 'Raccogliere una testimonianza']]]];
     const links = G.map(([t, l]) => `<div class="grpn${l.some(([h]) => h === f) ? ' cur' : ''}"><button type="button" aria-expanded="false">${t} <span aria-hidden="true">▾</span></button><div class="menu">${l.map(([h, n]) => `<a href="${h}"${h === f ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</div></div>`).join('');
     n = n.replace(/(<div class="links">)[\s\S]*?(?=<a href="[^"]*" lang="(?:en|it)")/, `$1${links}`);
