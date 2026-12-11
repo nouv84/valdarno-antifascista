@@ -208,8 +208,8 @@
  },
  {
   "slug": "strage-san-giustino-ponte-orenaccio",
-  "chi": "Pietro Sottani, sopravvissuto alla fucilazione dell'Orenaccio (6 luglio 1944), ferito a una spalla",
-  "citazione": "Dei cinque uomini portati sul posto furono uccisi tutti tranne Pietro Sottani, sopravvissuto anche se ferito a una spalla.",
+  "chi": "Pietro Sottani, sopravvissuto alla fucilazione dell'Orenaccio (6 luglio 1944)",
+  "citazione": "Dei cinque uomini portati sul posto si salvò solo lui, ferito a una spalla.",
   "tipo": "parafrasi",
   "contesto": "Descrizione dell'episodio nella pagina dell'Atlante, letta tramite un agente di lettura web che ha restituito solo un frammento letterale («uccisi eccetto tranne Pietro Sottani, sopravvissuto anche se ferito ad una spalla»)",
   "fonte": "Atlante delle stragi naziste e fasciste in Italia, episodio «ORENACCIO LORO CIUFFENNA 06.07.1944»",
@@ -217,7 +217,7 @@
  },
  {
   "slug": "strage-loro-ciuffenna-luglio-1944",
-  "chi": "Alda Tassi, testimone (deposizione)",
+  "chi": "Alda Tassi, nella deposizione citata dall'Atlante delle stragi",
   "citazione": "Secondo la deposizione di Alda Tassi, la mattina del 12 luglio alcuni ufficiali tedeschi occuparono la sua casa e arrestarono cinque giovani, quattro dei quali furono impiccati.",
   "tipo": "parafrasi",
   "contesto": "Deposizione citata nella pagina dell'Atlante, letta tramite un agente di lettura web (frammento letterale: «Dalla deposizione di Alda Tassi risulta che la mattina del 12 alcuni ufficiali tedeschi,»)",
