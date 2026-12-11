@@ -272,6 +272,8 @@ const INTIT = [
     nota: 'La giunta di Cavriglia decide nel 1972 di intitolargli una strada del nuovo villaggio di Camonti.', fonte: ['Toscana Novecento, scheda biografica', 'https://www.toscananovecento.it/wp-content/uploads/2014/03/GSBigiandiPriamo310305.pdf'] },
   { ll: [43.7208008, 11.450413], chi: 'Famiglia Einstein', cosa: 'Via Famiglia Einstein, a Bombone', comune: 'rignano-sullarno', certa: true,
     nota: 'Il Comune di Rignano ha intitolato una via alla famiglia Einstein (la fonte non indica il nome esatto).', fonte: ['Atlante delle stragi, scheda Troghi', 'https://straginazifasciste.it/wp-content/uploads/schede/TROGHI%20RIGNANO%20SULL%20ARNO%2003.08.1944.pdf'] },
+  { ll: [43.5811035, 11.6795763], chi: 'Don Dante Ricci', cosa: 'La piazzetta don Dante, a Pratovalle', comune: 'loro-ciuffenna', certa: true,
+    nota: 'Un cartello ricorda il parroco di Faeto e Pratovalle, «ucciso l\'11 luglio 1944 da una pattuglia delle SS, per non avere svelato i nomi delle persone da lui protette». È sepolto nel cimitero di Pratovalle.', fonte: ['A Piccoli Passi Arezzo, «Sentieri partigiani in Pratomagno: Pratovalle», 2024', 'https://apiccolipassiarezzo.com/posts/pratomagno-pratovalle/'] },
   { ll: [43.7208881, 11.4499689], chi: 'Nina Mazzetti, Luce e Cicci Einstein', cosa: 'Il giardino Nina Mazzetti, Luce e Cicci Einstein, a Bombone', comune: 'rignano-sullarno', certa: true,
     nota: 'Il nome del giardino ricorda per esteso le tre donne della famiglia uccise al Focardo il 3 agosto 1944.', fonte: ['OpenStreetMap', 'https://www.openstreetmap.org/search?query=Giardino%20Nina%20Mazzetti%20Luce%20e%20Cicci%20Einstein'] },
   { ll: [43.6759937, 11.5291327], chi: 'Carolina Lombroso Calò', cosa: 'La piazza di Cascia e una lapide', comune: 'reggello', anno: '2016', certa: true,
@@ -568,15 +570,18 @@ D.F.forEach(f => {
     const osmF = path.join(__dirname, 'intitolazioni-osm.json');
     const OSM = fs.existsSync(osmF) ? JSON.parse(fs.readFileSync(osmF, 'utf8')) : {};
     const voci = Array.isArray(OSM.voci) ? OSM.voci : [];
+    const gen = Array.isArray(OSM.generiche) ? OSM.generiche : [];
     const nomeC = s => (COMUNI.find(c => c.slug === s) || {}).nome || '';
     const pts = [...INTIT.filter(x => x.ll).map(x => [x.ll[0], x.ll[1], `${x.chi}: ${x.cosa}`, 'cosa-resta.html#s-intitolazioni']),
-      ...voci.map(v => [v.lat, v.lon, `${v.nome} (stesso nome di ${v.chi}, dedica da confermare)`, v.pagina || 'cosa-resta.html#s-da-confermare'])];
+      ...voci.map(v => [v.lat, v.lon, `${v.nome} (stesso nome di ${v.chi}, dedica da confermare)`, v.pagina || 'cosa-resta.html#s-da-confermare']),
+      ...gen.filter(v => v.lat).map(v => [v.lat, v.lon, `${v.nome}, ${v.loc}`, 'cosa-resta.html#s-resistenza'])];
     let b = `<p>Che cosa porta oggi, nella valle, il nome delle persone ricordate nel sito: vie, piazze, scuole, circoli, giardini. Le intitolazioni documentate hanno una fonte che dice per chi sono. Le altre sono luoghi che portano lo stesso nome e cognome di una persona del sito: probabilmente sono dedicati a lei, ma nessuna fonte che abbiamo trovato lo dice, e restano da confermare.</p>`;
     b += sec('Sulla mappa', omap(pts) + `<p class="src">${pts.length} luoghi. Posizioni da <a href="https://www.openstreetmap.org/" rel="noopener">OpenStreetMap</a> (dati © i contributori di OpenStreetMap, licenza ODbL). Le intitolazioni senza un luogo preciso, come i premi, non sono sulla mappa.</p>`, 'mappa');
-    b += sec('Intitolazioni documentate', intitTable(INTIT), 'intitolazioni');
+    b += sec('Intitolazioni documentate', fotoHtml([{ file: 'piazzetta-don-dante-pratovalle.jpg', w: 1000, h: 863, alt: 'Il cartello della piazzetta don Dante a Pratovalle, con la foto di don Dante Ricci', autore: 'Francesco', licenza: 'CC BY 4.0', licurl: 'https://creativecommons.org/licenses/by/4.0/', pagina: 'https://apiccolipassiarezzo.com/posts/pratomagno-pratovalle/', fonte: 'A Piccoli Passi Arezzo' }]) + intitTable(INTIT), 'intitolazioni');
     if (voci.length) b += sec('Stesso nome, dedica da confermare', `<p>Luoghi della valle che su OpenStreetMap hanno lo stesso nome e cognome di una persona del sito. La dedica non è confermata: può trattarsi di un omonimo.</p>` + table(['Luogo', 'Comune', 'Persona del sito con lo stesso nome'], voci.map(v => [`<b>${esc(v.nome)}</b>${v.tipo ? `<br><span class="src">${esc(v.tipo)}</span>` : ''}`, esc(v.comuneNome || nomeC(v.comune)), v.pagina ? `<a href="${esc(v.pagina)}">${esc(v.chi)}</a>` : esc(v.chi)])) + `<p class="src">Ricerca su OpenStreetMap (servizio Nominatim), ${esc(OSM.data || 'dicembre 2026')}, nome per nome, nell'area del Valdarno superiore.</p>`, 'da-confermare');
+    if (gen.length) b += sec('Vie e piazze della Resistenza e della Liberazione', `<p>In ogni Comune della valle c'è almeno una via o una piazza dedicata alla Resistenza, ai martiri della libertà o al 25 aprile.</p>` + table(['Comune', 'Via o piazza', 'Dove'], gen.map(v => [esc(v.comune), `<b>${esc(v.nome)}</b>${v.nota ? `<br><span class="src">${v.nota}</span>` : ''}`, esc(v.loc)])) + `<p class="src">Ricerca su OpenStreetMap (servizio Nominatim), dicembre 2026, Comune per Comune. Via Alessandro Sinigaglia è una segnalazione di un lettore.</p>`, 'resistenza');
     b += intitInvito;
-    out['cosa-resta.html'] = page({ file: 'cosa-resta.html', title: 'Cosa resta: vie, piazze e scuole intitolate a partigiani e antifascisti del Valdarno',
+    out['cosa-resta.html'] = page({ file: 'cosa-resta.html', title: 'Cosa resta: vie e piazze intitolate ad antifascisti del Valdarno',
       desc: 'Le vie, le piazze, le scuole e i luoghi del Valdarno superiore che portano il nome di partigiani, antifascisti e vittime ricordati nel sito, con una mappa.',
       crumbs: [], k: 'Memoria · Cosa resta', h1: 'Cosa resta', lead: 'Vie, piazze, scuole e luoghi che portano il nome di chi è ricordato nel sito.', body: b, ld: { '@type': 'CollectionPage' } });
     sidx.push(['cosa-resta', 'Cosa resta', testo(b).slice(0, 6000)]);
@@ -631,7 +636,7 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !f.start
   const hf = (foto.index || [])[0];
   const hb = hf ? `<!--hbg--><div class="hbg" aria-hidden="true"><img src="img/${hf.file}" alt="" width="${hf.w}" height="${hf.h}" fetchpriority="high" decoding="async"></div><p class="hcred">Foto: ${esc(hf.alt)} · ${cred(hf)}</p><!--/hbg-->` : '<!--hbg--><!--/hbg-->';
   h = /<!--hbg-->[\s\S]*?<!--\/hbg-->/.test(h) ? h.replace(/<!--hbg-->[\s\S]*?<!--\/hbg-->/, hb) : h.replace('<header class="band hero">', '<header class="band hero">' + hb);
-  const ALT = { comuni: ['comune-laterina-pergine-valdarno', 0], luoghi: ['comune-cavriglia', 1], persone: ['partigiani', 1], episodi: ['comune-montevarchi', 1], cronologia: ['comune-figline-e-incisa-valdarno', 0], 'vita-quotidiana': ['comune-san-giovanni-valdarno', 0] };
+  const ALT = { comuni: ['comune-laterina-pergine-valdarno', 0], luoghi: ['comune-cavriglia', 1], persone: ['partigiani', 1], episodi: ['comune-montevarchi', 1], cronologia: ['comune-figline-e-incisa-valdarno', 0], 'vita-quotidiana': ['comune-san-giovanni-valdarno', 0], 'cosa-resta': ['comune-montevarchi', 0] };
   const usate = [];
   h = h.replace(/(<a class="ch[^"]*" href="([a-z-]+)\.html">)(?:<!--cov-->[\s\S]*?<!--\/cov-->)?/g, (m, a, k) => {
     const [kk, i] = foto[k] ? [k, 0] : (ALT[k] || [k, 0]);
