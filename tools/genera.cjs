@@ -466,6 +466,10 @@ ${sec('Sulla mappa', omap(COMUNI.map(C => [C.geo[0], C.geo[1], C.nome, `comune-$
 }
 
 /* ---------- pagine delle formazioni ---------- */
+// testi in più per singole formazioni, da documenti d'archivio
+const FEXTRA = {
+  'brigata-mameli': ['L\'elenco consegnato agli Alleati', `<p>L'elenco dei partigiani della brigata, intestato «Esercito di liberazione nazionale, Formazione “Mameli”», porta il timbro del governo militare alleato e la data del 23 agosto 1944. Come data di costituzione indica il 30 settembre 1943. In testa c'è il comandante, il capitano di fanteria Rodolfo Chiosi, di San Giovanni, classe 1906: fatto prigioniero dai tedeschi a Piacenza il 9 settembre 1943, era fuggito il 24 e si era spostato sul Pratomagno per organizzare le bande. Con lui al comando stanno Vinicio Artini, anche lui di San Giovanni, per l'organico e le armi, il fiorentino Ettore Socci per i viveri e l'equipaggiamento e il cappellano don Giorgio Checchi, di Poggio di Loro.</p><p>Seguono una squadra comando e tre gruppi: il primo porta il nome di Luigi Morandi, il secondo quello di Ugo Cannoni. Molti uomini vengono da San Giovanni e dai paesi del Pratomagno, come Trevane, Trappola e Poggio di Loro, altri sono soldati sbandati di mezza Italia; ci sono sardi di Quartuccio, Monserrato e Lei, un polacco e un austriaco, Otto Roulf, segnato come rifugiato. Gli ingressi si fanno fitti fra il 13 giugno e i primi di luglio del 1944, con il fronte ormai vicino. Il riepilogo finale conta quattro caduti, Giovanni Parrini, Varo Failli, Alessandro Corsi e Ugo Cannoni, di Castelfranco, classe 1916, nella brigata dal 30 settembre 1943, e due feriti, Raimondo Atzini e Dante Grappolini, che perse la mano sinistra.</p><p class="src">Fonte: Archivio centrale dello Stato, Allied Control Commission, Arezzo Province, «Partisans» (1944-1945), elenco della Formazione «Mameli», 23 agosto 1944 (<a href="https://patrimonioacs.cultura.gov.it/patrimonio/6d51367f-393b-4dae-9248-3b9bd01deeb6/" rel="noopener">fascicolo digitalizzato</a>).</p>`],
+};
 D.F.forEach(f => {
   const s = slug(f[0]); const kw = FKW[s] || [f[0].match(/«(.+?)»/)?.[1] || f[0]];
   const cad = D.CAD.filter(c => has(c[2] + ' ' + c[5], kw));
@@ -475,6 +479,7 @@ D.F.forEach(f => {
   if (WIKI[s]) body += `<p class="src">Su Wikipedia: <a href="${WP + WIKI[s]}" rel="noopener">${decodeURIComponent(WIKI[s]).replace(/_/g, ' ')}</a>.</p>`;
   body += fotoHtml('formazione-' + s);
   body += sec('Fatti principali', `<ul class="fatti">${f[8].split(/;\s*/).map(x => `<li>${esc(x)}</li>`).join('')}</ul>`);
+  if (FEXTRA[s]) body += sec(FEXTRA[s][0], FEXTRA[s][1]);
   body += sec('Dove operava', omap([[f[4], f[3], f[0]]]));
   body += sec('Caduti', table(['Nome', 'Età', 'Data e luogo', 'Come morì'], cad.map(c => [`<b>${esc(c[0])}</b>`, esc(c[1]), `${esc(c[3])}<br><span class="src">${esc(c[4])}</span>`, esc(c[5]) + (pdiNote(c) ? '<br>' + pdiNote(c) : '')])));
   body += sec('Cronologia', tl(evRows(kw)));
