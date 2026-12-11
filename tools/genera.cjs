@@ -192,7 +192,10 @@ ${MARK}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1d1c1a">
 <script type="application/ld+json">${JSON.stringify(ldAll).replace(/</g, '\\u003c')}</script>
+<link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="site.css?v=${VER('site.css')}">
