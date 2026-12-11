@@ -168,7 +168,7 @@ ev.sort((a,b)=>ord(a[0])-ord(b[0]));
 const luoghi=[
  ["Pian d'Albero e Sant'Andrea a Campiglia","Figline e Incisa Valdarno","Casolare dei Cavicchi, area monumentale dove furono impiccati 18 uomini, partigiani e civili della famiglia Cavicchi; Sentiero della Memoria","domenica dopo il 20 giugno"],
  ["Piazza Elia dalla Costa","Firenze","Monumento ai caduti di Pian d'Albero, sepolcri a Ponte a Ema e Gavinana","tra maggio e giugno"],
- ["San Pancrazio","Bucine","Sacrario dell'eccidio, Giardino delle Rose, Museo della Memoria","29 giugno"],
+ ["San Pancrazio","Bucine","Sacrario dell'eccidio e Museo della Memoria nella vecchia casa del fattore, roseto con una rosa e una targa per ogni vittima; Percorso della Memoria (anello di circa 9 km, segnato da cartelli azzurri con una stella bianca) con deviazioni ai cippi di Tugliano e di Greti","29 giugno"],
  ["Civitella in Val di Chiana","Civitella in Val di Chiana","Strage del 29 giugno 1944; Sala della Memoria in piazza dei Martiri, curata da «Civitella Ricorda»","29 giugno"],
  ["Castelnuovo d'Avane","Cavriglia","Sacrario e installazione «Abitare la memoria» con nomi e volti delle vittime; partenza della Camminata della memoria verso Meleto","27 gennaio"],
  ["Poggio alla Croce","Figline e Incisa Valdarno, Greve","Partenza del Sentiero della Memoria (11 km, 2021) verso Pian d'Albero",""],

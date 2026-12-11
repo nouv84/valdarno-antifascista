@@ -1,32 +1,318 @@
 {
- "stato": "NON COMPLETATO: dati OpenStreetMap non scaricati",
- "motivo": "Da questo ambiente overpass-api.de non è raggiungibile (connessione chiusa dal server/proxy in HTTPS e in HTTP; tramite lo strumento di lettura web le stesse query hanno ricevuto sempre HTTP 503, dicembre 2026). Nessuna corrispondenza è quindi stata inventata o dedotta.",
- "riquadro": "43.43,11.38,43.76,11.80",
- "metodo_previsto": "Query Overpass filtrata sui cognomi delle persone del sito (pers, spagna, CAD, albi D.people[].list[].n; 368 cognomi, esclusi termini ambigui come Strada, Fontana, Sette, Soldato, Grillo). Sui risultati vanno tenute solo le corrispondenze con nome E cognome completi.",
- "query_overpass": "[out:csv(::type,::id,name,highway,amenity,place,leisure,historic,building,landuse,::lat,::lon;true;\";\")][timeout:180];nwr[\"name\"~\"(^| )(Abrate|Aglietti|Aiacci|Aldinucci|Andreini|Andreoni|Arcangeli|Arostini|Arrigucci|Artini|Baccetti|Bacci|Bacciarini|Bagiardi|Bagnolesi|Balbetti|Baldassini|Baldi|Balsimelli|Bandinelli|Barbagli|Barni|Bartolini|Becattini|Beccastrini|Bencini|Benedetti|Benini|Benucci|Bernardi|Bernardoni|Bernini|Berton|Biagini|Biagiotti|Biancalani|Bianchi|Bigiandi|Bindelli|Bindi|Bizzarri|Boddi|Boldrini|Bonaccorsi|Bonadinam|Bonatti|Bonci|Boncinelli|Boni|Borchi|Borgheresi|Borgia|Borgogni|Borri|Bottai|Bottonelli|Brandini|Brilli|Brocci|Brogi|Bruschi|Bucci|Buccianti|Bucciarelli|Bujanov|Burbui|Burrini|Burzi|Buseti|Buzzini|Calcinai|Caldelli|Calvani|Camici|Cannoni|Capaccioli|Capanni|Cappelli|Caprilli|Cardinali|Carnicci|Carotini|Carresi|Caselli|Castagni|Castellucci|Casucci|Cavalli|Cavicchi|Cavicchioli|Ceccherini|Cellai|Cencini|Centanni|Cheti|Chianni|Ciambellini|Ciapi|Ciari|Cigolini|Cinelli|Ciofi|Ciolli|Cioni|Coccoloni|Corduri|Corsi|Corsinovi|Cotoneschi|Cottoni|Cristofani|Cuccoli|D'Amico|Damiani|Dell'Amico|Demi|Donati|Dumossi|Einstein|Ermini|Fabbri|Fabbrini|Fabbroni|Fabiani|Failli|Falsettacci|Fantini|Felloni|Ferrati|Ferri|Ferrucci|Fiacchini|Filandi|Fiscoletti|Focardi|Foggi|Fondelli|Forasti|Forconi|Forzoni|Francalanci|Franchini|Freccioni|Fusini|Gaggi|Gagliaghi|Galletti|Galli|Gambassi|Gambini|Garzonetti|Gavazzi|Gavilli|Gelli|Giannini|Giorgi|Gironi|Giuffredi|Giunti|Gonnelli|Gorelli|Gori|Gozzoli|Grazzini|Grifoni|Grimaldi|Grinzani|Griselli|Gualdani|Guerri|Innocenti|Isidori|Lachi|Laghi|Landi|Lapi|Lapini|Lazzerini|Lucherini|Luzzi|Macucci|Maffei|Malvisi|Mancini|Manetti|Mantovani|Manzardo|Marchesi|Margiacchi|Mariani|Mariottini|Martinelli|Martini|Marziali|Marzocchi|Mascagni|Masieri|Matassini|Matteini|Mazzetti|Mazzoni|Meacci|Mecucci|Melani|Metti|Michelini|Migliorini|Minenna|Misuri|Monterisi|Morelli|Moretti|Mori|Morini|Moschini|Mugnai|Nannini|Nannoni|Nardelli|Navarrini|Nencetti|Nepi|Neri|Nivoli|Nobili|Nocentini|Nocini|Ontelli|Pagliazzi|Pagni|Palai|Pampaloni|Pancino|Pandolfi|Panicali|Panichi|Panzieri|Paolini|Papini|Parigi|Parisi|Parrini|Pascasi|Pasinetti|Pasqualini|Pasquini|Passeri|Pastorini|Pazzagli|Peretoli|Periccioli|Perini|Pernici|Persiani|Peruzzi|Picchioni|Piccin|Piccioli|Pieraccioni|Pieralli|Pierattini|Pierazzi|Pierazzini|Pietrelli|Pinzuti|Pizzi|Plutoni|Podda|Poggesi|Poggi|Polverini|Pratellesi|Pratesi|Prosperi|Quartucci|Radicchi|Raggioli|Rapaccini|Redditi|Regoli|Ricci|Righeschi|Romanelli|Romei|Rondoni|Rosi|Rossetti|Rossi|Rossinelli|Rossini|Rotondi|Rustici|Sabbi|Saggioli|Salvelli|Salvi|Sassi|Scarpellini|Schisa|Secciani|Segoni|Sensini|Sequi|Simonti|Sottani|Sottili|Spini|Stracchini|Tanfoni|Tanzi|Tarchi|Tenti|Tiezzi|Tinacci|Tognaccini|Torelli|Torselli|Tortoli|Tozzi|Trefoloni|Tricoli|Turchi|Urbani|Ussi|Valenti|Valobra|Vannelli|Vannini|Vannuri|Venturi|Verzucoli|Videschi|Vignacci|Volpi|Zaccabri|Zamboni|Zamponi|Zangheri|Zellini|Zeni)( |$)\",i](43.43,11.38,43.76,11.80);out center;",
- "come_eseguirla": "curl --data-urlencode data@query.txt https://overpass-api.de/api/interpreter  (salvare il valore di query_overpass in query.txt; uscita CSV separata da ';')",
- "corrispondenze": [],
- "dediche_confermate_da_fonti_non_OSM": [
+ "data": "dicembre 2026",
+ "metodo": "Ricerca Nominatim (OpenStreetMap) nome per nome, riquadro 11.30-11.85 E, 43.40-43.80 N; tenuti solo i luoghi con nome e cognome completi di una persona del sito. Esclusi i cippi già nell'elenco di Pietre della Memoria e Via Goffredo Mameli.",
+ "voci": [
   {
-   "persona": "famiglia Einstein (Cesarina Mazzetti, Luce e Anna Maria Einstein)",
-   "nome_osm": null,
-   "tipo_osm": null,
-   "comune_o_coordinate": "Rignano sull'Arno",
-   "osm_url": null,
-   "dedica_esplicita": true,
-   "fonte_dedica": "https://straginazifasciste.it/wp-content/uploads/schede/TROGHI%20RIGNANO%20SULL%20ARNO%2003.08.1944.pdf",
-   "testo_fonte": "Il comune di Rignano ha intitolato una via del paese alla famiglia Einstein",
-   "nota": "La scheda non dice il nome esatto della via: da trovare in OSM."
+   "nome": "Via Enea Zamboni",
+   "comuneNome": "Terranuova Bracciolini",
+   "chi": "Enea Zamboni",
+   "pagina": "persone.html#zamboni-enea",
+   "lat": 43.5494218,
+   "lon": 11.5775194,
+   "tipo": ""
   },
   {
-   "persona": "don Dante Ricci",
-   "nome_osm": null,
-   "tipo_osm": null,
-   "comune_o_coordinate": "Pratovalle, Loro Ciuffenna",
-   "osm_url": null,
-   "dedica_esplicita": true,
-   "fonte_dedica": "https://www.pietredellamemoria.it/pietre/tomba-di-don-dante-ricci-al-cimitero-di-pratovalle-e-roveraia-loro-ciuffenna-ar/",
-   "testo_fonte": "A don Dante Ricci è stato intitolato il Parco della Rimembranza ai Caduti di Pratovalle e Roveraia nella Grande Guerra."
+   "nome": "Via Rino Bigi",
+   "comuneNome": "Terranuova Bracciolini",
+   "chi": "Rino Bigi",
+   "pagina": "persone.html#bigi-rino",
+   "lat": 43.5490901,
+   "lon": 11.5758809,
+   "tipo": ""
+  },
+  {
+   "nome": "Via Mario Zamponi, a Levane",
+   "comuneNome": "Montevarchi",
+   "chi": "Mario Zamponi",
+   "pagina": "persone.html#zamponi-mario",
+   "lat": 43.5019226,
+   "lon": 11.6186664,
+   "tipo": ""
+  },
+  {
+   "nome": "Via Terzilio Cardinali, a Pergine",
+   "comuneNome": "Laterina Pergine Valdarno",
+   "chi": "Terzilio Cardinali",
+   "pagina": "persone.html#cardinali-terzilio",
+   "lat": 43.4809008,
+   "lon": 11.7041452,
+   "tipo": ""
+  },
+  {
+   "nome": "Via Modesta Rossi, a Pogi",
+   "comuneNome": "Bucine",
+   "chi": "Modesta Rossi",
+   "pagina": "donne.html",
+   "lat": 43.4759349,
+   "lon": 11.6111581,
+   "tipo": ""
+  },
+  {
+   "nome": "Piazza Giuseppe Capanni, a Incisa",
+   "comuneNome": "Figline e Incisa Valdarno",
+   "chi": "Giuseppe Capanni",
+   "pagina": "persone.html#capanni-giuseppe",
+   "lat": 43.6564822,
+   "lon": 11.449909,
+   "tipo": ""
+  },
+  {
+   "nome": "Via Otello Gaggi",
+   "comuneNome": "San Giovanni Valdarno",
+   "chi": "Otello Gaggi",
+   "pagina": "persone.html#otello-gaggi",
+   "lat": 43.5509997,
+   "lon": 11.54464,
+   "tipo": ""
+  },
+  {
+   "nome": "Via Aligi Barducci",
+   "comuneNome": "San Giovanni Valdarno",
+   "chi": "Aligi Barducci «Potente»",
+   "pagina": "guerra.html",
+   "lat": 43.569675,
+   "lon": 11.5365267,
+   "tipo": ""
+  },
+  {
+   "nome": "Via Aligi Barducci",
+   "comuneNome": "Figline e Incisa Valdarno",
+   "chi": "Aligi Barducci «Potente»",
+   "pagina": "guerra.html",
+   "lat": 43.6224714,
+   "lon": 11.4744229,
+   "tipo": ""
+  },
+  {
+   "nome": "Via Oliviero Bonatti",
+   "comuneNome": "Figline e Incisa Valdarno",
+   "chi": "Oliviero Bonatti",
+   "pagina": "persone.html#oliviero-bonatti",
+   "lat": 43.5887257,
+   "lon": 11.4394291,
+   "tipo": ""
+  },
+  {
+   "nome": "Via Licio Nencetti, a Stia",
+   "comuneNome": "Pratovecchio Stia (fuori dalla valle)",
+   "chi": "Licio Nencetti",
+   "pagina": "persone.html#nencetti-licio",
+   "lat": 43.7997444,
+   "lon": 11.7130481,
+   "tipo": ""
+  },
+  {
+   "nome": "Via Ezio Baccetti",
+   "comuneNome": "Bagno a Ripoli (fuori dalla valle)",
+   "chi": "Ezio Baccetti, caduto a Pian d'Albero",
+   "pagina": "persone.html#baccetti-ezio",
+   "lat": 43.7486421,
+   "lon": 11.3327467,
+   "tipo": ""
+  },
+  {
+   "nome": "Via Aldo Pierattini",
+   "comuneNome": "Bagno a Ripoli (fuori dalla valle)",
+   "chi": "Aldo Pierattini, impiccato a Pian d'Albero",
+   "pagina": "persone.html#pierattini-aldo",
+   "lat": 43.7539819,
+   "lon": 11.3114193,
+   "tipo": ""
+  },
+  {
+   "nome": "Via Romualdo Pizzi",
+   "comuneNome": "Bagno a Ripoli (fuori dalla valle)",
+   "chi": "Romualdo Pizzi, impiccato a Pian d'Albero",
+   "pagina": "persone.html#pizzi-romualdo",
+   "lat": 43.7515193,
+   "lon": 11.3173267,
+   "tipo": ""
+  },
+  {
+   "nome": "Via Modesta Rossi, a Badia al Pino",
+   "comuneNome": "Civitella in Val di Chiana (fuori dalla valle)",
+   "chi": "Modesta Rossi",
+   "pagina": "donne.html",
+   "lat": 43.403388,
+   "lon": 11.769992,
+   "tipo": ""
+  }
+ ],
+ "generiche": [
+  {
+   "nome": "Via XXV Aprile",
+   "loc": "Pogi",
+   "comune": "Bucine",
+   "lat": 43.4774418,
+   "lon": 11.6180828
+  },
+  {
+   "nome": "Via Martiri della Libertà",
+   "loc": "Cavriglia",
+   "comune": "Cavriglia",
+   "lat": 43.5219947,
+   "lon": 11.4898516
+  },
+  {
+   "nome": "Via Ventuno Luglio",
+   "loc": "Cavriglia",
+   "comune": "Cavriglia",
+   "lat": 43.5231884,
+   "lon": 11.4915629,
+   "nota": "La data ricorda con ogni probabilità la liberazione di Cavriglia: le fonti che usiamo la collocano tra il 20 e il 24 luglio 1944."
+  },
+  {
+   "nome": "Via XXV Aprile",
+   "loc": "Castelnuovo dei Sabbioni",
+   "comune": "Cavriglia",
+   "lat": 43.5436151,
+   "lon": 11.4545401
+  },
+  {
+   "nome": "Via della Resistenza",
+   "loc": "Castelnuovo dei Sabbioni",
+   "comune": "Cavriglia",
+   "lat": 43.5400007,
+   "lon": 11.4517155
+  },
+  {
+   "nome": "Piazza 25 Aprile",
+   "loc": "Figline Valdarno",
+   "comune": "Figline e Incisa Valdarno",
+   "lat": 43.6157833,
+   "lon": 11.4751017
+  },
+  {
+   "nome": "Via Venticinque Aprile",
+   "loc": "Incisa in Val d'Arno",
+   "comune": "Figline e Incisa Valdarno",
+   "lat": 43.6561241,
+   "lon": 11.4460785
+  },
+  {
+   "nome": "Via della Resistenza",
+   "loc": "Figline Valdarno",
+   "comune": "Figline e Incisa Valdarno",
+   "lat": 43.6152863,
+   "lon": 11.4762765
+  },
+  {
+   "nome": "Piazza Martiri della Libertà",
+   "loc": "Ponticino",
+   "comune": "Laterina Pergine Valdarno",
+   "lat": 43.4800153,
+   "lon": 11.7177831
+  },
+  {
+   "nome": "Via Venticinque Aprile",
+   "loc": "Ponticino",
+   "comune": "Laterina Pergine Valdarno",
+   "lat": 43.4818397,
+   "lon": 11.7227112
+  },
+  {
+   "nome": "Via XXV Aprile",
+   "loc": "Montalto",
+   "comune": "Laterina Pergine Valdarno",
+   "lat": 43.4979959,
+   "lon": 11.6663961
+  },
+  {
+   "nome": "Via 25 Aprile",
+   "loc": "San Giustino Valdarno",
+   "comune": "Loro Ciuffenna",
+   "lat": 43.5508007,
+   "lon": 11.7029426
+  },
+  {
+   "nome": "Via Martiri della Libertà",
+   "loc": "Loro Ciuffenna",
+   "comune": "Loro Ciuffenna",
+   "lat": 43.5946513,
+   "lon": 11.6326469
+  },
+  {
+   "nome": "Via Martiri della Libertà",
+   "loc": "Montevarchi",
+   "comune": "Montevarchi",
+   "lat": 43.5308623,
+   "lon": 11.5646381
+  },
+  {
+   "nome": "Via XXV Aprile",
+   "loc": "Levanella",
+   "comune": "Montevarchi",
+   "lat": 43.5318795,
+   "lon": 11.5741907
+  },
+  {
+   "nome": "Via della Resistenza",
+   "loc": "Levane",
+   "comune": "Montevarchi",
+   "lat": 43.5062505,
+   "lon": 11.6205925
+  },
+  {
+   "nome": "Via Venticinque Aprile",
+   "loc": "Reggello",
+   "comune": "Reggello",
+   "lat": 43.6988489,
+   "lon": 11.4693673
+  },
+  {
+   "nome": "Via della Resistenza",
+   "loc": "Tosi",
+   "comune": "Reggello",
+   "lat": 43.7513315,
+   "lon": 11.5308503
+  },
+  {
+   "nome": "Piazza Venticinque Aprile",
+   "loc": "Rignano sull'Arno",
+   "comune": "Rignano sull'Arno",
+   "lat": 43.7224959,
+   "lon": 11.4533447
+  },
+  {
+   "nome": "Piazza dei Martiri della Libertà",
+   "loc": "Rignano sull'Arno",
+   "comune": "Rignano sull'Arno",
+   "lat": 43.7232214,
+   "lon": 11.4546743
+  },
+  {
+   "nome": "Piazza della Resistenza Antifascista",
+   "loc": "Rignano sull'Arno",
+   "comune": "Rignano sull'Arno",
+   "lat": 43.7144882,
+   "lon": 11.3956622
+  },
+  {
+   "nome": "Via Martiri della Libertà",
+   "loc": "San Giovanni Valdarno",
+   "comune": "San Giovanni Valdarno",
+   "lat": 43.5539966,
+   "lon": 11.5316795
+  },
+  {
+   "nome": "Via Venticinque Aprile",
+   "loc": "San Giovanni Valdarno",
+   "comune": "San Giovanni Valdarno",
+   "lat": 43.5617741,
+   "lon": 11.5356929
+  },
+  {
+   "nome": "Via della Resistenza",
+   "loc": "San Giovanni Valdarno",
+   "comune": "San Giovanni Valdarno",
+   "lat": 43.5681263,
+   "lon": 11.5392488
+  },
+  {
+   "nome": "Via Alessandro Sinigaglia",
+   "loc": "Figline Valdarno",
+   "comune": "Figline e Incisa Valdarno",
+   "nota": "Ricorda Alessandro Sinigaglia, nome di battaglia «Vittorio», ucciso a Firenze nel febbraio 1944, a cui è intitolata la <a href=\"formazione-brigata-vittorio-sinigaglia.html\">Brigata Sinigaglia</a>. Non è ancora su OpenStreetMap, quindi manca dalla mappa."
   }
  ]
 }
