@@ -625,7 +625,7 @@ html{scroll-behavior:smooth}
   .hbg img{animation:zoom 14s ease-out both}
 }
 @keyframes sale{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-@keyframes entra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes entra{from{transform:translateY(18px)}to{transform:none}}
 @keyframes zoom{from{transform:scale(1.12)}to{transform:scale(1.04)}}
 .p-index footer .motto{display:none}
 
