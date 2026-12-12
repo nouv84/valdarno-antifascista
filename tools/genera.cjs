@@ -399,10 +399,14 @@ const VIDEO_NOTA = '<p class="src">I link portano a YouTube e ad altri siti este
 const videoHtml = pg => { const l = VIDEO.filter(v => v.pagine.includes(pg)); return l.length ? `<ul class="stampa video">${l.map(videoLi).join('')}</ul>${VIDEO_NOTA}` : ''; };
 const stampaHtml = pg => { const l = stampaOrd(STAMPA.filter(a => a.pagina === pg)); return l.length ? `<ul class="stampa">${l.map(stampaLi).join('')}</ul><p class="src">I riassunti riportano cifre e date come le scrivono gli articoli, che a volte non coincidono con quelle delle nostre schede. Articoli pubblicati online da altre testate: i link portano ai loro siti, che potrebbero spostarli o rimuoverli. Ne conosci altri? <a href="contatti.html">Segnalaceli</a>.</p>` : ''; };
 
+const THUMBS = new Set();
+const tUrl = f => { THUMBS.add(f); return 'img/t/' + esc(f.replace(/\.[a-z]+$/i, '.webp')); };
+const tDim = (w, h) => { const tw = Math.min(640, w); return [tw, Math.round(h * tw / w)]; };
+const imgSet = (file, w, h, n) => { const [tw] = tDim(w, h); return w <= 640 ? `src="img/${esc(file)}"` : `src="img/${esc(file)}" srcset="${tUrl(file)} ${tw}w, img/${esc(file)} ${w}w" sizes="${n === 1 ? '(max-width: 1280px) 100vw, 1240px' : '(max-width: 700px) 100vw, 600px'}"`; };
 const FOTO_FILE = {}; for (const v of Object.values(foto)) if (Array.isArray(v)) for (const f of v) FOTO_FILE[f.file] = f;
 const pmFoto = x => { const c = x.fotocred; if (!c) { const f = x.foto && FOTO_FILE[x.foto]; if (!f) return '';
-  return `<figure class="pmf"><a href="img/${esc(f.file)}"><img src="img/${esc(f.file)}" alt="${esc(f.alt)}" width="${f.w}" height="${f.h}" loading="lazy" decoding="async"></a><figcaption class="src">Foto: ${esc(f.autore)}, <a href="${esc(f.licurl || f.pagina)}" rel="noopener">${esc(f.licenza)}</a>, ${f.pagina ? `da <a href="${esc(f.pagina)}" rel="noopener">${esc(f.fonte || 'Wikimedia Commons')}</a>` : 'concessa al sito'}</figcaption></figure>`; }
-  return `<figure class="pmf"><a href="img/${esc(x.foto)}"><img src="img/${esc(x.foto)}" alt="${esc(x.titolo)}" width="${c.w}" height="${c.h}" loading="lazy" decoding="async"></a><figcaption class="src">Foto: ${esc(c.autore)}, <a href="${esc(c.licurl)}" rel="noopener">${esc(c.licenza)}</a>, da <a href="${esc(c.pagina)}" rel="noopener">${esc(c.fonte)}</a></figcaption></figure>`; };
+  return `<figure class="pmf"><a href="img/${esc(f.file)}"><img src="${tUrl(f.file)}" alt="${esc(f.alt)}" width="${tDim(f.w, f.h)[0]}" height="${tDim(f.w, f.h)[1]}" loading="lazy" decoding="async"></a><figcaption class="src">Foto: ${esc(f.autore)}, <a href="${esc(f.licurl || f.pagina)}" rel="noopener">${esc(f.licenza)}</a>, ${f.pagina ? `da <a href="${esc(f.pagina)}" rel="noopener">${esc(f.fonte || 'Wikimedia Commons')}</a>` : 'concessa al sito'}</figcaption></figure>`; }
+  return `<figure class="pmf"><a href="img/${esc(x.foto)}"><img src="${tUrl(x.foto)}" alt="${esc(x.titolo)}" width="${tDim(c.w, c.h)[0]}" height="${tDim(c.w, c.h)[1]}" loading="lazy" decoding="async"></a><figcaption class="src">Foto: ${esc(c.autore)}, <a href="${esc(c.licurl)}" rel="noopener">${esc(c.licenza)}</a>, da <a href="${esc(c.pagina)}" rel="noopener">${esc(c.fonte)}</a></figcaption></figure>`; };
 const pdmLoc = (x, nome) => { let f = (x.frazione || '').replace(/^(frazione|località|loc\.)\s+/i, '').replace(/^Castel Nuovo/, 'Castelnuovo').trim(); if (!f || f.startsWith(nome + ',') || f === nome) return ''; return f.replace(/ Valdarno$/, '').replace(/^Matole - .*/, 'Le Màtole'); };
 const pdmDi = sl => { const nome = (COMUNI.find(c => c.slug === sl) || {}).nome || ''; return PDM.filter(x => x.comune === sl).map((x, i) => [pdmLoc(x, nome), i, x]).sort((a, b) => (a[0] === '' ? 0 : 1) - (b[0] === '' ? 0 : 1) || a[0].localeCompare(b[0], 'it') || a[1] - b[1]).map(r => r[2]); };
 const pdmHtml = sl => {
@@ -414,7 +418,7 @@ const pdmHtml = sl => {
 };
 const fotoHtml = (key, en) => {
   const fs_ = Array.isArray(key) ? key : foto[key]; if (!fs_ || !fs_.length) return '';
-  return `<div class="fotos n${fs_.length}">${fs_.map(f => { const alt = en && f.alt_en ? f.alt_en : f.alt; return `<figure><img src="img/${esc(f.file)}" alt="${esc(alt)}" width="${f.w}" height="${f.h}" loading="lazy" decoding="async"><figcaption class="cap">${esc(alt)}. ${en ? 'Photo' : 'Foto'}: ${esc(f.autore)}, <a href="${esc(f.licurl || f.pagina)}" rel="noopener">${esc(en && f.licenza === 'Pubblico dominio' ? 'Public domain' : f.licenza)}</a>, ${f.pagina ? `${en ? 'from' : 'da'} <a href="${esc(f.pagina)}" rel="noopener">${esc(f.fonte || 'Wikimedia Commons')}</a>` : (en ? 'given to this site' : 'concessa al sito')}.</figcaption></figure>`; }).join('')}</div>`;
+  return `<div class="fotos n${fs_.length}">${fs_.map(f => { const alt = en && f.alt_en ? f.alt_en : f.alt; return `<figure><img ${imgSet(f.file, f.w, f.h, fs_.length)} alt="${esc(alt)}" width="${f.w}" height="${f.h}" loading="lazy" decoding="async"><figcaption class="cap">${esc(alt)}. ${en ? 'Photo' : 'Foto'}: ${esc(f.autore)}, <a href="${esc(f.licurl || f.pagina)}" rel="noopener">${esc(en && f.licenza === 'Pubblico dominio' ? 'Public domain' : f.licenza)}</a>, ${f.pagina ? `${en ? 'from' : 'da'} <a href="${esc(f.pagina)}" rel="noopener">${esc(f.fonte || 'Wikimedia Commons')}</a>` : (en ? 'given to this site' : 'concessa al sito')}.</figcaption></figure>`; }).join('')}</div>`;
 };
 const cards = items => `<div class="chgrid">${items.map(([h, kk, b, d]) => `<a class="ch" href="${h}"><span class="kk">${esc(kk)}</span><b>${esc(b)}</b><span class="d">${esc(d)}</span><span class="go">Apri →</span></a>`).join('')}</div>`;
 const evRows = kws => D.ev.filter(e => has(e[2], kws)).map(e => [e[0], esc(e[2]), e[1] === 'stragi']);
@@ -1041,3 +1045,5 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html'))) {
   }
   if (n !== h) fs.writeFileSync(p, n);
 }
+
+require('child_process').execFileSync('python3', ['-I', path.join(ROOT, 'tools/miniature.py'), ...THUMBS], { stdio: 'inherit' });
