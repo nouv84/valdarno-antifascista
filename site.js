@@ -637,7 +637,7 @@ $id('cal').innerHTML=MN.map((m,i)=>{const e=CAL.filter(c=>c[0]===i),l=LIB.filter
 /* --- ricerca in tutto il sito --- */
 {
 const PN={index:'Home',ventennio:'Ventennio',guerra:'Guerra e Resistenza',partigiani:'Partigiani',stragi:'Le stragi',nomi:'I nomi',episodi:'Episodi',deportati:'Deportati',dopo:'Il dopoguerra',giustizia:'Giustizia',donne:'Le donne',voci:'Voci',cronologia:'Cronologia',luoghi:'Luoghi',fonti:'Fonti',comuni:'Comuni',persone:'Persone'};
-const PNx=p=>PN[p]||({strage:'Strage',comune:'Comune',formazione:'Formazione'})[p.split('-')[0]]||p;
+const PNx=p=>PN[p]||(p.startsWith('en')?'English':0)||({strage:'Strage',comune:'Comune',formazione:'Formazione'})[p.split('-')[0]]||p;
 const box=document.getElementById('search');
 const openB=document.querySelectorAll('[data-search]');
 if(box){
@@ -654,9 +654,15 @@ if(box){
   idx.forEach(r=>r.n=norm(r.t+' '+r.s));return idx};
  const go=()=>{const q=norm(inp.value.trim());if(q.length<2){out.innerHTML='<p class="src">Scrivi almeno due lettere: un cognome, un paese, una data.</p>';return}
   const ws=q.split(/\s+/);const tn=x=>x.tn||(x.tn=norm(x.t));const r=build().filter(x=>ws.every(w=>x.n.includes(w))).map((x,i)=>[ws.every(w=>(' '+tn(x)).includes(' '+w))?0:ws.every(w=>tn(x).includes(w))?1:2,i,x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(a=>a[2]).slice(0,60);
-  out.innerHTML=r.length?`<p class="src">${r.length===60?'Primi 60 risultati':r.length+(r.length===1?' risultato':' risultati')}</p><ul>${r.map(x=>`<li><a href="${esc(x.h||x.p+'.html')}" data-q="${esc(inp.value.trim())}"><span class="pg">${esc(x.l||PNx(x.p))}</span><b>${esc(x.t)}</b><span>${esc(x.s.slice(0,160))}${x.s.length>160?'…':''}</span></a></li>`).join('')}</ul>`:'<p class="src">Nessun risultato. Prova con un\'altra parola.</p>'};
+  const dq=esc(inp.value.trim()),item=x=>`<li><a href="${esc(x.h||x.p+'.html')}" data-q="${dq}"><span class="pg">${esc(x.l||PNx(x.p))}</span><b>${esc(x.t)}</b><span>${esc(x.s.slice(0,160))}${x.s.length>160?'…':''}</span></a></li>`;
+  const M=window.MENZ||{},sch=r.filter(x=>x.h&&x.h.startsWith('persone.html#')&&ws.every(w=>tn(x).includes(w))).slice(0,3),seen=new Set();
+  sch.forEach(x=>((M[x.h.split('#')[1]]||[])[1]||[]).forEach(a=>seen.add(a[0])));
+  const rest=sch.length?r.filter(x=>!sch.includes(x)&&(x.h||!seen.has(x.p+'.html'))):r;
+  const schHtml=sch.map(x=>{const m=(M[x.h.split('#')[1]]||[])[1]||[];return `<li class="sch"><a href="${esc(x.h)}" data-q="${dq}"><span class="pg">Scheda</span><b>${esc(x.t)}</b><span>${esc(x.s.slice(0,220))}${x.s.length>220?'…':''}</span></a>${m.length?`<p class="also">Se ne parla anche in: ${m.map(a=>`<a href="${esc(a[0])}" data-q="${dq}">${esc(a[1])}</a>`).join(' · ')}</p>`:''}</li>`}).join('');
+  out.innerHTML=r.length?`<p class="src">${r.length===60?'Primi 60 risultati':r.length+(r.length===1?' risultato':' risultati')}</p><ul>${schHtml}${sch.length&&rest.length?'</ul><p class="src">Altri risultati</p><ul>':''}${rest.map(item).join('')}</ul>`:'<p class="src">Nessun risultato. Prova con un\'altra parola.</p>'};
  const show=()=>{box.hidden=false;document.body.style.overflow='hidden';
   if(!window.SIDX&&!document.getElementById('sidx')){const sc=document.createElement('script');sc.id='sidx';sc.src='search-index.js';sc.onload=()=>{idx=null;go()};document.head.appendChild(sc)}
+  if(!window.MENZ&&!document.getElementById('smen')){const sc=document.createElement('script');sc.id='smen';sc.src='menzioni.js';sc.onload=()=>go();document.head.appendChild(sc)}
   if(!window.COGNOMI&&!document.getElementById('scog')){const sc=document.createElement('script');sc.id='scog';sc.src='cognomi.js';sc.onload=()=>{idx=null;go()};document.head.appendChild(sc)}
   setTimeout(()=>inp.focus(),30);go()};
  const hide=()=>{box.hidden=true;document.body.style.overflow=''};
@@ -668,6 +674,8 @@ if(box){
  inp.addEventListener('input',go);
  out.addEventListener('click',e=>{const a=e.target.closest('a[data-q]');if(a){try{sessionStorage.setItem('vda-q',a.dataset.q)}catch(_){}}});
 }
+/* scheda aperta da un link: mostra subito l'elenco delle altre pagine */
+{const h=location.hash.slice(1);if(h&&/^[a-z0-9-]+$/.test(h)){const d=document.getElementById(h);const m=d&&d.querySelector('details.men');if(m)m.open=true}}
 /* evidenzia il termine cercato all'arrivo */
 let q='';try{q=sessionStorage.getItem('vda-q')||'';sessionStorage.removeItem('vda-q')}catch(_){}
 if(q){setTimeout(()=>{const main=document.querySelector('main');if(!main)return;
