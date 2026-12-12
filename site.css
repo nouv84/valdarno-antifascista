@@ -862,3 +862,11 @@ details.piu>summary{display:inline-block;cursor:pointer;list-style:none;font:600
 details.piu>summary::-webkit-details-marker{display:none}
 details.piu>summary::after{content:" ↓"}
 details.piu[open]>summary{display:none}
+.sres li.sch{border:1px solid color-mix(in srgb,var(--red) 35%,transparent);border-radius:8px;margin:4px 0 10px;background:color-mix(in srgb,var(--red) 5%,transparent)}
+.sres li.sch .also{margin:0;padding:0 10px 12px;font-size:14px;line-height:1.6}
+.sres li.sch .also a{display:inline;padding:0;color:var(--red);text-decoration:underline}
+details.men{margin-top:8px;font-size:15px}
+details.men summary{cursor:pointer;color:var(--red);font-weight:600}
+details.men ul{margin:6px 0 0;padding-left:18px}
+details.men ul{list-style:disc;columns:auto}
+.names details.men li{margin:4px 0;padding:0;border:0;font-size:14px;line-height:1.45;color:var(--ink)}
