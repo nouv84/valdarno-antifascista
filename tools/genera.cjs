@@ -676,8 +676,10 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !f.start
     const x = (foto[kk] || [])[i];
     if (!x) return a + '<!--cov--><span class="cov nofoto" aria-hidden="true"></span><!--/cov-->';
     if (!usate.includes(x)) usate.push(x);
-    return a + `<!--cov--><span class="cov" aria-hidden="true"><img src="img/${x.file}" alt="" width="${x.w}" height="${x.h}" loading="lazy" decoding="async"></span><!--/cov-->`;
+    const tw = Math.min(640, x.w), th = Math.round(x.h * tw / x.w);
+    return a + `<!--cov--><span class="cov" aria-hidden="true"><img src="img/t/${x.file.replace(/\.[a-z]+$/i, '.webp')}" alt="" width="${tw}" height="${th}" loading="lazy" decoding="async"></span><!--/cov-->`;
   });
+  require('child_process').execFileSync('python3', ['-I', path.join(ROOT, 'tools/miniature.py'), ...usate.map(x => x.file)], { stdio: 'inherit' });
   const cr = `<!--cred--><p class="covcred">Immagini delle schede, da Wikimedia Commons: ${usate.map(x => `<span>${esc(x.alt)} (${cred(x)})</span>`).join('; ')}.</p><!--/cred-->`;
   h = /<!--cred-->[\s\S]*?<!--\/cred-->/.test(h) ? h.replace(/<!--cred-->[\s\S]*?<!--\/cred-->/, cr) : (() => { const j = h.lastIndexOf('</section>', h.indexOf('<footer')); return h.slice(0, j) + '  ' + cr + '\n' + h.slice(j); })();
   const motto = `<!--motto--><section class="band ora" aria-label="Ora e sempre Resistenza"><div class="wrap"><p class="mq">Ora e sempre<br><em>Resistenza</em></p><p class="ms">Un archivio aperto, gratuito e senza scopo di lucro. Se hai documenti, fotografie o ricordi di famiglia, <a href="contatti.html">scrivici</a>: ogni nome ritrovato è memoria restituita.</p></div></section><!--/motto-->`;
