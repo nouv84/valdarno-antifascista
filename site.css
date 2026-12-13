@@ -917,3 +917,6 @@ h2.sub,.sottot{clear:both}
 @media(max-width:520px){.illu{width:44%;margin-left:12px}}
 [data-theme=dark] .illu img[src$=".svg"]{outline:1px solid var(--line);outline-offset:-1px;filter:brightness(.92)}
 @media print{.illu{display:none}}
+/* bibliografia a mano in fondo alla pagina, dopo le note */
+.biblio{margin:0;padding-left:1.2em;font-size:14px;line-height:1.55;color:var(--mut)}
+.biblio li{margin:0 0 8px}
