@@ -908,9 +908,12 @@ details.men ul{list-style:disc;columns:auto}
 }
 /* sottotitoli nei tratti di testo lunghi (tools/sottotitoli.cjs) */
 .sottot{font-size:1.15rem;line-height:1.25;margin:1.6em 0 .45em;padding-top:.6em;border-top:1px solid var(--line)}
-/* illustrazioni disegnate per il sito (img/illustrazioni) */
-.illu{margin:6px 0 16px}
-.illu img{display:block;width:100%;height:auto;border-radius:8px}
-.illu .cap{margin-top:6px}
-[data-theme=dark] .illu img{outline:1px solid var(--line);outline-offset:-1px;filter:brightness(.92)}
+/* illustrazioni e foto piccole dentro il testo, a destra */
+.illu{float:right;width:38%;max-width:260px;margin:4px 0 12px 18px}
+.illu img{display:block;width:100%;height:auto;border-radius:6px}
+.illu .cap{margin-top:4px;font-size:.78rem;line-height:1.35}
+.card:has(.illu),div:has(>.illu){display:flow-root}
+h2.sub,.sottot{clear:both}
+@media(max-width:520px){.illu{width:44%;margin-left:12px}}
+[data-theme=dark] .illu img[src$=".svg"]{outline:1px solid var(--line);outline-offset:-1px;filter:brightness(.92)}
 @media print{.illu{display:none}}
