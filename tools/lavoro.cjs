@@ -33,9 +33,46 @@ tappa('1955-1994', 'la fine delle gallerie', `<p>Con lo scavo a cielo aperto e l
 `</div>`, 'cinquanta') +
 sec('Per continuare', cards([['ventennio.html', 'Storia', 'Il Ventennio', 'Lo squadrismo, i perseguitati, il Casellario politico.'], ['donne.html', 'Storia', 'Le donne', 'Antifasciste, partigiane, testimoni, operaie.'], ['dopo.html', 'Storia', 'Il dopoguerra', 'I CLN, la ricostruzione, le miniere, la memoria.']]));
 
-  out['lavoro.html'] = page({ file: 'lavoro.html', title: 'Il lavoro e le lotte nel Valdarno, 1920-1960',
+  out['lavoro.html'] = page({ file: 'lavoro.html', alt: 'en-lavoro.html', title: 'Il lavoro e le lotte nel Valdarno, 1920-1960',
     desc: 'Miniere di lignite, Ferriera, cappellifici, vetrerie e mezzadri: il lavoro e le lotte operaie nel Valdarno superiore dal 1920 al 1960, tappa per tappa.',
     crumbs: [['dopo.html', 'Il dopoguerra']], k: 'Storia · Percorso', h1: 'Il lavoro e le lotte, 1920-1960',
     lead: 'Dalle miniere occupate del 1920 alla fine delle gallerie: un percorso tra le schede del sito.', body });
   sidx.push(['lavoro', 'Il lavoro e le lotte, 1920-1960', testo(body).slice(0, 4000)]);
+  /* --- English version: en-lavoro.html --- */
+  {
+    const stop = (anno, titolo, html, href) => `<div class="card"><h3>${anno}: ${titolo}</h3>${html}<p><a href="${href}"${href.startsWith('en-') ? '' : ' hreflang="it"'}>${href.startsWith('en-') ? 'Read more →' : 'Read more (in Italian) →'}</a></p></div>`;
+    const b =
+`<p>In the Valdarno the story of antifascism is also a story of work: the lignite galleries of Castelnuovo, the San Giovanni ironworks, the hat factories of Montevarchi, the glassworks, the sharecroppers' farms. This route puts in date order the parts of the site that tell it, from the occupation of the mines in 1920 to the crisis of the 1950s. Each stop sums up a longer text and links to it; the sources are there. This is the English version of the <a href="lavoro.html" hreflang="it">Italian page</a>, and some of the longer texts exist only in Italian.</p>
+` +
+sec('Before and against Fascism', `<div class="cards">` +
+stop('September 1920', 'the mines to the miners', `<p>During the occupation of the factories the red flag flew over the chimneys of the ironworks. At Castelnuovo the miners ran production themselves for 26 days.</p>`, 'ventennio.html#lav-1920') +
+stop('23 March 1921', 'the uprising', `<p>The mining company had planned 430 dismissals for pay day. A lorry of Fascist squads driving through set off a revolt at San Giovanni and at Castelnuovo, where an engineer was killed.</p>`, 'ventennio.html#lav-1921') +
+stop('1921–1923', 'reprisals and the trial', `<p>The Fascist squads burned the miners' cooperative and the Labour Chamber. When the mines reopened the company took back 1,800 of almost 4,000 workers. In 1923 the Assize Court of Arezzo convicted 55 defendants.</p>`, 'ventennio.html#lav-processo') +
+stop('1921', 'the miners\' wives', `<p>Some miners' wives were among those arrested. A dressmaker who had sewn the red flag was taken to prison in a cattle lorry.</p>`, 'donne.html#lav-mogli') +
+stop('1921–1922', 'the Fascist union card', `<p>At the ironworks gate men who refused the card were beaten. In August 1922 the Fascist unions announced that 3,500 miners had joined them.</p>`, 'ventennio.html#lav-sindacato') +
+stop('Under the regime', 'five women without a card', `<p>In a Montevarchi hat factory five women workers refused to join the Fascist party and were dismissed.</p>`, 'en-donne.html#s-after') +
+`</div>`, 'regime') +
+sec('The war', `<div class="cards">` +
+stop('1940–1944', 'working in wartime', `<p>With the men at the front, women worked the fields, and a widow got her husband's job in the mine. On 4 July 1944, the day of the massacre, some miners hid engines and transformers so that the Germans could not blow them up.</p>`, 'vita-quotidiana.html#s-lavoro') +
+stop('1944–1945', 'prices and wages', `<p>After the front passed, prices soared. On 30 November 1944 about sixty women protested outside Figline town hall because there was no salt, oil or potatoes.</p>`, 'vita-quotidiana.html#s-prezzi') +
+`</div>`, 'war') +
+sec('Rebuilding', `<div class="cards">` +
+stop('1944–1946', 'the ironworks', `<p>At the liberation the ironworks was almost destroyed. Half of the first workers hired were former partisans and veterans. In 1945 a CLN inquiry led to the dismissal of 76 workers compromised with the regime.</p>`, 'en-dopo.html#s-work') +
+stop('1946–1951', 'the sharecroppers', `<p>In the countryside the fight was over sharecropping: the De Gasperi award, the «strike in reverse» at the Rendola estate, and twenty women tried and cleared in 1951.</p>`, 'en-dopo.html#s-work') +
+stop('1947–1950', 'the long struggle of the mines', `<p>The mining company dismissed hundreds of miners. From May 1949 the miners ran the mine themselves, and the sharecroppers carried the lignite to the station on 130 ox carts.</p>`, 'en-dopo.html#s-miners') +
+stop('1 March 1950', 'the women\'s march', `<p>The miners' families marched from Cavriglia to San Giovanni and stayed there for about fifty days, with a people's school and three canteens.</p>`, 'en-donne.html#s-after') +
+`</div>`, 'rebuilding') +
+sec('The 1950s', `<div class="cards">` +
+stop('1944–1955', 'the hat makers and mercury', `<p>Most workers in the Montevarchi hat factories were women, handling felt with bare hands in boiling water and mercury. The older ones had «the tremor».</p>`, 'en-donne.html#s-after') +
+stop('From 1950', 'in a Figline factory', `<p>A woman worker joined the factory council, checked the pay packets and went to the owner to stand up for her workmates.</p>`, 'en-donne.html#s-after') +
+stop('1952–1960', 'glassworks and crisis', `<p>A San Giovanni glassworks reopened only with members of the CISL and UIL unions, and the case reached Parliament. By the end of the decade the crisis had hit the ironworks, the hat factories, the glassworks and the Figline nitrogen plant.</p>`, 'en-dopo.html#s-work') +
+stop('1955–1994', 'the end of the galleries', `<p>With open-cast digging and the Santa Barbara power station, the miners went from thousands to a few hundred. The villages were cleared, and extraction ended in 1994.</p>`, 'en-dopo.html#s-miners') +
+`</div>`, 'fifties');
+    const body = b + sec('Read more', cards([['lavoro.html', 'Italiano', 'Il lavoro e le lotte', 'The Italian page.'], ['en-dopo.html', 'English', 'After the war', 'Reconstruction, the 1946 vote, the mines and the memory of the massacres.'], ['en-donne.html', 'English', 'Women', 'Couriers, witnesses, victims and the first vote of 1946.'], ['en.html', 'English', 'English summary', 'Antifascism and the Resistance in the Upper Valdarno, 1919–1946.']]), 'more');
+    out['en-lavoro.html'] = page({ file: 'en-lavoro.html', alt: 'lavoro.html', lang: 'en', crumbs: [['en-dopo.html', 'After the war']], title: 'Work and labour struggles in the Valdarno, 1920–1960',
+      desc: 'Lignite mines, ironworks, hat factories, glassworks and sharecroppers: work and labour struggles in the Upper Valdarno from 1920 to 1960, step by step.',
+      k: 'Stories · Route', h1: 'Work and struggle, 1920–1960',
+      lead: 'From the occupied mines of 1920 to the end of the galleries: a route through the pages of this site.', body });
+    sidx.push(['en-lavoro', 'Work and struggle, 1920–1960', testo(b).slice(0, 3000)]);
+  }
 };

@@ -771,6 +771,7 @@ ${sec('The massacres, in English', cards(enStragi.map(({ S, P, file }) => [file,
     ['en-donne.html', 'English', 'Women', 'Couriers, witnesses, victims and the first vote of 1946.'],
     ['en-deportati.html', 'English', 'Deportees and internees', 'Auschwitz, Mauthausen, the military internees and the Laterina camp.'],
     ['en-dopo.html', 'English', 'After the war', 'Reconstruction, the 1946 vote, the mines and the memory of the massacres.'],
+    ['en-lavoro.html', 'English', 'Work and struggle', 'Mines, ironworks, hat factories and sharecroppers, 1920–1960.'],
     ['en-cosa-resta.html', 'English', 'What remains', 'Streets, squares and schools named after antifascists, partisans and victims.']];
 
   /* cronologia */
