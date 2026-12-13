@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Illustrazione: la Ferriera, con le ciminiere, il capannone e il bagliore rosso del forno">
+<rect width="600" height="400" fill="#ebe4d8"/>
+<g fill="#cfc4b2"><circle cx="190" cy="50" r="20"/><circle cx="222" cy="36" r="26"/><circle cx="262" cy="34" r="20"/><circle cx="330" cy="70" r="16"/><circle cx="356" cy="58" r="22"/><circle cx="390" cy="56" r="16"/></g>
+<path d="M170 250 L178 70 H200 L208 250Z M312 250 L318 95 H336 L342 250Z" fill="#1b1a18"/>
+<path d="M60 300 V180 H120 V150 H230 V130 H480 V180 H560 V300Z" fill="#1b1a18"/>
+<path d="M230 130 L355 95 L480 130Z" fill="#1b1a18"/>
+<rect x="300" y="205" width="110" height="95" fill="#b3241c"/>
+<path d="M300 205 Q355 175 410 205Z" fill="#b3241c"/>
+<g fill="#ebe4d8" opacity=".85"><rect x="82" y="205" width="22" height="34"/><rect x="132" y="190" width="22" height="34"/><rect x="180" y="190" width="22" height="34"/><rect x="250" y="160" width="22" height="34"/><rect x="438" y="160" width="22" height="34"/><rect x="500" y="205" width="22" height="34"/></g>
+<g fill="#1b1a18"><rect x="318" y="250" width="14" height="50"/><rect x="378" y="250" width="14" height="50"/><path d="M330 250 H380 L370 236 H340Z"/></g>
+<path d="M346 236 Q355 222 364 236" stroke="#f0c040" stroke-width="5" fill="none"/>
+<rect x="0" y="300" width="600" height="100" fill="#cfc4b2"/>
+<g stroke="#1b1a18" stroke-width="6"><path d="M0 340 H600 M0 365 H600"/></g>
+<g stroke="#1b1a18" stroke-width="4"><path d="M30 334 V371 M90 334 V371 M150 334 V371 M210 334 V371 M270 334 V371 M330 334 V371 M390 334 V371 M450 334 V371 M510 334 V371 M570 334 V371"/></g>
+</svg>

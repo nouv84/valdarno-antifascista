@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Illustrazione: il forno di una vetreria con la bocca accesa, una canna da soffio e fiaschi e bottiglie">
+<rect width="600" height="400" fill="#ebe4d8"/>
+<path d="M90 320 V170 Q90 70 200 70 Q310 70 310 170 V320Z" fill="#1b1a18"/>
+<g stroke="#3a3733" stroke-width="3"><path d="M96 200 H304 M96 240 H304 M96 280 H304 M150 170 V200 M250 170 V200 M200 200 V240 M130 240 V280 M270 240 V280 M200 280 V320"/></g>
+<circle cx="200" cy="175" r="44" fill="#b3241c"/>
+<circle cx="200" cy="175" r="24" fill="#f0c040"/>
+<path d="M232 182 L470 260" stroke="#1b1a18" stroke-width="7" stroke-linecap="round"/>
+<circle cx="240" cy="184" r="12" fill="#f0c040" stroke="#b3241c" stroke-width="5"/>
+<rect x="0" y="320" width="600" height="80" fill="#cfc4b2"/>
+<!-- fiaschi e bottiglie -->
+<g transform="translate(400 320)">
+<path d="M0 0 C-36 -6 -38 -60 -8 -74 V-104 H8 V-74 C38 -60 36 -6 0 0Z" fill="#1b1a18"/>
+<path d="M-28 -34 Q0 -26 28 -34 L30 -16 Q0 -8 -30 -16Z" fill="#b3241c"/>
+<path d="M-26 -50 L26 -18 M26 -50 L-26 -18" stroke="#b3241c" stroke-width="3"/>
+<path d="M60 0 V-70 Q60 -84 70 -88 V-118 H82 V-88 Q92 -84 92 -70 V0Z" fill="#3a3733"/>
+<path d="M112 0 V-56 Q112 -68 120 -72 V-96 H130 V-72 Q138 -68 138 -56 V0Z" fill="#1b1a18"/>
+<path d="M156 0 C140 -4 140 -34 156 -42 V-58 H166 V-42 C182 -34 182 -4 166 0Z" fill="#b3241c"/>
+</g>
+</svg>

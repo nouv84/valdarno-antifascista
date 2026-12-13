@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Illustrazione: un cappellificio con il tetto a shed e la ciminiera, davanti un cappello di feltro">
+<rect width="600" height="400" fill="#ebe4d8"/>
+<!-- fumo -->
+<g fill="#cfc4b2"><circle cx="128" cy="62" r="22"/><circle cx="160" cy="44" r="28"/><circle cx="200" cy="38" r="24"/><circle cx="236" cy="46" r="18"/></g>
+<!-- ciminiera -->
+<path d="M96 270 L106 80 H132 L142 270Z" fill="#1b1a18"/>
+<g fill="#ebe4d8"><rect x="104" y="98" width="30" height="5"/><rect x="102" y="128" width="34" height="5"/></g>
+<!-- capannone a shed -->
+<path d="M140 270 V170 L200 130 V170 L260 130 V170 L320 130 V170 L380 130 V170 L440 130 V170 L500 130 V270Z" fill="#1b1a18"/>
+<g fill="#ebe4d8"><path d="M200 137 V170 L190 170Z" opacity="0"/></g>
+<g fill="#b3241c"><path d="M194 136 L200 132 V168 H194Z M254 136 L260 132 V168 H254Z M314 136 L320 132 V168 H314Z M374 136 L380 132 V168 H374Z M434 136 L440 132 V168 H434Z M494 136 L500 132 V168 H494Z"/></g>
+<g fill="#ebe4d8"><rect x="165" y="195" width="34" height="44"/><rect x="225" y="195" width="34" height="44"/><rect x="285" y="195" width="34" height="44"/><rect x="345" y="195" width="34" height="44"/><rect x="405" y="195" width="34" height="44"/><rect x="455" y="195" width="30" height="75"/></g>
+<g stroke="#1b1a18" stroke-width="3"><path d="M182 195 V239 M165 217 H199 M242 195 V239 M225 217 H259 M302 195 V239 M285 217 H319 M362 195 V239 M345 217 H379 M422 195 V239 M405 217 H439"/></g>
+<rect x="0" y="270" width="600" height="130" fill="#cfc4b2"/>
+<!-- cappello -->
+<g transform="translate(300 345)">
+<ellipse cx="0" cy="18" rx="190" ry="34" fill="#1b1a18"/>
+<path d="M-112 12 C-118 -40 -104 -96 -60 -104 C-30 -110 -14 -92 0 -92 C14 -92 30 -110 60 -104 C104 -96 118 -40 112 12 C60 32 -60 32 -112 12Z" fill="#1b1a18"/>
+<path d="M-110 -10 C-60 8 60 8 110 -10 L112 12 C60 32 -60 32 -112 12Z" fill="#b3241c"/>
+<path d="M-40 -60 C-20 -70 20 -70 40 -60" stroke="#ebe4d8" stroke-width="5" fill="none" opacity=".5"/>
+</g>
+</svg>
