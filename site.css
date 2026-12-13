@@ -906,3 +906,5 @@ details.men ul{list-style:disc;columns:auto}
   .cartello .qrrow p{font-size:14pt}
   .cartello .url{font-size:12pt;white-space:nowrap}
 }
+/* sottotitoli nei tratti di testo lunghi (tools/sottotitoli.cjs) */
+.sottot{font-size:1.15rem;line-height:1.25;margin:1.6em 0 .45em;padding-top:.6em;border-top:1px solid var(--line)}
