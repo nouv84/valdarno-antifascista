@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Illustrazione: una casa colonica con la torre colombaia, un carro tirato da un bue e i filari dei campi">
+<rect width="600" height="400" fill="#ebe4d8"/>
+<circle cx="500" cy="90" r="40" fill="#b3241c"/>
+<path d="M0 210 Q150 160 300 190 T600 180 V400 H0Z" fill="#cfc4b2"/>
+<g stroke="#b9ad98" stroke-width="5" fill="none"><path d="M0 250 Q300 200 600 240 M0 275 Q300 225 600 265 M0 300 Q300 250 600 290"/></g>
+<!-- casa colonica -->
+<g fill="#1b1a18">
+<rect x="70" y="150" width="170" height="90"/><path d="M60 152 L155 120 L250 152Z"/>
+<rect x="135" y="95" width="45" height="60"/><path d="M128 97 L157 78 L187 97Z"/>
+</g>
+<g fill="#ebe4d8"><rect x="90" y="170" width="20" height="26"/><rect x="200" y="170" width="20" height="26"/><path d="M140 240 V205 Q155 190 170 205 V240Z"/><rect x="148" y="110" width="7" height="12"/><rect x="161" y="110" width="7" height="12"/></g>
+<!-- cipressi -->
+<g fill="#1b1a18"><path d="M268 240 Q258 180 274 140 Q290 180 280 240Z"/><path d="M296 240 Q288 196 300 166 Q312 196 304 240Z"/></g>
+<rect x="0" y="320" width="600" height="80" fill="#b9ad98"/>
+<!-- buoi e carro -->
+<g transform="translate(330 335)" fill="#1b1a18">
+<path d="M0 -40 Q4 -62 30 -62 H86 Q100 -62 104 -50 L118 -58 L124 -50 L110 -40 Q112 -26 100 -24 L98 0 H88 L86 -22 H30 L28 0 H18 L16 -24 Q2 -26 0 -40Z"/>
+<path d="M118 -58 Q128 -72 140 -66 M110 -62 Q104 -78 92 -76" stroke="#1b1a18" stroke-width="4" fill="none"/>
+<path d="M-90 -50 H-10 L-14 -20 H-86Z"/>
+<path d="M-88 -50 Q-80 -74 -60 -66 Q-46 -84 -28 -68 Q-14 -72 -12 -50Z" fill="#3a3733"/>
+<circle cx="-70" cy="-8" r="16" fill="none" stroke="#1b1a18" stroke-width="6"/><circle cx="-30" cy="-8" r="16" fill="none" stroke="#1b1a18" stroke-width="6"/>
+<path d="M-12 -34 H4" stroke="#1b1a18" stroke-width="6"/>
+<path d="M98 -60 H120" stroke="#b3241c" stroke-width="6"/>
+</g>
+</svg>
