@@ -870,3 +870,12 @@ details.men summary{cursor:pointer;color:var(--red);font-weight:600}
 details.men ul{margin:6px 0 0;padding-left:18px}
 details.men ul{list-style:disc;columns:auto}
 .names details.men li{margin:4px 0;padding:0;border:0;font-size:14px;line-height:1.45;color:var(--ink)}
+/* fondi alternati nelle pagine lunghe (tools/blocchi.cjs) */
+:root{--sabbia:light-dark(#ebe4d8,#1f1d1a);--sabbia-card:light-dark(#fffdf9,#26231f)}
+.blocco{padding:22px 0 26px}
+.blocco.b0{background:var(--sabbia);border-radius:12px;padding:22px clamp(16px,3vw,32px) 26px;margin:8px calc(-1*clamp(8px,1.5vw,16px))}
+.blocco.b0 .card,.blocco.b0 blockquote,.blocco.b0 .tw,.blocco.b0 table{background:var(--sabbia-card)}
+.blocco>h2.sub:first-child{margin-top:0}
+.grid2.alterna>.card:nth-child(4n+2),.grid2.alterna>.card:nth-child(4n+3){background:var(--sabbia)}
+@media(max-width:860px){.grid2.alterna>.card:nth-child(n){background:var(--card)}.grid2.alterna>.card:nth-child(even){background:var(--sabbia)}}
+@media print{.blocco.b0,.grid2.alterna>.card{background:none!important;margin:0;padding-inline:0}}
