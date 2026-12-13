@@ -882,6 +882,7 @@ require('./extra2.cjs')({ D, page, sec, table, esc, out, sidx, testo, COMUNI, in
 require('./extra3.cjs')({ page, sec, esc, out, sidx, testo, cards });
 require('./vita.cjs')({ page, sec, out, sidx, testo });
 require('./lavoro.cjs')({ page, sec, out, sidx, testo, cards });
+require('./cartelli.cjs')({ D, page, esc, out, sidx, testo, ROOT });
 require('./en3.cjs')({ page, sec, esc, out, sidx, testo, cards });
 
 /* collegamenti al glossario (idempotente: toglie i vecchi e li rimette) */

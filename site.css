@@ -879,3 +879,30 @@ details.men ul{list-style:disc;columns:auto}
 .grid2.alterna>.card:nth-child(4n+2),.grid2.alterna>.card:nth-child(4n+3){background:var(--sabbia)}
 @media(max-width:860px){.grid2.alterna>.card:nth-child(n){background:var(--card)}.grid2.alterna>.card:nth-child(even){background:var(--sabbia)}}
 @media print{.blocco.b0,.grid2.alterna>.card{background:none!important;margin:0;padding-inline:0}}
+/* cartelli.html: schede con codice QR per i luoghi della memoria */
+.cartelli{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:18px 0}
+.cartello{border:1px solid var(--line);border-top:6px solid var(--red);border-radius:10px;padding:16px 18px;background:var(--card)}
+.cartello .k{margin:0 0 6px}
+.cartello h2{margin:0;font-size:1.35rem;line-height:1.2}
+.cartello .dove{margin:2px 0 10px;font-weight:600;color:var(--mut)}
+.cartello .cosa{margin:0 0 8px}
+.cartello .ric{margin:0 0 10px;font-weight:600}
+.cartello .qrrow{display:flex;gap:14px;align-items:center;margin:8px 0}
+.cartello .qr{width:110px;height:110px;flex:none;background:#fff;padding:0;border-radius:4px}
+.cartello .qrrow p{margin:0;font-size:.92rem}
+.cartello .url{display:block;margin-top:4px;font-weight:600;overflow-wrap:anywhere}
+.cartello .nostampa{margin:10px 0 0;font-size:.92rem}
+@media print{
+  body:has(.cartelli)>*:not(main),body:has(.cartelli) main>*:not(section),body:has(.cartelli) .toc,body:has(.cartelli) .phero,body:has(.cartelli) .body.gen>*:not(.cartelli),.cartello .nostampa{display:none!important}
+  body[data-cartello] .cartello:not(.stampa-qui){display:none!important}
+  .cartelli{display:block;margin:0}
+  .cartello{break-after:page;break-inside:avoid;border:2px solid #000;border-top:14px solid #000;border-radius:0;padding:14mm 14mm;min-height:250mm;box-sizing:border-box;background:none!important;color:#000;font-size:15pt}
+  .cartello:last-child{break-after:auto}
+  .cartello h2{font-size:30pt;margin-top:4mm}
+  .cartello .dove{font-size:17pt;color:#000}
+  .cartello .cosa{font-size:16pt;line-height:1.4}
+  .cartello .qrrow{margin-top:14mm;gap:10mm}
+  .cartello .qr{width:85mm;height:85mm}
+  .cartello .qrrow p{font-size:14pt}
+  .cartello .url{font-size:12pt;white-space:nowrap}
+}
