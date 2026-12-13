@@ -61,7 +61,7 @@ h1{font:800 ${'${size}'}px/1.0 Archivo;font-stretch:80%;margin:0;letter-spacing:
   fs.rmSync(path.join(OUT, '_anteprima.html'), { force: true });
   await browser.close();
   console.log(`${files.length} anteprime in og/`);
-  require('./fonti.cjs')();
+  require('./fonti.cjs')(); require('./bibliografia.cjs')();
   require('./menzioni.cjs')();
   require('./paragrafi.cjs')(); require('./sottotitoli.cjs')(); require('./blocchi.cjs')();
 })().catch(e => { console.error(e); process.exit(1); });
