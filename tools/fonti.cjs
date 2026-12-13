@@ -51,7 +51,9 @@ function run() {
         list.map(([k, t, inner]) => `<li id="fonte-${k}" data-t="${t}">${nascondi(inner)} <a class="torna" href="#rif-${k}" aria-label="${en ? 'Back to the text' : 'Torna al testo'}">↩</a></li>`).join('') + `</ol></div></section>${Z}`;
       const pager = h.lastIndexOf('<div class="band pagerband">');
       const end = h.lastIndexOf('</main>');
-      const at = pager > -1 && pager < end ? pager : end;
+      // una bibliografia scritta a mano (<!--biblio-->) resta dopo le note
+      const bib = h.lastIndexOf('<!--biblio-->');
+      const at = bib > -1 && bib < end ? bib : pager > -1 && pager < end ? pager : end;
       if (at < 0) { console.warn(`  ${file}: niente </main>, saltato`); continue; }
       h = h.slice(0, at) + sec + h.slice(at);
     }
