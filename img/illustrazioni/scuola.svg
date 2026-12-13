@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Illustrazione: un banco di scuola di legno con il calamaio, un quaderno e la lavagna">
+<rect width="600" height="400" fill="#ebe4d8"/>
+<rect x="70" y="40" width="460" height="170" fill="#1b1a18"/>
+<rect x="84" y="54" width="432" height="142" fill="#2f3a33"/>
+<g fill="#ebe4d8" font-family="Georgia,serif" font-style="italic" font-size="40" opacity=".9"><text x="116" y="110">a e i o u</text><text x="116" y="168">1 + 1 = 2</text></g>
+<rect x="250" y="196" width="80" height="6" fill="#cfc4b2"/>
+<rect x="0" y="300" width="600" height="100" fill="#cfc4b2"/>
+<!-- banco -->
+<g fill="#1b1a18">
+<path d="M150 250 L450 250 L470 280 L130 280Z"/>
+<rect x="150" y="280" width="14" height="100"/><rect x="436" y="280" width="14" height="100"/>
+<rect x="150" y="340" width="300" height="10"/>
+<path d="M120 320 H480 V334 H120Z"/>
+</g>
+<path d="M200 250 L230 222 L300 222 L280 250Z" fill="#ebe4d8"/>
+<path d="M215 245 L236 228 H286 M210 238 L232 233" stroke="#b3241c" stroke-width="2"/>
+<circle cx="390" cy="246" r="12" fill="#b3241c"/><rect x="385" y="230" width="10" height="8" fill="#1b1a18"/>
+<path d="M398 238 L424 214" stroke="#1b1a18" stroke-width="4" stroke-linecap="round"/>
+</svg>
