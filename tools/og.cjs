@@ -63,5 +63,5 @@ h1{font:800 ${'${size}'}px/1.0 Archivo;font-stretch:80%;margin:0;letter-spacing:
   console.log(`${files.length} anteprime in og/`);
   require('./fonti.cjs')();
   require('./menzioni.cjs')();
-  require('./blocchi.cjs')();
+  require('./paragrafi.cjs')(); require('./blocchi.cjs')();
 })().catch(e => { console.error(e); process.exit(1); });
