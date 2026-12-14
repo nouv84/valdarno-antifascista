@@ -14,7 +14,7 @@ module.exports = function en3(X) {
     ['en-cronologia.html', 'English', 'Timeline', 'From the miners\' leagues of 1917 to the last survivors.'],
     ['en-lavoro.html', 'English', 'Work and struggle', 'Mines, ironworks, hat factories and sharecroppers, 1920–1960.'],
   ];
-  const brief = groups => `<!--inbreve--><h2 class="sub" id="s-inbreve">In brief</h2><p>The sections of this page in a few lines. Each summary leads to the full text, with its sources.</p>` + groups.map(([g, cs]) => `<h3 class="dh">${g}</h3><div class="cards">${cs.map(([t, x, id]) => `<div class="card"><h3>${t}</h3><p>${x}</p><p><a href="#s-${id}">Read more ↓</a></p></div>`).join('')}</div>`).join('') + `<!--/inbreve-->`;
+  const brief = () => `<!--inbreve--><!--/inbreve-->`;
   const more = (it, self, itTit) => sec('Read more', cards([[it, 'Italiano', itTit, 'The full Italian page, with all the notes and links to the sources.'], ...altri.filter(c => c[0] !== self)]), 'more');
   const add = (file, it, itTit, o) => {
     out[file] = page({ file, alt: it, lang: 'en', crumbs: [], ...o, body: o.body + more(it, file, itTit) });
