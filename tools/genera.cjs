@@ -949,6 +949,7 @@ function glossa(h) {
 const CONTATTI_CHIAVE = 'ac7b79f0-a84d-41b0-9150-7472b59472ee';
 {
   const body = `<p>Hai trovato un errore, conosci un nome che manca, hai documenti, fotografie, lettere o una testimonianza? Scrivici. Ogni dato nuovo verrà verificato e pubblicato con la sua fonte.</p>
+<p>Puoi usare il modulo qui sotto oppure scriverci direttamente all'indirizzo <a href="mailto:valdarno1944@gmail.com">valdarno1944@gmail.com</a>, anche con allegati.</p>
 <form class="cform" id="cform" data-key="${esc(CONTATTI_CHIAVE)}" novalidate>
   <div class="frow"><label for="c-nome">Nome e cognome</label><input id="c-nome" name="name" autocomplete="name" required maxlength="120"></div>
   <div class="frow"><label for="c-email">La tua email <span class="src">(per poterti rispondere)</span></label><input id="c-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
