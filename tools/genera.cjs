@@ -22,6 +22,8 @@ const OGGI = new Date().toISOString().slice(0, 10);
 
 const VER = f => require('crypto').createHash('md5').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// prima frase e link alla scheda completa in persone.html, per non ripetere le biografie in più pagine
+const brev = (t, n) => { const f = String(t || '').split(/(?<=[.!?»])\s+(?=[A-ZÀ-Ý«])/); return f.length > 1 ? `${esc(f[0])} <a href="persone.html#${slug(n)}">La scheda completa →</a>` : esc(t); };
 const slug = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[«»"'’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 // vero se il testo contiene una delle parole, come parola intera
@@ -506,10 +508,10 @@ COMUNI.forEach(C => {
   body += sec('Altre vittime', gruppi.map(g => names(g, true)).join('') + (altri.length ? names({ t: `Altri uccisi a ${C.nome}`, s: 'episodi con poche vittime, aprile–agosto 1944', list: altri }, true) : ''), 'vittime');
   body += sec('Dove', omap(pts), 'mappa');
   body += sec('La liberazione', lib.length ? lib.map(r => `<p><b>${esc(r[1])}</b>. ${esc(r[2])}</p>`).join('') : '', 'liberazione');
-  body += sec('Partigiani caduti', table(['Nome', 'Età', 'Formazione', 'Data e luogo', 'Come morì'], cad.map(c => [`<b>${esc(c[0])}</b>${wiki(c[0])}`, esc(c[1]), linkForm(c[2]) || esc(c[2]), `${esc(c[3])}<br><span class="src">${esc(c[4])}</span>`, esc(c[5]) + (pdiNote(c) ? '<br>' + pdiNote(c) : '')])), 'caduti');
+  body += sec('Partigiani caduti', table(['Nome', 'Età', 'Formazione', 'Data e luogo', 'Come morì'], cad.map(c => [`<b>${esc(c[0])}</b>${wiki(c[0])}`, esc(c[1]), linkForm(c[2]) || esc(c[2]), `${esc(c[3])}<br><span class="src">${esc(c[4])}</span>`, brev(c[5], c[0])])), 'caduti');
   body += sec('Le formazioni partigiane della zona', cards(F.map(f => [`formazione-${slug(f[0])}.html`, f[1], f[0], f[2]])), 'formazioni');
   const cpcl = CPCL.filter(x => x.c === C.slug);
-  body += sec('Antifascisti perseguitati dal regime', table(['Nome', 'Nascita', 'Cosa accadde'], pers.map(p => [`<b>${esc(p[0])}</b>${wiki(p[0])}`, esc(p[1]), esc(p[2])])) + (cpcl.length ? `<p class="src">L'elenco completo dei ${cpcl.length} schedati nel Casellario politico centrale è <a href="#s-casellario">più sotto</a>. Vedi anche <a href="ventennio.html">Ventennio</a> e <a href="luoghi-regime.html">I luoghi del regime</a>.</p>` : ''), 'perseguitati');
+  body += sec('Antifascisti perseguitati dal regime', table(['Nome', 'Nascita', 'Cosa accadde'], pers.map(p => [`<b>${esc(p[0])}</b>${wiki(p[0])}`, esc(p[1]), brev(p[2], p[0])])) + (cpcl.length ? `<p class="src">L'elenco completo dei ${cpcl.length} schedati nel Casellario politico centrale è <a href="#s-casellario">più sotto</a>. Vedi anche <a href="ventennio.html">Ventennio</a> e <a href="luoghi-regime.html">I luoghi del regime</a>.</p>` : ''), 'perseguitati');
   body += sec(`Schedati nel Casellario politico centrale: ${cpcl.length}`, cpcl.length ? `<p>Durante il fascismo la polizia teneva un fascicolo su chiunque fosse considerato un «sovversivo»: anarchici, socialisti, comunisti, repubblicani, antifascisti di ogni tendenza, molti emigrati all'estero per lavoro o per sfuggire alle violenze. Questi sono ${cpcl.length === 1 ? "l'unico nato" : `${/^(8|11)$/.test(String(cpcl.length)) ? 'gli' : 'i'} ${cpcl.length} nati`} a ${esc(C.nome)} che hanno un fascicolo nel Casellario politico centrale. ${(() => { const k = {}; cpcl.forEach(x => x.p.split(', ').filter(Boolean).forEach(t => k[t] = (k[t] || 0) + 1)); const e = Object.entries(k).sort((a, b) => b[1] - a[1]).filter(([, n]) => n > 1).slice(0, 4); return e.length ? `Le etichette della polizia più frequenti${cpcl.some(x => x.p.includes(', ')) ? ' (qualcuno ne ha due)' : ''}: ` + e.map(([t, n]) => `${n} ${t === 'anarchico' ? 'anarchici' : t === 'comunista' ? 'comunisti' : t === 'socialista' ? 'socialisti' : t === 'antifascista' ? 'antifascisti' : t === 'repubblicano' ? 'repubblicani' : t}`).join(', ') + '.' : ''; })()}</p>${cpcList(cpcl)}${cpcNota}` : '', 'casellario');
   const imil = IMIL.filter(x => x.c === C.slug && !x.altrove);
   const imiA = IMIL.filter(x => x.c === C.slug && x.altrove);
@@ -517,7 +519,7 @@ COMUNI.forEach(C => {
   { const pp = PIETRE.filter(x => x.comune === C.nome);
     const ppFoto = pp.length ? Object.values(foto).flat().filter((f, i, all) => /pietra-inciampo/.test(f.file) && all.findIndex(g => g.file === f.file) === i && pp.some(x => f.file.includes(slug(x.nome).split('-').slice(-1)[0]))) : [];
     body += sec("Pietre d'inciampo", pp.length ? fotoHtml(ppFoto).replace('class="fotos ', 'class="fotos pietre ') + `<p>Le pietre d'inciampo sono piccole targhe d'ottone posate davanti all'ultima casa scelta liberamente dai deportati nei Lager nazisti. ${pp.length === 1 ? 'Qui ne è stata posata una' : `Qui ne sono state posate ${pp.length}`}, ${esc(pp[0].indirizzo)}, il ${(([y, m, d]) => `${+d} ${['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'][m - 1]} ${y}`)(pp[0].data_posa.split('-'))}.</p>` + table(['Nome', 'Iscrizione'], pp.map(x => [`<b>${esc(x.nome)}</b><br><span class="src">${esc(x.nascita_morte.replace(/ \(.*\)$/, ''))}</span>`, `<span class="iscr">${esc(x.iscrizione)}</span>`])) + `<p class="src">Fonte: <a href="${esc(pp[0].url)}" rel="noopener">${esc(pp[0].fonte)}</a>, che rimanda alla pagina del Comune. La storia degli ebrei sfollati nella valle è nella pagina <a href="deportati.html">Deportati</a>.</p>` : '', 'pietre'); }
-  body += sec('Volontari nella guerra di Spagna', table(['Nome', 'Nascita', 'In Spagna e dopo'], sp.map(p => [`<b>${esc(p[0])}</b>`, esc(p[1]), esc(p[2])])), 'spagna');
+  body += sec('Volontari nella guerra di Spagna', table(['Nome', 'Nascita', 'In Spagna e dopo'], sp.map(p => [`<b>${esc(p[0])}</b>`, esc(p[1]), brev(p[2], p[0])])), 'spagna');
   body += sec('Il voto del 2 giugno 1946', voto.length ? table(['Comune', 'Repubblica', 'Monarchia', 'PCI', 'PSIUP', 'DC'], voto.map(r => [esc(r[0]), ...r.slice(1).map((v, i) => (i === 0 ? '<b>' : '') + v.toFixed(2).replace('.', ',') + '%' + (i === 0 ? '</b>' : ''))])) + `<p class="src">Referendum istituzionale e Costituente. Vedi <a href="dopo.html">Il dopoguerra</a>.</p>` : '', 'voto');
   body += sec('Negli archivi', C.archivio || '', 'archivi');
   const pdl = PDL.filter(x => x.comune === C.slug);
@@ -575,7 +577,7 @@ D.F.forEach(f => {
   if (FEXTRA[s]) body += sec(FEXTRA[s][0], FEXTRA[s][1]);
   if (FISRT[s]) body += sec('Documenti all\'Istituto storico della Resistenza in Toscana', FISRT[s]);
   body += sec('Dove operava', omap([[f[4], f[3], f[0]]]));
-  body += sec('Caduti', table(['Nome', 'Età', 'Data e luogo', 'Come morì'], cad.map(c => [`<b>${esc(c[0])}</b>`, esc(c[1]), `${esc(c[3])}<br><span class="src">${esc(c[4])}</span>`, esc(c[5]) + (pdiNote(c) ? '<br>' + pdiNote(c) : '')])));
+  body += sec('Caduti', table(['Nome', 'Età', 'Data e luogo', 'Come morì'], cad.map(c => [`<b>${esc(c[0])}</b>`, esc(c[1]), `${esc(c[3])}<br><span class="src">${esc(c[4])}</span>`, brev(c[5], c[0])])));
   body += sec('Cronologia', tl(evRows(kw)));
   body += sec('Libri, film e testimonianze', table(['Tipo', 'Opera', 'Di che cosa parla'], opereRows(kw)));
   body += sec('Video e documentari', videoHtml('formazione-' + s), 'video');
