@@ -11,7 +11,7 @@ const L = {
   secciani: 'P. Secciani (a cura di), <i>Memorie. Seconda guerra mondiale 1940-45: racconti di vita</i>, Consiglio regionale della Toscana, 2018.',
   bertoncini: 'P. Bertoncini, «Le miniere e il passaggio del fronte», in <i>Memorie di una terra</i>, MINE Cavriglia.',
   cavarocchi: 'F. Cavarocchi (a cura di), <i>Resistenze, femminile plurale</i>, Consiglio regionale della Toscana, 2025.',
-  nassini: 'C. Nassini, <i>Tra donne sole. La ricostruzione del paese da parte delle donne dopo il secondo conflitto mondiale. Il caso aretino</i>, Consiglio regionale della Toscana.',
+  nassini: 'C. Nassini, <i>Tra donne sole. La ricostruzione del paese da parte delle donne dopo il secondo conflitto mondiale. Il caso aretino</i>, Consiglio regionale della Toscana, 2013.',
   matassini: 'B. Matassini, <i>Donne e operaie nella storia del Valdarno</i>, edizioni Antinebbia, Faella (Pian di Scò), 2008, prefazione di F. Santucci.',
   fantoni: 'G. Fantoni, «La Mineraria lavori o lasci lavorare: myth and memory of a labour struggle in Tuscany», <i>Modern Italy</i>, 16/2, 2011.',
   nocentini: 'T. Nocentini, <i>Mezzadria ad Arezzo</i>, Consiglio regionale della Toscana, 2011.',
