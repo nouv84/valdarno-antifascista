@@ -1,6 +1,7 @@
 {
 const $id=i=>document.getElementById(i)||document.createElement(['q','qn','qe'].includes(i)?'input':'div');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function brev(t,n){const f=String(t||'').split(/(?<=[.!?»])\s+(?=[A-ZÀ-Ý«])/);return f.length>1?`${esc(f[0])} <a href="persone.html#${n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[«»"'’]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}">La scheda completa →</a>`:esc(t)}
 
 const stragi=[
  {pg:"strage-pian-dalbero",nome:"Pian d'Albero",comune:"Figline e Incisa Valdarno (FI)",data:"20–21 giugno 1944",n:28,nota:"19 dopo la cattura, 9 in combattimento",
@@ -221,7 +222,7 @@ svg.innerHTML=s;
 const mx=204;
 $id('bars').innerHTML=[["Civitella, Cornia, S. Pancrazio",204,1],["Cavriglia, 4 luglio",173,1],["Meleto",93,0],["Castelnuovo dei Sabbioni",74,0],["San Pancrazio",58,0],["San Giustino e Orenaccio",39,0],["Pian d'Albero",28,0],["Bucine, 7–11 luglio",21,0],["Le Màtole",10,0],["Loro Ciuffenna, 11–12 luglio",10,0]].map(([n,v,o])=>`<div class="bar"><span>${esc(n)}</span><i class="${o?'':'o'}" style="width:${v/mx*100}%"></i><b>${v}</b></div>`).join('')+'<p class="src">Cavriglia e Civitella sono totali che comprendono le stragi elencate sotto.</p>';
 
-$id('strages').innerHTML=stragi.map(x=>`<article class="strage"><div class="when">${esc(x.data)}</div><h3>${x.pg?`<a href="${x.pg}.html">${esc(x.nome)}</a>`:esc(x.nome)}</h3><div class="src">${esc(x.comune)}</div><div class="n">${x.n}<small>vittime${x.nota?' · '+esc(x.nota):''}</small></div><p style="font-size:16px">${esc(x.testo)}</p><p class="src"><b>Divergenze:</b> ${esc(x.diverg)}</p><p class="src"><b>Fonti:</b> ${esc(x.fonti)}</p>${x.pg?`<p><a href="${x.pg}.html">La pagina della strage, con i nomi delle vittime →</a></p>`:''}</article>`).join('');
+$id('strages').innerHTML=stragi.map(x=>`<article class="strage"><div class="when">${esc(x.data)}</div><h3>${x.pg?`<a href="${x.pg}.html">${esc(x.nome)}</a>`:esc(x.nome)}</h3><div class="src">${esc(x.comune)}</div><div class="n">${x.n}<small>vittime${x.nota?' · '+esc(x.nota):''}</small></div>${x.pg?`<p style="font-size:16px">${esc(x.testo.split(/(?<=[.!?»])\s+(?=[A-ZÀ-Ý«])/).slice(0,2).join(' '))}</p><p><a href="${x.pg}.html">Tutta la storia, le divergenze fra le fonti e i nomi delle vittime →</a></p>`:`<p style="font-size:16px">${esc(x.testo)}</p><p class="src"><b>Divergenze:</b> ${esc(x.diverg)}</p><p class="src"><b>Fonti:</b> ${esc(x.fonti)}</p>`}</article>`).join('');
 
 /* albo */
 const people=albo.map(g=>({...g,list:g.n.split(';').map(r=>{const [n,a,x]=r.split('|');return {n:n.trim(),a:(a||'').trim(),x:(x||'').trim()}})}));
@@ -269,7 +270,7 @@ const spagna=[
  ["Oliviero Bonatti","Figline (Gaville), 1897","Gruppo di Guido Picelli, poi Battaglione Garibaldi, nella difesa di Madrid."],
  ["Fosco Focardi","Incisa in Val d'Arno, 1910 (una fonte francese dice Firenze)","Commissario politico della XII Brigata internazionale dall'ottobre 1936 al febbraio 1938. Poi comandante dei FTP a Parigi («Cerbère»), arrestato nell'ottobre 1942 e condannato a morte il 24 febbraio 1943, ma non giustiziato: deportato a Mauthausen e Gusen, liberato dagli americani il 5 maggio 1945. Muore in Francia nel 1991."]
 ];
-$id('spT').innerHTML=spagna.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+$id('spT').innerHTML=spagna.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${brev(r[2],r[0])}</td></tr>`).join('');
 
 /* perseguitati */
 const pers=[
@@ -292,7 +293,7 @@ const pers=[
  ["Guido Mazzoni","Figline Valdarno, 1902","Dirigente comunista toscano, arrestato nel 1938. Tribunale speciale, 29 aprile 1939: 7 anni, scontati a Castelfranco Emilia. Liberato nell'agosto 1943, comandante partigiano e poi deputato."],
  ["Dino Senti","","Vetraio, condannato dal Tribunale speciale a 8 anni per una sottoscrizione per gli esuli in Francia. Nel 1943 rappresenta i comunisti nel CLN di Figline. Nel novembre è cercato in casa dalla banda Carità."]
 ];
-$id('persT').innerHTML=pers.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+$id('persT').innerHTML=pers.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${brev(r[2],r[0])}</td></tr>`).join('');
 
 /* liberazioni */
 const lib=[
@@ -490,7 +491,7 @@ const pa=(people.find(g=>g.t.startsWith("Pian d'Albero"))||{list:[]}).list.filte
 const ip=C.findIndex(c=>c[3].startsWith('29 giugno'));const CAD=[...C.slice(0,ip),...pa,...C.slice(ip)];
 const qp=$id('qp');
 const rp=()=>{const t=qp.value.trim().toLowerCase();const r=CAD.filter(c=>!t||c.join(' ').toLowerCase().includes(t));
- $id('cadT').innerHTML=r.map(c=>`<tr><td><b>${esc(c[0])}</b></td><td class="num">${esc(c[1])}</td><td>${esc(c[2])}</td><td>${esc(c[3])}<br><span class="src">${esc(c[4])}</span></td><td>${esc(c[5])}</td></tr>`).join('')||'<tr><td colspan="5">Nessun risultato.</td></tr>';
+ $id('cadT').innerHTML=r.map(c=>`<tr><td><b>${esc(c[0])}</b></td><td class="num">${esc(c[1])}</td><td>${esc(c[2])}</td><td>${esc(c[3])}<br><span class="src">${esc(c[4])}</span></td><td>${brev(c[5],c[0])}</td></tr>`).join('')||'<tr><td colspan="5">Nessun risultato.</td></tr>';
  $id('pCount').textContent=t?`${r.length} su ${CAD.length} voci`:`${CAD.length} voci`};
 qp.addEventListener('input',rp);rp();
 }
