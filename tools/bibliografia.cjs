@@ -44,7 +44,7 @@ const P = {
   'comune-san-giovanni-valdarno.html': ['levi', 'gentile98'],
   'comune-loro-ciuffenna.html': ['ragghianti', 'fiaschi'],
   'en-donne.html': ['matassini', 'nassini', 'nocentini46'],
-  'en-dopo.html': ['matassini', 'nocentini', 'contini', 'paggi', 'fantoni'],
+  'en-dopo.html': ['matassini', 'nocentini', 'nocentini46', 'contini', 'paggi', 'fantoni'],
 };
 function run() {
   for (const [file, keys] of Object.entries(P)) {
