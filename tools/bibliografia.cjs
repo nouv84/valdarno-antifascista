@@ -39,7 +39,7 @@ const P = {
   'guerra.html': ['santoni', 'gracci', 'secciani', 'bertoncini', 'cavarocchi', 'nassini'],
   'partigiani.html': ['santoni', 'gracci', 'foscolo'],
   'donne.html': ['matassini', 'cavarocchi', 'nassini', 'nocentini46'],
-  'dopo.html': ['matassini', 'viligiardi', 'nocentini', 'ensoli', 'fantoni', 'nassini'],
+  'dopo.html': ['matassini', 'viligiardi', 'nocentini', 'nocentini46', 'ensoli', 'fantoni', 'nassini'],
   'vita-quotidiana.html': ['ermini', 'secciani', 'terhoeven', 'ferrucci'],
   'comune-san-giovanni-valdarno.html': ['levi', 'gentile98'],
   'comune-loro-ciuffenna.html': ['ragghianti', 'fiaschi'],
