@@ -15,6 +15,7 @@ const L = {
   matassini: 'B. Matassini, <i>Donne e operaie nella storia del Valdarno</i>, edizioni Antinebbia, Faella (Pian di Scò), 2008, prefazione di F. Santucci.',
   fantoni: 'G. Fantoni, «La Mineraria lavori o lasci lavorare: myth and memory of a labour struggle in Tuscany», <i>Modern Italy</i>, 16/2, 2011.',
   nocentini: 'T. Nocentini, <i>Mezzadria ad Arezzo</i>, Consiglio regionale della Toscana, 2011.',
+  nocentini46: 'T. Nocentini, <i>Arezzo 1946. Le prime elezioni amministrative. Le donne entrano nella vita politica</i>, Consiglio regionale della Toscana, Edizioni dell\'Assemblea, 2026.',
   ensoli: 'A. Ensoli, <i>Strage impunita, strage dimenticata</i>, Consiglio regionale della Toscana, 2010.',
   viligiardi: 'M. Viligiardi, <i>Intorno al bidone. Una storia industriale italiana</i>, Consiglio regionale della Toscana, 2010.',
   contini: 'G. Contini, <i>La memoria divisa</i>, Rizzoli, 1997.',
@@ -37,12 +38,12 @@ const P = {
   'ventennio.html': ['ligniti', 'camicie', 'imboscata', 'rogari', 'lupi', 'aicvas'],
   'guerra.html': ['santoni', 'gracci', 'secciani', 'bertoncini', 'cavarocchi', 'nassini'],
   'partigiani.html': ['santoni', 'gracci', 'foscolo'],
-  'donne.html': ['matassini', 'cavarocchi', 'nassini'],
+  'donne.html': ['matassini', 'cavarocchi', 'nassini', 'nocentini46'],
   'dopo.html': ['matassini', 'viligiardi', 'nocentini', 'ensoli', 'fantoni', 'nassini'],
   'vita-quotidiana.html': ['ermini', 'secciani', 'terhoeven', 'ferrucci'],
   'comune-san-giovanni-valdarno.html': ['levi', 'gentile98'],
   'comune-loro-ciuffenna.html': ['ragghianti', 'fiaschi'],
-  'en-donne.html': ['matassini', 'nassini'],
+  'en-donne.html': ['matassini', 'nassini', 'nocentini46'],
   'en-dopo.html': ['matassini', 'nocentini', 'contini', 'paggi', 'fantoni'],
 };
 function run() {
