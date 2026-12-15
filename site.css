@@ -312,11 +312,12 @@ a.ph:hover{text-decoration:underline}
 @media(hover:hover) and (min-width:901px){.grpn:hover .menu,.grpn:has(:focus-visible) .menu{display:block}}
 .menu a{display:block;padding:9px 12px!important;border-radius:4px;white-space:nowrap;opacity:1!important;color:var(--ink)!important}
 .menu a::after{display:none}
+.menu.lunga{columns:2;column-gap:4px;min-width:440px}.menu.lunga a{break-inside:avoid}
 .menu a:hover{background:light-dark(#f6ebe9,#2f2320)}
 .menu a[aria-current=page]{color:var(--red)!important;font-weight:700}
 .nav .links>a{padding:10px 8px}
 .sbtn{border:1px solid var(--line);margin-left:6px}
-@media(max-width:900px){.nav .links{overflow:visible;flex-wrap:wrap}.menu{position:fixed;left:12px;right:12px;top:auto;min-width:0}.sbtn span{display:none}}
+@media(max-width:900px){.nav .links{overflow:visible;flex-wrap:wrap}.menu{position:fixed;left:12px;right:12px;top:auto;min-width:0;max-height:calc(100dvh - 140px);overflow-y:auto;overscroll-behavior:contain}.menu.lunga{min-width:0}.menu.lunga a{white-space:normal}.sbtn span{display:none}}
 .sbox{position:fixed;inset:0;z-index:50;background:rgba(20,14,10,.45);backdrop-filter:blur(3px);display:flex;justify-content:center;align-items:flex-start;padding:8vh 16px 16px}
 .sbox[hidden]{display:none}
 .spanel{width:min(720px,100%);max-height:80vh;display:flex;flex-direction:column;background:var(--bg);border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden;border-top:4px solid var(--red)}
