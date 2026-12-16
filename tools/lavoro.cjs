@@ -13,6 +13,7 @@ tappa('23 marzo 1921', 'l\'insurrezione', `<p>Nel giorno di paga la società min
 tappa('1921-1923', 'la rappresaglia e il processo', `<p>Le squadre fasciste bruciano la Cooperativa dei minatori e la Camera del lavoro. Alla riapertura la società riprende 1.800 operai su quasi 4.000. Nel 1923 la Corte d'Assise di Arezzo condanna 55 imputati.</p>`, 'ventennio.html#lav-processo') +
 tappa('1921', 'le mogli dei minatori', `<p>Fra gli arrestati ci sono anche alcune mogli di minatori. Una sarta, che aveva cucito la bandiera rossa, viene portata in carcere sul camion del bestiame.</p>`, 'donne.html#lav-mogli') +
 tappa('1921-1922', 'la tessera del sindacato fascista', `<p>All'uscita della Ferriera si picchia chi rifiuta la tessera. Nell'agosto 1922 viene annunciata l'adesione di 3.500 minatori ai sindacati fascisti.</p>`, 'ventennio.html#lav-sindacato') +
+tappa('1924-1941', 'le miniere negli anni del regime', `<p>Nel 1924 i minatori scioperano guidati dalle Corporazioni fasciste. Nel 1939 un'esplosione alla Carpineta uccide quattro minatori. Con l'autarchia arrivano in miniera Muti, nel 1940, e Mussolini, nel 1941.</p>`, 'ventennio.html#lav-miniere-regime') +
 tappa('Negli anni del regime', 'cinque operaie senza tessera', `<p>In una fabbrica di cappelli di Montevarchi cinque operaie rifiutano di iscriversi al partito fascista e vengono licenziate.</p>`, 'donne.html#lav-tessera') +
 `</div>`, 'regime') +
 sec('La guerra', `<div class="cards">` +
