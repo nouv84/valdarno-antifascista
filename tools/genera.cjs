@@ -677,8 +677,8 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !f.start
 /* Voci: tutti i video e documentari, tra <!--video--> e <!--/video--> */
 {
   const f = path.join(ROOT, 'voci.html'); let h = fs.readFileSync(f, 'utf8');
-  const gruppi = [['Cavriglia', 'strage-cavriglia'], ['San Pancrazio, Cornia e Civitella', 'strage-san-pancrazio'], ["Pian d'Albero e la Brigata Sinigaglia", null, v => v.pagine.some(p => /pian-dalbero|sinigaglia/.test(p))], ['La famiglia Einstein al Focardo', 'strage-villa-il-focardo'], ['La liberazione di San Giovanni', 'comune-san-giovanni-valdarno']];
-  const inner = `<p>Documentari, film e testimonianze filmate sulle stragi del 1944 e sulla Resistenza nella valle. Molti sono su YouTube, pubblicati da chi li ha realizzati o dalle televisioni locali.</p>` +
+  const gruppi = [['Cavriglia', 'strage-cavriglia'], ['San Pancrazio, Cornia e Civitella', 'strage-san-pancrazio'], ["Pian d'Albero e la Brigata Sinigaglia", null, v => v.pagine.some(p => /pian-dalbero|sinigaglia/.test(p))], ['La famiglia Einstein al Focardo', 'strage-villa-il-focardo'], ['La liberazione di San Giovanni', 'comune-san-giovanni-valdarno'], ['Il fascismo nella valle', 'ventennio'], ['Lavoro e industria', 'vita-quotidiana']];
+  const inner = `<p>Documentari, film, conferenze e testimonianze filmate sulle stragi del 1944, sulla Resistenza e sul fascismo nella valle. Molti sono su YouTube, pubblicati da chi li ha realizzati o dalle televisioni locali.</p>` +
     gruppi.map(([t, pg, fn]) => { const l = VIDEO.filter(fn || (v => v.pagine.includes(pg))); return l.length ? `<h3>${esc(t)}</h3><ul class="stampa video">${l.map(videoLi).join('')}</ul>` : ''; }).join('') + VIDEO_NOTA;
   const b = `<!--video--><section class="band" id="s-video"><div class="wrap"><h2 class="sub">Video e documentari</h2>${inner}</div></section><!--/video-->`;
   h = /<!--video-->[\s\S]*?<!--\/video-->/.test(h) ? h.replace(/<!--video-->[\s\S]*?<!--\/video-->/, b) : h.replace(/(<!--stampa-->|<!--motto-->|<footer)/, b + '\n$1');
