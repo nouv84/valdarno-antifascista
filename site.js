@@ -177,7 +177,9 @@ const ev=[
  ["2–3 mag 1944","guerra","Figline: di notte circa quaranta partigiani armati portano via stoffe da una casa colonica a San Martino, poi viveri da una villa al Brollo (notiziario della GNR)."],
  ["10 mag 1944","guerra","San Giovanni Valdarno: due incursioni aeree alleate, alle 13,40 e alle 15,31, danneggiano gravemente gli impianti ferroviari e uccidono un ferroviere (notiziario della GNR)."],
  ["11 mag 1944","guerra","Gli aerei alleati bombardano la ferrovia fra San Giovanni e Figline, senza vittime (notiziario della GNR)."],
- ["11 mar 1944","guerra","Montevarchi: a un posto di blocco un milite della GNR spara contro un'auto che non si è fermata e uccide un ciclista di passaggio, ferendo un altro passante. Il notiziario della GNR parla di un colpo partito per errore."]
+ ["11 mar 1944","guerra","Montevarchi: a un posto di blocco un milite della GNR spara contro un'auto che non si è fermata e uccide un ciclista di passaggio, ferendo un altro passante. Il notiziario della GNR parla di un colpo partito per errore."],
+ ["26 apr 1944","guerra","Laterina: uomini in borghese su un'auto con la targa «Polizia» fanno scendere un giovane e lo uccidono; due ore dopo il corpo viene portato via con un camion verso ponte Romito. Nelle fonti che abbiamo il giovane non ha nome (notiziario della GNR)."],
+ ["27 apr 1944","guerra","Faella (Castelfranco di Sopra): una ventina di partigiani armati sorprende e disarma due militi della GNR (notiziario della GNR)."]
 ];
 const ord=d=>{const s=d.toLowerCase();const y=(s.match(/\d{4}/)||['0'])[0];let m=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'].findIndex(x=>s.includes(x));if(s.startsWith('primavera'))m=3;const g=s.match(/^(\d{1,2})[ –-]/);return +y*10000+(m+1)*100+(g?+g[1]:0)};
 ev.sort((a,b)=>ord(a[0])-ord(b[0]));
