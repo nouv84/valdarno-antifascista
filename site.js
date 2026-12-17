@@ -161,7 +161,9 @@ const ev=[
  ["1994","dopo","Ritrovato l'«armadio della vergogna»: 695 fascicoli sulle stragi."],
  ["5 feb 1975","dopo","Medaglia d'oro al valor civile al Comune di Bucine."],
  ["10 ott 2006","dopo","Tribunale militare della Spezia: ergastolo a Max Josef Milde per Civitella e condanna civile della Germania."],
- ["2023","dopo","Muore Aldo Dini, ultimo sopravvissuto della strage di Cavriglia."]
+ ["2023","dopo","Muore Aldo Dini, ultimo sopravvissuto della strage di Cavriglia."],
+ ["5 mar 1944","guerra","Cavriglia, fra Ponte Bicchieri e Foramaggio: sconosciuti fanno esplodere gelatina sotto due tralicci della linea elettrica, con danni lievi (notiziario della GNR)."],
+ ["29–30 mar 1944","guerra","Una ventina di armati si fa consegnare grano, olio e avena alla fattoria Rosselli di Meleto (Cavriglia) e la sera dopo prende denaro e viveri dalla casa del parroco di San Pancrazio (notiziario della GNR)."]
 ];
 const ord=d=>{const s=d.toLowerCase();const y=(s.match(/\d{4}/)||['0'])[0];let m=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'].findIndex(x=>s.includes(x));if(s.startsWith('primavera'))m=3;const g=s.match(/^(\d{1,2})[ –-]/);return +y*10000+(m+1)*100+(g?+g[1]:0)};
 ev.sort((a,b)=>ord(a[0])-ord(b[0]));
