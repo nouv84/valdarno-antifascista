@@ -163,7 +163,11 @@ const ev=[
  ["10 ott 2006","dopo","Tribunale militare della Spezia: ergastolo a Max Josef Milde per Civitella e condanna civile della Germania."],
  ["2023","dopo","Muore Aldo Dini, ultimo sopravvissuto della strage di Cavriglia."],
  ["5 mar 1944","guerra","Cavriglia, fra Ponte Bicchieri e Foramaggio: sconosciuti fanno esplodere gelatina sotto due tralicci della linea elettrica, con danni lievi (notiziario della GNR)."],
- ["29–30 mar 1944","guerra","Una ventina di armati si fa consegnare grano, olio e avena alla fattoria Rosselli di Meleto (Cavriglia) e la sera dopo prende denaro e viveri dalla casa del parroco di San Pancrazio (notiziario della GNR)."]
+ ["29–30 mar 1944","guerra","Una ventina di armati si fa consegnare grano, olio e avena alla fattoria Rosselli di Meleto (Cavriglia) e la sera dopo prende denaro e viveri dalla casa del parroco di San Pancrazio (notiziario della GNR)."],
+ ["26 mar 1944","guerra","Reggello, località Poggio Frosonaia (nome da verificare): venti partigiani armati disarmano i quattro militari di un posto di avvistamento aereo della contraerea e se ne vanno verso la Consuma (notiziario della GNR)."],
+ ["5 apr 1944","guerra","Pergine Valdarno: sedici partigiani armati entrano nella villa Montozzi, prendono viveri, vestiti e una rivoltella e chiedono se nei dintorni c'è un presidio della GNR (notiziario della GNR)."],
+ ["9 apr 1944","guerra","Bucine: un uomo in bicicletta spara a un milite della GNR e lo ferisce gravemente; inseguito, ferisce anche un secondo milite (notiziario della GNR)."],
+ ["16 mag 1944","guerra","Figline, via San Domenico: cinque uomini sparano al commissario del Fascio repubblicano Angelo Natali e al segretario amministrativo Bruno Vencini, che restano illesi. Un disertore arrestato quella sera confessa e fa i nomi dei compagni (notiziario della GNR)."]
 ];
 const ord=d=>{const s=d.toLowerCase();const y=(s.match(/\d{4}/)||['0'])[0];let m=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'].findIndex(x=>s.includes(x));if(s.startsWith('primavera'))m=3;const g=s.match(/^(\d{1,2})[ –-]/);return +y*10000+(m+1)*100+(g?+g[1]:0)};
 ev.sort((a,b)=>ord(a[0])-ord(b[0]));
