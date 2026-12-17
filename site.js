@@ -143,7 +143,7 @@ const ev=[
  ["18 apr 1948","dopo","Priamo Bigiandi, minatore condannato nel 1923, è eletto deputato."],
  ["22 apr 1950","dopo","Dopo un anno di autogestione operaia la miniera di Santa Barbara passa alla cooperativa ELV."],
  ["14 giu 1944","guerra","Al Burchio (Incisa) la Brigata Sinigaglia libera un centinaio di uomini del Genio ferrovieri sorvegliati dai tedeschi."],
- ["18 giu 1944","guerra","Civitella: due soldati tedeschi uccisi nel circolo durante uno scontro con un gruppo partigiano."],
+ ["18 giu 1944","guerra","Civitella: due soldati tedeschi uccisi nel circolo durante uno scontro con un gruppo partigiano."],["18 giu 1944","guerra","Levane (Montevarchi): un prigioniero britannico fuggito dal campo di Laterina è ferito da una raffica di mitra tedesca. L'Ospedale della Misericordia di Montevarchi, sfollato a Montelungo di Terranuova, lo nasconde e lo cura fino al 26 luglio (Allied Screening Commission, National Archives)."],
  ["19 giu 1944","guerra","San Martino Altoreggi (Figline): una pattuglia della Sinigaglia cattura un'auto tedesca e un soldato."],
  ["20 giu 1944","stragi","Strage di Pian d'Albero: 18 impiccati a Sant'Andrea a Campiglia, tra loro Aronne Cavicchi, 14 anni. In tutto 28 morti."],
  ["29 giu 1944","stragi","Stragi di Civitella, Cornia e San Pancrazio (a San Pancrazio 58 morti, tra cui il parroco don Giuseppe Torelli); in tutto 204 vittime secondo l'Atlante, 244 secondo la Regione."],
