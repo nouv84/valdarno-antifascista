@@ -12,7 +12,7 @@
    "strage-le-matole",
    "comune-cavriglia"
   ],
-  "riassunto": "Le stragi di Cavriglia raccontate con testimonianze, camei e riflessioni da uno studente diciottenne dell'ISIS Valdarno. Selezione ufficiale del Valdarno Cinema."
+  "riassunto": "Le stragi di Cavriglia raccontate con testimonianze, camei e riflessioni da uno studente diciottenne dell'ISIS Valdarno. Parte dal tentativo dei soldati della Hermann Göring di portare via l'Annunciazione del Beato Angelico dal convento di Montecarlo, nell'aprile 1944, passa per le miniere, gli scioperi e le formazioni Castellani e Chiatti, poi ricostruisce giorno per giorno le uccisioni dal 4 all'11 luglio a Meleto, Castelnuovo dei Sabbioni, Massa dei Sabbioni, San Martino e le Matole. Chiude con l'armadio della vergogna, i processi e la memoria. Selezione ufficiale del Valdarno Cinema."
  },
  {
   "titolo": "Cavriglia, un massacro dimenticato",
@@ -301,5 +301,32 @@
    "comune-bucine"
   ],
   "riassunto": "Un docufilm realizzato dagli studenti sulla strage del 29 giugno 1944 a San Pancrazio. Su YouTube, dove è stato pubblicato nel 2025, c'è per ora solo la prima parte."
+ },
+ {
+  "titolo": "Racconti di guerra: intervista a Gigliola Bonaccini, partigiana del Valdarno",
+  "autore": "TomorrowNews",
+  "anno": "",
+  "durata": "",
+  "tipo": "Testimonianza",
+  "url": "https://www.youtube.com/watch?v=W0qN3mWWyfA",
+  "dove": "YouTube",
+  "pagine": [
+   "comune-cavriglia"
+  ],
+  "riassunto": "Ragazzina in una famiglia di contadini di San Cipriano, portava da mangiare ai partigiani nel bosco fingendo di raccogliere marroni, e lasciava il sacchetto solo dopo aver sentito il fischio convenuto. Ricorda le sparatorie, la morte del giovane ucraino Nicolaj Bujanov e il senso di giustizia di chi scelse la Resistenza, e dice che cosa ne pensa oggi."
+ },
+ {
+  "titolo": "Il derby del '44",
+  "autore": "Lostari",
+  "anno": "",
+  "durata": "",
+  "tipo": "Documentario",
+  "url": "https://www.youtube.com/watch?v=YKzT9vN8dSY",
+  "dove": "YouTube",
+  "pagine": [
+   "comune-san-giovanni-valdarno",
+   "comune-montevarchi"
+  ],
+  "riassunto": "Il 10 dicembre 1944, a San Giovanni, si giocò un'amichevole fra la Sangiovannese e il Montevarchi. Dopo un rigore parato nel secondo tempo scoppiò la confusione, e l'allenatore del Montevarchi, uscito da una finestra degli spogliatoi, non fu più ritrovato. Il documentario raccoglie ricordi, voci e silenzi, fra campanilismo e tensioni politiche del dopoguerra."
  }
 ]
