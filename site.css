@@ -921,3 +921,6 @@ h2.sub,.sottot{clear:both}
 /* bibliografia a mano in fondo alla pagina, dopo le note */
 .biblio{margin:0;padding-left:1.2em;font-size:14px;line-height:1.55;color:var(--mut)}
 .biblio li{margin:0 0 8px}
+
+/* documenti e tabelle: niente ritaglio */
+.fotos img[src*="-cia."]{aspect-ratio:auto;object-fit:contain}
