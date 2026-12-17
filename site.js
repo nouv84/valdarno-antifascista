@@ -121,6 +121,7 @@ const ev=[
  ["11 lug 1944","stragi","Le Màtole (Cavriglia): 10 uomini fucilati dalla compagnia «Vesuv» della «Göring»."],
  ["11–12 lug 1944","stragi","Loro Ciuffenna: 10 vittime, tra cui quattro giovani impiccati in piazza e il parroco don Dante Ricci."],
  ["2 giu 1944","stragi","Ambra (Bucine): la GNR fucila in piazza due renitenti alla leva, di 22 e 19 anni."],
+ ["4 giu 1944","guerra","Pergine Valdarno: di notte tre sconosciuti uccidono a colpi d'arma da fuoco un operaio tedesco dell'Organizzazione Todt (notiziario della GNR)."],
  ["14–18 giu 1944","stragi","Marcia dei prigionieri alleati dal campo di Laterina: lungo la strada sono uccisi civili e un prigioniero britannico, a Monticello, Bucine, Levane e Montevarchi."],
  ["17 lug 1944","guerra","Liberazione di Bucine, poi il 18 di Laterina, il 19 di Montevarchi, il 22 di Terranuova."],
  ["29 lug 1944","guerra","Liberazione di Figline (il Comune celebra il 27), poi Castelfranco (2 agosto), Pian di Scò (4), Incisa (5), Reggello (9), Loro Ciuffenna (15)."],
