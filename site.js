@@ -174,7 +174,9 @@ const ev=[
  ["22–23 feb 1944","guerra","Figline: di notte sconosciuti portano via una cassa di 40 kg di cheddite dalla polveriera della miniera di lignite Rubinata della Toscana Azoto (notiziario della GNR)."],
  ["24 feb 1944","guerra","Matassino (Figline): cariche di cheddite tranciano quattro travi di un traliccio dell'alta tensione della Società elettrica del Valdarno; altre sei cariche restano inesplose. L'esplosivo è lo stesso preso alla Rubinata la notte prima: un collegamento probabile, che il notiziario non fa (notiziario della GNR)."],
  ["25 apr 1944","guerra","Figline, corso Mazzini: un ordigno, lanciato da un camion di passaggio o da una finestra, ferisce cinque soldati tedeschi e cinque civili (notiziario della GNR)."],
- ["2–3 mag 1944","guerra","Figline: di notte circa quaranta partigiani armati portano via stoffe da una casa colonica a San Martino, poi viveri da una villa al Brollo (notiziario della GNR)."]
+ ["2–3 mag 1944","guerra","Figline: di notte circa quaranta partigiani armati portano via stoffe da una casa colonica a San Martino, poi viveri da una villa al Brollo (notiziario della GNR)."],
+ ["10 mag 1944","guerra","San Giovanni Valdarno: due incursioni aeree alleate, alle 13,40 e alle 15,31, danneggiano gravemente gli impianti ferroviari e uccidono un ferroviere (notiziario della GNR)."],
+ ["11 mag 1944","guerra","Gli aerei alleati bombardano la ferrovia fra San Giovanni e Figline, senza vittime (notiziario della GNR)."]
 ];
 const ord=d=>{const s=d.toLowerCase();const y=(s.match(/\d{4}/)||['0'])[0];let m=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'].findIndex(x=>s.includes(x));if(s.startsWith('primavera'))m=3;const g=s.match(/^(\d{1,2})[ –-]/);return +y*10000+(m+1)*100+(g?+g[1]:0)};
 ev.sort((a,b)=>ord(a[0])-ord(b[0]));
