@@ -74,7 +74,7 @@ const episodi=`11.04|Montegonzi, Cavriglia|1|3307;24.04|Santa Lucia, San Giovann
 
 const ev=[
  ["1917","ventennio","Attilio Sassi, anarchico dell'USI, diventa segretario delle leghe dei minatori: circa 5.000 iscritti."],
- ["8 ago 1919","ventennio","Dopo serrata e sciopero, accordo di Roma: 6 ore e mezza in galleria e aumenti del 20–30%."],
+ ["8 ago 1919","ventennio","Dopo serrata e sciopero, accordo di Roma: 6 ore e mezza in galleria e aumenti del 20–30%."],["5 nov 1919", "ventennio", "Montevarchi: nella campagna per le elezioni politiche socialisti e sostenitori del candidato Arturo Luzzatto vengono allo scontro, con diversi feriti, uno grave (dispaccio da Roma nel quotidiano degli emigrati «L'Italia» di San Francisco, 7 novembre 1919, Library of Congress)."],
  ["Set 1920","ventennio","Occupazione della Ferriera di San Giovanni e delle miniere di Castelnuovo, gestite dai minatori per 26 giorni."],
  ["18 nov 1920","ventennio","A Montevarchi nasce il primo fascio della provincia di Arezzo."],
  ["23 mar 1921","ventennio","Insurrezione: barricate a San Giovanni (1 morto, 9 feriti), assedio della direzione a Castelnuovo, ucciso l'ing. Agostino Longhi."],
@@ -84,7 +84,7 @@ const ev=[
  ["29 ago 1922","ventennio","Annunciata l'adesione di 3.500 minatori del Valdarno ai sindacati fascisti."],
  ["13 lug 1923","ventennio","Corte d'Assise di Arezzo: 55 condannati per il 23 marzo 1921, Sassi a 16 anni."],
  ["28 ott 1922","ventennio","Marcia su Roma."],
- ["12 mar 1927","ventennio","Tribunale speciale: condannati i comunisti Fernando Forconi (San Giovanni) e Paris Piccin (Incisa)."],
+ ["12 mar 1927","ventennio","Tribunale speciale: condannati i comunisti Fernando Forconi (San Giovanni) e Paris Piccin (Incisa)."],["ott 1926", "ventennio", "San Giovanni Valdarno: alla presenza del duca d'Aosta si inaugura il monumento ai caduti della Grande guerra; secondo la stampa assistono «molte migliaia di cittadini» («La Verità» di Waterbury, 30 ottobre 1926, Library of Congress)."],["apr 1927", "ventennio", "Valdarno aretino: dopo le leggi del 1926 che sostituiscono sindaci e consigli eletti con un podestà nominato dal governo, sono nominati i podestà di Bucine (Luigi Migliorini), Cavriglia (Corrado Piazzesi), Loro Ciuffenna (Enrico Baccini), Montevarchi (Tindaro Darchi), San Giovanni Valdarno (Giuseppe Giovanni Bizzarri) e Terranuova Bracciolini (Ferdinando Gigolini) (notizia da Arezzo nel settimanale degli emigrati «La Verità» di Waterbury, 9 aprile 1927, Library of Congress)."],
  ["7 apr 1937","ventennio","Spagna, Carrascal de Huesca: cade il minatore anarchico Aurelio Aiacci di Cavriglia, e il fratello Terzilio è ferito."],
  ["20 set 1938","ventennio","Spagna, Corbera d'Ebro: cade Bruno Benucci di Cavriglia, Brigata Garibaldi."],
  ["10 apr 1944","guerra","Bombardamento alleato su Figline: tre morti."],
