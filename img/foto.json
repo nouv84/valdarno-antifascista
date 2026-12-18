@@ -1131,5 +1131,44 @@
    "pagina": "https://memo.anpi.it/monumenti/4537/fiore-del-partigiano/",
    "alt_en": "The 2023 plaque at the Croce del Pratomagno naming the 23rd Pio Borri brigade, the «outside bands», the Mameli brigade and the 22nd Lanciotto brigade"
   }
+ ],
+ "formazione-raggruppamento-monte-amiata": [
+  {
+   "file": "memo-cippo-zamponi-pratovalle.jpg",
+   "w": 904,
+   "h": 1200,
+   "alt": "Il cippo sul luogo dove cadde il partigiano Mario Zamponi, a Pratovalle, l'11 luglio 1944",
+   "autore": "Marco Fanti",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0",
+   "pagina": "https://memo.anpi.it/monumenti/4944/cippo-a-zamponi/",
+   "alt_en": "The memorial stone where the partisan Mario Zamponi fell, at Pratovalle, on 11 July 1944"
+  }
+ ],
+ "formazione-banda-renzino": [
+  {
+   "file": "memo-monumento-partigiani-civitella-modesta-rossi.jpg",
+   "w": 624,
+   "h": 1216,
+   "alt": "Il monumento del 1974 ai partigiani di Civitella in Val di Chiana, con il nome della staffetta Modesta Rossi, medaglia d'oro",
+   "autore": "Giovanni Baldini",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0",
+   "pagina": "https://memo.anpi.it/monumenti/151/monumento-ai-partigiani/",
+   "alt_en": "The 1974 memorial to the partisans of Civitella in Val di Chiana, with the name of the courier Modesta Rossi, gold medal"
+  }
+ ],
+ "formazione-formazione-perseo": [
+  {
+   "file": "memo-monumento-caduti-pratomagno-castelfranco.jpg",
+   "w": 480,
+   "h": 640,
+   "alt": "Il monumento ai caduti del Pratomagno a Castelfranco di Sopra, del 1981",
+   "autore": "Giovanni Baldini",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0",
+   "pagina": "https://memo.anpi.it/monumenti/115/monumento-ai-caduti-del-pratomagno/",
+   "alt_en": "The memorial to the dead of the Pratomagno at Castelfranco di Sopra, from 1981"
+  }
  ]
 }
