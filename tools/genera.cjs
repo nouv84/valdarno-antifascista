@@ -439,7 +439,7 @@ const jRows = kws => D.J.filter(j => has(j[1], kws)).map(j => [j[0], esc(j[1]), 
 const calRows = kws => D.CAL.filter(c => has(c[2] + ' ' + c[3], kws)).map(c => [/^\d/.test(String(c[1])) ? `${c[1]} ${['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'][c[0]]}` : String(c[1]).replace('mag–giu', 'tra maggio e giugno'), `<b>${esc(c[2])}</b> · ${esc(c[3])}`]);
 const opereRows = kws => D.O.filter(o => has(o.join(' '), kws)).map(o => [esc(o[0]), `<b>${esc(o[1])}</b><br><span class="src">${esc(o[2])}</span>`, esc(o[3])]);
 /* luoghi con una sezione dedicata in un'altra pagina: il nome diventa un collegamento */
-const LUOGO_LINK = { 'Ex campo PG 82': ['campo-laterina.html', 'en-deportati.html#s-laterina'] };
+const LUOGO_LINK = { 'Ex campo PG 82': ['campo-laterina.html', 'en-campo-laterina.html'] };
 const luogoNome = (n, en) => LUOGO_LINK[n] ? `<b><a href="${LUOGO_LINK[n][en ? 1 : 0]}">${esc(n)}</a></b>` : `<b>${esc(n)}</b>`;
 const luoghiRows = list => list.map(i => D.luoghi[i]).filter(Boolean).map(l => [luogoNome(l[0]), esc(l[1]) , esc(l[2]), esc(l[3])]);
 const ptsLuoghi = list => list.filter(i => D.LC[i]).map(i => [D.LC[i][1], D.LC[i][0], D.luoghi[i][0]]);
