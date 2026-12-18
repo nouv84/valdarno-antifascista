@@ -123,7 +123,17 @@
   "data": "",
   "iscrizione": "DA BARBARO NEMICO\nIL 4 LUGLIO 1944\nALDINUCCI LORENO\nBALDI ANGIOLO\nBALDI CORRADO\nBALDI TARCISIO\nBURSI NELLO\nBURSI SIRO\nMIGLIORINI GINO",
   "lat": 43.39282,
-  "lon": 11.643616
+  "lon": 11.643616,
+  "foto": "memo-cippo-eccidio-badia-a-roti-tugliano.jpg",
+  "fotocred": {
+   "w": 900,
+   "h": 1200,
+   "autore": "Alessandro Bargellini",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0/",
+   "pagina": "https://memo.anpi.it/monumenti/879/cippo-di-tugliano/",
+   "fonte": "MEMO, ANPI"
+  }
  },
  {
   "comune": "bucine",
@@ -228,7 +238,17 @@
   "data": "",
   "iscrizione": "FUCILATI PER RAPPRESAGLIA\nRAGGIOLI PIETRO\nMANZARDO ANTONIO\n29 6 1944     ORE 23",
   "lat": 43.462781,
-  "lon": 11.612497
+  "lon": 11.612497,
+  "foto": "memo-lapide-raggioli-manzardo-pogi.jpg",
+  "fotocred": {
+   "w": 1200,
+   "h": 801,
+   "autore": "Alessandro Bargellini",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0/",
+   "pagina": "https://memo.anpi.it/monumenti/874/lapide-a-raggioli-e-manzardo/",
+   "fonte": "MEMO, ANPI"
+  }
  },
  {
   "comune": "bucine",
@@ -658,7 +678,17 @@
   "data": "",
   "iscrizione": "",
   "lat": 43.649542,
-  "lon": 11.554214
+  "lon": 11.554214,
+  "foto": "memo-croce-nannucci-berlingozzi.jpg",
+  "fotocred": {
+   "w": 800,
+   "h": 1200,
+   "autore": "Giovanni Baldini",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0/",
+   "pagina": "https://memo.anpi.it/monumenti/4515/croce-a-nannucci-e-berlingozzi/",
+   "fonte": "MEMO, ANPI"
+  }
  },
  {
   "comune": "castelfranco-piandisco",
@@ -783,7 +813,17 @@
   "data": "1985",
   "iscrizione": "Monumento ai caduti della resistenza e Murale della memoria.\n(V .Venturi 1985-1991).",
   "lat": 43.541971,
-  "lon": 11.452
+  "lon": 11.452,
+  "foto": "memo-monumento-caduti-resistenza-castelnuovo-sabbioni.jpg",
+  "fotocred": {
+   "w": 640,
+   "h": 480,
+   "autore": "Giovanni Baldini",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0/",
+   "pagina": "https://memo.anpi.it/monumenti/1729/monumento-ai-caduti-della-resistenza/",
+   "fonte": "MEMO, ANPI"
+  }
  },
  {
   "comune": "cavriglia",
