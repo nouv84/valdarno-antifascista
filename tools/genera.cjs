@@ -130,7 +130,7 @@ const COMUNI = [
     nota: 'Il Comune è nato nel 2018 dalla fusione di Laterina e Pergine Valdarno: le fonti storiche li citano separati.',
     archivio: `<p>Il 15 ottobre 1946 al passaggio a livello di Rimaggio, fra Ponticino e Laterina, il Rapido Roma–Firenze investe un'autocorriera: muoiono dodici persone. Le sbarre erano fuori uso dalla guerra e il ponte di Rimaggio, fatto saltare dai tedeschi, non era ancora stato ricostruito. La storia è nella pagina <a href="dopo.html#dopo-rimaggio">Dopoguerra</a>.</p>
 <p class="src">Fonte: F. Zamponi, <i>Il disastro ferroviario di Rimaggio. 15 ottobre 1946</i>, Consiglio regionale della Toscana, 2022 (<a href="https://www.consiglio.regione.toscana.it/upload/eda/pubblicazioni/pub4168.pdf" rel="noopener">PDF</a>).</p>
-<p>Dopo il passaggio del fronte gli Alleati usano l'ex campo PG 82 per i prigionieri tedeschi, dal novembre 1944 all'aprile 1945. Poi diventa un campo di internamento per civili e chiude nel febbraio 1947. La storia del campo è nella pagina <a href="deportati.html#campo-laterina">Deportati</a>.</p>
+<p>Dopo il passaggio del fronte gli Alleati usano l'ex campo PG 82 per i prigionieri tedeschi, dal novembre 1944 all'aprile 1945. Poi diventa un campo di internamento per civili e chiude nel febbraio 1947. La storia del campo è nella pagina <a href="campo-laterina.html">Deportati</a>.</p>
 <p class="src">Fonte: P. L. Ballini (a cura di), <i>La Resistenza in Toscana. I verbali del Comitato toscano di liberazione nazionale (ottobre 1943 – giugno 1945)</i>, Consiglio regionale della Toscana, Edizioni dell'Assemblea, 2025, tomo I, p. 379, nota 135.</p>` },
   { slug: 'reggello', nome: 'Reggello', prov: 'Firenze', geo: [43.683, 11.53], alias: ['Reggello'],
     fraz: ['Cascia', 'Vallombrosa', 'Secchieta', 'Uomo di Sasso', 'Saltino', 'Tosi', 'Donnini', 'Pietrapiana', 'Cancelli', 'Leccio', 'Sant\'Ellero'],
@@ -439,7 +439,7 @@ const jRows = kws => D.J.filter(j => has(j[1], kws)).map(j => [j[0], esc(j[1]), 
 const calRows = kws => D.CAL.filter(c => has(c[2] + ' ' + c[3], kws)).map(c => [/^\d/.test(String(c[1])) ? `${c[1]} ${['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'][c[0]]}` : String(c[1]).replace('mag–giu', 'tra maggio e giugno'), `<b>${esc(c[2])}</b> · ${esc(c[3])}`]);
 const opereRows = kws => D.O.filter(o => has(o.join(' '), kws)).map(o => [esc(o[0]), `<b>${esc(o[1])}</b><br><span class="src">${esc(o[2])}</span>`, esc(o[3])]);
 /* luoghi con una sezione dedicata in un'altra pagina: il nome diventa un collegamento */
-const LUOGO_LINK = { 'Ex campo PG 82': ['deportati.html#campo-laterina', 'en-deportati.html#s-laterina'] };
+const LUOGO_LINK = { 'Ex campo PG 82': ['campo-laterina.html', 'en-deportati.html#s-laterina'] };
 const luogoNome = (n, en) => LUOGO_LINK[n] ? `<b><a href="${LUOGO_LINK[n][en ? 1 : 0]}">${esc(n)}</a></b>` : `<b>${esc(n)}</b>`;
 const luoghiRows = list => list.map(i => D.luoghi[i]).filter(Boolean).map(l => [luogoNome(l[0]), esc(l[1]) , esc(l[2]), esc(l[3])]);
 const ptsLuoghi = list => list.filter(i => D.LC[i]).map(i => [D.LC[i][1], D.LC[i][0], D.luoghi[i][0]]);
@@ -900,6 +900,7 @@ fs.writeFileSync(path.join(__dirname, 'anniversari.json'), JSON.stringify(ANNIV,
 require('./extra2.cjs')({ D, page, sec, table, esc, out, sidx, testo, COMUNI, inComune, comuneStats, ROOT, slug, B });
 require('./extra3.cjs')({ page, sec, esc, out, sidx, testo, cards });
 require('./extra4.cjs')({ page, sec, esc, out, sidx, testo, cards });
+require('./laterina.cjs')({ page, sec, esc, out, sidx, testo, cards, omap });
 require('./vita.cjs')({ page, sec, out, sidx, testo });
 require('./lavoro.cjs')({ page, sec, out, sidx, testo, cards });
 require('./cartelli.cjs')({ D, page, esc, out, sidx, testo, ROOT });
@@ -1050,7 +1051,7 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html'))) {
   n = n.replace(/(<link rel="stylesheet" href="site\.css[^"]*">)/, `$1\n<link rel="stylesheet" href="museo.css?v=${VER('museo.css')}">`);
   // menu: lo stesso in tutte le pagine, con la voce della pagina corrente evidenziata
   {
-    const G = [['Storia', [['ventennio.html', 'Ventennio'], ['luoghi-regime.html', 'Luoghi del regime'], ['guerra.html', 'Guerra e Resistenza'], ['partigiani.html', 'Partigiani'], ['stranieri.html', 'Stranieri nella Resistenza'], ['alleati.html', 'I soldati alleati'], ['stragi.html', 'Le stragi'], ['preti.html', 'I preti nella guerra'], ['estate-1944.html', "L'estate del 1944"], ['numeri.html', 'Le stragi in numeri'], ['deportati.html', 'Deportati'], ['dopo.html', 'Il dopoguerra'], ['lavoro.html', 'Il lavoro e le lotte'], ['giustizia.html', 'Giustizia'], ['reparti.html', 'I reparti responsabili'], ['donne.html', 'Le donne'], ['giovani.html', 'I più giovani'], ['vita-quotidiana.html', 'La vita quotidiana']]],
+    const G = [['Storia', [['ventennio.html', 'Ventennio'], ['luoghi-regime.html', 'Luoghi del regime'], ['guerra.html', 'Guerra e Resistenza'], ['partigiani.html', 'Partigiani'], ['stranieri.html', 'Stranieri nella Resistenza'], ['alleati.html', 'I soldati alleati'], ['stragi.html', 'Le stragi'], ['preti.html', 'I preti nella guerra'], ['estate-1944.html', "L'estate del 1944"], ['numeri.html', 'Le stragi in numeri'], ['deportati.html', 'Deportati'], ['campo-laterina.html', 'Il campo di Laterina'], ['dopo.html', 'Il dopoguerra'], ['lavoro.html', 'Il lavoro e le lotte'], ['giustizia.html', 'Giustizia'], ['reparti.html', 'I reparti responsabili'], ['donne.html', 'Le donne'], ['giovani.html', 'I più giovani'], ['vita-quotidiana.html', 'La vita quotidiana']]],
       ['Memoria', [['nomi.html', 'I nomi'], ['comuni.html', 'Comuni'], ['cognomi.html', 'Cerca un cognome'], ['persone.html', 'Persone'], ['episodi.html', 'Episodi'], ['luoghi.html', 'Luoghi'], ['cosa-resta.html', 'Cosa resta'], ['voci.html', 'Voci e opere'], ['cronologia.html', 'Cronologia'], ['anniversari.html', 'Anniversari'], ['percorsi.html', 'Percorsi da scaricare']]],
       ['Fonti', [['fonti.html', 'Fonti e bibliografia'], ['documenti.html', "Documenti d'archivio"], ['domande.html', 'Domande e risposte'], ['ricercatori.html', 'Cosa manca'], ['glossario.html', 'Glossario'], ['insegnanti.html', 'Per insegnanti'], ['raccogliere-testimonianze.html', 'Raccogliere una testimonianza']]]];
     const links = G.map(([t, l]) => `<div class="grpn${l.some(([h]) => h === f) ? ' cur' : ''}"><button type="button" aria-expanded="false">${t} <span aria-hidden="true">▾</span></button><div class="menu${l.length > 12 ? ' lunga' : ''}">${l.map(([h, n]) => `<a href="${h}"${h === f ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</div></div>`).join('');
