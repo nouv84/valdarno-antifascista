@@ -381,6 +381,10 @@ const testiHtml = (sl) => {
   return h;
 };
 // approfondimenti sui reparti responsabili, per pagina di strage
+/* carte segnalate da inventari, non ancora consultate */
+const ARCH = {
+  'strage-cavriglia': `<p>Il MINE, Museo delle miniere e del territorio di Cavriglia, conserva un fondo di cartelle sugli eccidi del luglio 1944 e sulla storia delle miniere. Il sommario del fondo segnala documenti che non abbiamo ancora potuto leggere e che chi fa ricerca può chiedere al museo.</p><ul><li>I testi di due trasmissioni di Radio Londra: «German ferocity in Valdarno», del 19 ottobre 1944, e «Italian Correspondent», del giorno dopo.</li><li>L'intervista al vescovo di Fiesole Giovanni Giorgis «Come la barbarie tedesca infierì nel Valdarno», uscita su «Il Popolo» il 12 novembre 1944. Del vescovo ci sono anche il resoconto «Dopo un doloroso pellegrinaggio», nel Bollettino ufficiale della diocesi, e la lettera pastorale per la Quaresima 1945 «Sotto il torchio della tribolazione».</li><li>Undici cronache e diari di sacerdoti su Castelnuovo, Massa, Meleto, San Cipriano, San Martino e Cavriglia, e le notizie sugli eccidi del 4 e dell'11 luglio tratte dal «Liber Chronicus» della chiesa di San Donato a Castelnuovo, trascritte da Emilio Polverini.</li><li>Tredici lettere di don Narciso Polvani, pievano di San Pancrazio, al vescovo, scritte fra il 10 luglio e il 9 settembre 1944, con le sue cronache dei mesi da luglio a novembre.</li><li>La relazione del sindaco Priamo Bigiandi «Notizie sugli eccidi fatti dai tedeschi in questo Comune», del 4 marzo 1947.</li><li>Le 205 richieste di sentenza per trascrivere l'atto di morte di chi era morto nel 1944 senza che il decesso fosse denunciato, in copia dall'archivio storico del Comune di Cavriglia.</li></ul><p class="src">Fonti: sommario dei contenuti delle cartelle del fondo sulla guerra e sulle miniere, MINE, Museo delle miniere e del territorio di Cavriglia, cartelle A2.05, A3.01, A3.02 e A3.05.</p>`,
+};
 const RESP = {
   'strage-cavriglia': `<h3>I reparti, secondo la ricerca di Carlo Gentile (1998)</h3>
 <p>Nel 1998 lo storico Carlo Gentile ha confrontato l'inchiesta britannica del 1944 (fascicolo WO 204/11477) con i documenti tedeschi. Gli inquirenti inglesi avevano attribuito «al di là di ogni ragionevole dubbio» le stragi di Castelnuovo dei Sabbioni, Le Màtole, Poggio alle Valli, Corneto e San Pancrazio di Cavriglia a un reparto motorizzato di circa settanta uomini, arrivato verso il 25 giugno a Terranuova Bracciolini e comandato da un ufficiale che i testimoni chiamano «Wolf», mai identificato. Del reparto faceva parte Rudolf Groner, nato nel 1921 nell'Alta Slesia, che davanti a dei civili ammise di aver preso parte alla strage di Castelnuovo. Gentile lo colloca nella 3ª compagnia autotrasporti delle truppe dei rifornimenti della «Hermann Göring», la stessa sospettata per Civitella. Il comando era a Bagno a Ripoli, nelle ville Silvano e Cattani, agli ordini del maggiore Günther Rahls, che guidava tutti i rifornimenti della divisione.</p>
@@ -472,6 +476,7 @@ STRAGI.forEach((S, si) => {
   body += sec('Cronologia', tl(evRows(S.kw)), 'cronologia');
   body += sec('Luoghi della memoria', table(['Luogo', 'Comune', 'Cosa si ricorda', 'Ricorrenza'], luoghiRows(S.luoghi)) + (calRows(S.kw).length ? `<h3>Anniversari</h3>` + table(['Data', 'Cerimonia'], calRows(S.kw)) : ''), 'luoghi');
   body += sec('Libri, film e testimonianze', table(['Tipo', 'Opera', 'Di che cosa parla'], opereRows(S.kw)), 'opere');
+  if (ARCH[S.slug]) body += sec('Carte d\'archivio ancora da leggere', ARCH[S.slug], 'archivio');
   body += sec('Video e documentari', videoHtml(S.slug), 'video');
   body += sec('Sulla stampa', stampaHtml(S.slug), 'stampa');
   const altri = STRAGI.filter(o => o !== S);
