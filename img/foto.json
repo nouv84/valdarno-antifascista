@@ -483,6 +483,17 @@
    "licenza": "CC BY-SA 4.0",
    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
    "pagina": "https://commons.wikimedia.org/wiki/File:Cippo_secchieta_-_Dedicato_agli_11_partigiani_che_nella_primavera_del_1944_persero_la_vita.jpg"
+  },
+  {
+   "file": "memo-monumento-caduti-pontifogno-reggello.jpg",
+   "w": 800,
+   "h": 1200,
+   "alt": "Il monumento ai caduti di Pontifogno, nel Comune di Reggello, con i sei nomi del 1944, fra cui un polacco ricordato solo come Giovanni",
+   "autore": "Giovanni Baldini",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0",
+   "pagina": "https://memo.anpi.it/monumenti/4530/monumento-ai-caduti-di-pontifogno/",
+   "alt_en": "The memorial to the dead of Pontifogno, in the Comune of Reggello, with six names from 1944, among them a Pole remembered only as Giovanni"
   }
  ],
  "index": [
@@ -865,6 +876,39 @@
    "licenza": "CC BY-SA 4.0",
    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
    "pagina": "https://commons.wikimedia.org/wiki/File:LoroCiuffennaAnciolinaMonumentoAiCaduti2.jpg"
+  },
+  {
+   "file": "memo-lapide-martiri-loggia-loro-ciuffenna.jpg",
+   "w": 1200,
+   "h": 800,
+   "alt": "La lapide posta nel 1945 dal CLN e dal Comune di Loro Ciuffenna sotto la loggia, con i nomi dei «martiri della barbarie nazi-fascista»",
+   "autore": "Giovanni Baldini",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0",
+   "pagina": "https://memo.anpi.it/monumenti/296/lapide-della-loggia/",
+   "alt_en": "The plaque placed in 1945 by the CLN and the Comune of Loro Ciuffenna under the loggia, with the names of the «martyrs of Nazi-Fascist barbarity»"
+  },
+  {
+   "file": "memo-graffiti-vedetta-partigiana-loro-ciuffenna.jpg",
+   "w": 1200,
+   "h": 904,
+   "alt": "La roccia di un posto di vedetta partigiana nel territorio di Loro Ciuffenna, con i segni incisi nel 1944",
+   "autore": "Marco Fanti",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0",
+   "pagina": "https://memo.anpi.it/monumenti/5125/graffiti-della-vedetta-partigiana/",
+   "alt_en": "The rock of a partisan lookout post near Loro Ciuffenna, with marks carved in 1944"
+  },
+  {
+   "file": "memo-targa-distruzione-rocca-ricciarda.jpg",
+   "w": 1200,
+   "h": 900,
+   "alt": "La targa del 2017 a Rocca Ricciarda in memoria della distruzione del paese per mano nazifascista, il 13 luglio 1944",
+   "autore": "Fabio Piccioli",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0",
+   "pagina": "https://memo.anpi.it/monumenti/6934/targa-per-la-distruzione-di-rocca-ricciarda/",
+   "alt_en": "The 2017 plaque at Rocca Ricciarda recalling the destruction of the village by the Nazi-Fascists on 13 July 1944"
   }
  ],
  "lapidi-lettori": [
@@ -947,6 +991,43 @@
    "autore": "segnalazione di un lettore",
    "licenza": "CC BY-SA 4.0",
    "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ ],
+ "comune-rignano-sullarno": [
+  {
+   "file": "memo-lapide-bombardamento-centrale-rignano-1943.jpg",
+   "w": 1200,
+   "h": 747,
+   "alt": "La lapide del 1952 per le cinque vittime del bombardamento della centrale idroelettrica di Rignano, nella notte del 12 novembre 1943",
+   "autore": "Sezione ANPI Rignano e Reggello",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0",
+   "pagina": "https://memo.anpi.it/monumenti/5276/lapide-ai-caduti-per-il-bombardamento/",
+   "alt_en": "The 1952 plaque for the five victims of the bombing of the Rignano hydroelectric power station on the night of 12 November 1943"
+  },
+  {
+   "file": "memo-lapide-bombardamenti-san-martino-a-prugnano-rignano.jpg",
+   "w": 640,
+   "h": 945,
+   "alt": "La lapide di San Martino a Prugnano per i civili del paese morti nei bombardamenti aerei del 1944",
+   "autore": "Sezione ANPI Rignano e Reggello",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0",
+   "pagina": "https://memo.anpi.it/monumenti/5278/lapide-ai-caduti-per-il-bombardamento-di-molinuzzo/",
+   "alt_en": "The plaque at San Martino a Prugnano for the villagers killed in the air raids of 1944"
+  }
+ ],
+ "strage-le-matole": [
+  {
+   "file": "memo-cappella-vittime-castelnuovo-matole.jpg",
+   "w": 904,
+   "h": 1200,
+   "alt": "La cappella delle vittime di Castelnuovo dei Sabbioni e delle Màtole, sotto la chiesa di Castelnuovo",
+   "autore": "Giovanni Baldini",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0",
+   "pagina": "https://memo.anpi.it/monumenti/7610/cappella-delle-vittime-di-castelnuovo-e-de-le-matole/",
+   "alt_en": "The chapel for the victims of Castelnuovo dei Sabbioni and Le Màtole, below the church of Castelnuovo"
   }
  ]
 }
