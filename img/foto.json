@@ -1029,5 +1029,55 @@
    "pagina": "https://memo.anpi.it/monumenti/7610/cappella-delle-vittime-di-castelnuovo-e-de-le-matole/",
    "alt_en": "The chapel for the victims of Castelnuovo dei Sabbioni and Le Màtole, below the church of Castelnuovo"
   }
+ ],
+ "strage-bucine-luglio-1944": [
+  {
+   "file": "memo-cippo-perelli-bucine.jpg",
+   "w": 844,
+   "h": 1200,
+   "alt": "Il cippo di Perelli, nel Comune di Bucine, dove la sera del 7 luglio 1944 furono fucilati cinque uomini",
+   "autore": "Alessandro Bargellini",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0",
+   "pagina": "https://memo.anpi.it/monumenti/877/cippo-di-perelli/",
+   "alt_en": "The memorial stone at Perelli, in the Comune of Bucine, where five men were shot on the evening of 7 July 1944"
+  }
+ ],
+ "strage-loro-ciuffenna-luglio-1944": [
+  {
+   "file": "memo-cippo-trappola-loro-ciuffenna.jpg",
+   "w": 800,
+   "h": 1200,
+   "alt": "Il cippo dei partigiani alla Trappola, con i dieci nomi, fra cui un soldato di Trapani e un ignoto",
+   "autore": "Giovanni Baldini",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0",
+   "pagina": "https://memo.anpi.it/monumenti/298/cippo-della-trappola/",
+   "alt_en": "The partisans' memorial stone at La Trappola, with ten names, among them a soldier from Trapani and an unknown man"
+  },
+  {
+   "file": "memo-chiesa-pratovalle-don-dante-ricci.jpg",
+   "w": 1200,
+   "h": 904,
+   "alt": "La chiesa di Pratovalle, con la targa in ricordo del parroco don Dante Ricci, ucciso nel luglio 1944",
+   "autore": "Marco Fanti",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0",
+   "pagina": "https://memo.anpi.it/monumenti/4932/lastre-a-ricci/",
+   "alt_en": "The church of Pratovalle, with the plaque in memory of the parish priest don Dante Ricci, killed in July 1944"
+  }
+ ],
+ "strage-san-giustino-ponte-orenaccio": [
+  {
+   "file": "memo-monumento-grotta-san-giustino.jpg",
+   "w": 1200,
+   "h": 800,
+   "alt": "Il monumento della Grotta, con i sei nomi delle vittime civili del 3 luglio 1944",
+   "autore": "Giovanni Baldini",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0",
+   "pagina": "https://memo.anpi.it/monumenti/295/monumento-della-grotta/",
+   "alt_en": "The memorial at La Grotta, with the six names of the civilian victims of 3 July 1944"
+  }
  ]
 }
