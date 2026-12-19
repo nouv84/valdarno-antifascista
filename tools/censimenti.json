@@ -1,0 +1,222 @@
+{
+ "_nota": "Dati dei Comuni com'erano allora. Popolazione residente (legale) ai censimenti, riscontrata sui volumi ISTAT; industria: censimento industriale e commerciale del 15 ottobre 1927, vol. I. Usati da tools/genera.cjs (riquadro «In cifre» delle pagine dei Comuni) e controllati da tools/controlli/dati.cjs contro le tabelle di ventennio.html.",
+ "anni": [
+  1911,
+  1921,
+  1931,
+  1936,
+  1951
+ ],
+ "comuni": [
+  {
+   "nome": "Bucine",
+   "pagina": "bucine",
+   "popolazione": {
+    "1911": 8719,
+    "1921": 8966,
+    "1931": 9256,
+    "1936": 9232,
+    "1951": 9376
+   },
+   "industria1927": {
+    "esercizi": 176,
+    "addetti": 456
+   }
+  },
+  {
+   "nome": "Castelfranco di Sopra",
+   "pagina": "castelfranco-piandisco",
+   "popolazione": {
+    "1911": 3475,
+    "1921": 3697,
+    "1931": 3379,
+    "1936": 3268,
+    "1951": 3234
+   },
+   "industria1927": {
+    "esercizi": 42,
+    "addetti": 79
+   }
+  },
+  {
+   "nome": "Pian di Scò",
+   "pagina": "castelfranco-piandisco",
+   "popolazione": {
+    "1911": 3734,
+    "1921": 3960,
+    "1931": 3971,
+    "1936": 3924,
+    "1951": 3792
+   },
+   "industria1927": {
+    "esercizi": 98,
+    "addetti": 245
+   }
+  },
+  {
+   "nome": "Cavriglia",
+   "pagina": "cavriglia",
+   "popolazione": {
+    "1911": 8908,
+    "1921": 10199,
+    "1931": 9657,
+    "1936": 8969,
+    "1951": 9474
+   },
+   "industria1927": {
+    "esercizi": 134,
+    "addetti": 1825
+   }
+  },
+  {
+   "nome": "Figline Valdarno",
+   "pagina": "figline-e-incisa-valdarno",
+   "popolazione": {
+    "1911": 12034,
+    "1921": 12256,
+    "1931": 12481,
+    "1936": 12621,
+    "1951": 13054
+   },
+   "industria1927": {
+    "esercizi": 359,
+    "addetti": 963
+   }
+  },
+  {
+   "nome": "Incisa in Val d'Arno",
+   "pagina": "figline-e-incisa-valdarno",
+   "popolazione": {
+    "1911": 4501,
+    "1921": 4618,
+    "1931": 4607,
+    "1936": 4611,
+    "1951": 4524
+   },
+   "industria1927": {
+    "esercizi": 73,
+    "addetti": 340
+   }
+  },
+  {
+   "nome": "Laterina",
+   "pagina": "laterina-pergine-valdarno",
+   "popolazione": {
+    "1911": 2815,
+    "1921": 3052,
+    "1931": 3158,
+    "1936": 3322,
+    "1951": 4487
+   },
+   "industria1927": {
+    "esercizi": 71,
+    "addetti": 149
+   }
+  },
+  {
+   "nome": "Loro Ciuffenna",
+   "pagina": "loro-ciuffenna",
+   "popolazione": {
+    "1911": 6273,
+    "1921": 6222,
+    "1931": 5795,
+    "1936": 5616,
+    "1951": 5203
+   },
+   "industria1927": {
+    "esercizi": 95,
+    "addetti": 257
+   }
+  },
+  {
+   "nome": "Montevarchi",
+   "pagina": "montevarchi",
+   "popolazione": {
+    "1911": 13118,
+    "1921": 13918,
+    "1931": 15389,
+    "1936": 15695,
+    "1951": 16920
+   },
+   "industria1927": {
+    "esercizi": 397,
+    "addetti": 3565
+   }
+  },
+  {
+   "nome": "Pergine Valdarno",
+   "pagina": "laterina-pergine-valdarno",
+   "popolazione": {
+    "1911": 2816,
+    "1921": 2948,
+    "1931": 3046,
+    "1936": 3054,
+    "1951": 3099
+   },
+   "industria1927": {
+    "esercizi": 48,
+    "addetti": 398
+   }
+  },
+  {
+   "nome": "Reggello",
+   "pagina": "reggello",
+   "popolazione": {
+    "1911": 13891,
+    "1921": 14042,
+    "1931": 14307,
+    "1936": 14389,
+    "1951": 14173
+   },
+   "industria1927": {
+    "esercizi": 477,
+    "addetti": 1154
+   }
+  },
+  {
+   "nome": "Rignano sull'Arno",
+   "pagina": "rignano-sullarno",
+   "popolazione": {
+    "1911": 6381,
+    "1921": 6652,
+    "1931": 6725,
+    "1936": 6622,
+    "1951": 6441
+   },
+   "industria1927": {
+    "esercizi": 89,
+    "addetti": 269
+   }
+  },
+  {
+   "nome": "San Giovanni Valdarno",
+   "pagina": "san-giovanni-valdarno",
+   "popolazione": {
+    "1911": 8957,
+    "1921": 10019,
+    "1931": 10422,
+    "1936": 10631,
+    "1951": 13314
+   },
+   "industria1927": {
+    "esercizi": 229,
+    "addetti": 2378
+   }
+  },
+  {
+   "nome": "Terranuova Bracciolini",
+   "pagina": "terranuova-bracciolini",
+   "popolazione": {
+    "1911": 10539,
+    "1921": 11378,
+    "1931": 11561,
+    "1936": 11655,
+    "1951": 11921
+   },
+   "industria1927": {
+    "esercizi": 186,
+    "addetti": 396
+   }
+  }
+ ]
+}
