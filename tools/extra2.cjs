@@ -184,7 +184,7 @@ ${pts.map(([l, c], n) => `<rtept lat="${c[1]}" lon="${c[0]}"><name>${n + 1}. ${x
 <li><a href="cosa-resta.html">Cosa resta oggi</a>: vie, piazze e scuole intitolate.</li>
 </ul>
 <h3>Da scaricare</h3><ul>
-<li><a href="dati/episodi-1944.csv">Gli episodi del 1944</a> e <a href="dati/vittime-1944.csv">le vittime del 1944</a>, in formato CSV.</li>
+<li>Le tabelle principali in formato CSV, dagli episodi del 1944 alla popolazione e al voto del 1946, sono nella pagina <a href="ricercatori.html#s-dati">Cosa manca</a>, alla voce «Dati aperti».</li>
 <li>Le cifre su cui le fonti non sono d'accordo sono raccolte nella pagina <a href="ricercatori.html#s-cifre">Cosa manca</a>.</li>
 </ul>`, 'tutti') +
       `<p class="src">I numeri possono cambiare quando le ricerche aggiungono o correggono nomi. Le cifre che le fonti danno in modo diverso sono nella pagina <a href="ricercatori.html">Cosa manca</a>.</p>` +
