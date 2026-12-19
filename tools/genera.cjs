@@ -46,8 +46,8 @@ const STRAGI = [
     titolo: 'Le stragi di San Giustino e del Ponte Orenaccio', k: 'Strage · 3–6 luglio 1944', kw: ['San Giustino', 'Orenaccio'] },
   { slug: 'strage-bucine-luglio-1944', idx: [7], albo: [5], luoghi: [13], data: '1944-07-07', comuni: ['bucine'],
     titolo: 'Le stragi di Bucine, 7–11 luglio 1944', k: 'Strage · 7–11 luglio 1944', kw: ['Campitello', 'Ristolli', 'Capannole', 'San Leolino', 'Perelli', 'Bucine, 7'] },
-  { slug: 'strage-loro-ciuffenna-luglio-1944', idx: [8], albo: [7], luoghi: [], data: '1944-07-11', comuni: ['loro-ciuffenna'],
-    titolo: 'Le uccisioni di Loro Ciuffenna, 11–12 luglio 1944', k: 'Strage · 11–12 luglio 1944', kw: ['Faeto', 'Loro Ciuffenna'] },
+  { slug: 'strage-loro-ciuffenna-luglio-1944', idx: [8], albo: [7], luoghi: [20], data: '1944-07-11', comuni: ['loro-ciuffenna'],
+    titolo: 'Le uccisioni di Loro Ciuffenna, 11–12 luglio 1944', k: 'Strage · 11–12 luglio 1944', kw: ['Faeto', 'Loro Ciuffenna', 'Trappola', 'Pratovalle'] },
   { slug: 'strage-villa-il-focardo', idx: [9], albo: [9], luoghi: [14], data: '1944-08-03', comuni: ['rignano-sullarno'],
     titolo: 'La strage di Villa Il Focardo', k: 'Strage · 3 agosto 1944', kw: ['Focardo', 'Einstein', 'Badiuzza'] },
 ];
@@ -476,7 +476,7 @@ STRAGI.forEach((S, si) => {
   body += sec(`Le vittime: ${nNomi} nomi`, `<p>Gli elenchi nominativi dell'Atlante delle stragi naziste e fasciste in Italia, con età e, dove la fonte lo dice, mestiere o circostanze. Tutte le vittime della valle sono nell'<a href="nomi.html">albo dei nomi</a>.</p>` + (groups.some(g => g.list.some(p => PDA[`${D.people.indexOf(g)}|${p.n}`])) ? `<p class="src">Alcune vittime hanno una scheda nello <a href="${PDI_HOME}" rel="noopener">schedario Partigiani d'Italia</a>: dopo la guerra le famiglie o i Comuni chiesero per loro il riconoscimento. Il collegamento compare quando nome ed età coincidono; «omonimo da verificare» quando manca l'età o la data di nascita e il confronto non è possibile.</p>` : '') + groups.map(g => names(g, groups.length === 1 && g.list.length < 60)).join(''), 'vittime');
   body += sec('Testimonianze', testiHtml(S.slug), 'testimonianze');
   body += sec('Chi fu e cosa ne seguì', table(['Episodio', 'Reparto', 'Esito giudiziario'], jt.map(r => r.map(esc))) + tl(jRows(S.kw)) + (RESP[S.slug] || '') + procHtml(S.slug) + (jt.length || jRows(S.kw).length ? `<p class="src">Le indagini e i processi sono raccontati nella pagina <a href="giustizia.html">Giustizia</a>.</p>` : ''), 'giustizia');
-  body += sec('Cronologia', tl(evRows(S.kw)), 'cronologia');
+  body += sec('Cronologia', tl(evRows(S.kw).filter(r => !/19[1-3][0-9]/.test(r[0]))), 'cronologia');
   body += sec('Luoghi della memoria', table(['Luogo', 'Comune', 'Cosa si ricorda', 'Ricorrenza'], luoghiRows(S.luoghi)) + (calRows(S.kw).length ? `<h3>Anniversari</h3>` + table(['Data', 'Cerimonia'], calRows(S.kw)) : ''), 'luoghi');
   body += sec('Libri, film e testimonianze', table(['Tipo', 'Opera', 'Di che cosa parla'], opereRows(S.kw)), 'opere');
   if (ARCH[S.slug]) body += sec('Carte d\'archivio ancora da leggere', ARCH[S.slug], 'archivio');
