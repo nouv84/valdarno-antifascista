@@ -191,7 +191,7 @@ ${pts.map(([l, c], n) => `<rtept lat="${c[1]}" lon="${c[0]}"><name>${n + 1}. ${x
       `<div class="ctip" role="status" hidden></div><script>(()=>{document.querySelectorAll('.cscroll').forEach(c=>c.scrollLeft=c.scrollWidth);const t=document.querySelector('.ctip');const show=(g,x,y)=>{t.textContent=g.dataset.tip;t.hidden=false;const r=t.getBoundingClientRect();t.style.left=Math.min(innerWidth-r.width-8,Math.max(8,x-r.width/2))+'px';t.style.top=Math.max(8,y-r.height-12)+'px'};document.querySelectorAll('.chart .bar,.hbars .bar').forEach(g=>{g.addEventListener('pointermove',e=>show(g,e.clientX,e.clientY));g.addEventListener('pointerleave',()=>t.hidden=true);g.addEventListener('focus',()=>{const b=g.getBoundingClientRect();show(g,b.left+b.width/2,b.top)});g.addEventListener('blur',()=>t.hidden=true)})})();</script>`;
     out['numeri.html'] = page({ file: 'numeri.html', title: 'Le stragi del 1944 nel Valdarno in numeri',
       desc: `Le uccisioni del 1944 nel Valdarno superiore in grafici: ${tot} vittime in ${EP.length} episodi, settimana per settimana, Comune per Comune e per età.`,
-      crumbs: [['stragi.html', 'Le stragi']], k: 'Storia · Dati', h1: 'Le stragi in numeri',
+      crumbs: [['stragi.html', 'Le stragi']], k: 'Memoria · Numeri', h1: 'Le stragi in numeri',
       lead: 'Quando, dove e chi: le uccisioni del 1944 nella valle, in cinque grafici. In fondo, l\'indice di tutte le tabelle del sito.', figs: [[String(tot), 'vittime'], [String(EP.length), 'episodi'], [String(med(albo)), "anni, l'età mediana"]], body, cls: 'p-numeri' });
     add('numeri.html', 'Le stragi in numeri', body.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<svg[\s\S]*?<\/svg>/g, ''));
   }
