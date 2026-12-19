@@ -45,7 +45,7 @@ const STRAGI = [
   { slug: 'strage-san-giustino-ponte-orenaccio', idx: [6], albo: [4, 3], luoghi: [12, 11], data: '1944-07-03', comuni: ['loro-ciuffenna'],
     titolo: 'Le stragi di San Giustino e del Ponte Orenaccio', k: 'Strage · 3–6 luglio 1944', kw: ['San Giustino', 'Orenaccio'] },
   { slug: 'strage-bucine-luglio-1944', idx: [7], albo: [5], luoghi: [13], data: '1944-07-07', comuni: ['bucine'],
-    titolo: 'Le stragi di Bucine, 7–11 luglio 1944', k: 'Strage · 7–11 luglio 1944', kw: ['Campitello', 'Ristolli', 'Capannole', 'San Leolino', 'Perelli'] },
+    titolo: 'Le stragi di Bucine, 7–11 luglio 1944', k: 'Strage · 7–11 luglio 1944', kw: ['Campitello', 'Ristolli', 'Capannole', 'San Leolino', 'Perelli', 'Bucine, 7'] },
   { slug: 'strage-loro-ciuffenna-luglio-1944', idx: [8], albo: [7], luoghi: [], data: '1944-07-11', comuni: ['loro-ciuffenna'],
     titolo: 'Le uccisioni di Loro Ciuffenna, 11–12 luglio 1944', k: 'Strage · 11–12 luglio 1944', kw: ['Faeto', 'Loro Ciuffenna'] },
   { slug: 'strage-villa-il-focardo', idx: [9], albo: [9], luoghi: [14], data: '1944-08-03', comuni: ['rignano-sullarno'],
