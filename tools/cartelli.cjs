@@ -13,7 +13,7 @@ module.exports = function cartelli(X) {
     13: 'strage-bucine-luglio-1944.html', 14: 'strage-villa-il-focardo.html', 15: 'deportati.html#dep-calo',
     16: 'luoghi-regime.html#s-laterina', 18: 'comune-montevarchi.html', 19: 'formazione-brigata-lanciotto.html',
     20: 'strage-loro-ciuffenna-luglio-1944.html', 21: 'comune-loro-ciuffenna.html',
-    22: 'comune-san-giovanni-valdarno.html#g-santa-lucia', 23: 'comune-san-giovanni-valdarno.html',
+    22: 'strage-santa-lucia.html', 23: 'comune-san-giovanni-valdarno.html',
   };
   const L = D.luoghi;
   if (L.length !== 25 || L[21][0] !== L[24][0] || L[1][1] !== 'Firenze') throw new Error('cartelli: i luoghi sono cambiati, rivedere DEST');
