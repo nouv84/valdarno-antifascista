@@ -24,6 +24,7 @@ const S = {
     ["Un altro sguardo dall'interno dei reparti", 'I ricordi dei soldati'],
   ],
   'comune-figline-e-incisa-valdarno.html': [
+    ['Nel 1979 lo storico Gianluca Bolis', "L'antifascismo dal 1919 al 1942"],
     ['Le carte del Comitato di liberazione nazionale di Figline', 'Le carte del CLN'],
     ["All'Imperial War Museum di Londra c'è una fotografia", "Una fotografia dell'agosto 1944"],
     ['Il fascicolo «Figline Valdarno» del governo militare alleato', 'Il governo militare alleato'],
