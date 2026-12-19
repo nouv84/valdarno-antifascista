@@ -145,7 +145,7 @@ ${pts.map(([l, c], n) => `<rtept lat="${c[1]}" lon="${c[0]}"><name>${n + 1}. ${x
     const cinque = sett.filter(s => s.t >= Date.UTC(1944, 5, 19) && s.t < Date.UTC(1944, 6, 24)).reduce((a, s) => a + s.v, 0);
     const picco = [...sett].sort((a, b) => b.v - a.v)[0];
     const dalle6 = cl.slice(2).reduce((s, c) => s + c.v, 0);
-    const body = `<p>I numeri delle uccisioni del 1944 nei Comuni del Valdarno superiore, ricavati dagli stessi dati delle altre pagine: gli episodi registrati dall'<a href="https://www.straginazifasciste.it/" rel="noopener">Atlante delle stragi naziste e fasciste in Italia</a> e l'<a href="nomi.html">albo dei nomi</a>. Passa sopra una barra, o selezionala con la tastiera, per leggere il dettaglio. Sotto ogni grafico c'è la tabella con i dati.</p>\n` +
+    const body = `<p>I numeri delle uccisioni del 1944 nei Comuni del Valdarno superiore, ricavati dagli stessi dati delle altre pagine: gli episodi registrati dall'<a href="https://www.straginazifasciste.it/" rel="noopener">Atlante delle stragi naziste e fasciste in Italia</a> e l'<a href="nomi.html">albo dei nomi</a>. Le tabelle sugli altri periodi, dal ventennio al dopoguerra, sono elencate in fondo alla pagina (<a href="#s-tutti">tutti i dati del sito</a>). Passa sopra una barra, o selezionala con la tastiera, per leggere il dettaglio. Sotto ogni grafico c'è la tabella con i dati.</p>\n` +
       sec('Settimana per settimana', `<p>Le vittime per settimana, dal 10 aprile al 20 agosto 1944. In cinque settimane, tra il 19 giugno e il 23 luglio, mentre il fronte attraversa la valle, muoiono ${cinque} persone su ${tot}. La settimana più tragica è quella che inizia il ${new Date(picco.t).getUTCDate()} ${MESI[new Date(picco.t).getUTCMonth()]}, con ${picco.v} vittime.</p>
 <figure class="chartfig"><div class="cscroll">${colonne(sett.map(s => ({ t: fmt(s.t), v: s.v, e: s.e })), { label: 'Vittime per settimana, aprile–agosto 1944', tip: r => `Settimana dal ${r.t}: ${r.v} vittime in ${r.e} episodi`, every: 2 })}</div><figcaption class="cap">Vittime per settimana (da lunedì a domenica). ${senzaGiorno ? `Non ${senzaGiorno === 1 ? 'è contata 1 vittima' : `sono contate ${senzaGiorno} vittime`} di episodi senza giorno preciso.` : ''} Fonte: Atlante delle stragi.</figcaption></figure>` +
         tab('Tabella: vittime per settimana', ['Settimana dal', 'Episodi', 'Vittime'], sett.map(s => [fmt(s.t), s.e, s.v])), 'settimane') +
@@ -161,12 +161,38 @@ ${pts.map(([l, c], n) => `<rtept lat="${c[1]}" lon="${c[0]}"><name>${n + 1}. ${x
       sec("L'età dei partigiani caduti", `<p>I partigiani caduti erano molto più giovani: l'età mediana è ${med(cad)} anni.${noC ? ` Per ${noC} di loro l'età non è nota.` : ''} Vedi l'elenco dei <a href="persone.html#s-caduti">partigiani caduti</a>.</p>
 <figure class="chartfig">${colonne(fC, { label: "Partigiani caduti per fascia d'età", tip: r => `${r.t} anni: ${r.v} partigiani`, w: 440, h: 240 })}<figcaption class="cap">Partigiani caduti per fascia d'età, quando è nota (${cad.length - noC} su ${cad.length}). Fonte: schedario Partigiani d'Italia e lapidi.</figcaption></figure>` +
         tab("Tabella: partigiani caduti per fascia d'età", ['Età', 'Partigiani'], fC.map(f => [f.t, f.v])), 'partigiani') +
+      sec('Tutti i dati del sito', `<p>Le altre tabelle del sito, divise per periodo. Ognuna sta nella pagina che la spiega, con le sue fonti.</p>
+<h3>Il ventennio</h3><ul>
+<li><a href="ventennio.html#v-popolazione">La popolazione ai censimenti, 1911–1951</a>: gli abitanti dei quattordici Comuni della valle.</li>
+<li><a href="ventennio.html#v-industria">Chi lavorava nell'industria, 1927</a>: esercizi e addetti Comune per Comune.</li>
+<li><a href="ventennio.html#v-plebisciti">I plebisciti del 1929 e del 1934</a>: votanti, sì e no nella provincia di Arezzo.</li>
+<li><a href="ventennio.html#v-casellario">Il Casellario politico centrale</a>: i fascicoli dei nati nella valle per Comune e colore politico.</li>
+<li><a href="ventennio.html#v-perseguitati">I perseguitati dal regime</a> e <a href="ventennio.html#v-spagna">i volontari in Spagna</a>.</li>
+</ul>
+<h3>La guerra</h3><ul>
+<li><a href="episodi.html">Tutti gli episodi del 1944</a>, con data, luogo e numero delle vittime.</li>
+<li><a href="nomi.html">L'albo dei nomi</a> delle vittime delle stragi.</li>
+<li><a href="partigiani.html#pCount">Il registro dei partigiani caduti</a> e <a href="partigiani.html#plegend">le formazioni a confronto</a>.</li>
+<li><a href="persone.html#s-schedario">Lo schedario dei partigiani</a>: i nati nella valle per Comune.</li>
+<li><a href="reparti.html">I reparti tedeschi e fascisti</a> responsabili delle stragi e <a href="giustizia.html#giu-stragi">i processi, strage per strage</a>.</li>
+<li><a href="campo-laterina.html">Il campo di prigionia di Laterina</a>, con i lavori dei prigionieri nel 1942–1943.</li>
+</ul>
+<h3>Il dopoguerra</h3><ul>
+<li><a href="dopo.html#dopo-popolazione">Settembre 1944: chi c'era nei paesi</a>, con abitanti, presenti e profughi.</li>
+<li><a href="dopo.html#dopo-sindaci">I primi sindaci eletti nel 1946</a>: votanti, affluenza e consiglieri.</li>
+<li><a href="dopo.html#dopo-voto">Il voto del 2 giugno 1946</a>: referendum e Costituente Comune per Comune.</li>
+<li><a href="cosa-resta.html">Cosa resta oggi</a>: vie, piazze e scuole intitolate.</li>
+</ul>
+<h3>Da scaricare</h3><ul>
+<li><a href="dati/episodi-1944.csv">Gli episodi del 1944</a> e <a href="dati/vittime-1944.csv">le vittime del 1944</a>, in formato CSV.</li>
+<li>Le cifre su cui le fonti non sono d'accordo sono raccolte nella pagina <a href="ricercatori.html#s-cifre">Cosa manca</a>.</li>
+</ul>`, 'tutti') +
       `<p class="src">I numeri possono cambiare quando le ricerche aggiungono o correggono nomi. Le cifre che le fonti danno in modo diverso sono nella pagina <a href="ricercatori.html">Cosa manca</a>.</p>` +
       `<div class="ctip" role="status" hidden></div><script>(()=>{document.querySelectorAll('.cscroll').forEach(c=>c.scrollLeft=c.scrollWidth);const t=document.querySelector('.ctip');const show=(g,x,y)=>{t.textContent=g.dataset.tip;t.hidden=false;const r=t.getBoundingClientRect();t.style.left=Math.min(innerWidth-r.width-8,Math.max(8,x-r.width/2))+'px';t.style.top=Math.max(8,y-r.height-12)+'px'};document.querySelectorAll('.chart .bar,.hbars .bar').forEach(g=>{g.addEventListener('pointermove',e=>show(g,e.clientX,e.clientY));g.addEventListener('pointerleave',()=>t.hidden=true);g.addEventListener('focus',()=>{const b=g.getBoundingClientRect();show(g,b.left+b.width/2,b.top)});g.addEventListener('blur',()=>t.hidden=true)})})();</script>`;
     out['numeri.html'] = page({ file: 'numeri.html', title: 'Le stragi del 1944 nel Valdarno in numeri',
       desc: `Le uccisioni del 1944 nel Valdarno superiore in grafici: ${tot} vittime in ${EP.length} episodi, settimana per settimana, Comune per Comune e per età.`,
       crumbs: [['stragi.html', 'Le stragi']], k: 'Storia · Dati', h1: 'Le stragi in numeri',
-      lead: 'Quando, dove e chi: le uccisioni del 1944 nella valle, in cinque grafici.', figs: [[String(tot), 'vittime'], [String(EP.length), 'episodi'], [String(med(albo)), "anni, l'età mediana"]], body, cls: 'p-numeri' });
+      lead: 'Quando, dove e chi: le uccisioni del 1944 nella valle, in cinque grafici. In fondo, l\'indice di tutte le tabelle del sito.', figs: [[String(tot), 'vittime'], [String(EP.length), 'episodi'], [String(med(albo)), "anni, l'età mediana"]], body, cls: 'p-numeri' });
     add('numeri.html', 'Le stragi in numeri', body.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<svg[\s\S]*?<\/svg>/g, ''));
   }
 
