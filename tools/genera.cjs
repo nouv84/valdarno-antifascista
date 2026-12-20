@@ -927,7 +927,7 @@ require('./laterina.cjs')({ page, sec, esc, out, sidx, testo, cards, omap });
 require('./vita.cjs')({ page, sec, out, sidx, testo });
 require('./lavoro.cjs')({ page, sec, out, sidx, testo, cards });
 require('./cartelli.cjs')({ D, page, esc, out, sidx, testo, ROOT });
-require('./en3.cjs')({ page, sec, esc, out, sidx, testo, cards });
+require('./en3.cjs')({ page, sec, esc, out, sidx, testo, cards, pmFoto });
 
 /* collegamenti al glossario (idempotente: toglie i vecchi e li rimette) */
 function glossa(h) {
