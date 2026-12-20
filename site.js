@@ -324,7 +324,7 @@ const pers=[
  ["Attilio Tanzi","San Giovanni Valdarno, 1894","Accusato di appartenere al Partito comunista, arrestato nel 1930, assolto nel 1931, poi ammonito fino all'amnistia del 1932."],
  ["Mario Del Riccio","San Giovanni Valdarno, 1903","Carpentiere metallurgico, comunista, schedato dal 1931 e confinato a Lipari. Nel 1944 deportato da San Vittore con il Trasporto 81, evade prima di arrivare a Flossenbürg."],
  ["Elvira Rapaccini","Montevarchi, 1890","Arrestata e deferita al Tribunale speciale, nel 1937 il suo caso passa alla magistratura ordinaria."],
- ["Guido Mazzoni","Figline Valdarno, 1902","Dirigente comunista toscano, arrestato nel 1938. Tribunale speciale, 29 aprile 1939: 7 anni, scontati a Castelfranco Emilia. Liberato nell'agosto 1943, comandante partigiano e poi deputato."],
+ ["Guido Mazzoni","Figline Valdarno, 1902","Dirigente comunista toscano, arrestato nel 1938. Tribunale speciale, 29 aprile 1939: 7 anni, scontati a Castelfranco Emilia. Liberato nell'agosto 1943, comandante partigiano e poi deputato del PCI nella III e IV legislatura (1958–1968). Divergenza: il Casellario politico centrale lo dice nato nel 1902 e vetraio, il portale storico della Camera dei deputati nato a Figline il 10 aprile 1912, operaio e pubblicista. Non è certo che le due schede riguardino la stessa persona."],
  ["Dino Senti","","Vetraio, condannato dal Tribunale speciale a 8 anni per una sottoscrizione per gli esuli in Francia. Nel 1943 rappresenta i comunisti nel CLN di Figline. Nel novembre è cercato in casa dalla banda Carità."]
 ];
 $id('persT').innerHTML=pers.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${brev(r[2],r[0])}</td></tr>`).join('');
