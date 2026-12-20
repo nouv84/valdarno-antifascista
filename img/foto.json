@@ -1303,6 +1303,30 @@
    "licurl": "https://it.wikipedia.org/wiki/File:Gaggi.jpg",
    "pagina": "https://it.wikipedia.org/wiki/File:Gaggi.jpg",
    "fonte": "Wikipedia"
+  },
+  {
+   "file": "terzilio-cardinali-ritratto.jpg",
+   "w": 1200,
+   "h": 1684,
+   "alt": "Ritratto di Terzilio Cardinali",
+   "alt_en": "Portrait of Terzilio Cardinali",
+   "autore": "autore sconosciuto",
+   "licenza": "Pubblico dominio",
+   "licurl": "https://commons.wikimedia.org/wiki/File:Terzilio_Cardinali.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Terzilio_Cardinali.jpg",
+   "fonte": "Wikimedia Commons"
+  },
+  {
+   "file": "ezio-beccastrini-camera.jpg",
+   "w": 213,
+   "h": 263,
+   "alt": "Ritratto di Ezio Beccastrini, deputato",
+   "alt_en": "Portrait of Ezio Beccastrini, member of parliament",
+   "autore": "Camera dei deputati",
+   "licenza": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Ezio_Beccastrini_daticamera.jpg",
+   "fonte": "Wikimedia Commons"
   }
  ]
 }
