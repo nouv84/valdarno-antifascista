@@ -331,6 +331,18 @@
    "licurl": "https://catalog.archives.gov/id/204915271",
    "pagina": "https://catalog.archives.gov/id/204915271",
    "fonte": "National Archives, A62129AC"
+  },
+  {
+   "file": "incisa-ponte-ferroviario-1-aprile-1944-nara-204913658.jpg",
+   "w": 1600,
+   "h": 1226,
+   "alt": "Foto aerea dell'aviazione statunitense: il 1° aprile 1944 i B-26 Marauder tornano sul ponte ferroviario di Incisa e «finiscono il lavoro cominciato a marzo». Il fumo delle esplosioni copre il ponte, a sinistra scorre l'Arno",
+   "alt_en": "US Army Air Forces aerial photo: on 1 April 1944 B-26 Marauders return to the Incisa railway bridge and «finish the job started in March». Smoke from the bursts covers the bridge, the Arno runs on the left",
+   "autore": "USAAF",
+   "licenza": "Pubblico dominio",
+   "licurl": "https://catalog.archives.gov/id/204913658",
+   "pagina": "https://catalog.archives.gov/id/204913658",
+   "fonte": "National Archives, 3A25227"
   }
  ],
  "comune-montevarchi": [
@@ -1339,6 +1351,30 @@
    "licurl": "https://www.movm.it/decorato/ballerini-lanciotto/",
    "pagina": "https://www.movm.it/decorato/ballerini-lanciotto/",
    "fonte": "Gruppo medaglie d'oro al valor militare (movm.it)"
+  },
+  {
+   "file": "priamo-bigiandi-camera.jpg",
+   "w": 67,
+   "h": 85,
+   "alt": "Ritratto di Priamo Bigiandi, deputato",
+   "alt_en": "Portrait of Priamo Bigiandi, member of parliament",
+   "autore": "Camera dei deputati",
+   "licenza": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Priamo_Bigiandi.jpg",
+   "fonte": "Wikimedia Commons"
+  },
+  {
+   "file": "modesta-rossi-ritratto.jpg",
+   "w": 218,
+   "h": 305,
+   "alt": "Ritratto di Modesta Rossi",
+   "alt_en": "Portrait of Modesta Rossi",
+   "autore": "autore sconosciuto",
+   "licenza": "Pubblico dominio",
+   "licurl": "https://it.wikipedia.org/wiki/File:Modesta_Rossi.jpg",
+   "pagina": "https://it.wikipedia.org/wiki/File:Modesta_Rossi.jpg",
+   "fonte": "Wikipedia"
   }
  ]
 }
