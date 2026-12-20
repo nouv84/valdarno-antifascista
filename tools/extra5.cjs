@@ -93,7 +93,10 @@ sec('I parroci uccisi', lista([
 sec('Dopo la Liberazione', `<p>Nelle elezioni comunali della primavera del 1946 la valle sceglie i suoi primi sindaci: Priamo Bigiandi a Cavriglia, il socialista Guido Vestri a Montevarchi, ricordato come «sindaco della ricostruzione e della riconciliazione», Rolando Gragnoli a San Giovanni, Bruno Morbidelli a Terranuova. Gli altri sindaci e i commissari dei mesi della Liberazione sono nella pagina ${vedi('dopo.html', 'Il dopoguerra')}.</p>` + lista([
   p('ezio-beccastrini', 'Ezio Beccastrini', 'Cavriglia, 1918 · operaio, sindacalista, deputato',
     `Segretario della CGIL di Arezzo dal 1956 al 1960, è eletto deputato per il PCI nel 1958 e nel 1963: in Parlamento la miniera ha un deputato che la conosce dall'interno. Il 9 novembre 1963, un mese dopo il Vajont, accompagna in prefettura ad Arezzo gli abitanti di Castelnuovo dei Sabbioni, che temono per il paese scavato dalla miniera.`,
-    [['dopo.html', 'Il dopoguerra'], ['comune-cavriglia.html', 'Cavriglia']])
+    [['dopo.html', 'Il dopoguerra'], ['comune-cavriglia.html', 'Cavriglia']]),
+  p('alessio-pasquini', 'Alessio Pasquini', 'Meleto (Cavriglia), 1930 · Arezzo, 2011 · sindacalista, deputato e senatore',
+    `Il 4 luglio 1944, a 14 anni, lascia Meleto con il padre un'ora prima dell'arrivo dei tedeschi e scampa così all'eccidio. La famiglia va a vivere al Porcellino, frazione di San Giovanni. Dal 1947 è nella segreteria del sindacato dei minatori di Castelnuovo dei Sabbioni, dove si forma accanto a Libero Santoni, Ezio Beccastrini e Priamo Bigiandi. Dirigente del PCI aretino e poi toscano, è deputato dal 1979 al 1983 e senatore, eletto nel collegio di Montevarchi, dal 1983 al 1987.`,
+    [['strage-cavriglia.html', 'La strage di Cavriglia'], ['dopo.html', 'Il dopoguerra'], ['https://it.wikipedia.org/wiki/Alessio_Pasquini" rel="noopener', 'voce di Wikipedia']])
 ]), 'dopo') +
 sec('Per continuare', cards([['persone.html', 'Memoria', 'Persone', 'Perseguitati, volontari di Spagna, partigiani caduti.'], ['partigiani.html', 'Storia', 'Partigiani', 'Le formazioni della valle a confronto.'], ['donne.html', 'Storia', 'Le donne', 'Staffette, testimoni, le prime elette.']]));
 
