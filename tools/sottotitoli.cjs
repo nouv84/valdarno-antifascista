@@ -15,7 +15,7 @@ const S = {
     ['Nel 1958 Bigiandi scrive', 'Beccastrini e la fine delle miniere'],
   ],
   'guerra.html': [
-    ['Dario Failli, nato a Cavriglia', 'Il ricordo di Dario Failli'],
+    ['Un bambino di Cavriglia, nato nel 1936', 'Il ricordo di un bambino del Cetinale'],
     ["L'8 luglio 1944, quattro giorni dopo", "L'8 luglio 1944"],
     ["La medaglia d'oro al valor militare alla memoria", 'La medaglia d\'oro'],
     ['Il giorno dopo i compagni ritrovano il corpo', 'La memoria'],
