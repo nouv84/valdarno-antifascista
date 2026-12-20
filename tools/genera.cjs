@@ -917,6 +917,7 @@ fs.writeFileSync(path.join(__dirname, 'anniversari.json'), JSON.stringify(ANNIV,
 require('./extra2.cjs')({ D, page, sec, table, esc, out, sidx, testo, COMUNI, inComune, comuneStats, ROOT, slug, B });
 require('./extra3.cjs')({ page, sec, esc, out, sidx, testo, cards });
 require('./extra4.cjs')({ page, sec, esc, out, sidx, testo, cards });
+require('./extra5.cjs')({ page, sec, esc, out, sidx, testo, cards });
 require('./laterina.cjs')({ page, sec, esc, out, sidx, testo, cards, omap });
 require('./vita.cjs')({ page, sec, out, sidx, testo });
 require('./lavoro.cjs')({ page, sec, out, sidx, testo, cards });
@@ -1069,7 +1070,7 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html'))) {
   // menu: lo stesso in tutte le pagine, con la voce della pagina corrente evidenziata
   {
     const G = [['Storia', [['ventennio.html', 'Ventennio'], ['luoghi-regime.html', 'Luoghi del regime'], ['guerra.html', 'Guerra e Resistenza'], ['partigiani.html', 'Partigiani'], ['stranieri.html', 'Stranieri nella Resistenza'], ['alleati.html', 'I soldati alleati'], ['stragi.html', 'Le stragi'], ['preti.html', 'I preti nella guerra'], ['estate-1944.html', "L'estate del 1944"], ['deportati.html', 'Deportati'], ['campo-laterina.html', 'Il campo di Laterina'], ['dopo.html', 'Il dopoguerra'], ['lavoro.html', 'Il lavoro e le lotte'], ['giustizia.html', 'Giustizia'], ['reparti.html', 'I reparti responsabili'], ['donne.html', 'Le donne'], ['giovani.html', 'I più giovani'], ['vita-quotidiana.html', 'La vita quotidiana']]],
-      ['Memoria', [['nomi.html', 'I nomi'], ['comuni.html', 'Comuni'], ['cognomi.html', 'Cerca un cognome'], ['persone.html', 'Persone'], ['episodi.html', 'Episodi'], ['numeri.html', 'Numeri'], ['luoghi.html', 'Luoghi'], ['cosa-resta.html', 'Cosa resta'], ['voci.html', 'Voci e opere'], ['cronologia.html', 'Cronologia'], ['anniversari.html', 'Anniversari'], ['percorsi.html', 'Percorsi da scaricare']]],
+      ['Memoria', [['nomi.html', 'I nomi'], ['comuni.html', 'Comuni'], ['cognomi.html', 'Cerca un cognome'], ['persone.html', 'Persone'], ['protagonisti.html', 'Protagonisti'], ['episodi.html', 'Episodi'], ['numeri.html', 'Numeri'], ['luoghi.html', 'Luoghi'], ['cosa-resta.html', 'Cosa resta'], ['voci.html', 'Voci e opere'], ['cronologia.html', 'Cronologia'], ['anniversari.html', 'Anniversari'], ['percorsi.html', 'Percorsi da scaricare']]],
       ['Fonti', [['fonti.html', 'Fonti e bibliografia'], ['documenti.html', "Documenti d'archivio"], ['domande.html', 'Domande e risposte'], ['ricercatori.html', 'Cosa manca'], ['glossario.html', 'Glossario'], ['insegnanti.html', 'Per insegnanti'], ['raccogliere-testimonianze.html', 'Raccogliere una testimonianza']]]];
     const links = G.map(([t, l]) => `<div class="grpn${l.some(([h]) => h === f) ? ' cur' : ''}"><button type="button" aria-expanded="false">${t} <span aria-hidden="true">▾</span></button><div class="menu${l.length > 10 ? ' lunga' : ''}">${l.map(([h, n]) => `<a href="${h}"${h === f ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</div></div>`).join('');
     n = n.replace(/(<div class="links">)[\s\S]*?(?=<a href="[^"]*" lang="(?:en|it)")/, `$1${links}`);
