@@ -3,9 +3,11 @@
 // ogni scheda rimanda alle pagine dove la storia è raccontata con le fonti.
 // Solo persone con un ruolo pubblico o già nominate dalle fonti pubbliche citate nel sito.
 module.exports = function extra5(X) {
-  const { page, sec, out, sidx, testo, cards } = X;
+  const { page, sec, out, sidx, testo, cards, pmFoto } = X;
+  // ritratti: file in img/foto.json, chiave «protagonisti-ritratti»
+  const RITRATTI = { 'aligi-barducci': 'aligi-barducci-potente-1944.jpg', 'eugenio-calo': 'eugenio-calo-ritratto.jpg', 'angiolo-gracci': 'angiolo-gracci-liberazione-firenze-1944.jpg', 'attilio-sassi': 'attilio-sassi-ritratto.jpg' };
   const vedi = (h, t) => `<a href="${h}">${t}</a>`;
-  const p = (id, nome, chi, testoP, link) => `<li id="${id}"><b>${nome}</b> <span class="src">${chi}</span><span>${testoP}</span><span class="src">Nel sito: ${link.map(([h, t]) => vedi(h, t)).join(' · ')}</span></li>`;
+  const p = (id, nome, chi, testoP, link) => `<li id="${id}">${RITRATTI[id] && pmFoto ? pmFoto({ foto: RITRATTI[id] }) : ''}<b>${nome}</b> <span class="src">${chi}</span><span>${testoP}</span><span class="src">Nel sito: ${link.map(([h, t]) => vedi(h, t)).join(' · ')}</span></li>`;
   const lista = l => `<ul class="names wide">${l.join('')}</ul>`;
 
   const body =

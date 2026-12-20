@@ -1242,5 +1242,55 @@
    "pagina": "https://memo.anpi.it/monumenti/115/monumento-ai-caduti-del-pratomagno/",
    "alt_en": "The memorial to the dead of the Pratomagno at Castelfranco di Sopra, from 1981"
   }
+ ],
+ "protagonisti-ritratti": [
+  {
+   "file": "aligi-barducci-potente-1944.jpg",
+   "w": 936,
+   "h": 1329,
+   "alt": "Aligi Barducci «Potente», ritratto del 1944 con la dedica scritta a mano",
+   "alt_en": "Aligi Barducci «Potente», 1944 portrait with a handwritten dedication",
+   "autore": "autore sconosciuto",
+   "licenza": "Pubblico dominio",
+   "licurl": "https://commons.wikimedia.org/wiki/File:Aligi_Barducci_%22Potente%22.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Aligi_Barducci_%22Potente%22.jpg",
+   "fonte": "Wikimedia Commons (Albo d'oro ANPI Oltrarno)"
+  },
+  {
+   "file": "eugenio-calo-ritratto.jpg",
+   "w": 220,
+   "h": 320,
+   "alt": "Ritratto di Eugenio Calò, anni Trenta",
+   "alt_en": "Portrait of Eugenio Calò, 1930s",
+   "autore": "autore sconosciuto",
+   "licenza": "Pubblico dominio",
+   "licurl": "https://commons.wikimedia.org/wiki/File:Eugenio_Cal%C3%B2.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Eugenio_Cal%C3%B2.jpg",
+   "fonte": "Wikimedia Commons"
+  },
+  {
+   "file": "angiolo-gracci-liberazione-firenze-1944.jpg",
+   "w": 200,
+   "h": 276,
+   "alt": "Angiolo Gracci «Gracco» con i suoi partigiani alla liberazione di Firenze, 1944",
+   "alt_en": "Angiolo Gracci «Gracco» with his partisans at the liberation of Florence, 1944",
+   "autore": "autore sconosciuto, archivio di Angiolo Gracci",
+   "licenza": "Pubblico dominio",
+   "licurl": "https://it.wikipedia.org/wiki/File:Gracco.jpg",
+   "pagina": "https://it.wikipedia.org/wiki/File:Gracco.jpg",
+   "fonte": "Wikipedia"
+  },
+  {
+   "file": "attilio-sassi-ritratto.jpg",
+   "w": 1200,
+   "h": 1701,
+   "alt": "Ritratto di Attilio Sassi",
+   "alt_en": "Portrait of Attilio Sassi",
+   "autore": "autore sconosciuto",
+   "licenza": "Pubblico dominio",
+   "licurl": "https://it.wikipedia.org/wiki/File:AttilioSassi.jpg",
+   "pagina": "https://it.wikipedia.org/wiki/File:AttilioSassi.jpg",
+   "fonte": "Wikipedia"
+  }
  ]
 }

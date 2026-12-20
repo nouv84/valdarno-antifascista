@@ -922,7 +922,7 @@ fs.writeFileSync(path.join(__dirname, 'anniversari.json'), JSON.stringify(ANNIV,
 require('./extra2.cjs')({ D, page, sec, table, esc, out, sidx, testo, COMUNI, inComune, comuneStats, ROOT, slug, B });
 require('./extra3.cjs')({ page, sec, esc, out, sidx, testo, cards });
 require('./extra4.cjs')({ page, sec, esc, out, sidx, testo, cards });
-require('./extra5.cjs')({ page, sec, esc, out, sidx, testo, cards });
+require('./extra5.cjs')({ page, sec, esc, out, sidx, testo, cards, pmFoto });
 require('./laterina.cjs')({ page, sec, esc, out, sidx, testo, cards, omap });
 require('./vita.cjs')({ page, sec, out, sidx, testo });
 require('./lavoro.cjs')({ page, sec, out, sidx, testo, cards });
