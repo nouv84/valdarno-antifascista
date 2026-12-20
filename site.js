@@ -289,7 +289,7 @@ const spagna=[
  ["Pietro Fusini","Cavriglia, 1893","Batteria «Gramsci» dell'artiglieria internazionale, ferito a Porcuna nel giugno 1937. Era fra i condannati del 1923."],
  ["Dante Gambassi","Cavriglia, 1907","Artiglieria internazionale, poi sull'Ebro. Internato a Le Vernet, evade, viene consegnato all'Italia e confinato a Ventotene."],
  ["Alfredo Gambassi","Cavriglia, 1887 o 1897","Delegato politico allo stato maggiore dal novembre 1936."],
- ["Bruno Rossetti","Cavriglia, 1896","Fondatore del Partito comunista nel Valdarno nel 1921, condannato in contumacia per il 23 marzo. Artiglieria internazionale, ferito, poi Brigata Garibaldi. Gurs, Le Vernet, confino a Ventotene. Partigiano nella Divisione «Arno»."],
+ ["Bruno Rossetti","Cavriglia, 1896","Fondatore del Partito comunista nel Valdarno nel 1921, delegato al congresso di Livorno, condannato in contumacia per il 23 marzo a 15 anni e 3 mesi. Esule in Francia, Belgio, Lussemburgo e Svizzera. In Spagna artiglieria internazionale, ferito, poi Brigata Garibaldi. Gurs, Le Vernet, confino a Ventotene fino all'agosto 1943. Partigiano nella Divisione «Arno» (intendente della divisione «Arezzo» secondo la Provincia di Arezzo). Sindaco di San Giovanni fino al 1956. Morto nel 1983."],
  ["Pasquale Migliorini","Cavriglia, 1895","Colonna Durruti, poi Colonna Ascaso. Muore a Parigi nel 1985."],
  ["Alessandro Maffei","Cavriglia, 1910","Colonna Ascaso."],
  ["Corinto Mantovani","Cavriglia, 1901","Colonna Ascaso."],
