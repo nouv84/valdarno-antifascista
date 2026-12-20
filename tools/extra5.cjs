@@ -100,7 +100,7 @@ sec('Dopo la Liberazione', `<p>Nelle elezioni comunali della primavera del 1946 
 ]), 'dopo') +
 sec('Per continuare', cards([['persone.html', 'Memoria', 'Persone', 'Perseguitati, volontari di Spagna, partigiani caduti.'], ['partigiani.html', 'Storia', 'Partigiani', 'Le formazioni della valle a confronto.'], ['donne.html', 'Storia', 'Le donne', 'Staffette, testimoni, le prime elette.']]));
 
-  out['protagonisti.html'] = page({ file: 'protagonisti.html', title: 'Protagonisti: le figure principali dell\'antifascismo nel Valdarno',
+  out['protagonisti.html'] = page({ file: 'protagonisti.html', alt: 'en-protagonisti.html', title: 'Protagonisti: le figure principali dell\'antifascismo nel Valdarno',
     desc: 'Sassi, Bigiandi, «Potente», Gracci, Chiosi, Bujanov, Modesta Rossi, don Bagiardi: i protagonisti della valle, dalle lotte dei minatori alla Liberazione.',
     crumbs: [], k: 'Memoria · Protagonisti', h1: 'Protagonisti',
     lead: 'Chi guidò i minatori, chi comandò le formazioni partigiane, chi morì nel 1944, chi ricostruì.', body, ld: { '@type': 'CollectionPage' } });
