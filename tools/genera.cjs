@@ -326,7 +326,8 @@ const INTIT = [
   { chi: 'Terzilio Cardinali', cosa: 'Una via a Roma e strade in Albania, tra cui a Peshkopi', fuori: 'Roma, Albania', certa: true,
     nota: '', fonte: ['Wikisource, Donne e uomini della Resistenza', 'https://it.wikisource.org/wiki/Donne_e_Uomini_della_Resistenza/Terzilio_Cardinali'] },
   { ll: [43.6019254, 11.7886891], chi: 'Licio Nencetti', cosa: 'Piazza Licio Nencetti a Talla (Casentino)', fuori: 'Talla', certa: true,
-    nota: '', fonte: ['Visit Tuscany, Talla', 'https://www.visittuscany.com/it/localita/talla/'] },
+    nota: '', fonte: ['Visit Tuscany, Talla', 'https://www.visittuscany.com/it/localita/talla/'] },  { ll: [43.5887257, 11.4394291], chi: 'Oliviero Bonatti', cosa: 'Via Oliviero Bonatti, a Gaville', comune: 'figline-e-incisa-valdarno', certa: true,
+    nota: 'La via è nel paese dove era nato. Nel 2019 il «Microstudi» n. 60 scriveva che le proposte di intitolargli una strada non avevano ancora avuto seguito: la via è venuta dopo.', fonte: ['OpenStreetMap', 'https://www.openstreetmap.org/search?query=Via%20Oliviero%20Bonatti%20Figline'] },
 ];
 /* traduzioni inglesi di INTIT, nello stesso ordine: [cosa, nota] */
 const INTIT_EN = [
@@ -346,6 +347,7 @@ const INTIT_EN = [
   ['A nursery school and a lecture room of the Faculty of Letters (University of Siena, Arezzo campus); the song «Storia di Modesta Rossi» by Casa del Vento (2004)', 'Courier of the «Renzino» band, born at San Martino d\'Ambra (Bucine), gold medal for military valour. Her biography says these things are named after her «among others»: the list is incomplete.'],
   ['A street in Rome and streets in Albania, including at Peshkopi', ''],
   ['Piazza Licio Nencetti at Talla (Casentino)', ''],
+  ['Via Oliviero Bonatti, at Gaville', 'The street is in the village where he was born. In 2019 «Microstudi» no. 60 wrote that proposals to name a street after him had come to nothing: the street came later.'],
 ];
 const NAZ_EN = { 'Don Giovanni Minzoni': 'Parish priest of Argenta, killed by Fascist squads on 23 August 1923.',
   'Giacomo Matteotti': 'Socialist member of parliament, kidnapped and killed by a Fascist squad in Rome on 10 June 1924.',
