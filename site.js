@@ -206,7 +206,8 @@ const ev=[
  ["18 mag 1926","ventennio","Montevarchi: Italo Balbo visita l'ospedale, il Museo paleontologico e la sede del fascio."],
  ["2 apr 1930","ventennio","Montevarchi: secondo Achille Starace all'anniversario dei fasci si presentano cinque o sei fascisti e la celebrazione salta."],
  ["1934","ventennio","San Giovanni: per lo storico Francesco Fusi la sede dell'Associazione «Arturo Luzzatto» diventa la Casa del Littorio. Le fonti non concordano: per il Comune il fascio comprò l'edificio solo nel 1937."],
- ["7 nov 1919","ventennio","Montevarchi: dopo l'aggressione dei «mazzieri luzzattiani» ai socialisti, quindici feriti secondo Sacchetti, la FIOM indice uno sciopero di protesta. Si fermano miniere, Ilva, vetrerie, tranvie e cappellifici."]
+ ["7 nov 1919","ventennio","Montevarchi: dopo l'aggressione dei «mazzieri luzzattiani» ai socialisti, quindici feriti secondo Sacchetti, la FIOM indice uno sciopero di protesta. Si fermano miniere, Ilva, vetrerie, tranvie e cappellifici."],
+ ["giu 1920","ventennio","Terranuova Bracciolini: all'inaugurazione della bandiera proletaria dei mutilati arrivano più di duemila operai da tutto il Valdarno, con ventisei bandiere socialiste e anarchiche (Bolis, dalle carte della prefettura)."]
 ];
 const ord=d=>{const s=d.toLowerCase();const y=(s.match(/\d{4}/)||['0'])[0];let m=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'].findIndex(x=>s.includes(x));if(s.startsWith('primavera'))m=3;const g=s.match(/^(\d{1,2})[ –-]/);return +y*10000+(m+1)*100+(g?+g[1]:0)};
 ev.sort((a,b)=>ord(a[0])-ord(b[0]));
