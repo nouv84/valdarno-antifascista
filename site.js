@@ -195,7 +195,17 @@ const ev=[
   ["8–9 giu 1944","guerra","Loro Ciuffenna: secondo il rapporto del comando tedesco in Italia del 10 giugno i partigiani occupano il paese e uccidono due soldati tedeschi e un carabiniere (National Archives)."],
  ["11 mar 1944","guerra","Montevarchi: a un posto di blocco un milite della GNR spara contro un'auto che non si è fermata e uccide un ciclista di passaggio, ferendo un altro passante. Il notiziario della GNR parla di un colpo partito per errore."],
  ["26 apr 1944","guerra","Laterina: uomini in borghese su un'auto con la targa «Polizia» fanno scendere un giovane e lo uccidono; due ore dopo il corpo viene portato via con un camion verso ponte Romito. Nelle fonti che abbiamo il giovane non ha nome (notiziario della GNR)."],
- ["27 apr 1944","guerra","Faella (Castelfranco di Sopra): una ventina di partigiani armati sorprende e disarma due militi della GNR (notiziario della GNR)."]
+ ["27 apr 1944","guerra","Faella (Castelfranco di Sopra): una ventina di partigiani armati sorprende e disarma due militi della GNR (notiziario della GNR)."],
+ ["25 mar 1921","ventennio","San Giovanni: dopo le miniere chiude anche la Ferriera dell'Ilva, 1.200 metallurgici restano senza lavoro."],
+ ["mag 1921","ventennio","Cavriglia: nasce il fascio di Castelnuovo dei Sabbioni, a luglio quelli di Meleto e di Cavriglia."],
+ ["2 ago 1921","ventennio","San Giovanni: l'accordo per la Ferriera riporta al lavoro 800 operai su 1.500, con salari ridotti del 18–22%."],
+ ["dic 1923","ventennio","San Giovanni: il fascio dichiara incompatibile la tessera dell'Associazione «Arturo Luzzatto» e il ritratto di Luzzatto viene gettato in Arno."],
+ ["30 mag 1924","ventennio","Alla Camera Dario Lupi, deputato di San Giovanni, è il primo fascista a interrompere il discorso di Giacomo Matteotti."],
+ ["18 lug 1924","ventennio","Montevarchi: l'assemblea del fascio deplora il deputato Dario Lupi, con 208 voti a favore e 7 contrari."],
+ ["mar 1926","ventennio","Montevarchi: esce il quindicinale «L'Unico», vicino al regime, che dura fino al marzo 1927."],
+ ["18 mag 1926","ventennio","Montevarchi: Italo Balbo visita l'ospedale, il Museo paleontologico e la sede del fascio."],
+ ["2 apr 1930","ventennio","Montevarchi: secondo Achille Starace all'anniversario dei fasci si presentano cinque o sei fascisti e la celebrazione salta."],
+ ["1934","ventennio","San Giovanni: per lo storico Francesco Fusi la sede dell'Associazione «Arturo Luzzatto» diventa la Casa del Littorio. Le fonti non concordano: per il Comune il fascio comprò l'edificio solo nel 1937."]
 ];
 const ord=d=>{const s=d.toLowerCase();const y=(s.match(/\d{4}/)||['0'])[0];let m=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'].findIndex(x=>s.includes(x));if(s.startsWith('primavera'))m=3;const g=s.match(/^(\d{1,2})[ –-]/);return +y*10000+(m+1)*100+(g?+g[1]:0)};
 ev.sort((a,b)=>ord(a[0])-ord(b[0]));

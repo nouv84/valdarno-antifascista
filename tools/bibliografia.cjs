@@ -27,6 +27,7 @@ const L = {
   ligniti: 'G. Sacchetti, <i>Ligniti per la Patria</i>, Ediesse, 2002.',
   camicie: 'G. Sacchetti, <i>Camicie nere in Valdarno. Cronache inedite del 23 marzo 1921</i>, BFS, 1996.',
   imboscata: "G. Sacchetti, <i>L'imboscata. Foiano della Chiana, 1921</i>, Consiglio regionale della Toscana, 2022.",
+  satto24: 'C. Satto (a cura di), <i>Il fascismo toscano. Il caso del Valdarno Superiore: dimensione locale e prospettiva nazionale</i>, Aska, Firenze, 2024.',
   rogari: 'S. Rogari (a cura di), <i>Il biennio nero in Toscana</i>, Consiglio regionale della Toscana, 2022.',
   lupi: 'D. Lupi, <i>Parchi e viali della Rimembranza</i>, Bemporad, 1923.',
   aicvas: 'AICVAS, <i>La Spagna nel nostro cuore</i>, 1996.',
@@ -35,7 +36,7 @@ const L = {
   ferrucci: 'A. Ferrucci, <i>Un sogno in rotaia. La tramvia nel Valdarno Superiore</i>, Aska, 2014.',
 };
 const P = {
-  'ventennio.html': ['ligniti', 'camicie', 'imboscata', 'rogari', 'lupi', 'aicvas'],
+  'ventennio.html': ['ligniti', 'camicie', 'imboscata', 'rogari', 'satto24', 'lupi', 'aicvas'],
   'guerra.html': ['santoni', 'gracci', 'secciani', 'bertoncini', 'cavarocchi', 'nassini'],
   'partigiani.html': ['santoni', 'gracci', 'foscolo'],
   'donne.html': ['matassini', 'cavarocchi', 'nassini', 'nocentini46'],
