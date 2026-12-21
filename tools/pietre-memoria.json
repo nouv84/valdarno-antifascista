@@ -2333,7 +2333,17 @@
   "data": "1964",
   "iscrizione": "Lapide:\nAMMIRAGLIO D'ARMATA\nERNESTO BURZAGLI\nSENATORE DEL REGNO\n7-VI-1875 - 13-IX-1944\nTarga:\nLA MARINA MILITARE\nE LA CITTA'\nDI MONTEVARCHI\nPOSERO-1964",
   "lat": 43.523706,
-  "lon": 11.559533
+  "lon": 11.559533,
+  "foto": "memo-tomba-ammiraglio-burzagli-montevarchi.jpg",
+  "fotocred": {
+   "w": 960,
+   "h": 910,
+   "autore": "un utente di Wikimedia Commons",
+   "licenza": "Pubblico dominio",
+   "licurl": "https://commons.wikimedia.org/wiki/File:Tombaernestoburzagli.JPG",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Tombaernestoburzagli.JPG",
+   "fonte": "Wikimedia Commons"
+  }
  },
  {
   "comune": "montevarchi",
