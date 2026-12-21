@@ -448,6 +448,28 @@
    "licurl": "https://www.iwm.org.uk/collections/item/object/205531554",
    "pagina": "https://www.iwm.org.uk/collections/item/object/205531554",
    "fonte": "Imperial War Museums, NA 17056"
+  },
+  {
+   "file": "fides-montevarchi-basket-1938.jpg",
+   "w": 960,
+   "h": 642,
+   "alt": "La squadra di pallacanestro della Fides Montevarchi, campione provinciale nel 1938",
+   "alt_en": "The Fides Montevarchi basketball team, provincial champions in 1938",
+   "autore": "famiglia Vestri",
+   "licenza": "Pubblico dominio",
+   "licurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Fidesmontevarchi1938.jpg"
+  },
+  {
+   "file": "tram-ponte-dogana-montevarchi.jpg",
+   "w": 960,
+   "h": 613,
+   "alt": "Il tram del Valdarno sul ponte della Dogana, all'imbocco di via Aretina, in una cartolina degli anni della tranvia (1914–1937)",
+   "alt_en": "The Valdarno tram on the Dogana bridge, at the start of via Aretina, in a postcard from the years of the tramway (1914–1937)",
+   "autore": "famiglia Vestri",
+   "licenza": "Pubblico dominio",
+   "licurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Tramvaldarno3.jpg"
   }
  ],
  "comune-terranuova-bracciolini": [
@@ -947,6 +969,17 @@
    "licenza": "CC BY-SA 4.0",
    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
    "pagina": ""
+  },
+  {
+   "file": "san-giovanni-piazza-palazzo-arnolfo-anni-trenta.jpg",
+   "w": 960,
+   "h": 659,
+   "alt": "San Giovanni Valdarno, il Palazzo d'Arnolfo e la piazza in una foto d'epoca senza data, probabilmente degli anni Trenta a giudicare dall'automobile",
+   "alt_en": "San Giovanni Valdarno, Palazzo d'Arnolfo and the square in an undated old photograph, probably from the 1930s judging by the car",
+   "autore": "autore sconosciuto",
+   "licenza": "Pubblico dominio (PD-Italia)",
+   "licurl": "https://commons.wikimedia.org/wiki/File:San_Giovanni_Valdarno_-_Foto_d%27epoca_002.jpg",
+   "pagina": "https://commons.wikimedia.org/wiki/File:San_Giovanni_Valdarno_-_Foto_d%27epoca_002.jpg"
   }
  ],
  "comune-loro-ciuffenna": [
