@@ -82,9 +82,9 @@ sec('Mauthausen', `<p>In March 1944 a strike paralysed the mining area, and unre
 <li>Mario Mugnai, born in Figline in 1926, an apprentice: died in the camp infirmary on 11 May 1944, aged 17.</li>
 <li>Corrado Cencetti, born in Reggello in 1927, an apprentice: died at Ebensee on 10 July 1944, aged 16.</li>
 <li>Ivan Massini of Montevarchi, born in 1914: died at Gusen on 4 February 1945.</li>
-<li>Gaudenzio Bindi, born in Bucine in 1893, a communist already on the police register: died at Gusen II on 15 January 1945.</li>
+<li>Gaudenzio Bindi, born in Bucine in 1893, a communist already on the police register: died at Gusen II on 15 January 1945. The Mauthausen memorial's online «Raum der Namen» gives his birth year as 1898 instead.</li>
 <li>Vasco Poggesi of San Giovanni, 22, a partisan captured on the Secchieta on 16 April 1944: sent to forced labour in Austria, on 3 June 1944 he fled with five other Italians to walk home over the Krimml Tauern, but they were stopped near Krimml on 9 June. On 2 August the Salzburg special court sentenced three of them to death and acquitted him for lack of evidence; the Gestapo deported him to Flossenbürg (no. 27283), then Mauthausen and Gusen, where he died on 4 February 1945 (Stolpersteine Salzburg).</li>
-<li>Otello Poggi, born in Rignano in 1924: died at Ebensee on 2 May 1945, three days before the camp was liberated.</li></ul>
+<li>Otello Poggi, born in Rignano in 1924: died at Ebensee on 2 May 1945, four days before the camp was liberated on 6 May.</li></ul>
 <p>Mugnai, Cencetti and Poggi entered Mauthausen on the same day, 11 March 1944, with close numbers: the day the first convoy of strikers, which had left Florence on 8 March, arrived. The registers class them as political prisoners.</p>` +
 src('Arolsen Archives, Mauthausen registers; G. Sacchetti, <i>Diacronie</i> 29, 2017; Mauthausen Memorial, «Room of Names».'), 'mauthausen') +
 sec('The Laterina camp', `<p>The prisoner-of-war camp PG 82 at Laterina held thousands of Allied soldiers, mostly British and South African. After 8 September 1943 many escaped, helped by farmers, and the Germans used the camp to hold prisoners on their way to Germany. After the war it housed refugees from Istria and Dalmatia until 1963. The full story is on the page <a href="en-campo-laterina.html">The Laterina camp</a>.</p>`, 'laterina') +
