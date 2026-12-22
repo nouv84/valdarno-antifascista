@@ -492,6 +492,18 @@
    "licenza": "Pubblico dominio",
    "licurl": "https://creativecommons.org/publicdomain/mark/1.0/",
    "pagina": "https://commons.wikimedia.org/wiki/File:Tramvaldarno5.jpg"
+  },
+  {
+   "file": "cartolina-piazza-montevarchi-lapi.jpg",
+   "w": 670,
+   "h": 1024,
+   "alt": "La piazza di Montevarchi con la Collegiata di San Lorenzo, in una cartolina a colori dell'editore Pilade Lapi di San Giovanni (fine Ottocento o primi del Novecento)",
+   "autore": "Pilade Lapi editore",
+   "licenza": "Pubblico dominio",
+   "licurl": "https://www.loc.gov/item/2025711035/",
+   "pagina": "https://www.loc.gov/item/2025711035/",
+   "fonte": "Library of Congress, pcrd 1b08260",
+   "alt_en": "The main square of Montevarchi with the collegiate church of San Lorenzo, in a colour postcard by the publisher Pilade Lapi of San Giovanni (late 19th or early 20th century)"
   }
  ],
  "comune-terranuova-bracciolini": [
@@ -1046,6 +1058,18 @@
    "licenza": "Pubblico dominio (PD-Italia)",
    "licurl": "https://commons.wikimedia.org/wiki/File:San_Giovanni_Valdarno_-_Il_Tram_005.jpg",
    "pagina": "https://commons.wikimedia.org/wiki/File:San_Giovanni_Valdarno_-_Il_Tram_005.jpg"
+  },
+  {
+   "file": "cartolina-palazzo-pretorio-san-giovanni-lapi.jpg",
+   "w": 1024,
+   "h": 672,
+   "alt": "Il palazzo pretorio di San Giovanni Valdarno in una cartolina a colori dell'editore Pilade Lapi (fine Ottocento o primi del Novecento)",
+   "autore": "Pilade Lapi editore",
+   "licenza": "Pubblico dominio",
+   "licurl": "https://www.loc.gov/item/2025711119/",
+   "pagina": "https://www.loc.gov/item/2025711119/",
+   "fonte": "Library of Congress, pcrd 1b08344",
+   "alt_en": "The Palazzo Pretorio of San Giovanni Valdarno in a colour postcard by the publisher Pilade Lapi (late 19th or early 20th century)"
   }
  ],
  "comune-loro-ciuffenna": [
