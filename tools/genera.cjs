@@ -328,6 +328,10 @@ const INTIT = [
   { ll: [43.6019254, 11.7886891], chi: 'Licio Nencetti', cosa: 'Piazza Licio Nencetti a Talla (Casentino)', fuori: 'Talla', certa: true,
     nota: '', fonte: ['Visit Tuscany, Talla', 'https://www.visittuscany.com/it/localita/talla/'] },  { ll: [43.5887257, 11.4394291], chi: 'Oliviero Bonatti', cosa: 'Via Oliviero Bonatti, a Gaville', comune: 'figline-e-incisa-valdarno', certa: true,
     nota: 'La via è nel paese dove era nato. Nel 2019 il «Microstudi» n. 60 scriveva che le proposte di intitolargli una strada non avevano ancora avuto seguito: la via è venuta dopo.', fonte: ['OpenStreetMap', 'https://www.openstreetmap.org/search?query=Via%20Oliviero%20Bonatti%20Figline'] },
+  { chi: 'Oliviero Buccianti', cosa: 'Un piazzale a Poggio alla Croce, lungo la provinciale 56', comune: 'figline-e-incisa-valdarno', anno: '2026', certa: true,
+    nota: 'Intitolato l\'11 ottobre 2026 al partigiano «Bistecchino» della brigata Sinigaglia, ucciso a Pian d\'Albero il 20 giugno 1944 a 18 anni. La proposta è venuta anche da un gruppo di abitanti della frazione.', fonte: ['Valdarno Oggi, 9 ottobre 2026', 'https://valdarnooggi.it/poggio-alla-croce-domenica-11-ottobre-intitolazione-di-una-piazza-ad-oliviero-buccianti/'] },
+  { chi: 'Le donne della Resistenza e le vedove dell\'eccidio', cosa: 'Le vie del borgo di Castelnuovo d\'Avane', comune: 'cavriglia', anno: '2026', certa: true,
+    nota: 'Per il 25 aprile 2026 il Comune ha intitolato le vie del borgo alle donne decorate al valor militare, come Irma Bandiera, Ines Bedeschi e Gabriella Degli Esposti, e alle vedove dell\'eccidio del 4 luglio 1944.', fonte: ['Valdarno Oggi, 25 aprile 2026', 'https://valdarnooggi.it/cavriglia-in-occasione-del-25-aprile-il-comune-dedica-le-vie-del-borgo-davane-alle-donne-della-resistenza/'] },
 ];
 /* traduzioni inglesi di INTIT, nello stesso ordine: [cosa, nota] */
 const INTIT_EN = [
@@ -348,6 +352,8 @@ const INTIT_EN = [
   ['A street in Rome and streets in Albania, including at Peshkopi', ''],
   ['Piazza Licio Nencetti at Talla (Casentino)', ''],
   ['Via Oliviero Bonatti, at Gaville', 'The street is in the village where he was born. In 2019 «Microstudi» no. 60 wrote that proposals to name a street after him had come to nothing: the street came later.'],
+  ['A square at Poggio alla Croce, along provincial road 56', 'Named on 11 October 2026 after the Sinigaglia brigade partisan «Bistecchino», killed at Pian d\'Albero on 20 June 1944 aged 18. The proposal came partly from a group of local residents.'],
+  ['The streets of the village of Castelnuovo d\'Avane', 'For 25 April 2026 the municipality named the village streets after women decorated for military valour, such as Irma Bandiera, Ines Bedeschi and Gabriella Degli Esposti, and after the widows of the massacre of 4 July 1944.'],
 ];
 const NAZ_EN = { 'Don Giovanni Minzoni': 'Parish priest of Argenta, killed by Fascist squads on 23 August 1923.',
   'Giacomo Matteotti': 'Socialist member of parliament, kidnapped and killed by a Fascist squad in Rome on 10 June 1924.',
