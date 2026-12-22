@@ -55,7 +55,9 @@ const STRAGI = [
 ];
 const COMUNI = [
   { slug: 'cavriglia', nome: 'Cavriglia', prov: 'Arezzo', geo: [43.52, 11.488], alias: ['Cavriglia'],
-    fraz: ['Castelnuovo dei Sabbioni', 'Meleto', 'Massa dei Sabbioni', 'San Martino', 'Montegonzi', 'Màtole', 'Secciano', 'Santa Barbara', "Castelnuovo d'Avane", 'San Cipriano', 'Neri', 'Vacchereccia'] },
+    fraz: ['Castelnuovo dei Sabbioni', 'Meleto', 'Massa dei Sabbioni', 'San Martino', 'Montegonzi', 'Màtole', 'Secciano', 'Santa Barbara', "Castelnuovo d'Avane", 'San Cipriano', 'Neri', 'Vacchereccia'],
+    archivio: `<p>Nell'estate del 1921 arriva a Castelnuovo dei Sabbioni un anarchico di Grosseto, Enrico Marcucci, nato il 19 marzo 1875. Era stato condannato a cinque anni dal Tribunale militare di Firenze per le proteste del maggio 1898 a Roccastrada, nel 1912 era segretario della Federazione anarchica maremmana e a Grosseto gestiva il caffè Greco, devastato dai fascisti il 30 giugno 1921, nei giorni della presa della città. Pochi giorni dopo si trasferisce a Castelnuovo, dove muore all'improvviso il 26 marzo 1926. La salma torna a Grosseto e i fascisti fanno cancellare l'epigrafe che ricordava la sua militanza libertaria.</p>
+<p class="src">Fonte: F. Bucci, C. Gregori, A. Tozzi, «<a href="https://www.bfscollezionidigitali.org/entita/14014" rel="noopener">Marcucci, Enrico</a>», in <i>Dizionario biografico degli anarchici italiani</i>, Biblioteca Franco Serantini, sulla base del Casellario politico centrale.</p>` },
   { slug: 'bucine', nome: 'Bucine', prov: 'Arezzo', geo: [43.477, 11.615], alias: ['Bucine'],
     fraz: ['San Pancrazio', 'Ambra', 'Badia a Ruoti', 'Campitello', 'Ristolli', 'Capannole', 'San Leolino', 'Perelli', 'Pietraviva', 'Tugliano', 'Cennina', 'Levanella'],
     archivio: `<p>Nel settembre 1944 a Bucine c'è la difterite: secondo il rapporto sanitario alleato del 26 settembre si arrivò a 50 malati nello stesso momento, mentre fra l'11 e il 20 settembre le nuove denunce furono quattro. Nella zona, nota il medico, quasi metà dei casi riguarda persone sopra i 15 anni.</p>
