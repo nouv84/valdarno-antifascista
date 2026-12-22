@@ -135,7 +135,9 @@ const COMUNI = [
 <p>Dopo l'8 settembre 1943 c'è chi combatte i tedeschi anche fuori d'Italia. Il sergente maggiore Ubaldo Zaini, nato a San Giovanni il 29 novembre 1909, riceve la croce di guerra al valor militare: il 13 settembre 1943, nella zona di Fontanone in Corsica, comanda una squadra di fucilieri che con un colpo di mano prende un deposito di munizioni tedesco. Secondo la motivazione l'azione porta alla cattura di «numerosi prigionieri e di ingente materiale bellico».</p>
 <p class="src">Fonte: Provincia di Arezzo, Memoria dell'antifascismo e della Resistenza aretina, «Decorazioni», scheda <a href="https://memoria.provincia.arezzo.it/biografie/ubaldo_zaini_medaglia.html" rel="noopener">Ubaldo Zaini</a>.</p>` },
   { slug: 'terranuova-bracciolini', nome: 'Terranuova Bracciolini', prov: 'Arezzo', geo: [43.55, 11.585], alias: ['Terranuova'],
-    fraz: ['Traiana', 'Campogialli', 'Persignano', 'Penna', 'Cicogna', 'Malva'] },
+    fraz: ['Traiana', 'Campogialli', 'Persignano', 'Penna', 'Cicogna', 'Malva'],
+    archivio: `<p>Aldobrando Medici Tornaquinci, industriale liberale nato a Terranuova il 14 agosto 1909, siede nella Consulta nazionale, l'assemblea nominata che fa da parlamento provvisorio dal 25 settembre 1945 al 24 giugno 1946. Wikidata lo dà anche fra i deputati dell'Assemblea costituente, che lo commemora il 7 ottobre 1947. <span class="tag dv">divergenza</span> Il portale storico della Camera lo dice morto il 5 ottobre 1947, Wikidata il 2 agosto.</p>
+<p class="src">Fonti: portale storico della Camera dei deputati, <a href="https://storia.camera.it/deputato/aldobrando-medici-tornaquinci-19090814" rel="noopener">scheda Aldobrando Medici Tornaquinci</a>; Wikidata, Q3609375.</p>` },
   { slug: 'castelfranco-piandisco', nome: 'Castelfranco Piandiscò', prov: 'Arezzo', geo: [43.62, 11.56], alias: ['Castelfranco', 'Pian di Scò', 'Piandiscò'],
     fraz: ['Pulicciano', 'Faella', 'Vaggio'],
     nota: 'Il Comune è nato nel 2014 dalla fusione di Castelfranco di Sopra e Pian di Scò: le fonti storiche li citano separati.' },
