@@ -167,6 +167,7 @@ const ev=[
  ["16 lug 1944","guerra","Liberazione di Arezzo."],
  ["24 lug 1944","guerra","Liberazione di San Giovanni Valdarno e Cavriglia."],
  ["11 ago 1944","guerra","Liberazione di Firenze, con le brigate partigiane della Divisione Arno."],
+ ["gen 1945","dopo","San Giovanni Valdarno: dal 4 gennaio scoppia un'epidemia di febbre tifoide. Il 26 febbraio il commissario provinciale alleato scrive al prefetto che all'ospedale mancano asciugamani, lenzuola e iniezioni e che su 10.000 abitanti solo 1.500 sono vaccinati. Il 1° marzo il medico alleato della regione conta 134 casi, sospetti compresi, con il picco fra il 15 e il 19 febbraio, e tre morti. I pozzi vengono chiusi, tranne nove fontane comunali, l'esercito presta le autobotti, 68 malati sono ricoverati nell'ospedale civile e altri letti si preparano a Montevarchi. Il 23 marzo il prefetto ordina che chi va per lavoro da San Giovanni a Cavriglia, Montevarchi, Terranuova e Castelfranco, e viceversa, abbia il certificato della vaccinazione antitifica (Archivio centrale dello Stato, Allied Control Commission, Arezzo Province, «Public health welfare»)."],
  ["7 feb 1945","guerra","105 partigiani di San Giovanni partono volontari nel Gruppo di combattimento Friuli (il 7 febbraio secondo la stampa locale, l'8 nel discorso della sindaca per la cerimonia del 2021)."],
  ["25 apr 1945","guerra","Insurrezione generale e Liberazione dell'Italia del nord."],
  ["1 gen 1948","dopo","Entra in vigore la Costituzione repubblicana e antifascista."],
