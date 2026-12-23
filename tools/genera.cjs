@@ -731,7 +731,7 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !f.start
   let h = fs.readFileSync(path.join(ROOT, f), 'utf8');
   if (h.includes(MARK)) continue;
   let inner = key === 'fonti' && STAMPA.length ? `<p>Gli articoli di giornale pubblicati online che abbiamo letto e verificato, dal più recente. Ogni pagina del sito riporta quelli che la riguardano.</p><ul class="stampa">${stampaOrd(STAMPA.filter((a, i, l) => l.findIndex(b => b.url === a.url) === i)).map(stampaLi).join('')}</ul>` : stampaHtml(key);
-  const blk = inner ? `<!--stampa--><section class="band" id="s-stampa"><div class="wrap"><h2 class="sub">${key === 'fonti' ? 'Rassegna stampa' : 'Sulla stampa'}</h2>${inner}</div></section><!--/stampa-->` : '<!--stampa--><!--/stampa-->';
+  const blk = inner ? `<!--stampa--><section class="band" id="s-stampa" aria-labelledby="s-stampa-h"><div class="wrap"><h2 class="sub" id="s-stampa-h">${key === 'fonti' ? 'Rassegna stampa' : 'Sulla stampa'}</h2>${inner}</div></section><!--/stampa-->` : '<!--stampa--><!--/stampa-->';
   if (/<!--stampa-->[\s\S]*?<!--\/stampa-->/.test(h)) h = h.replace(/<!--stampa-->[\s\S]*?<!--\/stampa-->/, blk);
   else if (inner) h = h.replace(/(<!--motto-->|<footer)/, blk + '\n$1');
   else continue;
@@ -744,7 +744,7 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !f.start
   const gruppi = [['Cavriglia', 'strage-cavriglia'], ['San Pancrazio, Cornia e Civitella', 'strage-san-pancrazio'], ["Pian d'Albero e la Brigata Sinigaglia", null, v => v.pagine.some(p => /pian-dalbero|sinigaglia/.test(p))], ['La famiglia Einstein al Focardo', 'strage-villa-il-focardo'], ['La liberazione di San Giovanni', 'comune-san-giovanni-valdarno'], ['Il fascismo nella valle', 'ventennio'], ['Lavoro e industria', 'vita-quotidiana']];
   const inner = `<p>Documentari, film, conferenze e testimonianze filmate sulle stragi del 1944, sulla Resistenza e sul fascismo nella valle. Molti sono su YouTube, pubblicati da chi li ha realizzati o dalle televisioni locali.</p>` +
     gruppi.map(([t, pg, fn]) => { const l = VIDEO.filter(fn || (v => v.pagine.includes(pg))); return l.length ? `<h3>${esc(t)}</h3><ul class="stampa video">${l.map(videoLi).join('')}</ul>` : ''; }).join('') + VIDEO_NOTA;
-  const b = `<!--video--><section class="band" id="s-video"><div class="wrap"><h2 class="sub">Video e documentari</h2>${inner}</div></section><!--/video-->`;
+  const b = `<!--video--><section class="band" id="s-video" aria-labelledby="s-video-h"><div class="wrap"><h2 class="sub" id="s-video-h">Video e documentari</h2>${inner}</div></section><!--/video-->`;
   h = /<!--video-->[\s\S]*?<!--\/video-->/.test(h) ? h.replace(/<!--video-->[\s\S]*?<!--\/video-->/, b) : h.replace(/(<!--stampa-->|<!--motto-->|<footer)/, b + '\n$1');
   fs.writeFileSync(f, h);
 }

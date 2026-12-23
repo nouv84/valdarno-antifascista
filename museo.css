@@ -123,3 +123,7 @@
 [data-grafica=museo] .stampa li>a:hover{color:var(--red);text-decoration:underline}
 [data-grafica=museo] .stampa .st{order:-1;margin:0 0 6px;font:600 11.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
 [data-grafica=museo] .nb:not([style]){background:#c41f17}
+/* accessibilità (WCAG AA): rosso più scuro sui fondi sabbia, didascalie e briciole leggibili */
+[data-grafica=museo] .blocco.b0,[data-grafica=museo] .grid2.alterna>.card{--red:light-dark(#b81d15,#ff5a4e)}
+[data-grafica=museo] .cap{color:var(--mut)}
+[data-grafica=museo] .crumb a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
