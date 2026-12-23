@@ -105,6 +105,7 @@ const ev=[
  ["13 dic 1948","dopo","Provincia di Arezzo: accordo della «tregua mezzadrile»."],
  ["3 mag 1944","guerra","Firenze, poligono delle Cascine: la GNR fucila Adriano Gozzoli «Bob», 20 anni, catturato il 26 aprile a Poggio alla Croce, con Raffaele Andreoni della Brigata Sinigaglia, Rino Laghi e un ignoto."],
  ["24 ago 1944","guerra","La formazione «Perseo» combatte i tedeschi a Vallombrosa."],
+ ["ott 1944","dopo","Cavriglia e San Giovanni: il rapporto di ottobre della divisione economica del governo militare alleato di Arezzo scrive che molti minatori sono senza lavoro e che il Corpo polacco ha appena tolto la casa a circa 300 persone per alloggiarvi le sue truppe. Sono pronte circa 150.000 tonnellate di lignite, ma le società minerarie non hanno i soldi per le paghe e le banche anticipano i salari sulla vendita del carbone. La ferriera di San Giovanni, presa dall'esercito, è stata restituita ai proprietari, e gli Alleati indagano su alcune macchine portate via (Archivio centrale dello Stato, Allied Control Commission, Arezzo Province, «Monthly report»)."],
  ["4 gen 1921","ventennio","Montevarchi: fascisti e agrari assaltano un comizio delle leghe contadine cattoliche."],
  ["18 apr 1921","ventennio","Squadre di San Giovanni e Montevarchi partecipano alla rappresaglia di Foiano della Chiana."],
  ["22 giu 1994","dopo","Ad Arezzo e Civitella si apre il convegno internazionale «In Memory»: storici e sopravvissuti insieme."],
