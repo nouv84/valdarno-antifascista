@@ -927,3 +927,4 @@ h2.sub,.sottot{clear:both}
 
 .card table.compatta th,.card table.compatta td{padding:7px 6px}.card table.compatta td{font-size:14px}@media(min-width:601px){.card table.compatta td.num,.card table.compatta th.num{text-align:right}}
 .stack.sempre thead{display:none}.stack.sempre tr{display:grid;padding:10px 12px}.stack.sempre td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack.sempre td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack.sempre td:empty{display:none}.stack.sempre tr+tr{border-top:1px solid var(--line)}
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
