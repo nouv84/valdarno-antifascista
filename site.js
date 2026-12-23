@@ -744,7 +744,7 @@ if(box){
 /* evidenzia il termine cercato all'arrivo */
 let q='';try{q=sessionStorage.getItem('vda-q')||'';sessionStorage.removeItem('vda-q')}catch(_){}
 if(q){setTimeout(()=>{const main=document.querySelector('main');if(!main)return;
- document.querySelectorAll('details.grp').forEach(d=>{if(d.textContent.toLowerCase().includes(q.toLowerCase()))d.open=true});
+ document.querySelectorAll('details.grp,details.piu').forEach(d=>{if(d.textContent.toLowerCase().includes(q.toLowerCase()))d.open=true});
  const w=document.createTreeWalker(main,NodeFilter.SHOW_TEXT);let n,lq=q.toLowerCase();
  while(n=w.nextNode()){const i=n.data.toLowerCase().indexOf(lq);if(i>=0&&n.parentElement.offsetParent!==null){const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+q.length);const m=document.createElement('mark');m.className='hit';r.surroundContents(m);m.scrollIntoView({block:'center'});break}}},250)}
 }
