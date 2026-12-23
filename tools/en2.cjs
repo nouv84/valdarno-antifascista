@@ -87,7 +87,7 @@ const CAD = [
   ["23rd «Pio Borri» Brigade","captured at the Croce del Pratomagno, shot in the square. According to the «Partigiani d'Italia» register, born on 31 March 1926. Sources disagree on his medal: the Province of Arezzo says silver, while the Gold Medal group (movm.it) lists him among the gold medals, with a citation saying the firing squad «did not have the courage to shoot» and the commander killed him with his pistol"],
   ["civilian","hit by the burst of fire of Nencetti's execution while watching from the church door"],
   ["partisan","killed in a GNR ambush"],
-  ["partisan, born at Terranuova on 29 April 1924","shot by the Germans"],
+  ["partisan, born at Terranuova on 29 April 1924","shot by the Germans. The «Partigiani d'Italia» register gives his date of birth as 29 April 1925: he would then have been 19. The sources disagree"],
   ["partisan, born at Terranuova on 3 March 1923","shot by the Germans"],
   ["Sinigaglia Brigade","former carabiniere, wounded in the fighting, died on 21 June"],
   ["Sinigaglia Brigade","hanged"],
