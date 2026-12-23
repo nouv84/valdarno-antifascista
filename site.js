@@ -445,7 +445,7 @@ const mxd=Math.max(...Object.values(byDay).map(v=>v.n));
 const mesi=['aprile','maggio','giugno','luglio','agosto'];
 let st=mesi.map((ms,k)=>{const t=Date.UTC(1944,3+k,1);return `<span class="mo" style="left:${((t-D0)/864e5/span*100).toFixed(2)}%">${ms}</span>`}).join('');
 st+=Object.entries(byDay).map(([t,v])=>{const d=new Date(+t);const lab=`${d.getUTCDate()} ${mesi[d.getUTCMonth()-3]}: ${v.n} ${v.n===1?'vittima':'vittime'} · ${v.l.join(', ')}`;
- return `<i class="${v.n>=20?'big':''}" style="left:${((+t-D0)/864e5/span*100).toFixed(2)}%;height:${(8+Math.sqrt(v.n/mxd)*92).toFixed(1)}%" title="${esc(lab)}" tabindex="0" aria-label="${esc(lab)}"></i>`}).join('');
+ return `<i class="${v.n>=20?'big':''}" style="left:${((+t-D0)/864e5/span*100).toFixed(2)}%;height:${(8+Math.sqrt(v.n/mxd)*92).toFixed(1)}%" title="${esc(lab)}" tabindex="0" role="img" aria-label="${esc(lab)}"></i>`}).join('');
 $id('strip').innerHTML=`<div class="track">${st}</div>`;
 $id('stripTot').textContent=`${Object.keys(byDay).length} giorni con uccisioni e ${tot} vittime con una data precisa nei Comuni del Valdarno superiore (esclusa Civitella, in Val di Chiana). Passa sopra una barra per i dettagli.`;
 /* timeline verticale */
