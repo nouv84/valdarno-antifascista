@@ -831,10 +831,15 @@ ${sec('The massacres, in English', cards(enStragi.map(({ S, P, file }) => [file,
   const E2 = require('./en2.cjs');
   const hh = x => require('crypto').createHash('md5').update(JSON.stringify(x)).digest('hex').slice(0, 8);
   // traduzione della riga i dell'array italiano, solo se il testo italiano è ancora quello tradotto
-  const tr = (key, arr, list, i) => { if (E2.SRC[key][i] === hh(arr[i]) && list[i] !== undefined) return list[i]; return null; };
+  /* le traduzioni si abbinano al testo italiano per impronta, non per posizione: una riga aggiunta in mezzo non sposta le altre */
+  const TRM = {};
+  const tr = (key, arr, list, i) => {
+    if (!TRM[key]) { TRM[key] = new Map(); E2.SRC[key].forEach((h, j) => { if (h && list[j] != null && !TRM[key].has(h)) TRM[key].set(h, list[j]); }); }
+    return TRM[key].get(hh(arr[i])) ?? null;
+  };
   const stale = [];
   for (const [key, arr] of [['ev', D.ev], ['lib', D.lib], ['luoghi', D.luoghi], ['CAL', D.CAL], ['IT', D.IT], ['CAD', D.CAD]])
-    arr.forEach((r, i) => { if (E2.SRC[key][i] !== hh(r)) stale.push(`${key}[${i}]`); });
+    arr.forEach((r, i) => { if (!E2.SRC[key].includes(hh(r))) stale.push(`${key}[${i}]`); });
   if (stale.length) console.warn('en2.cjs: traduzioni da aggiornare (si mostra l\'italiano):', stale.join(', '));
   const IT_NOTE = ' <span class="src" lang="it">(in Italian)</span>';
   const evDate = d => { const s = EN.data(String(d).toLowerCase()).replace(/^primavera/, 'spring'); return s.charAt(0).toUpperCase() + s.slice(1); };

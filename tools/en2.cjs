@@ -1,5 +1,5 @@
 // Traduzioni inglesi per le pagine en-cronologia, en-luoghi ed en-comune-*.html (tools/genera.cjs).
-// Ogni elenco segue l'ordine dell'array corrispondente di site.js. SRC conserva un'impronta del testo italiano tradotto:
+// Ogni traduzione è abbinata al testo italiano dall'impronta in SRC (stessa posizione nell'elenco), non dalla posizione in site.js:
 // se il testo italiano cambia o si aggiunge una riga, genera.cjs lo segnala e mostra l'italiano finché non aggiorni la traduzione.
 const LIB = [
   "After the massacres of San Pancrazio (29 June) and of 7–11 July",
