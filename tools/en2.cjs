@@ -273,7 +273,7 @@ const EV = [
   "Liberation of San Giovanni Valdarno and Cavriglia.",
   "Scampata (Figline): a German soldier is killed by a farmer near the Cesto. The Germans lock the parish priest and 28 others in the rectory and take thirteen to their gun batteries for a reprisal. Figline's provost Armando Pavanello persuades the battery captain to release them (municipal papers, in Bolis).",
   "Pavelli (Figline): the Germans arrest the parish priest and 15 others to shoot them, accusing them of signalling to the British from a window. The execution is suspended and the prisoners are kept locked in a cellar for three days, until the Allies arrive (chronicle of the San Francesco friary, in Bolis).",
-  "Liberation of Figline (the municipality celebrates it on the 27th), then Castelfranco (2 August), Pian di Scò (4), Incisa (5), Reggello (9), Loro Ciuffenna (15).",
+  "Liberation of Figline (the municipality celebrates it on the 27th), then Castelfranco (2 August), Pian di Scò (4), Incisa (2 or 5), Reggello (9), Loro Ciuffenna (15).",
   "Pulicciano (Castelfranco Piandiscò): the SS kill the parish priest Don Bianco Cotoneschi and the sexton Alfredo Calcinai.",
   "Reggello, on the front line: about twenty civilians killed in the weeks of the front, among them twelve-year-old Marisa Ciari.",
   "Villa Il Focardo, Troghi (Rignano sull'Arno): Cesarina Mazzetti and her daughters Luce and Anna Maria, wife and daughters of Robert Einstein, Albert's cousin, are killed.",
