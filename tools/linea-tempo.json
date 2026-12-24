@@ -1,0 +1,93 @@
+{
+  "_nota": "Date principali in cima alle schede dei Comuni: [data, etichetta breve, sezione della pagina, strage]. Ogni data viene dalla cronologia o dalle sezioni della stessa scheda.",
+  "bucine": [
+    ["2 giu 1944", "Ambra, fucilati due renitenti", "s-episodi"],
+    ["29 giu 1944", "La strage di San Pancrazio", "s-stragi", 1],
+    ["7–11 lug 1944", "21 civili uccisi nelle frazioni", "s-stragi", 1],
+    ["17 lug 1944", "La liberazione", "s-liberazione"],
+    ["2 giu 1946", "Repubblica al 64%", "s-voto"],
+    ["5 feb 1975", "Medaglia d'oro al Comune", "s-cronologia"]
+  ],
+  "castelfranco-piandisco": [
+    ["27 apr 1944", "Faella, disarmati due militi", "s-cronologia"],
+    ["1 ago 1944", "Pulicciano, uccisi il parroco e il sagrestano", "s-episodi", 1],
+    ["2 ago 1944", "Liberazione di Castelfranco", "s-liberazione"],
+    ["4 ago 1944", "Liberazione di Pian di Scò", "s-liberazione"],
+    ["2 giu 1946", "Repubblica al 64% a Castelfranco, al 63% a Pian di Scò", "s-voto"]
+  ],
+  "cavriglia": [
+    ["mag 1921", "Nascono i fasci", "s-cronologia"],
+    ["8 mag 1921", "Monastero, uccisi Romagnini e Sorbi", "s-cronologia"],
+    ["25 lug 1943", "La folla devasta le sedi fasciste", "s-cronologia"],
+    ["4 lug 1944", "Le stragi", "s-stragi", 1],
+    ["24 lug 1944", "La liberazione", "s-liberazione"],
+    ["2 giu 1946", "Repubblica all'87%", "s-voto"],
+    ["22 apr 1950", "Santa Barbara alla cooperativa ELV", "s-cronologia"]
+  ],
+  "figline-e-incisa-valdarno": [
+    ["11 apr 1921", "Incisa, ucciso Alfredo Buccianti", "s-archivi"],
+    ["26 lug 1943", "Il corteo per la caduta di Mussolini", "s-cronologia"],
+    ["23 set 1943", "La banda Carità in paese", "s-cronologia"],
+    ["20 giu 1944", "La strage di Pian d'Albero", "s-stragi", 1],
+    ["27 o 29 lug 1944", "Liberazione di Figline", "s-liberazione"],
+    ["2 giu 1946", "Repubblica al 75% a Figline, all'84% a Incisa", "s-voto"],
+    ["12 apr 1975", "Incisa, bomba sui binari", "s-cronologia"]
+  ],
+  "laterina-pergine-valdarno": [
+    ["14–18 giu 1944", "La marcia dei prigionieri dal campo di Laterina", "s-cronologia"],
+    ["17 lug 1944", "Liberazione di Pergine", "s-liberazione"],
+    ["18 lug 1944", "Liberazione di Laterina", "s-liberazione"],
+    ["19 lug 1944", "Laterina, otto uomini uccisi", "s-episodi", 1],
+    ["2 giu 1946", "Repubblica al 79% a Pergine, al 63% a Laterina", "s-voto"],
+    ["15 ott 1946", "Il treno di Rimaggio", "s-archivi"]
+  ],
+  "loro-ciuffenna": [
+    ["30 mar 1944", "Assediata la caserma della GNR", "s-cronologia"],
+    ["6 lug 1944", "Ponte Orenaccio, 32 fucilati", "s-stragi", 1],
+    ["11–12 lug 1944", "Dieci vittime, quattro giovani impiccati", "s-stragi", 1],
+    ["27 lug 1944", "Gli Alleati in piazza Garibaldi", "s-liberazione"],
+    ["15 ago 1944", "Liberata l'ultima frazione", "s-liberazione"],
+    ["2 giu 1946", "Repubblica al 63%", "s-voto"]
+  ],
+  "montevarchi": [
+    ["18 nov 1920", "Il primo fascio della provincia", "s-cronologia"],
+    ["4 gen 1921", "Assalto a un comizio delle leghe cattoliche", "s-cronologia"],
+    ["10 feb 1928", "Sciopero al Lanificio", "s-cronologia"],
+    ["14–18 giu 1944", "La marcia dei prigionieri, civili uccisi", "s-episodi"],
+    ["19 lug 1944", "La liberazione", "s-liberazione"],
+    ["2 giu 1946", "Repubblica al 64%", "s-voto"]
+  ],
+  "reggello": [
+    ["13 mar 1944", "Cascia, arrestata la famiglia Lombroso Calò", "s-cronologia"],
+    ["16 apr 1944", "Il rastrellamento del Secchieta", "s-cronologia"],
+    ["2–17 ago 1944", "Civili uccisi sulla linea del fronte", "s-episodi", 1],
+    ["9 ago 1944", "Liberazione del capoluogo", "s-liberazione"],
+    ["24 ago 1944", "La «Perseo» a Vallombrosa", "s-cronologia"],
+    ["2 giu 1946", "Repubblica al 70%", "s-voto"]
+  ],
+  "rignano-sullarno": [
+    ["12 nov 1943", "Bombardata la centrale, cinque morti", "s-cronologia"],
+    ["1 ago 1944", "Il CLN è attivo", "s-archivi"],
+    ["3 ago 1944", "Strage del Focardo e liberazione", "s-stragi", 1],
+    ["7 ago 1944", "Torre a Cona, le sculture di Michelangelo", "s-cronologia"],
+    ["2 giu 1946", "Repubblica al 77%", "s-voto"],
+    ["20 ott 1946", "Il primo sindaco eletto", "s-cronologia"]
+  ],
+  "san-giovanni-valdarno": [
+    ["set 1920", "Ferriera e miniere occupate", "s-cronologia"],
+    ["23 mar 1921", "L'insurrezione", "s-cronologia"],
+    ["25 lug 1943", "La folla devasta le sedi fasciste", "s-cronologia"],
+    ["18 set 1943", "Nasce il CLN", "s-archivi"],
+    ["24 apr 1944", "Santa Lucia, fucilati tre partigiani", "s-stragi", 1],
+    ["24 lug 1944", "La liberazione", "s-liberazione"],
+    ["7 feb 1945", "105 volontari partono con il «Friuli»", "s-archivi"],
+    ["2 giu 1946", "Repubblica al 76%", "s-voto"]
+  ],
+  "terranuova-bracciolini": [
+    ["giu 1920", "Duemila operai per la bandiera dei mutilati", "s-cronologia"],
+    ["10 mag 1944", "Traiana, distribuito il grano dell'ammasso", "s-cronologia"],
+    ["21–22 lug 1944", "Il centro storico minato", "s-archivi"],
+    ["22 lug 1944", "La liberazione", "s-liberazione"],
+    ["2 giu 1946", "Repubblica al 61%", "s-voto"]
+  ]
+}
