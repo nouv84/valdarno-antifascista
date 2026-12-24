@@ -39,13 +39,16 @@ jobs:
       - name: Compilazione
         run: node tools/genera.cjs && node tools/prerender.cjs && node tools/og.cjs
       - name: Errori JavaScript
-        run: node tools/controlli/errori.cjs | tail -3 | tee /tmp/e.txt && grep -q "errori: nessuno" /tmp/e.txt
+        run: |
+          node tools/controlli/errori.cjs | tail -3 | tee /tmp/e.txt && grep -q "errori: nessuno" /tmp/e.txt
       - name: Pagine da telefono
-        run: node tools/controlli/telefono.cjs | tail -15 | tee /tmp/t.txt && grep -q "schermo: 0" /tmp/t.txt
+        run: |
+          node tools/controlli/telefono.cjs | tail -15 | tee /tmp/t.txt && grep -q "schermo: 0" /tmp/t.txt
       - name: SEO, link interni e ancore
         run: python3 -I tools/controlli/seo.py | tail -15 | tee /tmp/s.txt && grep -q "^0 problemi" /tmp/s.txt
       - name: Numeri scritti a mano
-        run: node tools/controlli/dati.cjs | tail -5 | tee /tmp/d.txt && grep -q "dati: nessuna differenza" /tmp/d.txt
+        run: |
+          node tools/controlli/dati.cjs | tail -5 | tee /tmp/d.txt && grep -q "dati: nessuna differenza" /tmp/d.txt
       - name: Pagine aggiornate
         # se la compilazione cambia delle pagine, qualcuno ha modificato i dati senza ricompilare
         run: git status --short | grep -v node_modules | head -40
