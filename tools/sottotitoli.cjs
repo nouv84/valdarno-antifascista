@@ -25,17 +25,15 @@ const S = {
   ],
   'comune-figline-e-incisa-valdarno.html': [
     ['Nel 1979 lo storico Gianluca Bolis', "L'antifascismo dal 1919 al 1942"],
-    ['Le carte del Comitato di liberazione nazionale di Figline', 'Le carte del CLN'],
-    ["All'Imperial War Museum di Londra c'è una fotografia", "Una fotografia dell'agosto 1944"],
-    ['Il fascicolo «Figline Valdarno» del governo militare alleato', 'Il governo militare alleato'],
-    ["Nell'estate 1944 l'Aretino era", 'Le basi tedesche e il tifo'],
-    ['Il 7 ottobre 1944 il sindaco di Incisa', 'Le relazioni dei Comuni, 1944-1945'],
+    ["Nell'estate 1944 l'Aretino era", "L'occupazione e la liberazione"],
+    ['Il fascicolo «Figline Valdarno» del governo militare alleato', 'Il governo militare alleato, 1944-1945'],
+    ['Non tutti i figlinesi combatterono nella valle', 'Lontano dalla valle'],
   ],
   'comune-san-giovanni-valdarno.html': [
-    ['Il 25 aprile 2020 il Comune ha pubblicato', 'Le foto del Bundesarchiv'],
+    ['Virgilio Diomiri, minatore', 'Sotto il regime'],
+    ['Il Comitato di liberazione di San Giovanni nasce', 'La guerra e la Resistenza'],
     ['Nel febbraio 2020 una classe quinta', 'I volontari del gruppo «Friuli»'],
-    ['Le carte del governo militare alleato di Arezzo', 'Le carte alleate'],
-    ['Nei documenti tedeschi studiati', 'Nei documenti tedeschi'],
+    ['Nella primavera del 1945 la città', 'Dopo la liberazione'],
   ],
 };
 const testo = s => s.replace(/<[^>]+>/g, '').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').trim();
