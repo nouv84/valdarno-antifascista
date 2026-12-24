@@ -1,0 +1,54 @@
+# Controlli del sito a ogni modifica: compila le pagine e lancia i controlli di tools/controlli.
+# Se un controllo fallisce, la modifica resta ferma finché non si corregge.
+name: Controlli del sito
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: controlli-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  controlli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Strumenti
+        run: |
+          pip install pillow qrcode
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Dati personali
+        # le parole da cercare stanno in un segreto del repository, così non compaiono qui
+        env:
+          PRIVATO: ${{ secrets.PAROLE_PRIVATE }}
+        run: |
+          if [ -z "$PRIVATO" ]; then echo "segreto PAROLE_PRIVATE non impostato: controllo saltato"; exit 0; fi
+          if git grep -il -E "$PRIVATO" -- . ':!node_modules'; then echo "Trovati dati personali nei file qui sopra"; exit 1; fi
+          echo "nessun dato personale"
+      - name: Compilazione
+        run: node tools/genera.cjs && node tools/prerender.cjs && node tools/og.cjs
+      - name: Errori JavaScript
+        run: |
+          node tools/controlli/errori.cjs | tail -3 | tee /tmp/e.txt && grep -q "errori: nessuno" /tmp/e.txt
+      - name: Pagine da telefono
+        run: |
+          node tools/controlli/telefono.cjs | tail -15 | tee /tmp/t.txt && grep -q "schermo: 0" /tmp/t.txt
+      - name: SEO, link interni e ancore
+        run: python3 -I tools/controlli/seo.py | tail -15 | tee /tmp/s.txt && grep -q "^0 problemi" /tmp/s.txt
+      - name: Numeri scritti a mano
+        run: |
+          node tools/controlli/dati.cjs | tail -5 | tee /tmp/d.txt && grep -q "dati: nessuna differenza" /tmp/d.txt
+      - name: Pagine aggiornate
+        # se la compilazione cambia delle pagine, qualcuno ha modificato i dati senza ricompilare
+        run: git status --short | grep -v node_modules | head -40
