@@ -727,13 +727,15 @@ if(box){
   const rest=sch.length?r.filter(x=>!sch.includes(x)&&(x.h||!seen.has(x.p+'.html'))):r;
   const schHtml=sch.map(x=>{const m=(M[x.h.split('#')[1]]||[])[1]||[];return `<li class="sch"><a href="${esc(x.h)}" data-q="${dq}"><span class="pg">Scheda</span><b>${esc(x.t)}</b><span>${esc(x.s.slice(0,220))}${x.s.length>220?'…':''}</span></a>${m.length?`<p class="also">Se ne parla anche in: ${m.map(a=>`<a href="${esc(a[0])}" data-q="${dq}">${esc(a[1])}</a>`).join(' · ')}</p>`:''}</li>`}).join('');
   out.innerHTML=r.length?`<p class="src">${r.length===60?'Primi 60 risultati':r.length+(r.length===1?' risultato':' risultati')}</p><ul>${schHtml}${sch.length&&rest.length?'</ul><p class="src">Altri risultati</p><ul>':''}${rest.map(item).join('')}</ul>`:'<p class="src">Nessun risultato. Prova con un\'altra parola.</p>'};
- const show=()=>{box.hidden=false;document.body.style.overflow='hidden';
+ const carica=()=>{
   if(!window.SIDX&&!document.getElementById('sidx')){const sc=document.createElement('script');sc.id='sidx';sc.src='search-index.js';sc.onload=()=>{idx=null;go()};document.head.appendChild(sc)}
   if(!window.MENZ&&!document.getElementById('smen')){const sc=document.createElement('script');sc.id='smen';sc.src='menzioni.js';sc.onload=()=>go();document.head.appendChild(sc)}
   if(!window.COGNOMI&&!document.getElementById('scog')){const sc=document.createElement('script');sc.id='scog';sc.src='cognomi.js';sc.onload=()=>{idx=null;go()};document.head.appendChild(sc)}
+ };
+ const show=()=>{box.hidden=false;document.body.style.overflow='hidden';carica();
   setTimeout(()=>inp.focus(),30);go()};
  const hide=()=>{box.hidden=true;document.body.style.overflow=''};
- openB.forEach(b=>b.addEventListener('click',show));
+ openB.forEach(b=>{b.addEventListener('click',show);['pointerenter','focus','touchstart'].forEach(t=>b.addEventListener(t,carica,{once:true,passive:true}))});
  const hq=document.querySelector('form.hq');if(hq)hq.addEventListener('submit',e=>{e.preventDefault();inp.value=hq.querySelector('input').value;show()});
  box.querySelector('.sclose').addEventListener('click',hide);
  box.addEventListener('click',e=>{if(e.target===box)hide()});
@@ -800,3 +802,6 @@ const apri=()=>{const id=decodeURIComponent(location.hash.slice(1));if(!id)retur
 const d=t.closest('details.piu');if(d)d.open=true;
 if(t.tagName==='H2'){let n=t.nextElementSibling;while(n&&n.tagName!=='H2'){if(n.matches('details.piu'))n.open=true;n=n.nextElementSibling}}};
 apri();addEventListener('hashchange',apri)})();
+
+/* copia delle pagine già aperte, per leggerle senza rete (sw.js) */
+if(typeof navigator!=='undefined'&&'serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
