@@ -3,7 +3,7 @@
 Sito di memoria storica sull'antifascismo e la Resistenza nel Valdarno superiore, 1919–1946.
 Online su https://valdarnoantifascista.it/
 
-Archiviato su Zenodo: [doi:10.5281/zenodo.25636256](https://doi.org/10.5281/zenodo.25636256) (DOI generale, porta sempre all'ultima versione). Ogni release di GitHub diventa una nuova versione su Zenodo; la scheda del deposito è in `.zenodo.json`.
+Archiviato su Zenodo: [doi:10.5281/zenodo.25636256](https://doi.org/10.5281/zenodo.25636256) (DOI generale, porta sempre all'ultima versione). Ogni release di GitHub diventa una nuova versione su Zenodo; la scheda del deposito è in `.zenodo.json`. Il 1° di ogni mese `.github/workflows/release-mensile.yml` crea da solo la release, se il sito è cambiato.
 
 ## Dopo aver modificato i dati in `site.js`
 

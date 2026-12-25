@@ -1,0 +1,40 @@
+# Release mensile: il 1° di ogni mese crea una release su GitHub, e Zenodo
+# ne fa una nuova versione dell'archivio (DOI generale 10.5281/zenodo.25636256).
+# Se dall'ultima release il sito non è cambiato, non fa niente.
+# Si può lanciare anche a mano dalla scheda Actions («Run workflow»).
+name: Release mensile
+on:
+  schedule:
+    - cron: '17 7 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: release-mensile
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Crea la release se il sito è cambiato
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          OGGI=$(TZ=Europe/Rome date +%Y.%m.%d)
+          TAG="v$OGGI"
+          ULTIMA=$(git describe --tags --abbrev=0 2>/dev/null || true)
+          if [ -n "$ULTIMA" ] && [ -z "$(git log --oneline "$ULTIMA"..HEAD)" ]; then
+            echo "Nessuna modifica dopo $ULTIMA: niente release questo mese."
+            exit 0
+          fi
+          if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+            echo "La release $TAG esiste già."
+            exit 0
+          fi
+          N=$([ -n "$ULTIMA" ] && git rev-list --count "$ULTIMA"..HEAD || echo "")
+          NOTE="Copia del sito al $(TZ=Europe/Rome date +%d/%m/%Y), archiviata su Zenodo."
+          [ -n "$N" ] && NOTE="$NOTE Modifiche dalla versione $ULTIMA: $N."
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "Aggiornamento del $(TZ=Europe/Rome date +%d/%m/%Y)" --notes "$NOTE"
