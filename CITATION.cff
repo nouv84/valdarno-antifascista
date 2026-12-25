@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Se usi questo archivio, citalo così."
+title: "Valdarno antifascista. Memoria del Valdarno superiore, 1919–1946"
+type: dataset
+authors:
+  - name: "Valdarno antifascista"
+url: "https://valdarnoantifascista.it/"
+repository-code: "https://github.com/nouv84/valdarno-antifascista"
+license: CC-BY-SA-4.0
+keywords:
+  - Resistenza
+  - antifascismo
+  - Valdarno
+  - storia locale

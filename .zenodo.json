@@ -1,0 +1,14 @@
+{
+  "title": "Valdarno antifascista. Memoria del Valdarno superiore, 1919–1946",
+  "description": "<p>Archivio aperto, gratuito e senza scopo di lucro sull'antifascismo, la guerra e la Resistenza nel Valdarno superiore, fra le province di Arezzo e Firenze, dal 1919 al 1946: lo squadrismo e il ventennio, le stragi del 1944 con l'albo delle vittime, i partigiani, i deportati, la liberazione e il dopoguerra, Comune per Comune. Ogni informazione è accompagnata dalla sua fonte.</p><p>Questo deposito è una copia completa del sito <a href=\"https://valdarnoantifascista.it/\">valdarnoantifascista.it</a>: pagine HTML, dati aperti in CSV (cartella <code>dati</code>) e programmi che generano le pagine (cartella <code>tools</code>). Ogni versione corrisponde a una data di aggiornamento del sito.</p><p>Testi e dati sono distribuiti con licenza CC BY-SA 4.0. Le fotografie hanno ciascuna la propria licenza (pubblico dominio, CC BY o CC BY-SA), indicata nella didascalia e nel file <code>img/foto.json</code>.</p>",
+  "upload_type": "other",
+  "creators": [
+    {"name": "Valdarno antifascista"}
+  ],
+  "license": "cc-by-sa-4.0",
+  "language": "ita",
+  "keywords": ["Resistenza", "antifascismo", "Valdarno", "stragi nazifasciste 1944", "storia locale", "Toscana", "fascismo", "seconda guerra mondiale", "memoria"],
+  "related_identifiers": [
+    {"identifier": "https://valdarnoantifascista.it/", "relation": "isSupplementTo", "resource_type": "other"}
+  ]
+}
