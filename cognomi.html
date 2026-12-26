@@ -61,7 +61,7 @@ const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','
 const q=document.getElementById('cq'),o=document.getElementById('cr'),c=document.getElementById('cn');
 const run=()=>{const w=n(q.value).split(' ').filter(x=>x.length>1);if(!w.length){o.innerHTML='';c.textContent='';return}
 const h=D.filter(([k])=>w.every(x=>(' '+k).includes(' '+x))).map(x=>x[1]);c.textContent=h.length?(h.length===1?'1 risultato':h.length+' risultati'):'Nessun risultato. Prova con una parte del cognome o controlla le doppie.';
-o.innerHTML=Object.keys(K).map(t=>{const l=h.filter(r=>r[1]===t);return l.length?'<h3 class="kres">'+K[t]+'</h3><ul class="names wide">'+l.map(r=>'<li><b>'+e(r[0])+'</b><span>'+e(r[2])+' · <a href="'+e(r[3])+'"'+(/^http/.test(r[3])?' rel="noopener"':'')+'>'+(/^http/.test(r[3])?'scheda':'vai alla pagina')+'</a></span></li>').join('')+'</ul>':''}).join('');
+o.innerHTML=Object.keys(K).map(t=>{const l=h.filter(r=>r[1]===t);return l.length?'<h3 class="kres">'+K[t]+'</h3>'+(t==='s'?'<p class="src">«Vai alla pagina» porta all’elenco del Comune su questo sito. La scheda del Ministero si apre solo dopo l’accesso con SPID o Carta d’identità elettronica.</p>':'')+'<ul class="names wide">'+l.map(r=>'<li><b>'+e(r[0])+'</b><span>'+e(r[2])+' · <a href="'+e(r[3])+'"'+(/^http/.test(r[3])?' rel="noopener"':'')+'>'+(/^http/.test(r[3])?'scheda':'vai alla pagina')+'</a>'+(r[4]?' · <a href="'+e(r[4])+'" rel="noopener">scheda del Ministero</a>':'')+'</span></li>').join('')+'</ul>':''}).join('');
 history.replaceState(null,'',q.value?'?q='+encodeURIComponent(q.value):location.pathname)};
 q.addEventListener('input',run);const p=new URLSearchParams(location.search).get('q');if(p){q.value=p;run()}})();</script>
   </div></div>
@@ -79,7 +79,7 @@ q.addEventListener('input',run);const p=new URLSearchParams(location.search).get
   </div>
   <div class="wrap fbase"><!--cita--><details class="cita"><summary>Come citare questa pagina</summary><p>«Cerca un cognome», in <i>Valdarno antifascista. Memoria del Valdarno superiore, 1919–1946</i>, https://valdarnoantifascista.it/cognomi.html, consultata il [data]. Archivio su Zenodo: <a href="https://doi.org/10.5281/zenodo.25636256" rel="noopener">doi:10.5281/zenodo.25636256</a>.</p></details><!--/cita--><p>Testi in licenza <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it" rel="license noopener">CC BY-SA 4.0</a>: puoi riprenderli citando la fonte.</p><a class="top" href="#">Torna su ↑</a></div>
 </footer>
-<script src="site.js?v=a86f3ab8"></script>
+<script src="site.js?v=9349c86b"></script>
 <script src="mappa.js"></script>
 </body>
 </html>

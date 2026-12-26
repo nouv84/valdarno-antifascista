@@ -86,7 +86,7 @@ module.exports = function extra(X) {
     const R = [];
     D.people.forEach(g => g.list.forEach(p => R.push([p.n, 'v', `${g.t}${p.a ? `, ${p.a} anni` : ''}${p.x ? '. ' + cap(p.x) : ''}`, g.pg === 'comuni' ? 'nomi.html' : linkPg(g.pg) || 'nomi.html'])));
     D.CAD.forEach(c => R.push([c[0], 'c', [c[2], c[3], c[4]].filter(Boolean).join(', ') + (c[5] ? '. ' + cap(c[5]) : ''), 'persone.html#' + slug(c[0])]));
-    PDL.forEach(x => R.push([x.nome, 's', `${x.batt ? '«' + x.batt + '», ' : ''}${x.nato ? (x.donna ? 'nata ' : 'nato ') + x.nato + ', ' : ''}${x.luogo}`, x.url]));
+    PDL.forEach(x => R.push([x.nome, 's', `${x.batt ? '«' + x.batt + '», ' : ''}${x.nato ? (x.donna ? 'nata ' : 'nato ') + x.nato + ', ' : ''}${x.luogo}`, `comune-${x.comune}.html#pdl-${(x.url.match(/id=([0-9a-f]+)/) || ['', slug(x.nome)])[1]}`, x.url]));
     D.pers.forEach(p => R.push([p[0], 'p', `${p[1]}. ${p[2]}`, 'persone.html#' + slug(p[0])]));
     D.spagna.forEach(p => R.push([p[0], 'e', `${p[1]}. ${p[2]}`, 'persone.html#' + slug(p[0])]));
     PIETRE.forEach(x => R.push([x.nome, 'i', `${x.nascita_morte}. ${x.indirizzo}, ${x.comune}`, 'deportati.html']));
@@ -109,7 +109,7 @@ const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','
 const q=document.getElementById('cq'),o=document.getElementById('cr'),c=document.getElementById('cn');
 const run=()=>{const w=n(q.value).split(' ').filter(x=>x.length>1);if(!w.length){o.innerHTML='';c.textContent='';return}
 const h=D.filter(([k])=>w.every(x=>(' '+k).includes(' '+x))).map(x=>x[1]);c.textContent=h.length?(h.length===1?'1 risultato':h.length+' risultati'):'Nessun risultato. Prova con una parte del cognome o controlla le doppie.';
-o.innerHTML=Object.keys(K).map(t=>{const l=h.filter(r=>r[1]===t);return l.length?'<h3 class="kres">'+K[t]+'</h3><ul class="names wide">'+l.map(r=>'<li><b>'+e(r[0])+'</b><span>'+e(r[2])+' · <a href="'+e(r[3])+'"'+(/^http/.test(r[3])?' rel="noopener"':'')+'>'+(/^http/.test(r[3])?'scheda':'vai alla pagina')+'</a></span></li>').join('')+'</ul>':''}).join('');
+o.innerHTML=Object.keys(K).map(t=>{const l=h.filter(r=>r[1]===t);return l.length?'<h3 class="kres">'+K[t]+'</h3>'+(t==='s'?'<p class="src">«Vai alla pagina» porta all’elenco del Comune su questo sito. La scheda del Ministero si apre solo dopo l’accesso con SPID o Carta d’identità elettronica.</p>':'')+'<ul class="names wide">'+l.map(r=>'<li><b>'+e(r[0])+'</b><span>'+e(r[2])+' · <a href="'+e(r[3])+'"'+(/^http/.test(r[3])?' rel="noopener"':'')+'>'+(/^http/.test(r[3])?'scheda':'vai alla pagina')+'</a>'+(r[4]?' · <a href="'+e(r[4])+'" rel="noopener">scheda del Ministero</a>':'')+'</span></li>').join('')+'</ul>':''}).join('');
 history.replaceState(null,'',q.value?'?q='+encodeURIComponent(q.value):location.pathname)};
 q.addEventListener('input',run);const p=new URLSearchParams(location.search).get('q');if(p){q.value=p;run()}})();</script>`;
     out['cognomi.html'] = page({ file: 'cognomi.html', title: 'Cerca un cognome tra vittime, partigiani e antifascisti del Valdarno',
