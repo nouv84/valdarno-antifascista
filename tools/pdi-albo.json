@@ -185,13 +185,15 @@
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d2532b689817c8bade6e",
   "nato": null,
   "luogo": "Parma",
-  "verificato": false
+  "verificato": true,
+  "nota": "cartella personale della Commissione regionale toscana per il riconoscimento della qualifica di partigiano: «caduto il 4/7/1944 a C. dei Sabbioni», «caduto per la lotta di liberazione», comma 2. La scheda gli dà 33 anni, l'albo 32"
  },
  "0|Grazzini Nello": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d2602b689817c8bae0e8",
   "nato": null,
   "luogo": "Cavriglia",
-  "verificato": false
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4.7.44 per rapp. a Castelnuovo dei Sabbioni»"
  },
  "0|Grillo Santo": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d2742b689817c8bae4e6",
@@ -558,8 +560,9 @@
  "0|Freccioni Antonio": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d2252b689817c8bad57e",
   "nato": null,
-  "luogo": null,
-  "verificato": false
+  "luogo": "Figline Valdarno",
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4.7.44 per rapp. in Castelnuovo dei [Sabbioni]»"
  },
  "0|Gonnelli Armando": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d2582b689817c8badf70",
@@ -600,8 +603,9 @@
  "0|Martini Cesare": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d2ba2b689817c8baf29f",
   "nato": null,
-  "luogo": null,
-  "verificato": false
+  "luogo": "Cavriglia",
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4.7.44 per rapp. a Castelnuovo dei Sabbioni»"
  },
  "0|Marziali Bruno": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d2bd2b689817c8baf317",
@@ -618,14 +622,16 @@
  "0|Meacci Giustino": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d2cb2b689817c8baf5e8",
   "nato": null,
-  "luogo": null,
-  "verificato": false
+  "luogo": "Cavriglia",
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4.7.44 per rapp. in Castelnuovo Sabbioni»"
  },
  "0|Melani Luigi": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d2ce2b689817c8baf660",
   "nato": null,
-  "luogo": null,
-  "verificato": false
+  "luogo": "Figline Valdarno",
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4.7.44 per rapp. a Castelnuovo Sabbioni»"
  },
  "0|Melani Virgilio": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d2d02b689817c8baf6c7",
@@ -642,14 +648,16 @@
  "0|Mugnai Luigi": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d2f02b689817c8bafd1f",
   "nato": null,
-  "luogo": null,
-  "verificato": false
+  "luogo": "Cavriglia",
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4.7.44 per rapp. a Castelnuovo Sabbioni»"
  },
  "0|Nocini Pietro": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d3002b689817c8bb0030",
   "nato": null,
-  "luogo": null,
-  "verificato": false
+  "luogo": "Venezia",
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4.7.44 per rapp. in Castelnuovo dei S[abbioni]»"
  },
  "0|Panicali Amedeo": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d3162b689817c8bb0490",
@@ -666,8 +674,9 @@
  "0|Pasquini Guido": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d3232b689817c8bb0709",
   "nato": null,
-  "luogo": null,
-  "verificato": false
+  "luogo": "Cavriglia",
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4.7.44 per rapp. in Castelnuovo Sabbioni», con l'aggiunta a mano «a Meleto»"
  },
  "0|Pastorini Ivan": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d3252b689817c8bb075b",
