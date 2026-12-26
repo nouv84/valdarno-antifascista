@@ -67,6 +67,7 @@ const JT = {
   5: ['Bucine, 7–11 July 1944', 'Supply units of the «Göring» division; at Ristolli and San Leolino perhaps a squad led by a lieutenant (British report)', 'Schmalz, commander of the «Göring», acquitted in Rome in 1950; a case against unknown persons «on Bucine» closed on 8 May 1996. No convictions'],
   10: ['Loro Ciuffenna, 11–15 July 1944', 'German unit not identified; the Pratovalle plaques speak of SS', 'No trial is known for these killings'],
   9: ['Santa Lucia, 24 April 1944', 'GNR second lieutenant Renato Tartarotti, on the orders of the head of the province Rao Torres', 'Tartarotti sentenced to death by the extraordinary Assize Court of Bologna'],
+  11: ['Ambra, 2 June 1944', 'Public order company of the Arezzo GNR; the lieutenant in command was not there', 'On 1 August 1946 the extraordinary Assize Court of Arezzo sentenced to death the two militiamen who decided the shooting: for the court it was a premeditated murder, not a political crime'],
   7: ['Villa Il Focardo, 3 August 1944', 'Officers of the 104th Panzergrenadier Regiment investigated in Germany; witnesses spoke of SS troops, not confirmed', 'Investigations in Ludwigsburg (2005) and Frankenthal (2007), no trial; in 2025 the Court of Florence rejected a claim for compensation by a great-niece'],
 };
 
