@@ -800,7 +800,7 @@ b.onclick=()=>{d.classList.remove('chiusa');b.remove()};d.after(b)})();
 
 (function(){if(!document.querySelector('details.piu'))return;
 const apri=()=>{const id=decodeURIComponent(location.hash.slice(1));if(!id)return;const t=document.getElementById(id);if(!t)return;
-const d=t.closest('details.piu');if(d)d.open=true;
+const d=t.closest('details.piu');if(d){d.open=true;t.scrollIntoView()}
 if(t.tagName==='H2'){let n=t.nextElementSibling;while(n&&n.tagName!=='H2'){if(n.matches('details.piu'))n.open=true;n=n.nextElementSibling}}};
 apri();addEventListener('hashchange',apri)})();
 
