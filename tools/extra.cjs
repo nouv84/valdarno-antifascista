@@ -86,7 +86,7 @@ module.exports = function extra(X) {
     const R = [];
     D.people.forEach(g => g.list.forEach(p => R.push([p.n, 'v', `${g.t}${p.a ? `, ${p.a} anni` : ''}${p.x ? '. ' + cap(p.x) : ''}`, g.pg === 'comuni' ? 'nomi.html' : linkPg(g.pg) || 'nomi.html'])));
     D.CAD.forEach(c => R.push([c[0], 'c', [c[2], c[3], c[4]].filter(Boolean).join(', ') + (c[5] ? '. ' + cap(c[5]) : ''), 'persone.html#' + slug(c[0])]));
-    PDL.forEach(x => R.push([x.nome, 's', `${x.batt ? '«' + x.batt + '», ' : ''}${x.nato ? (x.donna ? 'nata ' : 'nato ') + x.nato + ', ' : ''}${x.luogo}`, `comune-${x.comune}.html#pdl-${(x.url.match(/id=([0-9a-f]+)/) || ['', slug(x.nome)])[1]}`, x.url]));
+    PDL.forEach(x => R.push([x.nome, 's', `${x.batt ? '«' + x.batt + '», ' : ''}${x.nato ? (x.donna ? 'nata ' : 'nato ') + x.nato + ', ' : ''}${x.luogo}${x.nota ? ', ' + x.nota : ''}`, `comune-${x.comune}.html#pdl-${(x.url.match(/id=([0-9a-f]+)/) || ['', slug(x.nome)])[1]}`, x.url]));
     D.pers.forEach(p => R.push([p[0], 'p', `${p[1]}. ${p[2]}`, 'persone.html#' + slug(p[0])]));
     D.spagna.forEach(p => R.push([p[0], 'e', `${p[1]}. ${p[2]}`, 'persone.html#' + slug(p[0])]));
     PIETRE.forEach(x => R.push([x.nome, 'i', `${x.nascita_morte}. ${x.indirizzo}, ${x.comune}`, 'deportati.html']));
