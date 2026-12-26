@@ -98,8 +98,9 @@
  "0|Caselli Ottavio": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d1972b689817c8bab905",
   "nato": null,
-  "luogo": null,
-  "verificato": false
+  "luogo": "Cavriglia",
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4.7.44 per rapp. in Castelnuovo Sabbioni»"
  },
  "0|Cavalli Giorgio": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d19f2b689817c8baba62",
@@ -116,8 +117,9 @@
  "0|Ceccherini Adelindo": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d1a22b689817c8babb00",
   "nato": null,
-  "luogo": null,
-  "verificato": false
+  "luogo": "San Giovanni Valdarno",
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4.7.44 per rapp. in Castelnuovo dei Sabbioni»"
  },
  "0|Ciambellini Anselmo": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d1b12b689817c8babea2",
@@ -134,14 +136,16 @@
  "0|Cottoni Angiolo": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d1ce2b689817c8bac45f",
   "nato": null,
-  "luogo": null,
-  "verificato": false
+  "luogo": "Cavriglia",
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4.7.44 per rapp. in Castelnuovo dei Sabbioni»"
  },
  "0|Cristofani Ivo": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d1d02b689817c8bac4dd",
   "nato": null,
-  "luogo": null,
-  "verificato": false
+  "luogo": "Cavriglia",
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4.7.44 per rapp. in Castelnuovo dei Sabbioni»"
  },
  "0|Degli Innocenti Agostino": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d2662b689817c8bae22f",
