@@ -925,7 +925,11 @@ h2.sub,.sottot{clear:both}
 /* documenti e tabelle: niente ritaglio */
 .fotos img[src*="-cia."]{aspect-ratio:auto;object-fit:contain}
 /* foto verticali: intere dentro il riquadro, senza ritaglio */
-.fotos figure.vert img{object-fit:contain}
+.fotos figure.vert img{aspect-ratio:3/4;object-fit:contain}
+.fotos figure.intera img{object-fit:contain}
+.fotos a.zoom{display:block;border-radius:4px}
+.fotos a.zoom:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.fotos{align-items:start}
 
 .card table.compatta th,.card table.compatta td{padding:7px 6px}.card table.compatta td{font-size:14px}@media(min-width:601px){.card table.compatta td.num,.card table.compatta th.num{text-align:right}}
 .stack.sempre thead{display:none}.stack.sempre tr{display:grid;padding:10px 12px}.stack.sempre td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack.sempre td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack.sempre td:empty{display:none}.stack.sempre tr+tr{border-top:1px solid var(--line)}
