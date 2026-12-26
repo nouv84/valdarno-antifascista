@@ -202,8 +202,9 @@
  "0|Lucherini Amato": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d2922b689817c8baead2",
   "nato": null,
-  "luogo": null,
-  "verificato": false
+  "luogo": "Chiusdino",
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4.7.44 per rappresaglia in Castelnuovo»"
  },
  "0|Minenna Domenico": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d2dd2b689817c8baf962",
@@ -214,14 +215,16 @@
  "0|Neri Remigio": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d2fd2b689817c8baff88",
   "nato": null,
-  "luogo": null,
-  "verificato": false
+  "luogo": "Cavriglia",
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4.7.44 per rapp. in Castelnuovo dei Sabbioni»"
  },
  "0|Neri Rolando": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d2fd2b689817c8baff8a",
   "nato": null,
-  "luogo": null,
-  "verificato": false
+  "luogo": "Cavriglia",
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4.7.44 per rapp. in Castelnuovo dei Sabbioni»"
  },
  "0|Pasinetti Giovanni": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d3222b689817c8bb06c6",
@@ -238,20 +241,23 @@
  "0|Piccioli Martino": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d3382b689817c8bb0b2d",
   "nato": null,
-  "luogo": null,
-  "verificato": false
+  "luogo": "Arezzo",
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4.7.44 per rapp. in Castelnuovo dei Sabbioni»"
  },
  "0|Pieralli Sabatino": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d33a2b689817c8bb0b80",
   "nato": null,
-  "luogo": null,
-  "verificato": false
+  "luogo": "Cavriglia",
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4.7.1944 per rappr. in Castelnuovo dei Sabbioni»"
  },
  "0|Pierazzi Luigi": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d33a2b689817c8bb0b9b",
   "nato": null,
-  "luogo": null,
-  "verificato": false
+  "luogo": "Cavriglia",
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4.7.44 per rapp. in Castelnuovo dei Sabbioni»"
  },
  "0|Pierazzini Emilio": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d33a2b689817c8bb0b9e",
@@ -274,8 +280,9 @@
  "0|Secciani Brunetto": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d3972b689817c8bb1dab",
   "nato": null,
-  "luogo": null,
-  "verificato": false
+  "luogo": "Cavriglia",
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4.7.44 per rapp. in Castelnuovo dei Sabbioni»"
  },
  "0|Tilli Ferdinando": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d3be2b689817c8bb2555",
@@ -287,7 +294,8 @@
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d3ce2b689817c8bb286a",
   "nato": null,
   "luogo": "Cavriglia",
-  "verificato": false
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4.7.44 per rapp. in Castelnuovo dei Sabbioni»"
  },
  "0|Trefoloni Guido": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d3ce2b689817c8bb286b",
@@ -299,7 +307,8 @@
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d3ce2b689817c8bb286d",
   "nato": null,
   "luogo": "Cavriglia",
-  "verificato": false
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4.7.44 per rapp. in Castelnuovo dei Sabbioni»"
  },
  "0|Tricoli Mario": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d3cf2b689817c8bb288f",
@@ -311,31 +320,36 @@
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d3cf2b689817c8bb2890",
   "nato": null,
   "luogo": "Roma",
-  "verificato": false
+  "verificato": true,
+  "nota": "cartella personale della Commissione regionale toscana per il riconoscimento della qualifica di partigiano: «caduto il 4/7/1944 a Cà dei Sabbioni», «caduto per la lotta di liberazione», comma 2. La scheda gli dà 25 anni, l'albo 24"
  },
  "0|Ussi Oscar": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d3d52b689817c8bb29bf",
   "nato": null,
-  "luogo": "Cavriglia, 191",
-  "verificato": false
+  "luogo": "Cavriglia",
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4.7.44 per rapp. in Castelnuovo Sabbioni (Arezzo)»"
  },
  "0|Venturi Nello": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d3e32b689817c8bb2c85",
   "nato": null,
   "luogo": "Loro Ciuffenna",
-  "verificato": false
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4.7.44 per rapp. in Castelnuovo Sabbioni (Arezzo)»"
  },
  "0|Zangheri Adolfo": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d3f42b689817c8bb2fe6",
   "nato": null,
   "luogo": null,
-  "verificato": false
+  "verificato": true,
+  "nota": "cartella personale della Commissione regionale toscana per il riconoscimento della qualifica di partigiano: «fucilato il 4.7.944 a Cavriglia» «per rappresaglia»"
  },
  "0|Zeni Angiolo": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d3f82b689817c8bb30a3",
   "nato": null,
   "luogo": "Montevarchi",
-  "verificato": false
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4.7.44 per rapp. in Castelnuovo dei Sabbioni (Arezzo)»"
  },
  "0|Artini Pietro": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d0f42b689817c8ba99fb",
@@ -436,8 +450,9 @@
  "0|Camici Modesto": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d17e2b689817c8bab4dd",
   "nato": null,
-  "luogo": null,
-  "verificato": false
+  "luogo": "Cavriglia",
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4.7.44 per rapp. in Castelnuovo dei Sabbioni»"
  },
  "0|Camici Osvaldo": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d17e2b689817c8bab4de",
@@ -472,14 +487,16 @@
  "0|Chianni Bruno": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d1ac2b689817c8babd81",
   "nato": null,
-  "luogo": "s.d.",
-  "verificato": false
+  "luogo": "Figline Valdarno",
+  "verificato": true,
+  "nota": "cartella personale della Commissione regionale toscana per il riconoscimento della qualifica di partigiano: «caduto il 4/7/1944 a C. dei Sabbioni», «caduto per la lotta di liberazione», comma 2"
  },
  "0|Ciapi Antonio": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d1b32b689817c8babefd",
   "nato": null,
-  "luogo": null,
-  "verificato": false
+  "luogo": "Cavriglia",
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4/7/44 per rapp. in Castelnuovo dei Sabbioni»"
  },
  "0|Corsi Ezio": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d1c82b689817c8bac351",
@@ -496,14 +513,16 @@
  "0|Dumossi Dino": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d1f72b689817c8bacc86",
   "nato": null,
-  "luogo": null,
-  "verificato": false
+  "luogo": "Cavriglia",
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4.7.44 per rappresaglia in Castelnuovo Sabbioni»"
  },
  "0|Dumossi Faustino": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d1f72b689817c8bacc87",
   "nato": null,
-  "luogo": null,
-  "verificato": false
+  "luogo": "Cavriglia",
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4.7.44 per rappresaglia in Castelnuovo»"
  },
  "0|Ermini Antonio": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d1f92b689817c8baccd6",
@@ -514,8 +533,9 @@
  "0|Ermini Giuseppe": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d1f92b689817c8baccdc",
   "nato": null,
-  "luogo": null,
-  "verificato": false
+  "luogo": "Cavriglia",
+  "verificato": true,
+  "nota": "cartella personale della Commissione regionale toscana per il riconoscimento della qualifica di partigiano: morto «per rappresaglia»"
  },
  "0|Fabbri Mario": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d1fb2b689817c8bacd39",
