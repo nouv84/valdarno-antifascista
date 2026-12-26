@@ -151,7 +151,8 @@
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d2662b689817c8bae22f",
   "nato": null,
   "luogo": "Figline Valdarno",
-  "verificato": false
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4.7.44 per rapp. a Castelnuovo dei Sabbioni»"
  },
  "0|Donati Nello": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d1f42b689817c8bacbf4",
@@ -162,20 +163,23 @@
  "0|Foggi Araldo": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d2192b689817c8bad320",
   "nato": null,
-  "luogo": null,
-  "verificato": false
+  "luogo": "Cavriglia",
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4.7.44 per rapp. in Castelnuovo Sabbioni»"
  },
  "0|Galli Enrico": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d2322b689817c8bad7f5",
   "nato": null,
-  "luogo": "Monte S. Savino",
-  "verificato": false
+  "luogo": "Monte San Savino",
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4.7.44 per rapp. a Castelnuovo dei Sabbioni»"
  },
  "0|Giannini Andrea": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d2472b689817c8badc21",
   "nato": null,
   "luogo": "Cavriglia",
-  "verificato": false
+  "verificato": true,
+  "nota": "cartella personale del Corpo volontario della libertà, Comando militare toscano: «deceduto il 4.7.44 per rapp. in Castelnuovo dei Sabbioni»"
  },
  "0|Giuffredi Otello": {
   "url": "https://partigianiditalia.cultura.gov.it/persona/?id=5bf7d2532b689817c8bade6e",
