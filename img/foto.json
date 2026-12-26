@@ -406,7 +406,8 @@
    "licenza": "Pubblico dominio",
    "licurl": "https://www.iwm.org.uk/collections/item/object/205531552",
    "pagina": "https://www.iwm.org.uk/collections/item/object/205531552",
-   "fonte": "Imperial War Museums, NA 17054"
+   "fonte": "Imperial War Museums, NA 17054",
+   "pos": "50% 25%"
   },
   {
    "file": "montevarchi-strada-deserta-1944-na17053.jpg",
@@ -1051,7 +1052,8 @@
    "autore": "segnalazione di un lettore",
    "licenza": "CC BY-SA 4.0",
    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "pagina": ""
+   "pagina": "",
+   "fit": "contain"
   },
   {
    "file": "lastra-caduti-basilica-san-giovanni-valdarno.jpg",
@@ -1106,7 +1108,8 @@
    "autore": "autore sconosciuto",
    "licenza": "Pubblico dominio (PD-Italia)",
    "licurl": "https://commons.wikimedia.org/wiki/File:San_Giovanni_Valdarno_-_Foto_d%27epoca_002.jpg",
-   "pagina": "https://commons.wikimedia.org/wiki/File:San_Giovanni_Valdarno_-_Foto_d%27epoca_002.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:San_Giovanni_Valdarno_-_Foto_d%27epoca_002.jpg",
+   "pos": "50% 30%"
   },
   {
    "file": "tram-piazzale-vittorio-emanuele-san-giovanni.jpg",
