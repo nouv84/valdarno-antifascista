@@ -889,7 +889,8 @@
    "licurl": "https://creativecommons.org/licenses/by/4.0/",
    "pagina": "https://memo.anpi.it/monumenti/7610/cappella-delle-vittime-di-castelnuovo-e-de-le-matole/",
    "fonte": "MEMO, ANPI"
-  }
+  },
+  "verifica": "La trascrizione della scheda porta «14 luglio», ma la strage di Castelnuovo è del 4 luglio 1944: la data va ricontrollata sulla lastra."
  },
  {
   "comune": "cavriglia",
@@ -1241,7 +1242,8 @@
   "data": "",
   "iscrizione": "IL POPOLO DI SAN MARTINO\nA RICORDO\nDI\nBORGHERESI PASQUALE DI ANNI 57\nCAPPELLI G.BATTISTA           \"        63\nERMINI AMEDEO                     \"        56\nED IGNOTO\nQUI UCCIDI BARBARAMENTE\nDAI TEDESCHI\n4.11.1944",
   "lat": 43.554313,
-  "lon": 11.436243
+  "lon": 11.436243,
+  "verifica": "La trascrizione della scheda porta «4.11.1944», ma la strage è del 4 luglio 1944: la data va ricontrollata sul posto."
  },
  {
   "comune": "cavriglia",
@@ -1513,7 +1515,8 @@
   "data": "1944",
   "iscrizione": "A RICORDO DEL PARTIGIANO\nGIUSEPPE CAPANNI\n2.8.1944\nA.N.P.I\nINCISA V.\nSulla base:\nRESTAURATO DALL'A.C.",
   "lat": 43.655062,
-  "lon": 11.434812
+  "lon": 11.434812,
+  "verifica": "Il cippo porta il 2 agosto, altre fonti mettono la morte al 3 agosto 1944."
  },
  {
   "comune": "figline-e-incisa-valdarno",
@@ -2683,7 +2686,8 @@
   "data": "",
   "iscrizione": "ENRICO\nTOGNACCINI\nA SOLI 26 ANNI\nDA PIOMBO TEDESCO\nSTRAPPATO ALLA\nVITA IL DI' 9 AGOSTO\n1944",
   "lat": 43.698255,
-  "lon": 11.52998
+  "lon": 11.52998,
+  "verifica": "Nello schedario «Partigiani d'Italia» è nato il 26 aprile 1916: avrebbe avuto 28 anni."
  },
  {
   "comune": "reggello",
@@ -2899,7 +2903,7 @@
   "iscrizione": "NINA EINSTEIN MAZZETTI n. 24-III-1886\nLUCE EINSTEIN n. 19-IV-1917\nCICI EINSTEIN n. 23-II-1926\n\ntrucidate dai tedeschi il 3-VIII-1944\n---\nROBERTO EINSTEIN\nil 13 luglio 1945\nha raggiunto i suoi cari",
   "lat": 43.728183,
   "lon": 11.395558,
-  "verifica": "Nina Mazzetti e le figlie Luce e Anna Maria (Cicci) furono uccise nella villa del Focardo il 3 agosto 1944: la storia è nella pagina della strage di Villa il Focardo. Le foto della scheda MEMO non hanno una licenza libera."
+  "verifica": "Nina Mazzetti e le figlie Luce e Anna Maria (Cicci) furono uccise nella villa del Focardo il 3 agosto 1944: la storia è nella pagina della strage di Villa il Focardo. Le foto della scheda MEMO non hanno una licenza libera. La scheda MEMO dell'ANPI data il sepolcro al 1983, la scheda dell'Atlante mette il monumento al 1979."
  },
  {
   "comune": "san-giovanni-valdarno",

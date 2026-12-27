@@ -271,8 +271,11 @@ ${perC.map(([C, l]) => `<details class="grp"><summary><b>${esc(C.nome)}</b> <spa
   /* ---------- 9. anniversari ---------- */
   {
     // per ogni data del calendario: gruppi dell'albo da leggere e pagina collegata
-    const ALBO = { 3: [8], 7: [2], 8: [1, 11], 9: [0], 14: [9] };
-    const PAG = { 0: 'deportati', 1: 'guerra', 2: 'luoghi', 3: 'comune-san-giovanni-valdarno', 4: 'cronologia', 5: 'strage-pian-dalbero', 6: 'dopo', 7: 'strage-pian-dalbero', 8: 'strage-san-pancrazio', 9: 'strage-cavriglia', 10: 'partigiani', 11: 'comune-loro-ciuffenna', 12: 'donne', 13: 'comune-san-giovanni-valdarno', 14: 'strage-villa-il-focardo' };
+    const ALBO = { 3: [8], 7: [2], 8: [1, 11], 9: [0], 11: [6], 17: [9] };
+    // stragi senza una cerimonia documentata: [data, gruppi dell'albo, pagina]
+    const ALTRE = [['3 luglio', [4], 'strage-san-giustino-ponte-orenaccio'], ['4 luglio', [10], 'comune-bucine'], ['6 luglio', [3], 'strage-san-giustino-ponte-orenaccio'], ['7–11 luglio', [5], 'strage-bucine-luglio-1944'], ['11–12 luglio', [7], 'strage-loro-ciuffenna-luglio-1944'], ['19 luglio', [12], 'comune-laterina-pergine-valdarno'], ['27 luglio', [13], 'comune-loro-ciuffenna']];
+    const PAG = { 0: 'deportati', 1: 'guerra', 2: 'luoghi', 3: 'comune-san-giovanni-valdarno', 4: 'cronologia', 5: 'strage-pian-dalbero', 6: 'dopo', 7: 'strage-pian-dalbero', 8: 'strage-san-pancrazio', 9: 'strage-cavriglia', 10: 'partigiani', 11: 'strage-le-matole', 12: 'comune-loro-ciuffenna', 13: 'comune-montevarchi', 14: 'donne', 15: 'comune-san-giovanni-valdarno', 16: 'comune-castelfranco-piandisco', 17: 'strage-villa-il-focardo' };
+    const nomiDa = (g, id, tit) => (g.length ? `<details class="grp leggi" id="${id}-nomi"><summary><b>I nomi da leggere</b> <span class="src">· ${g.reduce((s, x) => s + x.list.length, 0)} nomi</span></summary><div class="leggibox"><p class="k">${esc(tit)}</p>${g.map(x => `<h3>${esc(x.t)}</h3><ol class="leggi">${x.list.map(p => `<li>${esc(p.n)}${p.a ? `, ${esc(p.a)} anni` : ''}</li>`).join('')}</ol>`).join('')}<p class="src">Fonte: Atlante delle stragi naziste e fasciste in Italia e lapidi locali. valdarnoantifascista · ${esc(id)}</p></div><p><button type="button" class="btn" data-stampa="${id}-nomi">Stampa l'elenco</button></p></details>` : '');
     const items = D.CAL.map((c, i) => ({ c, i, id: 'a-' + slug(`${c[1]} ${MESI[c[0]]} ${c[2]}`).slice(0, 60) }));
     const body = `<p>Le date in cui la valle ricorda, mese per mese. Per ogni anniversario trovi la pagina con la storia e, per le stragi, l'elenco dei nomi da leggere durante la cerimonia, pronto da stampare. Le date delle cerimonie possono cambiare da un anno all'altro: controlla con il Comune o con la sezione ANPI.</p>` +
       items.map(({ c, i, id }) => {
@@ -280,8 +283,11 @@ ${perC.map(([C, l]) => `<details class="grp"><summary><b>${esc(C.nome)}</b> <spa
         const pg = linkPg(PAG[i]);
         return `<h2 class="sub" id="${id}">${esc(/^\d+$/.test(c[1]) ? c[1] + ' ' + MESI[c[0]] : String(c[1]).startsWith('dom.') ? 'Domenica dopo il ' + c[1].replace('dom. dopo il ', '') + ' ' + MESI[c[0]] : 'Tra maggio e giugno')} · ${esc(c[2])}</h2>
 <p>${esc(cap(c[3]))}.${pg ? ` <a href="${pg}">La storia</a>.` : ''}</p>` +
-          (g.length ? `<details class="grp leggi" id="${id}-nomi"><summary><b>I nomi da leggere</b> <span class="src">· ${g.reduce((s, x) => s + x.list.length, 0)} nomi</span></summary><div class="leggibox"><p class="k">${esc(c[2])}</p>${g.map(x => `<h3>${esc(x.t)}</h3><ol class="leggi">${x.list.map(p => `<li>${esc(p.n)}${p.a ? `, ${esc(p.a)} anni` : ''}</li>`).join('')}</ol>`).join('')}<p class="src">Fonte: Atlante delle stragi naziste e fasciste in Italia e lapidi locali. valdarnoantifascista · ${esc(id)}</p></div><p><button type="button" class="btn" data-stampa="${id}-nomi">Stampa l'elenco</button></p></details>` : '');
+          nomiDa(g, id, c[2]);
       }).join('\n') +
+      `<h2 class="sub" id="s-altre-date">Altre date di luglio</h2>
+<p>Di queste uccisioni abbiamo la data e i nomi, ma non abbiamo trovato il programma di una cerimonia. Se nel tuo paese si ricordano, <a href="contatti.html">scrivici</a>.</p>` +
+      ALTRE.map(([d, k, pg], n) => { const g = k.map(x => D.people[x]), t = g[0].t.replace(/,? \d[^,]*1944$/, ''); return `<h3 id="altra-${n + 1}">${esc(d)} · ${esc(t)}</h3>\n<p><a href="${linkPg(pg)}">La storia</a>.</p>` + nomiDa(g, 'altra-' + (n + 1), g[0].t); }).join('\n') +
       `<script>document.addEventListener('click',e=>{const b=e.target.closest('[data-stampa]');if(!b)return;const d=document.getElementById(b.dataset.stampa);d.open=true;document.body.dataset.stampa=b.dataset.stampa;d.classList.add('stampa-qui');window.print();setTimeout(()=>{d.classList.remove('stampa-qui');delete document.body.dataset.stampa},500)});</script>`;
     out['anniversari.html'] = page({ file: 'anniversari.html', title: 'Anniversari e commemorazioni nel Valdarno: date e nomi da leggere',
       desc: 'Il calendario delle commemorazioni della Resistenza e delle stragi del 1944 nel Valdarno, con gli elenchi dei nomi da leggere.',
