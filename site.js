@@ -361,10 +361,10 @@ $id('persT').innerHTML=pers.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[
 
 /* liberazioni */
 const lib=[
- ["Bucine","17 luglio 1944","Dopo le stragi di San Pancrazio (29 giugno) e del 7–11 luglio"],
+ ["Bucine","17 luglio 1944","Dopo le stragi di San Pancrazio (29 giugno) e del 7–11 luglio. Il 16 i carri canadesi e la fanteria britannica occupano San Pancrazio, Badia Agnano e Castiglione Alberti, il 17 le pattuglie trovano Pogi e Bucine senza tedeschi (esercito canadese, rapporto n. 160, 1946, pp. 15-16)"],
  ["Pergine Valdarno","17 luglio 1944","La mattina del 17 i carri canadesi del Three Rivers Regiment, con la fanteria della 10ª brigata britannica, attraversano Pergine accolti in festa dagli abitanti (G. W. L. Nicholson, «The Canadians in Italy», storia ufficiale canadese, 1956, p. 473). La fonte regionale dà «17/18 luglio»: un battaglione di fanteria inglese ci arriva solo nella notte fra il 18 e il 19"],
  ["Laterina","18 luglio 1944","Uccisioni di civili nelle frazioni ancora il 19 luglio, secondo l'Atlante"],
- ["Montevarchi","19 luglio 1944","Secondo le ricerche di Antonio Losi i carri canadesi del Calgary Regiment e la fanteria britannica entrano in paese verso le 14 del 18 luglio. Il 19 i tedeschi tengono Ricasoli per tutto il giorno e si ritirano nella notte. Lo stesso giorno, a Borro al Quercio, uccisi tre vigili del fuoco"],
+ ["Montevarchi","19 luglio 1944","I carri canadesi del Three Rivers Regiment e il 1/6° East Surrey entrano in paese alle 14 del 18 luglio e finiscono di liberarlo a mezzanotte, dopo aver affrontato molti tiratori nascosti (esercito canadese, rapporto n. 160, 1946, p. 16). Anche le ricerche di Antonio Losi danno le 14 del 18, ma indicano il Calgary Regiment. Il 19 i tedeschi tengono Ricasoli per tutto il giorno e si ritirano nella notte. Lo stesso giorno, a Borro al Quercio, uccisi tre vigili del fuoco"],
  ["Terranuova Bracciolini","22 luglio 1944","Centro storico minato nella notte 21–22, uccisioni nelle frazioni fino al 25 luglio. Secondo una testimonianza raccolta da Ivo Biagianti, la mattina del 22 i primi carri inglesi arrivano dalla Setteponti"],
  ["San Giovanni Valdarno","24 luglio 1944","Truppe angloamericane sostenute dalla Resistenza, festa in piazza Masaccio"],
  ["Cavriglia","24 luglio 1944","Venti giorni dopo le stragi del 4 luglio (il 23 luglio secondo la biografia di Priamo Bigiandi)"],
