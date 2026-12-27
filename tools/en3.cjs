@@ -265,7 +265,7 @@ sec('The gold medals', L([
 ]), 'medals') +
 sec('The priests who were killed', L([
   q('ferrante-bagiardi', 'Don Ferrante Bagiardi', 'San Giovanni Valdarno, 1896–1944 · parish priest of Castelnuovo dei Sabbioni', `On 4 July 1944 he asked to give communion to the men lined up against the church wall, offered himself in their place and was killed with them, together with the sixteen-year-old seminarian Ivo Cristofani.`),
-  q('dante-ricci', 'Don Dante Ricci', 'Parish priest of Faeto and Pratovalle', `He was 60 when he was killed in the round-up of 11 July 1944 at Loro Ciuffenna. The sources disagree on the exact place.`),
+  q('dante-ricci', 'Don Dante Ricci', 'Parish priest of Faeto and Pratovalle', `He hid partisans, persecuted people and escaped prisoners. He was 60 when the Germans seized him at Pratovalle on 11 July 1944, tortured him and killed him without getting any names. The sources disagree on where he died.`),
   q('bianco-cotoneschi', 'Don Bianco Cotoneschi', 'Parish priest of Pulicciano', `He was 29. On 1 August 1944 the SS killed him at Pulicciano, in the municipality of Castelfranco, accusing him of helping the Resistance.`),
 ]), 'priests') +
 sec('After the liberation', L([

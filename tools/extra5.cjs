@@ -84,7 +84,7 @@ sec('I parroci uccisi', lista([
     `Il 4 luglio 1944 chiede di dare la comunione agli uomini messi contro il muro della chiesa, si offre al loro posto ed è ucciso con loro, insieme al seminarista Ivo Cristofani, di 16 anni. Medaglia d'argento nel 1990.`,
     [['preti.html', 'I preti nella guerra'], ['strage-cavriglia.html', 'La strage di Cavriglia']]),
   p('dante-ricci', 'Don Dante Ricci', 'Parroco di Faeto e Pratovalle',
-    `Ha 60 anni quando è ucciso nel rastrellamento dell'11 luglio 1944 a Loro Ciuffenna, secondo l'Atlante a Faeto: le fonti non concordano sul luogo. Dal 2022 lo spazio davanti alla chiesa di Pratovalle porta il suo nome.`,
+    `Nasconde partigiani, perseguitati e prigionieri evasi. Ha 60 anni quando i tedeschi lo prendono a Pratovalle, l'11 luglio 1944, lo torturano e lo uccidono senza ottenere nomi. Le fonti non concordano sul luogo della morte. Dal 2022 lo spazio davanti alla chiesa di Pratovalle porta il suo nome.`,
     [['preti.html', 'I preti nella guerra'], ['strage-loro-ciuffenna-luglio-1944.html', 'Loro Ciuffenna, luglio 1944']]),
   p('bianco-cotoneschi', 'Don Bianco Cotoneschi', 'Parroco di Pulicciano',
     `Ha 29 anni. Il 1° agosto 1944 le SS lo uccidono a Pulicciano, nel comune di Castelfranco, con l'accusa di aiutare la Resistenza. Un cippo lo ricorda insieme al suo sacrestano.`,
