@@ -4,6 +4,7 @@
 // - dopo.html: tabella del voto del 2 giugno 1946 (dopo-voto) contro i dati del voto di site.js;
 // - pagine con testo scritto a mano: il totale delle vittime e degli episodi del 1944
 //   deve essere quello calcolato dagli episodi di site.js.
+// - ordine di data degli episodi e del registro dei caduti, nomi doppi, righe inglesi di Giustizia.
 // Uso, dalla cartella del sito, dopo la generazione: node tools/controlli/dati.cjs
 // Stampa ogni differenza e alla fine «dati: nessuna differenza» oppure il numero di differenze.
 const fs = require('fs'), path = require('path');
@@ -63,6 +64,19 @@ const V = leggi('ventennio.html');
     for (const m of h.matchAll(/(\d+) vittime/g)) if (+m[1] > 400 && +m[1] !== tot) err(`${f}: «${m[0]}», il totale calcolato è ${tot}`);
     if (ep) for (const m of h.matchAll(/(\d+) episodi di violenza/g)) if (+m[1] !== ep) err(`${f}: «${m[0]}», nella pagina dei numeri gli episodi sono ${ep}`);
   }
+}
+
+// ordine di data: episodi del 1944, registro dei caduti; niente nomi doppi nel registro
+{ const g = d => { const [a, b] = d.split('.').map(Number); return b === 1944 ? a * 100 : b * 100 + a; }; // «05.1944» è il mese senza giorno
+  D.episodi.forEach((e, i) => { if (i && g(e[0]) < g(D.episodi[i - 1][0])) err(`episodi fuori ordine: ${e[0]} ${e[1]}`); });
+  const M = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+  const v = t => { const y = t.match(/19\d\d/); if (!y) return Infinity; const m = M.findIndex(x => t.includes(x)); return y[0] * 1e4 + (m < 0 ? 13 : m + 1) * 100 + (m < 0 ? 0 : parseInt(t, 10) || 0); };
+  D.CAD.forEach((c, i) => { if (i && v(c[3]) < v(D.CAD[i - 1][3])) err(`caduti fuori ordine: ${c[0]}, ${c[3]}`); });
+  const visti = new Set(); D.CAD.forEach(c => { if (visti.has(c[0])) err(`caduti: ${c[0]} compare due volte`); visti.add(c[0]); });
+}
+// la tabella inglese «strage per strage» deve seguire l'ordine di quella italiana
+{ const JT = require('../en.cjs').JT, num1 = t => (t.match(/\d+/) || [''])[0];
+  D.JT.forEach((r, i) => { if (JT[i] && num1(JT[i][0]) !== num1(r[0])) err(`giustizia: la riga inglese ${i} (${JT[i][0]}) non corrisponde a «${r[0]}»`); });
 }
 
 console.log(diff ? `dati: ${diff} ${diff === 1 ? 'differenza' : 'differenze'}` : 'dati: nessuna differenza');

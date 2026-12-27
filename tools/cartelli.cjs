@@ -11,7 +11,7 @@ module.exports = function cartelli(X) {
     9: 'strage-le-matole.html', 10: 'comune-cavriglia.html', 17: 'comune-cavriglia.html',
     11: 'strage-san-giustino-ponte-orenaccio.html', 12: 'strage-san-giustino-ponte-orenaccio.html',
     13: 'strage-bucine-luglio-1944.html', 14: 'strage-villa-il-focardo.html', 15: 'deportati.html#dep-calo',
-    16: 'luoghi-regime.html#s-laterina', 18: 'comune-montevarchi.html', 19: 'formazione-brigata-lanciotto.html',
+    16: 'campo-laterina.html', 18: 'comune-montevarchi.html', 19: 'formazione-brigata-lanciotto.html',
     20: 'strage-loro-ciuffenna-luglio-1944.html', 21: 'comune-loro-ciuffenna.html',
     22: 'strage-santa-lucia.html', 23: 'comune-san-giovanni-valdarno.html',
   };
