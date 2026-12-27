@@ -794,11 +794,11 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !f.start
   const hf = (foto.index || [])[0];
   const hb = hf ? `<!--hbg--><div class="hbg" aria-hidden="true"><img src="img/${hf.file}" alt="" width="${hf.w}" height="${hf.h}" fetchpriority="high" decoding="async"></div><p class="hcred">Foto: ${esc(hf.alt)} · ${cred(hf)}</p><!--/hbg-->` : '<!--hbg--><!--/hbg-->';
   h = /<!--hbg-->[\s\S]*?<!--\/hbg-->/.test(h) ? h.replace(/<!--hbg-->[\s\S]*?<!--\/hbg-->/, hb) : h.replace('<header class="band hero">', '<header class="band hero">' + hb);
-  const ALT = { comuni: ['comune-laterina-pergine-valdarno', 0], luoghi: ['comune-cavriglia', 1], persone: ['partigiani', 1], episodi: ['comune-montevarchi', 1], cronologia: ['comune-figline-e-incisa-valdarno', 0], 'vita-quotidiana': ['comune-san-giovanni-valdarno', 0], 'cosa-resta': ['comune-montevarchi', 0] };
+  const ALT = { comuni: ['comune-laterina-pergine-valdarno', 0], luoghi: ['comune-cavriglia', 1], persone: ['partigiani', 1], episodi: ['comune-montevarchi', 'memoriali-a-montevarchi-09.jpg'], cronologia: ['comune-figline-e-incisa-valdarno', 0], 'vita-quotidiana': ['comune-san-giovanni-valdarno', 0], 'cosa-resta': ['comune-montevarchi', 'in-ricordo-di-guido-vestri.jpg'] };
   const usate = [];
   h = h.replace(/(<a class="ch[^"]*" href="([a-z-]+)\.html">)(?:<!--cov-->[\s\S]*?<!--\/cov-->)?/g, (m, a, k) => {
     const [kk, i] = foto[k] ? [k, 0] : (ALT[k] || [k, 0]);
-    const x = (foto[kk] || [])[i];
+    const x = typeof i === 'string' ? (foto[kk] || []).find(f => f.file === i) : (foto[kk] || [])[i];
     if (!x) return a + '<!--cov--><span class="cov nofoto" aria-hidden="true"></span><!--/cov-->';
     if (!usate.includes(x)) usate.push(x);
     const tw = Math.min(640, x.w), th = Math.round(x.h * tw / x.w);
