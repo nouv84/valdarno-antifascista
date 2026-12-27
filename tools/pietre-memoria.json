@@ -390,6 +390,18 @@
   "foto": "monumento-caduti-sogna-bucine.jpg"
  },
  {
+  "comune": "bucine",
+  "titolo": "Sacrario nella chiesa di San Pancrazio",
+  "url": "https://memo.anpi.it/monumenti/155/sacrario-della-chiesa-di-san-pancrazio/",
+  "frazione": "San Pancrazio",
+  "indirizzo": "",
+  "luogo": "All'interno della chiesa. Posizione dalla scheda MEMO",
+  "data": "",
+  "iscrizione": "fucilati dai tedeschi\nil 29 . 6 . 1944\nTORELLI D. GIUSEPPE\nGAVILLI D. MODESTO\nARRIGUCCI CATERINA\nARRIGUCCI EMILIO\nARRIGUCCI G. BATTA\nARRIGUCCI GIUSEPPE\nARRIGUCCI SILVIO\nBERNARDI ADOLFO\nBERNINI EMILIO\nBROCCI EGIDIO\nBROCCI PIETRO\nBUZZINI OTTAVIO\nCALVANI OLINTO\nCARDINALI GUGLIELMO\nCAROTINI ALFONSO\nCASTAGNI CESARE\nCENCINI DANILO\nCENCINI FULGERO\nCINELLI ULDERIGO\nCIOFI ALFREDO\nCIOFI ALTEMO\nCORSI dott. ALBERTO\nDANIELI TOBIA\nDEL BELLINO LORENZO\nDEL DEBOLE CORRADO\nDEL DEBOLE FERNANDO\nDEL DEBOLE UMBERTO\nGAVILLI RAFFAELLO\nGAVILLI SIRO\nGORI GIUSEPPE\nGORELLI ALFONSO\nLAPI EGISTO\nMAFFEI EMILIO\nMIGLIORINI GIUSEPPE\nMORETTI RENATO\nMORI SESTILIO\nNANNINI ADELMO\nNANNINI AURELIO\nNANNINI BRUNETTO\nNANNINI FALIERO\nNANNINI NARCISO\nPACI CONFORTA\nPANZIERI ANNUNZIATA\nPANZIERI ANTONIO fu A.\nPANZIERI ANTONIO fu G.\nPANZIERI DAVID\nPANZIERI EDOARDO\nPANZIERI ERNESTO\nPANZIERI FRANCESCO\nPANZIERI IACOPO\nPANZIERI PIETRO\nPANZIERI RAFFAELLO\nPAPINI VINCENZO\nPARIGI GINO\nPARIGI MARIO\nPARIGI PIETRO\nPERUZZI G. BATTA\nPIETRELLI ORLANDO\nREGOLI MARIANNA\nROSI TEMESVARO\nROSSI LUIGI\nRISELLI ESILIA\nRUSTICI ORLANDO\nRUSTICI TOMMASO\nSALVI FRANCESCO\nSACCHINI MARINO\nSBARDELLATI ANNA\nSENSINI PIETRO\nSPINI GIOCONDO\nTANFONI FELICE\nTANFONI GIUSEPPE\nTENTI SANTI\nTIEZZI ANGIOLINO\nVALENTI GINO\nVANNURI ARMANDO\nVANNURI CARLO\nVIGNACCI BARTOLOMEO\n\ncaduti in guerra\n1944\nNANNINI NATALINO\nPACI VINCENZO\nPESTELLI ATTILIO\nMEUCCI NATALE\nTOTI RAFFAELLO",
+  "lat": 43.406137,
+  "lon": 11.653238
+ },
+ {
   "comune": "castelfranco-piandisco",
   "titolo": "Cippo a Del Sala Angiolino e Lido e Mori Ernesto – Piandiscò",
   "url": "https://www.pietredellamemoria.it/pietre/cippo-a-del-sala-angiolino-e-lido-e-mori-ernesto-piandisco/",
@@ -1350,6 +1362,43 @@
   }
  },
  {
+  "comune": "cavriglia",
+  "titolo": "Lapide dell'aia Pecci",
+  "url": "https://memo.anpi.it/monumenti/7282/lapide-dellaia-pecci/",
+  "frazione": "Meleto",
+  "indirizzo": "",
+  "luogo": "Murata su un muro di pietre. Posizione dalla scheda MEMO",
+  "data": "4 luglio 2015",
+  "iscrizione": "comune di cavriglia\n\"aia pecci\"\nqui le truppe naziste il 4 luglio 1944 trucidarono\nBALDI GABRIELLO\nBALSIMELLI GUIDO\nBARTOLINI EGIDIO\nBORGHERESI ADON\nCAMICI OSVALDO\nCASUCCI GIOV. BATTA\nCHETI LANFRANCO\nERMINI GIUSEPPE\nFAILLI ORAZIO\nFORASTI UMBERTO\nLACHI ALFREDO\nLACHI GIUSTINO\nMARZOCCHI ARGANTE\nMUGNAI GIUSEPPE\nNAVARRINI MARINO\nNERI PASQUALE\nPASCASI PASQUALE\nPASQUINI GUIDO\nPASQUINI PIETRO\nPAZZAGLI ELIO\nPERETOLI EUGENIO\nQUARTUCCI GIOVANNI\nROSSI GIUSEPPE\nSOTTILI GIOVACCHINO\n\nl' amministrazione comunale\n4 luglio 2015",
+  "lat": 43.569101,
+  "lon": 11.461749,
+  "verifica": "Abdon Borgheresi, qui scritto «Adon», compare anche sul cippo dell'aia Rossini."
+ },
+ {
+  "comune": "cavriglia",
+  "titolo": "Lapide dell'aia Melani",
+  "url": "https://memo.anpi.it/monumenti/7304/lapide-dellaia-melani/",
+  "frazione": "Meleto",
+  "indirizzo": "",
+  "luogo": "Fissata al muro, accanto al cippo dell'aia Melani. Posizione dalla scheda MEMO",
+  "data": "4 luglio 2015",
+  "iscrizione": "comune di cavriglia\n\"aia melani\"\nqui le truppe naziste il 4 luglio 1944 trucidarono:\nARTINI PIETRO\nBARTOLINI ALFREDO\nBECATTINI NATALE\nBIAGINI VASCO\nBONACCORSI OSCAR\nCAMICI ANDREA\nCAMICI DINO\nCAMICI GIOVACCHINO\nCAMICI RUGGERO\nCAMICI SILVIO\nCHIANNI ANTONIO\nCHIANNI BRUNO\nCIAPI ANTONIO\nDUMOSSI DINO\nDUMOSSI FAUSTINO\nDUMOSSI TERZILIO\nERMINI ANTONIO\nGONNELLI PILADE\nINNOCENTI ARDUINO\nINNOCENTI LUIGI\nMELANI MARIO\nMELANI VIRGILIO\n\nl'amministrazione comunale\n4 luglio 2015",
+  "lat": 43.569982,
+  "lon": 11.467434
+ },
+ {
+  "comune": "cavriglia",
+  "titolo": "Lapide dell'aia Rossini",
+  "url": "https://memo.anpi.it/monumenti/7316/lapide-dellaia-rossini/",
+  "frazione": "Meleto",
+  "indirizzo": "",
+  "luogo": "Murata sulla parete dell'aia. Posizione dalla scheda MEMO",
+  "data": "4 luglio 2015",
+  "iscrizione": "comune di cavriglia\n\"aia rossini\"\nqui le truppe naziste il 4 luglio 1944 trucidarono :\nBINDELLI LUIGI\nCOCCOLONI FERDINANDO\nCUCCOLI MARIO\nDE CAROLIS ETTORE\nMARTINI CESARE\nMARTINI GINO\nMATASSINI NUMA\nMEACCI GIUSTINO\nMELANI BRUNETTO\nMELANI LUIGI\nMUGNAI LUIGI\nNOCINI PIETRO\nPANICALI AMEDEO\nPASTORINI IVAN\nPIERALLI EGISTO\nROSSINI EUDELFO\nROSSINI FRANCESCO\nROSSINI GIOVANNI\nROSSINI VALENTINO\nSALAMI GIOCONDO\nTIGLI IACOPO\nTURCHI ANGIOLO\nURBANI TERZILIO\n\nl' amministrazione comunale\n4 luglio 2015",
+  "lat": 43.568872,
+  "lon": 11.462521
+ },
+ {
   "comune": "figline-e-incisa-valdarno",
   "titolo": "La Pace – Figline Valdarno",
   "url": "https://www.pietredellamemoria.it/pietre/la-pace-figline-valdarno/",
@@ -1610,6 +1659,19 @@
    "pagina": "https://memo.anpi.it/monumenti/4605/pietre-dinciampo-alla-famiglia-goldfrucht/",
    "fonte": "MEMO, ANPI"
   }
+ },
+ {
+  "comune": "figline-e-incisa-valdarno",
+  "titolo": "Lapide della chiesa di San Cerbone ai caduti di Pian d'Albero",
+  "url": "https://memo.anpi.it/monumenti/188/lapide-della-chiesa-di-san-cerbone/",
+  "frazione": "San Cerbone",
+  "indirizzo": "",
+  "luogo": "Murata sulla parete della chiesa. Posizione dalla scheda MEMO",
+  "data": "",
+  "iscrizione": "i corpi furono sferzati dalla ferocia tedesca il 20 giugno 1944\nma gli spiriti vivono ad esempio e monito di come si ama la patria\nBACCETTI EZIO\nBONGINELLI PIETRO\nBUCCIANTI OLIVIERO\nCARRESI ENNIO\nCAVICCHI ARONNE\nCAVICCHI ORLANDO\nCAVICCHI NORBERTO\nCAVICCHI GIUSEPPE\nDI VITA LUIGI\nENDERTI DANILO\nFABBRONI EVANDRO\nGRINT VINICIO\nGARONE MICHELE\nMASCAGNI ROBERTO\nPIZZI ROMUALDO\nPUCCI PASQUALE\nPRATESI SIRIO\nPRATESI SPARTACO\nPIERATTINI ALDO\nROMANELLI GIUSEPPE\nSTRADA ENNIO\nVOLPI BRUNO",
+  "lat": 43.658395,
+  "lon": 11.39524,
+  "verifica": "Nomi controllati sulla foto di MEMO. Danilo Enderti, Pasquale Pucci e Orlando Cavicchi non sono nell'elenco dell'Atlante per Pian d'Albero: la pagina della strage spiega che cosa risulta su di loro."
  },
  {
   "comune": "laterina-pergine-valdarno",
