@@ -1926,7 +1926,8 @@
 "lager": [
 "Stalag VII A"
 ],
-"arol": 76806481
+"arol": 76806481,
+"nota": "Un foglio degli archivi di Arolsen lo dice morto di tubercolosi e porta la data del 3 ottobre 1945: le fonti non concordano"
 },
 {
 "id": "63113",
@@ -1977,7 +1978,8 @@
 "md": "10-06-1945",
 "ml": "Braunschweig (bassa Sassonia)/Fronte Tedesco",
 "causa": "",
-"lager": []
+"lager": [],
+"nota": "Un foglio degli archivi di Arolsen lo dice invece morto di malattia a Roßwein nel maggio 1945: le fonti non concordano"
 },
 {
 "id": "19714",
