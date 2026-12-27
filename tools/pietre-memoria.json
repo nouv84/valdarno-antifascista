@@ -2461,7 +2461,8 @@
   "data": "09/12/1945",
   "iscrizione": "Guerra 1940-1944\nCappelletti Oliviero\nNoferi Dino\nStagi Dino\nLe mamme di Rendola ricordano\nil loro sacrificio\ne implorano eterna pace\n9-12-1945",
   "lat": 43.48779,
-  "lon": 11.5528
+  "lon": 11.5528,
+  "verifica": "Nella banca dati dei caduti del Ministero della Difesa, consultata nel dicembre 2026, i tre risultano morti o dispersi il 2 dicembre 1940 in Africa settentrionale (Oliviero Cappelletti), il 16 aprile 1941 (Dino Noferi) e il 30 aprile 1943 (Dino Stagi). Cappelletti vi risulta nato a Gaiole in Chianti."
  },
  {
   "comune": "montevarchi",
@@ -2483,7 +2484,8 @@
    "licurl": "https://creativecommons.org/licenses/by/4.0/",
    "pagina": "https://memo.anpi.it/monumenti/7819/monumento-ai-caduti-di-ricasoli/",
    "fonte": "MEMO, ANPI"
-  }
+  },
+  "verifica": "Pietre della Memoria lega i sei nomi del 1940-1945 alla battaglia di Ricasoli del 19 e 20 luglio 1944. Per quattro di loro le date sono altre: nella banca dati dei caduti del Ministero della Difesa, consultata nel dicembre 2026, Augusto Guerri risulta morto o disperso il 19 settembre 1941, Guido Caponi il 28 giugno 1943 e Attilio Nenci l'8 settembre 1943. Mario Fornaini, soldato internato dai tedeschi, morì in Polonia il 31 dicembre 1943 (Pro Loco di Montevarchi); una seconda riga del Ministero porta il 31 gennaio 1944. Edelio Cocci non è nella banca dati. Assunta Pellegrini è fra le vittime civili ricordate dal Comune."
  },
  {
   "comune": "montevarchi",
