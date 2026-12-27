@@ -88,12 +88,28 @@
   "pagina": "partigiani.html"
  },
  {
+  "id": "11-luglio-strage-di-le-matole",
+  "giorno": "11",
+  "mese": "luglio",
+  "titolo": "Strage di Le Màtole",
+  "dove": "monumento nel bosco di Le Màtole, Cavriglia",
+  "pagina": "strage-le-matole.html"
+ },
+ {
   "id": "12-luglio-caduti-di-trappola",
   "giorno": "12",
   "mese": "luglio",
   "titolo": "Caduti di Trappola",
   "dove": "Trappola, Loro Ciuffenna",
   "pagina": "comune-loro-ciuffenna.html"
+ },
+ {
+  "id": "19-luglio-liberazione-di-montevarchi-e-uccisione-dei-tre-vig",
+  "giorno": "19",
+  "mese": "luglio",
+  "titolo": "Liberazione di Montevarchi e uccisione dei tre vigili del fuoco",
+  "dove": "caserma dei Vigili del fuoco e cippo del Borro al Quercio, Montevarchi; a Levane l'omaggio ai caduti è a fine luglio",
+  "pagina": "comune-montevarchi.html"
  },
  {
   "id": "24-luglio-bianca-pampaloni-e-brunetto-bernardoni",
@@ -110,6 +126,14 @@
   "titolo": "Liberazione di San Giovanni",
   "dove": "piazza Masaccio, San Giovanni Valdarno",
   "pagina": "comune-san-giovanni-valdarno.html"
+ },
+ {
+  "id": "1-agosto-don-bianco-cotoneschi-e-alfredo-calcinai",
+  "giorno": "1",
+  "mese": "agosto",
+  "titolo": "Don Bianco Cotoneschi e Alfredo Calcinai",
+  "dove": "cippo nel bosco di Pulicciano, Castelfranco Piandiscò",
+  "pagina": "comune-castelfranco-piandisco.html"
  },
  {
   "id": "3-agosto-strage-del-focardo",
