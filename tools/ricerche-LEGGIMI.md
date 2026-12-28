@@ -14,7 +14,7 @@ Il campo `nota` segnala dubbi e contraddizioni.
 
 | slug | voci | tipo |
 |---|---|---|
-| strage-pian-dalbero | Vincenzo Tani (Regione Toscana), Assunta Billi (Toscana Novecento), Giuseppina Cavicchi | 2 citazioni, 1 parafrasi |
+| strage-pian-dalbero | Vincenzo Tani (Regione Toscana), una ragazza di Figline (Toscana Novecento), Giuseppina Cavicchi | 2 citazioni, 1 parafrasi |
 | strage-san-pancrazio | Romano Moretti, «Maria Assunta B.», Enzo Panzieri | 2 citazioni, 1 parafrasi |
 | strage-cavriglia | Marisa Guerrini, Emilio Polverini (frase della nonna), Aldo Dini, Giampaolo Camici | 3 citazioni, 1 parafrasi |
 | strage-san-giustino-ponte-orenaccio | Ferdinando Griselli, Ada Biondi, Pietro Sottani | 1 citazione, 2 parafrasi |
@@ -47,7 +47,7 @@ Note importanti:
 
 Letti per intero i PDF pub3973 (Ensoli, Bucine), pub4099 (Secciani, racconti di vita) e pub3995 (Nassini),
 scaricati da www.consiglio.regione.toscana.it/upload/eda/pubblicazioni/. Aggiunte 6 voci: Giulio Vanneschi,
-Lina Calzeroni, don Luigi Fabbri, Elena Vanneschi (Bucine); Mario Bonaccini (Le Màtole); Nello Brogi (San Giustino).
+Lina Calzeroni, don Luigi Fabbri, Elena Vanneschi (Bucine); un bambino di allora (Le Màtole); un nipote dei Sottani (San Giustino).
 - **Ernesto Poggi** non è un testimone: secondo il riassunto dell'inchiesta britannica nel volume di Ensoli (pp. 27-28)
   sopravvisse all'uccisione dei compagni a Capannole l'8 luglio, il 9 fu costretto a fare da guida ai tedeschi
   e fu ucciso a Ristolli. Le due notizie dell'Atlante sono quindi coerenti; la voce resta esclusa.
@@ -125,6 +125,6 @@ Ensoli pub3973, deposizioni SIB 1945: usate le deposizioni alle pp. 50-55, 59-63
 Scheda biografica segnalata all'utente da un lettore (dicembre 2026), con lo stile delle schede della banca dati AICVAS/INSMLI «Antifascisti e combattenti volontari in Spagna». Inserito nell'elenco dei volontari di Spagna. Da confrontare con la scheda online appena il sito antifascistispagna.it è raggiungibile (da qui non si risolve).
 
 ## S. Cerri Vestri, «Donne in Valdambra» (pub4039) e «Come eravamo» (pub4005)
-Letti i passi sulla guerra (dicembre 2026). Da pub4039: Vittoria Serafini (già inserita), Maria Mecatti (pp. 186, 194-196: fucilazione di Ambra, San Pancrazio, sfollamento; il cugino Azelio Mecatti, Albo IMI 11621, aggiunto a Bucine fra i nati fuori dalla valle), Lorena Cortesi (pp. 279-280). Non usati: la violenza su «Catera» a Rapolano/Cornia (p. 226, racconto di seconda mano, fuori dalla valle).
+Letti i passi sulla guerra (dicembre 2026). Da pub4039: una bambina di Ambra (già inserita), una donna di Ambra (pp. 186, 194-196: fucilazione di Ambra, San Pancrazio, sfollamento; il cugino Azelio Mecatti, Albo IMI 11621, aggiunto a Bucine fra i nati fuori dalla valle), Lorena Cortesi (pp. 279-280). Non usati: la violenza su «Catera» a Rapolano/Cornia (p. 226, racconto di seconda mano, fuori dalla valle).
 Da pub4005: Modesta Rossi (già inserita, dal racconto di una nipote); Fortunato Caldelli (pp. 163, 170-174: prigionieri alleati, quadrimotore caduto a Sogna non identificato, attestato Alexander) aggiunto nella scheda di Laterina. Non usato: il padre di un intervistato che il 29 giugno 1944 forò al ponte del Bichi e non arrivò a San Pancrazio (p. 54 circa).
 Pista aperta: l'elenco dei caduti del Gruppo «Friuli» su combattentiliberazione.it risponde 403 agli strumenti automatici.
