@@ -19,7 +19,7 @@ module.exports = function menzioni() {
   const forme = n => { n = n.replace(/\s*[«(][^»)]*[»)]/g, '').trim(); const w = n.split(' '), f = new Set([n]); for (let k = 1; k < w.length; k++) f.add([...w.slice(k), ...w.slice(0, k)].join(' ')); return [...f].map(norm); };
 
   // le pagine italiane, solo il contenuto principale
-  const skip = new Set(['persone.html', 'cognomi.html', '404.html', 'privacy.html']);
+  const skip = new Set(['persone.html', 'cognomi.html', '404.html', 'privacy.html', 'aggiornamenti.html']);
   const pages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !f.startsWith('en') && !skip.has(f)).sort().map(f => {
     const h = fs.readFileSync(path.join(ROOT, f), 'utf8');
     const main = (h.match(/<main[\s\S]*?<\/main>/) || [''])[0];
