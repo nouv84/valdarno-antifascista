@@ -428,7 +428,7 @@ const names = (g, open) => { const gi = D.people.indexOf(g); return `<details cl
 const omap = pts => pts.length ? `<div class="omap" data-pts="${esc(JSON.stringify(pts))}"></div>` : '';
 /* testimonianze e schede dell'Atlante (ricerca dicembre 2026, tools/ricerche-LEGGIMI.md) */
 const rj = f => fs.existsSync(path.join(__dirname, f)) ? JSON.parse(fs.readFileSync(path.join(__dirname, f), 'utf8')) : [];
-const ESCLUSE = ['Ada Biondi', 'Ernesto Poggi']; // collegamento non verificato / fonte contraddittoria
+const ESCLUSE = ['Una testimone di Campogialli', 'Ernesto Poggi']; // collegamento non verificato / fonte contraddittoria
 const TESTI = rj('testimonianze.json').filter(t => !ESCLUSE.some(n => t.chi.startsWith(n)));
 const ATL = rj('atlante-note.json').filter(a => a.slug && /per intero/.test(a.letto || ''));
 const PIETRE = (rj('pietre.json').pietre) || [];

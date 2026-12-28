@@ -37,7 +37,7 @@
  },
  {
   "slug": "strage-san-pancrazio",
-  "chi": "«Maria Assunta B.», testimone nata a San Pancrazio nel 1914 (così nella fonte), sulla vita degli sfollati nei «borri» dopo la strage",
+  "chi": "Una testimone nata a San Pancrazio nel 1914, sulla vita degli sfollati nei «borri» dopo la strage",
   "citazione": "Pe’ fare il pane s’era fatto una bella buca nel bosco poi una lastra grande così. Ci si faceva fuoco dentro co’ la legna.",
   "tipo": "citazione",
   "contesto": "Testimonianza raccolta nel 1994 dagli studenti di Pietro Clemente (Università di Roma), citata nell'articolo",
@@ -55,10 +55,10 @@
  },
  {
   "slug": "strage-san-pancrazio",
-  "chi": "Goffredo Cinelli (San Pancrazio 1918), scampato nascondendosi in una soffitta il 29 giugno 1944",
+  "chi": "Un aviere di San Pancrazio, scampato nascondendosi in una soffitta il 29 giugno 1944",
   "citazione": "Io resto qui, tanto se esco mi ammazzano!",
   "tipo": "citazione",
-  "contesto": "Intervista raccolta nel volume (cap. 2, pp. 29-39). Aviere sbandato dopo l'8 settembre, Goffredo si nascondeva nei boschi, ma la sera del 28 giugno pioveva e quasi tutti i giovani dormirono in paese. All'alba i soldati circondarono San Pancrazio e portarono in piazza gli uomini dai tredici anni in su. La sorella lo svegliò e lo mandò in soffitta, dove trovò Brunetto Nannini, fratello del cognato. Quando la moglie di Brunetto venne a dire che i tedeschi mandavano via donne e bambini e avrebbero bruciato le case, Brunetto scese con lei e Goffredo non lo rivide più. Con la casa in fiamme, Goffredo nascose l'orologio in un buco del muro perché non glielo rubassero, scese e corse verso i campi passando vicino a un gruppo di soldati che mangiavano la roba presa nelle case. Il giorno dopo seppe dal guardia della fattoria, fuggito ferito dalla piazza, che gli uomini erano stati uccisi uno alla volta nella cantina",
+  "contesto": "Intervista raccolta nel volume (cap. 2, pp. 29-39). Aviere sbandato dopo l'8 settembre, si nascondeva nei boschi, ma la sera del 28 giugno pioveva e quasi tutti i giovani dormirono in paese. All'alba i soldati circondarono San Pancrazio e portarono in piazza gli uomini dai tredici anni in su. La sorella lo svegliò e lo mandò in soffitta, dove trovò Brunetto Nannini, fratello del cognato. Quando la moglie di Brunetto venne a dire che i tedeschi mandavano via donne e bambini e avrebbero bruciato le case, Brunetto scese con lei e l'aviere non lo rivide più. Con la casa in fiamme, l'aviere nascose l'orologio in un buco del muro perché non glielo rubassero, scese e corse verso i campi passando vicino a un gruppo di soldati che mangiavano la roba presa nelle case. Il giorno dopo seppe dal guardia della fattoria, fuggito ferito dalla piazza, che gli uomini erano stati uccisi uno alla volta nella cantina",
   "nota": "Nell'albo compare Bruno Nannini, 35 anni: potrebbe essere lo stesso Brunetto, ma il libro non lo dice",
   "fonte": "S. Cerri Vestri, «1944: il fronte in Valdambra», Consiglio regionale della Toscana, 2011",
   "url": "https://www.consiglio.regione.toscana.it/upload/eda/pubblicazioni/pub3981.pdf"
@@ -197,7 +197,7 @@
  },
  {
   "slug": "strage-san-giustino-ponte-orenaccio",
-  "chi": "Ada Biondi, nata il 27/10/1919, di Campogialli (Terranuova Bracciolini)",
+  "chi": "Una testimone di Campogialli (Terranuova Bracciolini)",
   "citazione": "Io era presente quando furono catturati e li vidi passare davanti a casa mia, tutti in fila verso S.Giustino; pochi istanti prima che fossero fucilati, uno svenne dalla paura e si salvò perché lo credettero morto.",
   "tipo": "citazione",
   "contesto": "Intervista nella raccolta «Donne e guerra», sezione «Valdarno fiorentino e aretino»",
@@ -216,10 +216,10 @@
  },
  {
   "slug": "strage-loro-ciuffenna-luglio-1944",
-  "chi": "Alda Tassi, nella deposizione citata dall'Atlante delle stragi",
-  "citazione": "Secondo la deposizione di Alda Tassi, la mattina del 12 luglio alcuni ufficiali tedeschi occuparono la sua casa e arrestarono cinque giovani, quattro dei quali furono impiccati.",
+  "chi": "Una donna di Loro Ciuffenna, nella deposizione citata dall'Atlante delle stragi",
+  "citazione": "Secondo la deposizione, la mattina del 12 luglio alcuni ufficiali tedeschi occuparono la sua casa e arrestarono cinque giovani, quattro dei quali furono impiccati.",
   "tipo": "parafrasi",
-  "contesto": "Deposizione citata nella pagina dell'Atlante, letta tramite un agente di lettura web (frammento letterale: «Dalla deposizione di Alda Tassi risulta che la mattina del 12 alcuni ufficiali tedeschi,»)",
+  "contesto": "Deposizione citata nella pagina dell'Atlante, letta tramite un agente di lettura web (frammento letterale: «Dalla deposizione di […] risulta che la mattina del 12 alcuni ufficiali tedeschi,»)",
   "fonte": "Atlante delle stragi naziste e fasciste in Italia, episodio «LORO CIUFFENNA 11-12.07.1944»",
   "url": "https://www.straginazifasciste.it/?page_id=38&id_strage=3267"
  },
