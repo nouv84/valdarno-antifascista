@@ -1119,9 +1119,13 @@ const CONTATTI_CHIAVE = 'ac7b79f0-a84d-41b0-9150-7472b59472ee';
   sidx.push(['contatti', 'Contatti', 'Segnala un errore, un nome mancante, documenti, fotografie, testimonianze']);
 }
 
-/* privacy: informativa ai sensi degli artt. 13 e 14 del GDPR */
+/* privacy: informativa ai sensi degli artt. 13 e 14 del GDPR.
+   Il nome del titolare sta solo in privacy.html e qui si rilegge da lì. La pagina resta fuori
+   dalle copie archiviate (.gitattributes), dalla sitemap e dai motori di ricerca. */
 {
-  const body = sec('Chi è il titolare', `<p>Titolari del trattamento dei dati personali raccolti da questo sito sono <b>i curatori di Valdarno antifascista</b>, un progetto di memoria storica senza scopo di lucro. Per qualsiasi domanda sui tuoi dati puoi scrivere all'indirizzo del progetto, <a href="mailto:valdarno1944@gmail.com">valdarno1944@gmail.com</a>, oppure dal modulo della pagina <a href="contatti.html">Contatti</a>, scegliendo «Altro».</p>`, 'titolare') +
+  const PRIV = path.join(ROOT, 'privacy.html');
+  const TIT = ((fs.existsSync(PRIV) ? fs.readFileSync(PRIV, 'utf8') : '').match(/raccolti da questo sito è <b>([^<]+)<\/b>/) || [])[1];
+  const body = sec('Chi è il titolare', `<p>${TIT ? `Titolare del trattamento dei dati personali raccolti da questo sito è <b>${TIT}</b>, per` : 'Titolari del trattamento dei dati personali raccolti da questo sito sono i curatori di'} Valdarno antifascista, un progetto di memoria storica senza scopo di lucro. Per qualsiasi domanda sui tuoi dati puoi scrivere all'indirizzo del progetto, <a href="mailto:valdarno1944@gmail.com">valdarno1944@gmail.com</a>, oppure dal modulo della pagina <a href="contatti.html">Contatti</a>, scegliendo «Altro».</p>`, 'titolare') +
   sec('Che cosa raccoglie il sito quando lo visiti', `<p>Niente che serva a riconoscerti. Il sito non usa cookie, non misura le visite, non ha pulsanti dei social network e non carica caratteri, video o script da altri siti.</p>
 <ul class="fatti"><li>Le pagine sono pubblicate con GitHub Pages, un servizio di GitHub (gruppo Microsoft, Stati Uniti). Come ogni server web, GitHub riceve l'indirizzo IP di chi visita il sito e può registrarlo per motivi di sicurezza, secondo la sua <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">informativa</a>. GitHub aderisce al quadro UE-USA sulla protezione dei dati (Data Privacy Framework). La base giuridica è il legittimo interesse a pubblicare il sito in modo sicuro (art. 6, par. 1, lett. f del GDPR).</li>
 <li>Le mappe non si caricano da sole: compaiono solo se premi «Mostra la mappa». A quel punto il tuo browser scarica le tessere della mappa dai server di OpenStreetMap, che ricevono il tuo indirizzo IP secondo la loro <a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">informativa</a>.</li>
@@ -1137,12 +1141,12 @@ const CONTATTI_CHIAVE = 'ac7b79f0-a84d-41b0-9150-7472b59472ee';
   sec('I tuoi diritti', `<p>Puoi chiedere in qualsiasi momento di sapere quali dati abbiamo su di te, di correggerli, di cancellarli, di limitarne l'uso, di riceverne una copia o di opporti al loro trattamento (artt. 15-22 del GDPR). Basta scrivere a <a href="mailto:valdarno1944@gmail.com">valdarno1944@gmail.com</a> o dal modulo della pagina <a href="contatti.html">Contatti</a>. Se pensi che i tuoi dati siano trattati in modo scorretto puoi presentare reclamo al <a href="https://www.garanteprivacy.it/" rel="noopener">Garante per la protezione dei dati personali</a>.</p><p class="src">Informativa aggiornata a dicembre 2026.</p>`, 'diritti');
   out['privacy.html'] = page({ file: 'privacy.html', alt: 'en-privacy.html', title: 'Privacy · Valdarno antifascista',
     desc: 'Come Valdarno antifascista tratta i dati personali: niente cookie né statistiche, il modulo di contatto, le mappe, i dati storici e i tuoi diritti.',
-    crumbs: [], k: 'Il progetto · Privacy', h1: 'Privacy', lead: 'Il sito non usa cookie e non traccia le visite. Qui spieghiamo quali dati passano comunque, e perché.', body });
+    crumbs: [], k: 'Il progetto · Privacy', h1: 'Privacy', lead: 'Il sito non usa cookie e non traccia le visite. Qui spieghiamo quali dati passano comunque, e perché.', body }).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex, noarchive">');
   sidx.push(['privacy', 'Privacy', 'Informativa sui dati personali: cookie, modulo di contatto, mappe, diritti']);
 }
 /* privacy in inglese: stessa informativa della pagina italiana, che resta il testo di riferimento */
 {
-  const body = sec('Who is responsible', `<p>The personal data collected by this site are controlled by <b>the editors of Valdarno antifascista</b>, a non-profit project of historical memory. For any question about your data you can write to the project address, <a href="mailto:valdarno1944@gmail.com">valdarno1944@gmail.com</a>, or use the form on the <a href="contatti.html">contact page</a> (in Italian), choosing «Altro» (other).</p>`, 'controller') +
+  const body = sec('Who is responsible', `<p>The personal data collected by this site are controlled by the data controller named in the <a href="privacy.html#s-titolare">Italian notice</a>, for Valdarno antifascista, a non-profit project of historical memory. For any question about your data you can write to the project address, <a href="mailto:valdarno1944@gmail.com">valdarno1944@gmail.com</a>, or use the form on the <a href="contatti.html">contact page</a> (in Italian), choosing «Altro» (other).</p>`, 'controller') +
   sec('What the site collects when you visit', `<p>Nothing that could identify you. The site uses no cookies, does not count visits, has no social media buttons and loads no fonts, videos or scripts from other sites.</p>
 <ul class="fatti"><li>The pages are published with GitHub Pages, a service of GitHub (Microsoft group, United States). Like any web server, GitHub receives the IP address of visitors and may log it for security reasons, under its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">privacy statement</a>. GitHub takes part in the EU-US Data Privacy Framework. The legal basis is our legitimate interest in publishing the site securely (Article 6(1)(f) GDPR).</li>
 <li>Maps do not load by themselves: they appear only if you press «Mostra la mappa» (show the map). Your browser then downloads the map tiles from the OpenStreetMap servers, which receive your IP address under their <a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noopener">privacy policy</a>.</li>
@@ -1183,7 +1187,7 @@ const footEn = x => FOOT_EN.reduce((a, [i, e]) => a.replace(i, e), x);
 for (const [f, h] of Object.entries(out)) fs.writeFileSync(path.join(ROOT, f), f.startsWith('en') ? h.replace(/>Apri →</g, '>Open →<').replace(/<footer[\s\S]*?<\/footer>/, footEn) : h);
 
 /* sitemap */
-const all = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && f !== '404.html').sort((a, b) => (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a.localeCompare(b)));
+const all = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && f !== '404.html' && f !== 'privacy.html').sort((a, b) => (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a.localeCompare(b)));
 const old = fs.existsSync(path.join(ROOT, 'sitemap.xml')) ? fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8') : '';
 const lastmod = f => { const u = f === 'index.html' ? B : B + f; const m = old.match(new RegExp(`<loc>${u.replace(/[.?]/g, '\\$&')}</loc><lastmod>([\\d-]+)</lastmod>`)); return m ? m[1] : OGGI; }; // le date vere le mette sitemap.cjs, alla fine
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map(f => `  <url><loc>${f === 'index.html' ? B : B + f}</loc><lastmod>${lastmod(f)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
