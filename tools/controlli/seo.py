@@ -50,7 +50,9 @@ for l in locs:
     if not os.path.exists(p): probs.append(('sitemap','pagina inesistente '+l))
 hs=set(glob.glob('*.html'))-{'404.html'}
 inmap={re.sub(r'^https?://[^/]+/','',l) or 'index.html' for l in locs}
-for f in sorted(hs-inmap): probs.append(('sitemap','manca '+f))
+for f in sorted(hs-inmap):
+    if 'name="robots" content="noindex' in open(f if os.path.exists(f) else os.path.join('..','..',f),encoding='utf8').read(): continue  # fuori dai motori di proposito
+    probs.append(('sitemap','manca '+f))
 print(open('robots.txt').read())
 for p in probs: print(*p,sep=' | ')
 print(len(probs),'problemi')
