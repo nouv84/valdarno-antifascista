@@ -3,7 +3,7 @@
 // Le altre pagine le indicizza tools/genera.cjs. Si lancia alla fine di tools/og.cjs.
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), F = path.join(ROOT, 'search-index.js');
-const FUORI = new Set(['404']);
+const FUORI = new Set(['404', 'aggiornamenti']);
 const pulito = h => h.replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/↩/g, '').replace(/\s+/g, ' ').replace(/ ([.,;:»)])/g, '$1').trim();
 // i nomi, la cronologia e i luoghi disegnati da site.js sono già nella ricerca con i loro dati
 const VIA = [/<(script|style|nav|svg)\b[\s\S]*?<\/\1>/g, /<!--pre-->[\s\S]*?<!--\/pre-->/g, /<!--fonti-->[\s\S]*?<!--\/fonti-->/g, /<!--motto-->[\s\S]*?<!--\/motto-->/g, /<p class="crumb">[\s\S]*?<\/p>/g, /<p class="src rif">[\s\S]*?<\/p>/g];

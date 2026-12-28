@@ -12,7 +12,7 @@ const testo = h => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\
 
 module.exports = function () {
   let n = 0;
-  for (const f of fs.readdirSync(ROOT).filter(x => x.endsWith('.html') && x !== '404.html')) {
+  for (const f of fs.readdirSync(ROOT).filter(x => x.endsWith('.html') && x !== '404.html' && x !== 'aggiornamenti.html')) {
     const p = path.join(ROOT, f); let h = fs.readFileSync(p, 'utf8');
     if (!h.includes('class="wrap fbase"')) continue;
     const en = /^<html[^>]*lang="en"/m.test(h) || f.startsWith('en');
