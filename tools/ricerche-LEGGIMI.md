@@ -15,10 +15,10 @@ Il campo `nota` segnala dubbi e contraddizioni.
 | slug | voci | tipo |
 |---|---|---|
 | strage-pian-dalbero | Vincenzo Tani (Regione Toscana), una ragazza di Figline (Toscana Novecento), Giuseppina Cavicchi | 2 citazioni, 1 parafrasi |
-| strage-san-pancrazio | Romano Moretti, «Maria Assunta B.», Enzo Panzieri | 2 citazioni, 1 parafrasi |
+| strage-san-pancrazio | Romano Moretti, una testimone del 1914, Enzo Panzieri | 2 citazioni, 1 parafrasi |
 | strage-cavriglia | Marisa Guerrini, Emilio Polverini (frase della nonna), Aldo Dini, Giampaolo Camici | 3 citazioni, 1 parafrasi |
-| strage-san-giustino-ponte-orenaccio | Ferdinando Griselli, Ada Biondi, Pietro Sottani | 1 citazione, 2 parafrasi |
-| strage-loro-ciuffenna-luglio-1944 | Alda Tassi, Rodolfo Chiosi (dall'Atlante) | 2 parafrasi |
+| strage-san-giustino-ponte-orenaccio | Ferdinando Griselli, una testimone di Campogialli, Pietro Sottani | 1 citazione, 2 parafrasi |
+| strage-loro-ciuffenna-luglio-1944 | una donna di Loro, Rodolfo Chiosi (dall'Atlante) | 2 parafrasi |
 | strage-bucine-luglio-1944 | Ernesto Poggi (dall'Atlante; **contraddittoria**, vedi nota) | 1 parafrasi |
 | strage-villa-il-focardo | Lorenza Mazzetti, Seba Mazzetti | 2 citazioni |
 | strage-le-matole | — | nessuna trovata |
@@ -29,7 +29,7 @@ Note importanti:
 - **Bucine, luglio 1944**: trovata solo la menzione di un «sopravvissuto» Ernesto Poggi nell'Atlante,
   che però lo elenca anche tra le vittime. Il volume di A. Ensoli, «Strage impunita, strage dimenticata»,
   che contiene testimonianze, sta su www-next.consiglio.regione.toscana.it, non raggiungibile da qui.
-- **Ada Biondi**: la testimone dice «nel 1940», «venti uomini» e «un prete». Il collegamento con San Giustino è mio: va verificato.
+- **una testimone di Campogialli**: la testimone dice «nel 1940», «venti uomini» e «un prete». Il collegamento con San Giustino è mio: va verificato.
 - Le pagine della Regione Toscana contengono il refuso «perché;» (punto e virgola dopo le lettere accentate,
   già nell'HTML originale). Per questo le citazioni scelte sono passaggi che non lo contengono.
 - **Piste non trovate o non verificabili**: l'articolo del Corriere di Arezzo su Enzo Panzieri; «Marisa Melani»
@@ -38,7 +38,7 @@ Note importanti:
   le pubblicazioni del Consiglio regionale (host www-next.consiglio.regione.toscana.it non raggiungibile:
   pub3973, pub3995, pub4099, EdA026, ecc.).
 - **Altri testimoni trovati ma non inseriti, perché senza parole loro**: Roberto Pazzagli (Meleto, ValdarnoPost);
-  Sergio Martini (Meleto, la sua testimonianza è nel libro di P. Buffa «Io ho visto»; ValdarnoPost);
+  un sopravvissuto (Meleto, la sua testimonianza è nel libro di P. Buffa «Io ho visto»; ValdarnoPost);
   Giuseppe Boni, nonno di Filippo Boni (manoscritto, ValdarnoPost/ArezzoNotizie); Tito Balsimelli
   (Pietre della Memoria, sulle impiccagioni del 15 luglio 1944 in piazza Garibaldi a Loro Ciuffenna, episodio
   diverso dall'11–12 luglio).
@@ -72,7 +72,7 @@ Lina Calzeroni, don Luigi Fabbri, Elena Vanneschi (Bucine); un bambino di allora
   (digilander.libero.it/mlodi/caduti_lista.htm). I riassunti danno date diverse dalle tombe (Navarrini 23 aprile 1945,
   Panichi 20 marzo 1945). Le due pagine non sono raggiungibili da questo ambiente. Per Panichi l'utente ha letto l'elenco del «Friuli»: «Panichi Loris Fante (Cavriglia AR 9/3/25 – 10/4/45) riposa a Cavriglia AR», usato nel sito. Per Navarrini lo stesso elenco: «Navarrini Pasquale Granatiere (Cavriglia AR 10/5/24 – 23/4/45) Riposa a Cavriglia», data di morte diversa dalla tomba (26.3.1945): riportate entrambe. Lista di Zattaglia letta dall'utente: Panichi «fante», valle del Senio (usato come luogo della morte); Navarrini «gran.», quota 106. Da verificare ancora la data di Zattaglia (rimossa, copia su web.archive.org del 27.4.2016).
 - **Pista da verificare, Podere Chiusi (Castelfranco Piandiscò, 24 luglio 1944)**: nelle interviste «Donne e guerra»
-  (Toscana Novecento) Rina Trambusti (1932) ricorda un rifugio verso Faella, un ragazzo di vent'anni ucciso in uno
+  (Toscana Novecento) Una testimone ricorda un rifugio verso Faella, un ragazzo di vent'anni ucciso in uno
   stalletto e Bianca Pampaloni «seviziata» da un tedesco. L'albo indica Bernardoni Brunetto (33 anni) e Bianca
   Pampaloni uccisa. Non inserito: i dettagli non coincidono.
 
@@ -111,7 +111,7 @@ Il volume del 2011 è scaricabile: www.consiglio.regione.toscana.it/upload/eda/p
 44 interviste). Dello stesso autore ci sono anche pub4005 («Come eravamo. Interviste in Valdambra», 2013) e
 pub4039 («Donne in Valdambra»). Inseriti: Enzo Panzieri (San Pancrazio, p. 47), che sostituisce la parafrasi da
 La Nazione, e Ruggero Sbardellati (le tre donne uccise vicino a Greti il 9 luglio 1944, pp. 540-541).
-Poi aggiunte in guerra.html: la scheda «Ambra, 2 giugno 1944» (Milena Del Cucina pp. 109-114, Natale Gagliaghi pp. 115-130)
+Poi aggiunte in guerra.html: la scheda «Ambra, 2 giugno 1944» (sorella di Eugenio Del Cucina, pp. 109-114, fratello di Marsilio Gagliaghi, pp. 115-130)
 e Pignano/Montebenichi, 19 febbraio 1946, nella scheda «Bombe e mine» (pp. 529-534).
 Aggiunta anche una testimonianza di Pietraviva (7 luglio 1944, pp. 485-491) in testimonianze.json. Per San Pancrazio usate anche sei interviste (pp. 29-39, 51-58, 77-86, 89-93, 95-97), una letta e non usata (pp. 59-76). Una testimone racconta pure la morte dello zio Pietro Brocci, trascinato da un camion tedesco presso Ociano in luglio (pp. 99-101). Pietro Brocci è sui monumenti di San Pancrazio (il Giardino delle rose gli dà il 29 giugno), non nell'elenco dell'Atlante: la differenza è segnalata nelle divergenze della pagina. Lette e usate anche le interviste di Campitello (pp. 231-242), Caposelvi (pp. 243-248), San Leolino (pp. 249-260, 299-302) e Poggio al Fattore (pp. 305-326). La lapide di Campitello coincide con i cinque presi alla galleria di Poggiano secondo il rapporto SIB (Ensoli, p. 37): i Dell'Amico sono già nell'albo. Aggiunta in guerra.html la scheda «Tugliano, 4 luglio 1944» da due interviste (pp. 150-156 e 161-166). Rapale e un'altra intervista: nessuna uccisione nuova. Il libro è letto tutto. Nel sito i testimoni sono indicati per relazione con le vittime, senza nome.
 
@@ -125,6 +125,6 @@ Ensoli pub3973, deposizioni SIB 1945: usate le deposizioni alle pp. 50-55, 59-63
 Scheda biografica segnalata all'utente da un lettore (dicembre 2026), con lo stile delle schede della banca dati AICVAS/INSMLI «Antifascisti e combattenti volontari in Spagna». Inserito nell'elenco dei volontari di Spagna. Da confrontare con la scheda online appena il sito antifascistispagna.it è raggiungibile (da qui non si risolve).
 
 ## S. Cerri Vestri, «Donne in Valdambra» (pub4039) e «Come eravamo» (pub4005)
-Letti i passi sulla guerra (dicembre 2026). Da pub4039: una bambina di Ambra (già inserita), una donna di Ambra (pp. 186, 194-196: fucilazione di Ambra, San Pancrazio, sfollamento; il cugino Azelio Mecatti, Albo IMI 11621, aggiunto a Bucine fra i nati fuori dalla valle), Lorena Cortesi (pp. 279-280). Non usati: la violenza su «Catera» a Rapolano/Cornia (p. 226, racconto di seconda mano, fuori dalla valle).
-Da pub4005: Modesta Rossi (già inserita, dal racconto di una nipote); Fortunato Caldelli (pp. 163, 170-174: prigionieri alleati, quadrimotore caduto a Sogna non identificato, attestato Alexander) aggiunto nella scheda di Laterina. Non usato: il padre di un intervistato che il 29 giugno 1944 forò al ponte del Bichi e non arrivò a San Pancrazio (p. 54 circa).
+Letti i passi sulla guerra (dicembre 2026). Da pub4039: una bambina di Ambra (già inserita), una donna di Ambra (pp. 186, 194-196: fucilazione di Ambra, San Pancrazio, sfollamento; il cugino Azelio Mecatti, Albo IMI 11621, aggiunto a Bucine fra i nati fuori dalla valle), un'altra donna di Ambra (pp. 279-280). Non usati: la violenza su «Catera» a Rapolano/Cornia (p. 226, racconto di seconda mano, fuori dalla valle).
+Da pub4005: Modesta Rossi (già inserita, dal racconto di una nipote); un altro intervistato (pp. 163, 170-174: prigionieri alleati, quadrimotore caduto a Sogna non identificato, attestato Alexander) aggiunto nella scheda di Laterina. Non usato: il padre di un intervistato che il 29 giugno 1944 forò al ponte del Bichi e non arrivò a San Pancrazio (p. 54 circa).
 Pista aperta: l'elenco dei caduti del Gruppo «Friuli» su combattentiliberazione.it risponde 403 agli strumenti automatici.
