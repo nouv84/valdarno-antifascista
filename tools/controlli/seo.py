@@ -33,6 +33,7 @@ for k,v in titles.items():
 for k,v in descs.items():
     if len(v)>1: probs.append((','.join(v),'description duplicata'))
 # link interni
+ID={f:set(re.findall(r'\bid="([^"]+)"',open(f,encoding='utf8').read())) for f in glob.glob('*.html')}
 for f in sorted(glob.glob('*.html')):
     s=open(f,encoding='utf8').read()
     ids=set(re.findall(r'\bid="([^"]+)"',s))
@@ -41,6 +42,7 @@ for f in sorted(glob.glob('*.html')):
         if re.match(r'^(https?:|mailto:|tel:|data:|javascript:)',h) or "'" in h or '+' in h: continue
         p,_,a=h.partition('#'); p=p.split('?')[0]
         if p and not os.path.exists(p): probs.append((f,'link interno rotto '+h))
+        elif p in ID and a and not a.startswith(':~:') and a not in ID[p]: probs.append((f,'ancora inesistente '+h))
         elif not p and a and a not in ids: probs.append((f,'ancora inesistente #'+a))
 sm=open('sitemap.xml').read(); locs=re.findall(r'<loc>([^<]*)</loc>',sm)
 for l in locs:
