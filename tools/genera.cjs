@@ -1204,6 +1204,20 @@ const CONTATTI_CHIAVE = 'ac7b79f0-a84d-41b0-9150-7472b59472ee';
   sidx.push(['en-privacy', 'Privacy (English)', 'Privacy notice in English: cookies, contact form, maps, rights']);
 }
 
+/* registro degli aggiornamenti: fuori da menu, ricerca, sitemap e motori. I titoli stanno in tools/aggiornamenti.json */
+{
+  const L = JSON.parse(fs.readFileSync(path.join(__dirname, 'aggiornamenti.json'), 'utf8')), MM = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+  const giorni = [...new Set(L.map(r => r[0]))], com = [...new Set(L.flatMap(r => r[2]))].sort();
+  const data = d => `${+d.slice(8)} ${MM[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
+  const body = `<form id="agg-f" class="frow"><label for="agg-q">Cerca una parola</label><input id="agg-q" type="search" autocomplete="off"><label for="agg-c">Comune</label><select id="agg-c" style="min-height:44px;font-size:16px"><option value="">Tutti</option>${com.map(c => `<option>${esc(c)}</option>`).join('')}</select></form>
+<p class="src" id="agg-n" aria-live="polite">${L.length} aggiornamenti</p>
+${giorni.map(g => `<section class="agg"><h2>${data(g)}</h2><ul class="fatti">${L.filter(r => r[0] === g).map(r => `<li data-c="${esc(r[2].join('|'))}">${esc(r[1])}</li>`).join('')}</ul></section>`).join('\n')}
+<script>{const q=document.getElementById('agg-q'),c=document.getElementById('agg-c'),z=s=>s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/’/g,"'"),f=()=>{let n=0;const w=z(q.value.trim());document.querySelectorAll('.agg').forEach(s=>{let k=0;s.querySelectorAll('li').forEach(l=>{const ok=(!w||z(l.textContent).includes(w))&&(!c.value||l.dataset.c.split('|').includes(c.value));l.hidden=!ok;if(ok)k++});s.hidden=!k;n+=k});document.getElementById('agg-n').textContent=n+(n===1?' aggiornamento':' aggiornamenti')};q.addEventListener('input',f);c.addEventListener('input',f);document.getElementById('agg-f').addEventListener('submit',e=>e.preventDefault())}</script>`;
+  out['aggiornamenti.html'] = page({ file: 'aggiornamenti.html', title: 'Aggiornamenti · Valdarno antifascista',
+    desc: 'Che cosa è stato aggiunto o corretto nel sito Valdarno antifascista, giorno per giorno, dall\'8 dicembre 2026, con ricerca per parola e per Comune.',
+    crumbs: [], k: 'Il progetto · Aggiornamenti', h1: 'Aggiornamenti', lead: 'Che cosa abbiamo aggiunto o corretto, giorno per giorno, dall\'8 dicembre 2026.', body }).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex, noarchive">');
+}
+
 /* pagina non trovata: i link relativi devono funzionare a qualunque profondità,
    sia su nouv84.github.io/valdarno-antifascista/ sia sul dominio */
 {
@@ -1225,7 +1239,7 @@ const footEn = x => FOOT_EN.reduce((a, [i, e]) => a.replace(i, e), x);
 for (const [f, h] of Object.entries(out)) fs.writeFileSync(path.join(ROOT, f), f.startsWith('en') ? h.replace(/>Apri →</g, '>Open →<').replace(/<footer[\s\S]*?<\/footer>/, footEn) : h);
 
 /* sitemap */
-const all = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && f !== '404.html' && f !== 'privacy.html').sort((a, b) => (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a.localeCompare(b)));
+const all = fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && f !== '404.html' && f !== 'privacy.html' && f !== 'aggiornamenti.html').sort((a, b) => (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a.localeCompare(b)));
 const old = fs.existsSync(path.join(ROOT, 'sitemap.xml')) ? fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8') : '';
 const lastmod = f => { const u = f === 'index.html' ? B : B + f; const m = old.match(new RegExp(`<loc>${u.replace(/[.?]/g, '\\$&')}</loc><lastmod>([\\d-]+)</lastmod>`)); return m ? m[1] : OGGI; }; // le date vere le mette sitemap.cjs, alla fine
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map(f => `  <url><loc>${f === 'index.html' ? B : B + f}</loc><lastmod>${lastmod(f)}</lastmod></url>`).join('\n')}\n</urlset>\n`);
