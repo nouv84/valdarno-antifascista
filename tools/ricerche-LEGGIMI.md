@@ -17,10 +17,10 @@ Il campo `nota` segnala dubbi e contraddizioni.
 | strage-pian-dalbero | Vincenzo Tani (Regione Toscana), una ragazza di Figline (Toscana Novecento), Giuseppina Cavicchi | 2 citazioni, 1 parafrasi |
 | strage-san-pancrazio | Romano Moretti, una testimone del 1914, Enzo Panzieri | 2 citazioni, 1 parafrasi |
 | strage-cavriglia | Marisa Guerrini, Emilio Polverini (frase della nonna), Aldo Dini, Giampaolo Camici | 3 citazioni, 1 parafrasi |
-| strage-san-giustino-ponte-orenaccio | Ferdinando Griselli, una testimone di Campogialli, Pietro Sottani | 1 citazione, 2 parafrasi |
+| strage-san-giustino-ponte-orenaccio | Ferdinando Griselli, una testimone di Campogialli, un sopravvissuto | 1 citazione, 2 parafrasi |
 | strage-loro-ciuffenna-luglio-1944 | una donna di Loro, Rodolfo Chiosi (dall'Atlante) | 2 parafrasi |
 | strage-bucine-luglio-1944 | Ernesto Poggi (dall'Atlante; **contraddittoria**, vedi nota) | 1 parafrasi |
-| strage-villa-il-focardo | Lorenza Mazzetti, Seba Mazzetti | 2 citazioni |
+| strage-villa-il-focardo | Lorenza Mazzetti, una sorella di Cesarina | 2 citazioni |
 | strage-le-matole | — | nessuna trovata |
 
 Note importanti:
