@@ -2313,5 +2313,32 @@
    "pagina": "https://memo.anpi.it/monumenti/140/sacrario-delle-vittime-delleccidio-di-meleto/",
    "fonte": "MEMO, ANPI"
   }
+ ],
+ "strage-civitella": [
+  {
+   "file": "mario-moschi-monumento-all-eccidio-di-civitella-1969-01.jpg",
+   "w": 1200,
+   "h": 852,
+   "alt": "La «Pietà del giugno 1944» di Mario Moschi, monumento all'eccidio di Civitella in Val di Chiana (1969)",
+   "autore": "Francesco Bini",
+   "licenza": "Pubblico dominio",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Mario_moschi%2C_Monumento_all%27eccidio_di_Civitella%2C_1969%2C_01.jpg",
+   "alt_en": "Mario Moschi's «Pietà of June 1944», memorial to the Civitella massacre (1969)"
+  }
+ ],
+ "luoghi-strage-civitella": [
+  {
+   "file": "memo-monumento-partigiani-civitella-modesta-rossi.jpg",
+   "w": 624,
+   "h": 1216,
+   "alt": "Il monumento del 1974 ai partigiani di Civitella in Val di Chiana, con il nome della staffetta Modesta Rossi, medaglia d'oro",
+   "autore": "Giovanni Baldini",
+   "licenza": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0",
+   "pagina": "https://memo.anpi.it/monumenti/151/monumento-ai-partigiani/",
+   "alt_en": "The 1974 memorial to the partisans of Civitella in Val di Chiana, with the name of the courier Modesta Rossi, gold medal",
+   "fonte": "MEMO, ANPI"
+  }
  ]
 }
