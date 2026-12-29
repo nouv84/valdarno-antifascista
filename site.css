@@ -963,3 +963,9 @@ h2.sub,.sottot{clear:both}
 @media(max-width:899px){.conlato .fotos{grid-template-columns:1fr 1fr;margin-top:24px}}
 .conlato+.band{padding-top:28px}.conlato+.band .smapbox{border-top:0;margin-top:0;padding-top:0}
 @media(min-width:900px){header.band.phero.conlato{padding-block:40px 32px}}
+.conlato .fotos.n1 img{aspect-ratio:auto;max-height:560px;object-fit:cover}
+@media(min-width:900px){.conlato .fotos.n3{grid-template-columns:1fr 1fr}.conlato .fotos.prima figure:first-child,.conlato .fotos.lunga figure:last-child{grid-column:1/-1}.conlato .fotos.fila{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:899px){.conlato .fotos.n1{grid-template-columns:1fr}.conlato .fotos.n1 img{max-height:320px}.conlato .fotos.n3{grid-template-columns:1fr 1fr}.conlato .fotos.prima figure:first-child,.conlato .fotos.lunga figure:last-child{grid-column:1/-1}.conlato .fotos.fila{grid-template-columns:repeat(3,1fr);gap:8px}}
+.conlato .fotos.prima figure:not(:first-child) img,.conlato .fotos.lunga figure:not(:last-child) img,.conlato .fotos.fila img{aspect-ratio:1}
+.conlato .fotos.lunga figure:last-child img{aspect-ratio:auto;object-fit:contain}
+@media(min-width:900px){.conlato h1{hyphens:none}.conlato .fotos.n1 figure.vert img{aspect-ratio:4/5;max-height:none;object-position:50% 50%}}
