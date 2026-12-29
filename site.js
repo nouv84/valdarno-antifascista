@@ -256,7 +256,8 @@ const luoghi=[
  ["Croce del Pratomagno","Loro Ciuffenna","Cippo «Il fiore del partigiano», completato il 5 ottobre 2024 con un papavero in ferro battuto",""],
  ["Cippo di Santa Lucia","San Giovanni Valdarno","Fucilazione di Paolini, Berton, Fiscoletti (24 aprile 1944)","24 aprile"],
  ["Piazza Masaccio","San Giovanni Valdarno","Anniversario della Liberazione (ANPI Valdarno e Comune)","24 luglio"],
- ["Croce del Pratomagno","Comuni del Pratomagno","Cippo dedicato alle brigate partigiane del Pratomagno (ANPI Arezzo)",""]
+ ["Croce del Pratomagno","Comuni del Pratomagno","Cippo dedicato alle brigate partigiane del Pratomagno (ANPI Arezzo)",""],
+ ["Caserma della Guardia di Finanza","San Giovanni Valdarno","Lastra per il sottotenente Gian Maria Paolini, fucilato a Santa Lucia, con la motivazione della medaglia d'argento; è nella sala d'aspetto, in largo delle Fiamme Gialle, dal 9 febbraio 2011",""]
 ];
 
 /* mappa */
@@ -681,7 +682,7 @@ $id('gloss').innerHTML=G.map(g=>`<div><dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd>
 
 /* --- luoghi: mappa, itinerari, calendario --- */
 if(document.getElementById('lmap')){
-const LC=[[11.40,43.635],null,[11.60,43.44],[11.72,43.415],[11.478,43.548],[11.385,43.665],[11.47,43.535],[11.465,43.555],[11.505,43.545],[11.45,43.51],[11.433,43.533],[11.69,43.55],[11.665,43.57],[11.635,43.465],[11.42,43.72],[11.50,43.69],[11.72,43.503],[11.485,43.515],[11.57,43.525],[11.585,43.708],[11.672,43.625],[11.65,43.66],[11.51,43.56],[11.53,43.565],null];
+const LC=[[11.40,43.635],null,[11.60,43.44],[11.72,43.415],[11.478,43.548],[11.385,43.665],[11.47,43.535],[11.465,43.555],[11.505,43.545],[11.45,43.51],[11.433,43.533],[11.69,43.55],[11.665,43.57],[11.635,43.465],[11.42,43.72],[11.50,43.69],[11.72,43.503],[11.485,43.515],[11.57,43.525],[11.585,43.708],[11.672,43.625],[11.65,43.66],[11.51,43.56],[11.53,43.565],null,[11.5433,43.5535]];
 const IT=[
  ["Cavriglia, luglio 1944","In auto, mezza giornata, circa 25 km",[10,6,4,7,8,9,17],"Da Montegonzi ai paesi delle stragi del 4 luglio, fino al cippo di Bujanov. A Castelnuovo dei Sabbioni il museo MINE."],
  ["Il Sentiero di Pian d'Albero","A piedi, una giornata, 11 km",[5,0],"Da Poggio alla Croce lungo il Sentiero della Memoria (2021) fino al casolare dei Cavicchi e a Sant'Andrea a Campiglia."],

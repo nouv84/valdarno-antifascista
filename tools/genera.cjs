@@ -36,7 +36,7 @@ const EP_EN = [[/stessa vittima di/, 'same victim as'], [/stesse vittime di/, 's
 const epLuogoEn = l => EP_EN.reduce((t, [a, b]) => t.replace(a, b), l);
 const epLuogo = (l, id, en) => { const pg = EP_PAG[l], at = id ? `https://www.straginazifasciste.it/?page_id=38&amp;id_strage=${esc(id)}` : ''; if (pg) return `<a href="${pg.includes('#') ? pg.replace('#', '.html#') : (en ? 'en-' : '') + pg + '.html'}"${en && pg.includes('#') ? ' hreflang="it"' : ''}>${esc(en ? epLuogoEn(l) : l)}</a>${at ? ` <span class="src">(<a href="${at}" rel="noopener">${en ? 'Atlas' : 'Atlante'}</a>)</span>` : ''}`; return at ? `<a href="${at}" rel="noopener"${en ? ' lang="it"' : ''}>${esc(en ? epLuogoEn(l) : l)}</a>` : esc(en ? epLuogoEn(l) : l); };
 const STRAGI = [
-  { slug: 'strage-santa-lucia', idx: [11], albo: [8], luoghi: [22], data: '1944-04-24', comuni: ['san-giovanni-valdarno'],
+  { slug: 'strage-santa-lucia', idx: [11], albo: [8], luoghi: [22, 25], data: '1944-04-24', comuni: ['san-giovanni-valdarno'],
     titolo: 'La fucilazione di Santa Lucia', k: 'Strage · 24 aprile 1944', kw: ['Santa Lucia', 'Paolini', 'Tartarotti'] },
   { slug: 'strage-pian-dalbero', idx: [0], albo: [2], luoghi: [0, 5, 1], data: '1944-06-20', comuni: ['figline-e-incisa-valdarno'],
     titolo: "La strage di Pian d'Albero", k: 'Strage · 20–21 giugno 1944', kw: ["Pian d'Albero", 'Campiglia', 'Cavicchi'] },
@@ -659,7 +659,7 @@ STRAGI.forEach((S, si) => {
   body += sec('Testimonianze', testiHtml(S.slug), 'testimonianze');
   body += sec('Chi fu e cosa ne seguì', table(['Episodio', 'Reparto', 'Esito giudiziario'], jt.map(r => r.map(esc))) + tl(jRows(S.kw)) + procHtml(S.slug) + (jt.length || jRows(S.kw).length ? `<p class="src">Le indagini e i processi sono raccontati nella pagina <a href="giustizia.html">Giustizia</a>.</p>` : ''), 'giustizia');
   body += sec('Cronologia', tl(evRows(S.kw, S.slug).filter(r => !/19[1-3][0-9]/.test(r[0]))), 'cronologia');
-  body += sec('Luoghi della memoria', table(['Luogo', 'Comune', 'Cosa si ricorda', 'Ricorrenza'], luoghiRows(S.luoghi)) + (calRows(S.kw).length ? `<h3>Anniversari</h3>` + table(['Data', 'Cerimonia'], calRows(S.kw)) : ''), 'luoghi');
+  body += sec('Luoghi della memoria', table(['Luogo', 'Comune', 'Cosa si ricorda', 'Ricorrenza'], luoghiRows(S.luoghi)) + fotoHtml('luoghi-' + S.slug) + (calRows(S.kw).length ? `<h3>Anniversari</h3>` + table(['Data', 'Cerimonia'], calRows(S.kw)) : ''), 'luoghi');
   body += sec('Libri, film e testimonianze', table(['Tipo', 'Opera', 'Di che cosa parla'], opereRows(S.kw)), 'opere');
   if (ARCH[S.slug]) body += sec('Carte d\'archivio ancora da leggere', ARCH[S.slug], 'archivio');
   body += sec('Video e documentari', videoHtml(S.slug), 'video');
@@ -943,6 +943,7 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !f.start
       groups.map(g => `<details class="grp"${groups.length === 1 && g.list.length < 60 ? ' open' : ''}><summary><b>${esc(EN.data(g.t))}</b> <span class="src">· ${g.list.length} ${g.list.length === 1 ? 'name' : 'names'}</span></summary><ul class="names">${g.list.map(p => `<li><b>${esc(p.n)}</b>${p.a ? `, aged ${esc(p.a.replace(' o ', ' or ').replace(' c.', ' approx.'))}` : ''}</li>`).join('')}</ul></details>`).join(''), 'victims')
     body = rit ? nelRiquadro(vitt, S.slug, true) + body : body + vitt;;
     body += sec('Perpetrators and justice', table(['Event', 'Unit', 'Judicial outcome'], jt.map(r => r.map(esc))), 'justice');
+    body += sec('Places of memory', fotoHtml('luoghi-' + S.slug, true), 'places');
     body += sec('Read more', cards([
       [`${S.slug}.html`, 'Italiano', `${S.titolo}`, 'The full Italian page: timeline, places of memory, books and films.'],
       ['en-comuni.html', 'English', 'The municipalities', 'The eleven municipalities of the Upper Valdarno and their massacres.'],
