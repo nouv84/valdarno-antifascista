@@ -875,6 +875,14 @@ details.men ul{list-style:disc;columns:auto}
 .cartello .qrrow p{margin:0;font-size:.92rem}
 .cartello .url{display:block;margin-top:4px;font-weight:600;overflow-wrap:anywhere}
 .cartello .nostampa{margin:10px 0 0;font-size:.92rem}
+@media screen{.cartelli{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}.cartelli .cartello{display:flex;flex-direction:column}
+.cartelli .cartello h2{font-size:26px!important;line-height:1.12;letter-spacing:-.02em;margin:0;overflow-wrap:break-word;hyphens:manual}
+.cartelli .cartello .k{font-size:10px!important;letter-spacing:.04em}
+.cartelli .cartello .cosa{font-size:15px;line-height:1.5}
+.cartelli .cartello .qrrow{margin-top:auto;padding-top:12px;align-items:flex-start}.cartelli .cartello .qr{margin:-6px 0 0 -8px}
+.cartelli .cartello .qrrow p{font-size:13.5px;line-height:1.45}.cartelli .cartello .url{font-size:12.5px;overflow-wrap:break-word;hyphens:none}
+.cartelli .cartello .nostampa{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.cartelli .cartello .btn{font-size:11px;padding:9px 12px;margin:0}}
 @media print{
   body:has(.cartelli)>*:not(main),body:has(.cartelli) main>*:not(section),body:has(.cartelli) .toc,body:has(.cartelli) .phero,body:has(.cartelli) .body.gen>*:not(.cartelli),.cartello .nostampa{display:none!important}
   body[data-cartello] .cartello:not(.stampa-qui){display:none!important}

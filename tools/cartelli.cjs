@@ -39,7 +39,7 @@ module.exports = function cartelli(X) {
 <p class="dove">${esc(s.comune)}</p>
 <p class="cosa">${esc(s.cosa)}.</p>
 ${s.ric ? `<p class="ric">Ricorrenza: ${esc(s.ric)}</p>\n` : ''}<div class="qrrow"><img class="qr" src="img/qr/${s.id}.svg" width="150" height="150" alt="Codice QR che apre la pagina ${esc(s.dest.replace(/#.*/, ''))} del sito"><p>Inquadra il codice con il telefono per leggere che cosa accadde qui, i nomi e le fonti.<span class="url">valdarnoantifascista.it/<wbr>${esc(s.dest.replace(/#.*/, ''))}</span></p></div>
-<p class="nostampa"><a href="${s.dest}">Apri la pagina</a> · <button type="button" class="btn" data-cartello="c-${s.id}">Stampa questa scheda</button></p>
+<p class="nostampa"><a href="${s.dest}">Apri la pagina</a><button type="button" class="btn" data-cartello="c-${s.id}" aria-label="Stampa la scheda di ${esc(s.nome)}">Stampa</button></p>
 </article>`;
 
   const body = `<p>Per ogni lapide, cippo o monumento della valle c'è qui una scheda da stampare su un foglio A4: il nome del luogo, che cosa ricorda, la data della ricorrenza e un codice QR che porta alla pagina del sito con la storia. Sono pensate per i Comuni, le sezioni ANPI, le scuole e le associazioni che curano questi luoghi, che possono stamparle, plastificarle e appenderle in una bacheca vicino al monumento, d'accordo con chi lo gestisce.</p>
