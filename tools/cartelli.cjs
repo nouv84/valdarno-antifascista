@@ -17,6 +17,8 @@ module.exports = function cartelli(X) {
   };
   const L = D.luoghi;
   if (L.length !== 26 || L[21][0] !== L[24][0] || L[1][1] !== 'Firenze') throw new Error('cartelli: i luoghi sono cambiati, rivedere DEST');
+  const LD = D.LDEST;
+  if (LD.length !== L.length || Object.keys(DEST).some(i => LD[i].split('#')[0] !== DEST[i].split('#')[0])) throw new Error('cartelli: LDEST in site.js e DEST non coincidono');
   const sl = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const schede = Object.keys(DEST).map(Number).map(i => {
     const l = L[i];

@@ -27,7 +27,7 @@
 <link rel="preload" href="fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <!--tema--><script>try{const r=document.documentElement,q=new URLSearchParams(location.search).get('grafica');if(q)localStorage.setItem('grafica',q);if(localStorage.getItem('grafica')==='classica')delete r.dataset.grafica;if(localStorage.getItem('tema')==='scuro')r.dataset.theme='dark'}catch(e){}</script><!--/tema-->
-<link rel="stylesheet" href="site.css?v=86cc072c">
+<link rel="stylesheet" href="site.css?v=36c05295">
 <link rel="stylesheet" href="museo.css?v=eb2e1f15">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -46,12 +46,13 @@
     <span class="bignum" aria-hidden="true">11</span>
   </div>
 </header>
+<!--indice--><div class="band indiceband"><nav class="wrap indice" id="indice" aria-label="In questa pagina"><details><summary>In questa pagina <span>6 capitoli</span></summary><ol><li class="g"><a href="#c-testimoni">Testimoni</a></li><li class="g"><a href="#c-immagini">Immagini</a></li><li><a href="#c-le-fotografie">Le fotografie</a></li><li><a href="#c-dove-si-vedono">Dove si vedono</a></li><li><a href="#c-hai-fotografie-di-famiglia">Hai fotografie di famiglia?</a></li><li class="g"><a href="#c-opere">Opere</a></li><li><a href="#fonti-h">Fonti</a></li></ol></details><script>if(matchMedia('(min-width:900px)').matches)document.querySelector('#indice details').open=true</script></nav></div><!--/indice-->
 <!--foto--><section class="band fotoband" aria-label="Immagini"><div class="wrap"><div class="fotos n1"><figure><a class="zoom" href="img/murales-venturino-venturi-castelnuovo-dei-sabbioni-5.jpg"><img src="img/murales-venturino-venturi-castelnuovo-dei-sabbioni-5.jpg" srcset="img/t/murales-venturino-venturi-castelnuovo-dei-sabbioni-5.webp 640w, img/murales-venturino-venturi-castelnuovo-dei-sabbioni-5.jpg 1200w" sizes="(max-width: 1280px) 100vw, 1240px" alt="I murales di Venturino Venturi a Castelnuovo dei Sabbioni" width="1200" height="1168" loading="lazy" decoding="async"></a><figcaption class="cap">I murales di Venturino Venturi a Castelnuovo dei Sabbioni. Foto: Anna.Massini, <a href="https://creativecommons.org/licenses/by/4.0" rel="noopener">CC BY 4.0</a>, da <a href="https://commons.wikimedia.org/wiki/File:Murales_Venturino_Venturi_-_Castelnuovo_dei_Sabbioni_5.jpg" rel="noopener">Wikimedia Commons</a>.</figcaption></figure></div></div></section><!--/foto-->
 <section class="band" id="voci" aria-label="Voci, immagini, opere">
   <div class="wrap body">
     <p>La memoria della valle è passata soprattutto per la voce: i sopravvissuti che per decenni sono andati nelle scuole, le interviste raccolte dagli studenti, i racconti scritti per i concorsi letterari. Poi per i libri, i film, le canzoni, i monumenti. Qui ne raccogliamo una parte, con il rimando al testo completo dove è pubblico.</p>
 
-    <h2 class="vh">Voci, immagini, opere</h2><h3 class="dh">Testimoni</h3>
+    <h2 class="vh">Voci, immagini, opere</h2><h3 id="c-testimoni" class="dh">Testimoni</h3>
     <div class="vcards">
       <article class="vc"><div class="who"><b>Aldo Dini</b><span>Castelnuovo dei Sabbioni · 17 anni nel 1944</span></div><p>Il 4 luglio 1944, quando la mitragliatrice comincia a sparare, vede la porta socchiusa di una casa vicina e ci si getta. Ferito, raggiunge il greto del torrente Pianale, attraversa a nuoto la diga e si salva. Per anni racconta quella mattina a centinaia di ragazzi nelle scuole. Muore nel 2023, a 96 anni: era l'ultimo sopravvissuto della strage di Cavriglia.</p><p class="src rif"><a href="#fonte-1" id="rif-1">Fonte [1]</a></p></article>
       <article class="vc"><div class="who"><b>Marisa Guerrini, tredici anni</b><span>Castelnuovo dei Sabbioni · testimonianza</span></div><p>La famiglia vive sotto la chiesa, perché il padre, spesso disoccupato, ha trovato lavoro in miniera. Il 4 luglio i tedeschi fermano i camion in fondo al paese, dove le strade sono troppo ripide. Nascosta per giorni, sa quel che accade solo dalle donne che passano verso il bosco: bruciano anche Meleto e Massa. La sera del 5 arrivano i partigiani.</p><p class="src rif"><a href="#fonte-2" id="rif-2">Fonte [2]</a></p></article>
@@ -62,19 +63,19 @@
     </div>
     <p>Altre testimonianze sono nelle pagine <a href="guerra.html">Guerra e Resistenza</a> e <a href="donne.html">Le donne</a>.</p>
 
-    <h3 class="dh">Immagini</h3>
+    <h3 id="c-immagini" class="dh">Immagini</h3>
     <div class="grid2">
-      <div class="card"><h3>Le fotografie</h3><p>Le fotografie della guerra e dei luoghi appartengono a chi le ha scattate o le conserva: archivi comunali, famiglie, associazioni, fotografi. Pubblichiamo quelle libere da diritti o concesse al sito, sempre con l'indicazione dell'autore. Intanto, nella pagina <a href="luoghi.html">Luoghi</a> ogni luogo ha il collegamento alle foto e alla mappa.</p></div>
-      <div class="card"><h3>Dove si vedono</h3><ul class="dl">
+      <div class="card"><h3 id="c-le-fotografie">Le fotografie</h3><p>Le fotografie della guerra e dei luoghi appartengono a chi le ha scattate o le conserva: archivi comunali, famiglie, associazioni, fotografi. Pubblichiamo quelle libere da diritti o concesse al sito, sempre con l'indicazione dell'autore. Intanto, nella pagina <a href="luoghi.html">Luoghi</a> ogni luogo ha il collegamento alle foto e alla mappa.</p></div>
+      <div class="card"><h3 id="c-dove-si-vedono">Dove si vedono</h3><ul class="dl">
         <li><b>MINE</b>, Museo delle miniere e del territorio, Castelnuovo dei Sabbioni: l'archivio fotografico del Centro di documentazione delle miniere di lignite</li>
         <li><b>Museo della Memoria</b> e Sacrario di San Pancrazio (Bucine)</li>
         <li>Installazione <b>«Abitare la memoria»</b>, Castelnuovo d'Avane: nomi e volti delle vittime di Cavriglia</li>
         <li><b>Sala della Memoria</b> di Civitella, curata da «Civitella Ricorda»</li>
         <li>Fotografie delle indagini britanniche: National Archives, Kew, WO 204/11477</li></ul></div>
-      <div class="card"><h3>Hai fotografie di famiglia?</h3><p>Ritratti delle vittime, dei partigiani, delle case prima e dopo il 1944, delle cerimonie del dopoguerra: sono la parte più fragile della memoria. Fotografale o scansionale, annota chi è ritratto, dove, quando e chi ne ha i diritti, poi mandale ai curatori (vedi <a href="fonti.html">Fonti</a>).</p></div>
+      <div class="card"><h3 id="c-hai-fotografie-di-famiglia">Hai fotografie di famiglia?</h3><p>Ritratti delle vittime, dei partigiani, delle case prima e dopo il 1944, delle cerimonie del dopoguerra: sono la parte più fragile della memoria. Fotografale o scansionale, annota chi è ritratto, dove, quando e chi ne ha i diritti, poi mandale ai curatori (vedi <a href="fonti.html">Fonti</a>).</p></div>
     </div>
 
-    <h3 class="dh">Opere</h3>
+    <h3 id="c-opere" class="dh">Opere</h3>
     <div class="ogrid" id="opere"><!--pre--><article class="op"><span class="kk">Romanzo</span><b>Il cielo cade</b><em>Lorenza Mazzetti, 1961</em><p>Il racconto autobiografico dell'infanzia al Focardo e della strage della famiglia Einstein, visto con gli occhi di una bambina. Premio Viareggio opera prima.</p></article><article class="op"><span class="kk">Film</span><b>Il cielo cade</b><em>Andrea e Antonio Frazzi, 2000</em><p>Dal romanzo di Mazzetti, sceneggiatura di Suso Cecchi d'Amico, con Isabella Rossellini e Jeroen Krabbé, musiche di Luis Bacalov.</p></article><article class="op"><span class="kk">Diario</span><b>Days of Rain</b><em>Enzo Tayar</em><p>Il diario del giovane ebreo fiorentino nascosto da Bista e Stella Nepi nel loro casolare presso La Selva di Montevarchi, dall'aprile 1944. Pubblicato da Yad Vashem.</p></article><article class="op"><span class="kk">Memoria</span><b>Il primo libro della Brigata «Mameli»</b><em>Tipografia Valdarnese, 1946</em><p>La storia della brigata scritta dal suo comandante sotto pseudonimo, a un anno dalla fine della guerra.</p></article><article class="op"><span class="kk">Memoria</span><b>Dal buio della miniera alla luce della libertà</b><em>Libero Santoni, 1986</em><p>Il commissario politico della formazione «Chiatti», minatore, racconta la Resistenza nei boschi di Cavriglia.</p></article><article class="op"><span class="kk">Storia</span><b>Colpire la comunità</b><em>Filippo Boni, 2007</em><p>Le stragi naziste a Cavriglia del 4–11 luglio 1944, con i documenti delle indagini. Dello stesso autore, Muoio per te, con la testimonianza di Aldo Dini.</p></article><article class="op"><span class="kk">Documentario</span><b>I giorni dell'apocalisse</b><em>Luciano La Valle, 2022</em><p>Cavriglia, luglio 1944: anatomia di un massacro, realizzato con Filippo Boni.</p></article><article class="op"><span class="kk">Canzone</span><b>La canzone sui fatti di Meleto</b><em>Antonio Morandi, 1948</em><p>Scritta quattro anni dopo la strage. Nel 2014 il Comune di Cavriglia le ha dedicato una targa a Meleto.</p></article><article class="op"><span class="kk">Racconti</span><b>Seconda guerra mondiale 1940–1945: racconti di vita</b><em>«Meleto vuole ricordare», 2018</em><p>I racconti del concorso letterario nazionale promosso dall'associazione nata nel 1998 a Meleto, pubblicati dal Consiglio regionale.</p></article><article class="op"><span class="kk">Monumento</span><b>Il fiore del partigiano</b><em>Croce del Pratomagno, 2024</em><p>Il cippo alle brigate del Pratomagno completato il 5 ottobre 2024 con un papavero in ferro battuto, accanto a una riproduzione di Venturino Venturi.</p></article><article class="op"><span class="kk">Scultura</span><b>Pietra Sublime</b><em>Simposio internazionale di scultura, Cavriglia</em><p>Artisti da tutto il mondo scolpiscono opere sulla memoria delle stragi, collocate a Cavriglia, Castelnuovo dei Sabbioni e Meleto.</p></article><article class="op"><span class="kk">Installazione</span><b>Abitare la memoria</b><em>Castelnuovo d'Avane</em><p>Nomi e volti delle vittime delle stragi di Cavriglia, punto di partenza della Camminata della memoria verso Meleto.</p></article><!--/pre--></div>
     <p class="src rif"><a href="#fonte-7" id="rif-7">Fonti [7]</a></p>
   </div>
@@ -96,6 +97,6 @@
   </div>
   <div class="wrap fbase"><!--cita--><details class="cita"><summary>Come citare questa pagina</summary><p>«Voci, immagini, opere», in <i>Valdarno antifascista. Memoria del Valdarno superiore, 1919–1946</i>, https://valdarnoantifascista.it/voci.html, consultata il [data]. Archivio su Zenodo: <a href="https://doi.org/10.5281/zenodo.25636256" rel="noopener">doi:10.5281/zenodo.25636256</a>.</p></details><!--/cita--><p>Testi in licenza <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it" rel="license noopener">CC BY-SA 4.0</a>: puoi riprenderli citando la fonte.</p><a class="top" href="#">Torna su ↑</a></div>
 </footer>
-<script src="site.js?v=946043d3"></script>
+<script src="site.js?v=f40a62c8"></script>
 </body>
 </html>
