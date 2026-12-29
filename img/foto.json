@@ -2340,5 +2340,60 @@
    "alt_en": "The 1974 memorial to the partisans of Civitella in Val di Chiana, with the name of the courier Modesta Rossi, gold medal",
    "fonte": "MEMO, ANPI"
   }
+ ],
+ "ventennio-lotte": [
+  {
+   "file": "attilio-sassi-ritratto.jpg",
+   "w": 1200,
+   "h": 1701,
+   "alt": "Ritratto di Attilio Sassi",
+   "alt_en": "Portrait of Attilio Sassi",
+   "autore": "autore sconosciuto",
+   "licenza": "Pubblico dominio",
+   "licurl": "https://it.wikipedia.org/wiki/File:AttilioSassi.jpg",
+   "pagina": "https://it.wikipedia.org/wiki/File:AttilioSassi.jpg",
+   "fonte": "Wikipedia",
+   "pos": "50% 20%"
+  }
+ ],
+ "ventennio-regime": [
+  {
+   "file": "palazzo-littorio-montevarchi.jpg",
+   "w": 911,
+   "h": 1200,
+   "alt": "Il Palazzo del Littorio di Montevarchi appena inaugurato (1937–1939)",
+   "autore": "famiglia Vestri",
+   "licenza": "Pubblico dominio",
+   "licurl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Montevarchi_-_Palazzo_del_Littorio_-_01.jpg",
+   "alt_en": "The Palazzo del Littorio, the Fascist party headquarters of Montevarchi, just after completion (1937–1939)"
+  }
+ ],
+ "ventennio-lavoro": [
+  {
+   "file": "cavrigliacastelnuovodeisabbionipanorama.jpg",
+   "w": 1200,
+   "h": 900,
+   "alt": "Castelnuovo dei Sabbioni, con il lago e la centrale nata sulle miniere di lignite",
+   "autore": "LigaDue",
+   "licenza": "CC BY 3.0",
+   "licurl": "https://creativecommons.org/licenses/by/3.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:CavrigliaCastelnuovoDeiSabbioniPanorama.JPG"
+  }
+ ],
+ "ventennio-antifascisti": [
+  {
+   "file": "otello-gaggi-1921.jpg",
+   "w": 1065,
+   "h": 1535,
+   "alt": "Otello Gaggi seduto su una barca, 1921",
+   "alt_en": "Otello Gaggi sitting in a boat, 1921",
+   "autore": "autore sconosciuto",
+   "licenza": "Pubblico dominio",
+   "licurl": "https://it.wikipedia.org/wiki/File:Gaggi.jpg",
+   "pagina": "https://it.wikipedia.org/wiki/File:Gaggi.jpg",
+   "fonte": "Wikipedia",
+   "pos": "50% 6%"
+  }
  ]
 }

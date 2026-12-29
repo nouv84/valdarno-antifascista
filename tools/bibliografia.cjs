@@ -38,7 +38,9 @@ const L = {
   ferrucci: 'A. Ferrucci, <i>Un sogno in rotaia. La tramvia nel Valdarno Superiore</i>, Aska, 2014.',
 };
 const P = {
-  'ventennio.html': ['ligniti', 'camicie', 'imboscata', 'rogari', 'satto24', 'lupi', 'aicvas'],
+  'ventennio-lotte.html': ['ligniti', 'camicie', 'imboscata', 'rogari', 'satto24'],
+  'ventennio-regime.html': ['satto24', 'rogari', 'lupi'],
+  'ventennio-antifascisti.html': ['satto24', 'aicvas'],
   'guerra.html': ['cecconi', 'santoni', 'gracci', 'secciani', 'bertoncini', 'cavarocchi', 'nassini'],
   'partigiani.html': ['santoni', 'gracci', 'foscolo'],
   'donne.html': ['matassini', 'cavarocchi', 'nassini', 'nocentini46'],

@@ -11,7 +11,7 @@ const GLOSSARIO = [
   ['brigata', 'Brigata Garibaldi', "Le formazioni partigiane organizzate dal Partito comunista e aperte a tutti. Nel Valdarno la più nota è la 22ª bis «Vittorio Sinigaglia», sui Monti del Chianti.", 'formazione-brigata-vittorio-sinigaglia.html'],
   ['campo-pg', 'Campo PG', "Campo per prigionieri di guerra. A Laterina c'era il campo PG 82, con migliaia di soldati alleati. Dopo l'8 settembre 1943 molti fuggirono e furono nascosti dalle famiglie contadine.", 'deportati.html'],
   ['cln', 'CLN', "Comitato di liberazione nazionale: l'organo che riuniva i partiti antifascisti e dirigeva la Resistenza. In Toscana operava il Comitato toscano di liberazione nazionale (CTLN), e ogni paese aveva il suo comitato locale.", 'guerra.html', 'CLN'],
-  ['confino', 'Confino', "La pena che il regime fascista infliggeva agli oppositori senza processo: l'invio per anni in un'isola o in un paese lontano, sotto sorveglianza.", 'ventennio.html'],
+  ['confino', 'Confino', "La pena che il regime fascista infliggeva agli oppositori senza processo: l'invio per anni in un'isola o in un paese lontano, sotto sorveglianza.", 'ventennio-antifascisti.html'],
   ['feldgendarmerie', 'Feldgendarmerie', "La polizia militare dell'esercito tedesco. A San Pancrazio, il 29 giugno 1944, fu una sua squadra della divisione «Hermann Göring» a compiere la strage.", 'reparti.html', 'Feldgendarmerie'],
   ['gap', 'GAP', "Gruppi di azione patriottica: piccoli nuclei partigiani che agivano in città con attentati e sabotaggi.", 'partigiani.html', 'GAP'],
   ['gnr', 'GNR', "Guardia nazionale repubblicana, la polizia militare della Repubblica sociale italiana, nata alla fine del 1943. Nella valle diede la caccia ai partigiani e ai renitenti e fucilò prigionieri, come a Santa Lucia il 24 aprile 1944.", 'reparti.html', 'GNR'],
@@ -28,9 +28,9 @@ const GLOSSARIO = [
   ['renitente', 'Renitente', "Chi non si presentava alla chiamata alle armi della Repubblica sociale. Molti renitenti si nascosero nei boschi e diventarono partigiani.", 'guerra.html'],
   ['rsi', 'RSI', "Repubblica sociale italiana, lo Stato fascista nato nel nord e nel centro Italia occupati dai tedeschi dopo l'8 settembre 1943, guidato da Mussolini.", 'guerra.html', 'RSI'],
   ['sap', 'SAP', "Squadre di azione patriottica: gruppi partigiani formati da lavoratori che restavano nelle fabbriche e nei paesi e agivano in modo saltuario.", 'partigiani.html', 'SAP'],
-  ['squadrismo', 'Squadrismo', "La violenza organizzata delle squadre fasciste contro leghe, cooperative, sindacati e amministrazioni socialiste, tra il 1920 e il 1922. Nel Valdarno colpì soprattutto i minatori.", 'ventennio.html'],
+  ['squadrismo', 'Squadrismo', "La violenza organizzata delle squadre fasciste contro leghe, cooperative, sindacati e amministrazioni socialiste, tra il 1920 e il 1922. Nel Valdarno colpì soprattutto i minatori.", 'ventennio-lotte.html'],
   ['staffetta', 'Staffetta', "Chi portava messaggi, armi, viveri e informazioni tra le formazioni partigiane e i paesi. Erano spesso donne e ragazzi, che davano meno nell'occhio.", 'donne.html'],
-  ['tribunale-speciale', 'Tribunale speciale', "Il Tribunale speciale per la difesa dello Stato, creato dal regime nel 1926 per processare gli antifascisti. Condannò molti oppositori della valle al carcere.", 'ventennio.html'],
+  ['tribunale-speciale', 'Tribunale speciale', "Il Tribunale speciale per la difesa dello Stato, creato dal regime nel 1926 per processare gli antifascisti. Condannò molti oppositori della valle al carcere.", 'ventennio-antifascisti.html'],
   ['wehrmacht', 'Wehrmacht', "Le forze armate della Germania nazista: esercito, marina e aviazione (Luftwaffe).", 'reparti.html'],
 ];
 
@@ -41,7 +41,7 @@ module.exports = function extra2(X) {
 
   /* ---------- glossario ---------- */
   {
-    const NOMI = { 'fonti.html': 'Fonti', 'giustizia.html': 'Giustizia', 'partigiani.html': 'Partigiani', 'guerra.html': 'Guerra e Resistenza', 'formazione-brigata-vittorio-sinigaglia.html': 'Brigata Sinigaglia', 'deportati.html': 'Deportati', 'ventennio.html': 'Ventennio', 'reparti.html': 'I reparti responsabili', 'persone.html': 'Persone', 'dopo.html': 'Il dopoguerra', 'documenti.html': "Documenti d'archivio", 'stragi.html': 'Le stragi', 'donne.html': 'Le donne' };
+    const NOMI = { 'ventennio-lotte.html': 'Ventennio: le lotte', 'ventennio-antifascisti.html': 'Ventennio: gli antifascisti', 'fonti.html': 'Fonti', 'giustizia.html': 'Giustizia', 'partigiani.html': 'Partigiani', 'guerra.html': 'Guerra e Resistenza', 'formazione-brigata-vittorio-sinigaglia.html': 'Brigata Sinigaglia', 'deportati.html': 'Deportati', 'ventennio.html': 'Ventennio', 'reparti.html': 'I reparti responsabili', 'persone.html': 'Persone', 'dopo.html': 'Il dopoguerra', 'documenti.html': "Documenti d'archivio", 'stragi.html': 'Le stragi', 'donne.html': 'Le donne' };
     const L = [...GLOSSARIO].sort((a, b) => a[1].replace(/^«/, '').localeCompare(b[1].replace(/^«/, ''), 'it'));
     const lettere = [...new Set(L.map(g => g[1].replace(/^«/, '')[0].toUpperCase()))];
     const body = `<p>Le parole e le sigle che ricorrono nelle pagine del sito, spiegate in poche righe. Nelle pagine, le sigle sono collegate a questa voce.</p>\n<p class="glet">${lettere.map(l => `<a href="#l-${l}">${l}</a>`).join(' ')}</p>\n<dl class="gloss">` +
@@ -163,11 +163,11 @@ ${pts.map(([l, c], n) => `<rtept lat="${c[1]}" lon="${c[0]}"><name>${n + 1}. ${x
         tab("Tabella: partigiani caduti per fascia d'età", ['Età', 'Partigiani'], fC.map(f => [f.t, f.v])), 'partigiani') +
       sec('Tutti i dati del sito', `<p>Le altre tabelle del sito, divise per periodo. Ognuna sta nella pagina che la spiega, con le sue fonti.</p>
 <h3>Il ventennio</h3><ul>
-<li><a href="ventennio.html#v-popolazione">La popolazione ai censimenti, 1911–1951</a>: gli abitanti dei quattordici Comuni della valle.</li>
-<li><a href="ventennio.html#v-industria">Chi lavorava nell'industria, 1927</a>: esercizi e addetti Comune per Comune.</li>
-<li><a href="ventennio.html#v-plebisciti">I plebisciti del 1929 e del 1934</a>: votanti, sì e no nella provincia di Arezzo.</li>
-<li><a href="ventennio.html#v-casellario">Il Casellario politico centrale</a>: i fascicoli dei nati nella valle per Comune e colore politico.</li>
-<li><a href="ventennio.html#v-perseguitati">I perseguitati dal regime</a> e <a href="ventennio.html#v-spagna">i volontari in Spagna</a>.</li>
+<li><a href="ventennio-lavoro.html#v-popolazione">La popolazione ai censimenti, 1911–1951</a>: gli abitanti dei quattordici Comuni della valle.</li>
+<li><a href="ventennio-lavoro.html#v-industria">Chi lavorava nell'industria, 1927</a>: esercizi e addetti Comune per Comune.</li>
+<li><a href="ventennio-regime.html#v-plebisciti">I plebisciti del 1929 e del 1934</a>: votanti, sì e no nella provincia di Arezzo.</li>
+<li><a href="ventennio-antifascisti.html#v-casellario">Il Casellario politico centrale</a>: i fascicoli dei nati nella valle per Comune e colore politico.</li>
+<li><a href="ventennio-antifascisti.html#v-perseguitati">I perseguitati dal regime</a> e <a href="ventennio-antifascisti.html#v-spagna">i volontari in Spagna</a>.</li>
 </ul>
 <h3>La guerra</h3><ul>
 <li><a href="episodi.html">Tutti gli episodi del 1944</a>, con data, luogo e numero delle vittime.</li>

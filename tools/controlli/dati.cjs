@@ -1,5 +1,5 @@
 // Controlla che i numeri scritti a mano nelle pagine coincidano con i file di dati.
-// - ventennio.html: tabelle della popolazione (v-popolazione) e dell'industria 1927 (v-industria)
+// - ventennio-lavoro.html: tabelle della popolazione (v-popolazione) e dell'industria 1927 (v-industria)
 //   contro tools/censimenti.json, compresi i totali;
 // - dopo.html: tabella del voto del 2 giugno 1946 (dopo-voto) contro i dati del voto di site.js;
 // - pagine con testo scritto a mano: il totale delle vittime e degli episodi del 1944
@@ -25,7 +25,7 @@ function righe(h, id) {
   return [...t.matchAll(/<tr>(.*?)<\/tr>/gs)].map(r => [...r[1].matchAll(/<td[^>]*>(.*?)<\/td>/gs)].map(c => c[1])).filter(r => r.length);
 }
 
-const V = leggi('ventennio.html');
+const V = leggi('ventennio-lavoro.html');
 { const R = righe(V, 'v-popolazione'), anni = ['1911', '1921', '1931', '1936', '1951'];
   for (const c of CENS) {
     const r = R.find(r => testo(r[0]) === c.nome);
