@@ -178,9 +178,9 @@ ${pts.map(([l, c], n) => `<rtept lat="${c[1]}" lon="${c[0]}"><name>${n + 1}. ${x
 <li><a href="campo-laterina.html">Il campo di prigionia di Laterina</a>, con i lavori dei prigionieri nel 1942–1943.</li>
 </ul>
 <h3>Il dopoguerra</h3><ul>
-<li><a href="dopo.html#dopo-popolazione">Settembre 1944: chi c'era nei paesi</a>, con abitanti, presenti e profughi.</li>
-<li><a href="dopo.html#dopo-sindaci">I primi sindaci eletti nel 1946</a>: votanti, affluenza e consiglieri.</li>
-<li><a href="dopo.html#dopo-voto">Il voto del 2 giugno 1946</a>: referendum e Costituente Comune per Comune.</li>
+<li><a href="dopo-ricostruzione.html#dopo-popolazione">Settembre 1944: chi c'era nei paesi</a>, con abitanti, presenti e profughi.</li>
+<li><a href="dopo-ricostruzione.html#dopo-sindaci">I primi sindaci eletti nel 1946</a>: votanti, affluenza e consiglieri.</li>
+<li><a href="dopo-ricostruzione.html#dopo-voto">Il voto del 2 giugno 1946</a>: referendum e Costituente Comune per Comune.</li>
 <li><a href="cosa-resta.html">Cosa resta oggi</a>: vie, piazze e scuole intitolate.</li>
 </ul>
 <h3>Da scaricare</h3><ul>

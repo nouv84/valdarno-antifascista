@@ -3,7 +3,7 @@
 // Al computer l'elenco è aperto, sul telefono si apre toccandolo.
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
-const PAGINE = ['ventennio-lotte', 'ventennio-regime', 'ventennio-lavoro', 'ventennio-antifascisti', 'guerra', 'partigiani', 'deportati', 'donne', 'dopo', 'giustizia', 'voci', 'luoghi'];
+const PAGINE = ['ventennio-lotte', 'ventennio-regime', 'ventennio-lavoro', 'ventennio-antifascisti', 'guerra-formazioni', 'guerra-fatti', 'guerra-fronte', 'partigiani', 'deportati', 'donne', 'dopo-ricostruzione', 'dopo-lavoro', 'dopo-memoria', 'giustizia', 'voci', 'luoghi'];
 const slug = t => t.replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/g, ' ').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').split('-').slice(0, 7).join('-');
 
 module.exports = function indice() {

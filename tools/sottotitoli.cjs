@@ -6,19 +6,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const S = {
-  'dopo.html': [
-    ['Nel gennaio 1948 i minatori', 'Le lotte del 1948'],
-    ["Dal maggio 1949 all'aprile 1950 i minatori", 'La miniera ai minatori'],
-    ['Le donne hanno una parte grande', 'Le donne dei minatori'],
-    ['La questione arriva alla Camera', 'In Parlamento'],
-    ['Nel 1955 circa 1.500 persone', 'Il cielo aperto e la centrale'],
-    ['Nel 1958 Bigiandi scrive', 'Beccastrini e la fine delle miniere'],
-  ],
-  'guerra.html': [
-    ['Un bambino di Cavriglia, nato nel 1936', 'Il ricordo di un bambino del Cetinale'],
-    ["L'8 luglio 1944, quattro giorni dopo", "L'8 luglio 1944"],
-    ["La medaglia d'oro al valor militare alla memoria", 'La medaglia d\'oro'],
-    ['Il giorno dopo i compagni ritrovano il corpo', 'La memoria'],
+  'guerra-fronte.html': [
     ['Una cartina britannica disegnata a mano', 'Le carte dei reparti alleati'],
     ["Lo stesso libro racconta l'arrivo a Figline", "L'arrivo a Figline"],
     ["Un altro sguardo dall'interno dei reparti", 'I ricordi dei soldati'],
