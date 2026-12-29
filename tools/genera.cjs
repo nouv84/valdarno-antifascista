@@ -900,16 +900,16 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !f.start
   const hb = hf ? `<!--hbg--><div class="hbg" aria-hidden="true"><img src="img/${hf.file}" alt="" width="${hf.w}" height="${hf.h}" fetchpriority="high" decoding="async"></div><p class="hcred">Foto: ${esc(hf.alt)} · ${cred(hf)}</p><!--/hbg-->` : '<!--hbg--><!--/hbg-->';
   h = /<!--hbg-->[\s\S]*?<!--\/hbg-->/.test(h) ? h.replace(/<!--hbg-->[\s\S]*?<!--\/hbg-->/, hb) : h.replace('<header class="band hero">', '<header class="band hero">' + hb);
   const ALT = { comuni: ['comune-laterina-pergine-valdarno', 0], luoghi: ['comune-cavriglia', 1], persone: ['partigiani', 1], episodi: ['comune-montevarchi', 'memoriali-a-montevarchi-09.jpg'], cronologia: ['comune-figline-e-incisa-valdarno', 0], 'vita-quotidiana': ['comune-san-giovanni-valdarno', 0], 'cosa-resta': ['comune-montevarchi', 'in-ricordo-di-guido-vestri.jpg'] };
-  // copertine scelte apposta: foto, didascalia sotto l'immagine e punto da tenere nel taglio
-  const COP = { stragi: ['strage-pian-dalbero', 'aronne-cavicchi-mucca-passeggera.jpg', 'Aronne Cavicchi, ucciso a Pian d\'Albero, con la sua mucca «Passeggera». Foto: Società di mutuo soccorso di Poggio alla Croce', '50% 8%'] };
+  // copertine scelte apposta: foto e punto da tenere nel taglio
+  const COP = { stragi: ['strage-pian-dalbero', 'aronne-cavicchi-mucca-passeggera.jpg', '50% 8%'] };
   const usate = [];
   h = h.replace(/(<a class="ch[^"]*" href="([a-z-]+)\.html">)(?:<!--cov-->[\s\S]*?<!--\/cov-->)?/g, (m, a, k) => {
-    const [kk, i, did, pos] = COP[k] ? COP[k] : foto[k] ? [k, 0] : (ALT[k] || [k, 0]);
+    const [kk, i, pos] = COP[k] ? COP[k] : foto[k] ? [k, 0] : (ALT[k] || [k, 0]);
     const x = typeof i === 'string' ? (foto[kk] || []).find(f => f.file === i) : (foto[kk] || [])[i];
     if (!x) return a + '<!--cov--><span class="cov nofoto" aria-hidden="true"></span><!--/cov-->';
     if (!usate.includes(x)) usate.push(x);
     const tw = Math.min(640, x.w), th = Math.round(x.h * tw / x.w);
-    return a + `<!--cov--><span class="cov" aria-hidden="true"><img src="img/t/${x.file.replace(/\.[a-z]+$/i, '.webp')}" alt="" width="${tw}" height="${th}" loading="lazy" decoding="async"${pos ? ` style="object-position:${pos}"` : ''}></span>${did ? `<span class="covdid">${esc(did)}</span>` : ''}<!--/cov-->`;
+    return a + `<!--cov--><span class="cov" aria-hidden="true"><img src="img/t/${x.file.replace(/\.[a-z]+$/i, '.webp')}" alt="" width="${tw}" height="${th}" loading="lazy" decoding="async"${pos ? ` style="object-position:${pos}"` : ''}></span><!--/cov-->`;
   });
   require('child_process').execFileSync('python3', ['-I', path.join(ROOT, 'tools/miniature.py'), ...usate.map(x => x.file)], { stdio: 'inherit' });
   const cr = `<!--cred--><p class="covcred">Immagini delle schede, da Wikimedia Commons se non è scritto altro: ${usate.map(x => `<span>${esc(x.alt)} (${cred(x)}${x.fonte ? `, da ${esc(x.fonte)}` : ''})</span>`).join('; ')}.</p><!--/cred-->`;
