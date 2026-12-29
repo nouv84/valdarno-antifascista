@@ -947,3 +947,11 @@ h2.sub,.sottot{clear:both}
 .indice li.g{break-after:avoid}.indice li.g a{font-weight:800;color:var(--red)}
 @media(max-width:899px){.indice a{padding:11px 0}}
 @media print{.indiceband{display:none}}
+.conlato .testa>p:not([class]){margin:16px 0 0;max-width:62ch}
+.conlato .fotos{margin:0;gap:14px}
+.conlato .fotos figure.vert img,.conlato .fotos img{aspect-ratio:3/2;object-fit:cover;object-position:50% 35%}
+.conlato .fotos .cap{font-size:12.5px}
+@media(min-width:900px){.conlato{padding-block:36px 40px}.conlato .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0 48px;align-items:start}.conlato .fotos{grid-template-columns:1fr}.conlato h1{font-size:clamp(44px,5.4vw,76px)}}
+@media(max-width:899px){.conlato .fotos{grid-template-columns:1fr 1fr;margin-top:24px}}
+.conlato+.band{padding-top:28px}.conlato+.band .smapbox{border-top:0;margin-top:0;padding-top:0}
+@media(min-width:900px){header.band.phero.conlato{padding-block:40px 32px}}
