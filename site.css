@@ -1004,3 +1004,5 @@ main .body p:not([class]){margin-bottom:16px}
 @media(max-width:600px){.parti{display:grid;grid-template-columns:1fr 1fr}.parti .su{grid-column:1/-1}.parti a{padding:8px 12px}}
 @media print{.partiband{display:none}}
 @media(max-width:600px){.parti a:last-child:nth-child(even){grid-column:1/-1}}
+@media(max-width:600px){.parti.due a:last-child{grid-column:auto}}
+.gen .partig{margin-bottom:26px}

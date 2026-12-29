@@ -5,7 +5,7 @@
 const fs = require('fs'), path = require('path');
 
 module.exports = function extra(X) {
-  const { D, page, sec, table, cards, esc, out, sidx, testo, COMUNI, inComune, has, STRAGI, comuneStats, PDL, PIETRE, ROOT, slug, CPCL } = X;
+  const { D, page, sec, table, cards, esc, out, sidx, testo, COMUNI, inComune, has, STRAGI, comuneStats, PDL, PIETRE, ROOT, slug, CPCL, versoDocumenti } = X;
   const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
   const strage = pg => STRAGI.find(S => S.slug === pg);
   const linkPg = pg => pg && (fs.existsSync(path.join(ROOT, pg + '.html')) || out[pg + '.html']) ? pg + '.html' : '';
@@ -96,7 +96,7 @@ module.exports = function extra(X) {
     { const M = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
       const dI = d => { const m = /^(\d\d)-(\d\d)-(\d{4})$/.exec(d || ''); return m ? `${+m[1] === 1 ? '1º' : +m[1]} ${M[m[2] - 1]} ${m[3]}` : (d || ''); };
       JSON.parse(fs.readFileSync(path.join(__dirname, 'imi.json'), 'utf8')).forEach(x => R.push([x.n, 'm', `${x.l || COMUNI.find(C => C.slug === x.c).nome}, ${dI(x.nato)}. ${[x.grado, x.rep].filter(Boolean).join(', ').replace(/\.$/, '')}${x.md ? '. Morto ' + (/^(8|11) /.test(dI(x.md)) ? "l'" : 'il ') + dI(x.md) + (x.ml ? ' (' + x.ml.replace(/Fronte (\w)/g, (a, b) => 'fronte ' + b.toLowerCase()).replace(/\//g, ', ') + ')' : '') : ''}`, `comune-${x.c}.html#imi-${x.id}`])); }
-    fs.writeFileSync(path.join(ROOT, 'cognomi.js'), '/* generato da tools/extra.cjs */\nwindow.COGNOMI=' + JSON.stringify(R) + ';\n');
+    fs.writeFileSync(path.join(ROOT, 'cognomi.js'), '/* generato da tools/extra.cjs */\nwindow.COGNOMI=' + versoDocumenti(JSON.stringify(R)) + ';\n');
     const body = `<p>Scrivi un cognome, o un nome e un cognome, per cercarlo in tutti gli elenchi del sito insieme: le vittime delle stragi, i partigiani caduti, le schede dello schedario Partigiani d'Italia per le persone nate nella valle, gli antifascisti perseguitati dal regime, i volontari nella guerra di Spagna, i deportati e gli internati, gli internati militari morti in prigionia, le pietre d'inciampo e gli schedati nel Casellario politico centrale durante il fascismo.</p>
 <form class="cognomi" role="search" onsubmit="return false"><label for="cq">Cognome</label><input id="cq" type="search" autocomplete="off" spellcheck="false" placeholder="Per esempio: Cavicchi"><p class="src" id="cn" aria-live="polite"></p></form>
 <div id="cr"></div>
