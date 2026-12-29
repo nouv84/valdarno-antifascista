@@ -641,6 +641,10 @@ const out = {}; // file -> html
 const sidx = []; // voci per la ricerca
 const testo = html => html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
 
+/* divergenze fra le fonti: una riga se sono brevi, un riquadro da aprire se sono lunghe (paragrafi.cjs le divide) */
+const divergHtml = (t, en) => !t ? '' : t.length < 450 ? `<p class="src"><b>${en ? 'Discrepancies between sources' : 'Divergenze'}:</b> ${esc(t)}</p>`
+  : `<details class="diver"><summary>${en ? 'Where the sources disagree' : 'Dove le fonti non concordano'}</summary>\n<p>${esc(t)}</p>\n</details>`;
+
 /* ---------- pagine delle stragi ---------- */
 const stragePer = {}; // slug comune -> [config]
 STRAGI.forEach((S, si) => {
@@ -655,7 +659,7 @@ STRAGI.forEach((S, si) => {
   const desc = [`${dTit}: cosa accadde, ${nTot} vittime con i loro nomi, i responsabili, i processi, i luoghi della memoria e le fonti.`, `${dTit}: cosa accadde, ${nTot} vittime con i loro nomi, i responsabili, i processi e le fonti.`, `${dTit}: cosa accadde, i nomi delle ${nTot} vittime, i processi e le fonti.`].map(d => d.replace(/\s+/g, ' ')).find(d => d.length <= 160) || `${dTit}: i nomi delle ${nTot} vittime e le fonti.`;
   const jt = D.JT.filter(r => has(r[0], S.kw));
   let body = '';
-  body += st.map((x, i) => `<article class="strage" id="s-${slug(x.nome)}"><div class="when">${esc(x.data)} · ${esc(x.comune)}</div>${st.length > 1 ? `<h2>${esc(x.nome)}</h2>` : ''}<div class="n">${x.n}<small>vittime${x.nota ? ' · ' + esc(x.nota) : ''}</small></div><p>${esc(x.testo)}</p>${x.diverg ? `<p class="src"><b>Divergenze:</b> ${esc(x.diverg)}</p>` : ''}<p class="src"><b>Fonti:</b> ${esc(x.fonti)}</p></article>`).join('\n');
+  body += st.map((x, i) => `<article class="strage" id="s-${slug(x.nome)}"><div class="when">${esc(x.data)} · ${esc(x.comune)}</div>${st.length > 1 ? `<h2>${esc(x.nome)}</h2>` : ''}<div class="n">${x.n}<small>vittime${x.nota ? ' · ' + esc(x.nota) : ''}</small></div><p>${esc(x.testo)}</p>${divergHtml(x.diverg)}<p class="src"><b>Fonti:</b> ${esc(x.fonti)}</p></article>`).join('\n');
   const rit = chiaveRitratti(S.slug);
   if (rit !== S.slug) body += fotoHtml(S.slug);
   if (WIKI[S.slug]) body += `<p class="src">Su Wikipedia: <a href="${WP + WIKI[S.slug]}" rel="noopener">${decodeURIComponent(WIKI[S.slug]).replace(/_/g, ' ').replace(/"([^"]*)"/g, '«$1»')}</a>.</p>`;
@@ -956,7 +960,7 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !f.start
     const sp = D.SP.filter(r => S.idx.includes(r[6]));
     const pts = [...sp.map(r => [r[5], r[4], `${r[1]} (${EN.data(r[0])} 1944)`]), ...ptsLuoghi(S.luoghi).map(p => [p[0], p[1], p[2]])];
     const jt = D.JT.map((r, i) => [r, EN.JT[i]]).filter(([r, t]) => t && has(r[0], S.kw)).map(([, t]) => t);
-    let body = st.map(([x, t]) => `<article class="strage"><div class="when">${esc(t.data)} · ${esc(x.comune)}</div>${st.length > 1 ? `<h2>${esc(t.nome)}</h2>` : ''}<div class="n">${x.n}<small>victims${t.nota ? ' · ' + esc(t.nota) : ''}</small></div><p>${esc(t.testo)}</p>${t.diverg ? `<p class="src"><b>Discrepancies between sources:</b> ${esc(t.diverg)}</p>` : ''}<p class="src"><b>Sources:</b> ${esc(t.fonti)}</p></article>`).join('\n');
+    let body = st.map(([x, t]) => `<article class="strage"><div class="when">${esc(t.data)} · ${esc(x.comune)}</div>${st.length > 1 ? `<h2>${esc(t.nome)}</h2>` : ''}<div class="n">${x.n}<small>victims${t.nota ? ' · ' + esc(t.nota) : ''}</small></div><p>${esc(t.testo)}</p>${divergHtml(t.diverg, true)}<p class="src"><b>Sources:</b> ${esc(t.fonti)}</p></article>`).join('\n');
     const rit = chiaveRitratti(S.slug);
     if (rit !== S.slug) body += fotoHtml(S.slug, true);
     body += sec('Where it happened', omap(pts), 'where');
