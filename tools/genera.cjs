@@ -713,14 +713,44 @@ const DOCUMENTI = {
     ['carte', "All'Istituto storico toscano della Resistenza ci sono carte", 'Le carte conservate a Firenze'],
     ['chiatti', 'Prima delle stragi la formazione «Chiatti»', "La «Chiatti» e l'arrivo dei britannici"],
   ],
+  'san-giovanni-valdarno': [
+    ['regime', 'Virgilio Diomiri, minatore', 'Anarchici e antifascisti sotto il regime'],
+    ['ferriera', 'Il libro matricola della Ferriera', 'La Ferriera e le case, 1920-1940'],
+    ['cln', ['Il Comitato di liberazione di San Giovanni nasce', 'Il convento francescano di Montecarlo'], 'Il CLN e il convento di Montecarlo'],
+    ['tedeschi', 'Nei documenti tedeschi studiati da Carlo Gentile', "I tedeschi in città nell'estate del 1944"],
+    ['combattenti', ["Dopo l'8 settembre 1943 c'è chi combatte", 'Francesco Lelmi «Cecco»'], 'Ubaldo Zaini e Francesco Lelmi'],
+    ['friuli', 'Nel febbraio 2020 una classe quinta', 'I volontari del gruppo «Friuli»'],
+    ['dopoguerra', ['Nella primavera del 1945 la città', "L'archivio digitale «Operaia ma con classe»"], 'Dopo la liberazione'],
+  ],
+  'loro-ciuffenna': [
+    ['mugnai', 'Sergio Mugnai entrò da ragazzo', 'Sergio Mugnai, partigiano della «Mameli»'],
+    ['estate', ['Le uccisioni dei primi giorni di luglio', 'Il 27 luglio 1944, lo stesso giorno', 'A San Giustino Valdarno finirono i mobili'], "L'estate del 1944"],
+    ['loggia', 'La lapide della loggia comunale', 'La lapide del 1945'],
+    ['venturi', 'Lo scultore Venturino Venturi', 'Venturino Venturi, scultore'],
+  ],
+  montevarchi: [
+    ['anarchici', "Le radici dell'anarchismo di Montevarchi", 'Gli anarchici di Montevarchi'],
+    ['fabbriche', 'Nel 1940 la rivista del regime', 'Le fabbriche nel 1940'],
+    ['estate', ["Nell'estate 1944 l'Aretino era", 'La presa di Montevarchi arrivò', "Nell'estate del 1944 a Montevarchi c'è il tifo"], "L'estate del 1944"],
+    ['franciolini', 'Le carte del colonnello David Franciolini', 'David Franciolini, sindaco dopo la liberazione'],
+  ],
+  bucine: [
+    ['signorini', 'Agostino Signorini, nato ad Ambra', 'Agostino Signorini, deputato e sindaco'],
+    ['britannici', 'A San Pancrazio i britannici arrivarono', "L'arrivo dei britannici, luglio 1944"],
+    ['difterite', 'Nel settembre 1944 a Bucine', 'La difterite e la ricostruzione'],
+  ],
 };
 // [descrizione della pagina, riga sotto «Il racconto dalle carte»]
 const DOCTESTI = {
   'figline-e-incisa-valdarno': ["Le carte del CLN e degli Alleati, l'antifascismo, gli schedati, i partigiani e le lapidi di Figline e Incisa.", 'Archivi, diari e memorie, dal 1919 al dopoguerra.'],
-  cavriglia: ['I 64 schedati dal regime, i partigiani, 37 lapidi e monumenti con le iscrizioni e le carte che raccontano Cavriglia fra il 1921 e il 1944.', 'Archivi e memorie, dal 1921 al luglio 1944.'],
+  cavriglia: ['Gli schedati dal regime, i partigiani, le lapidi e i monumenti con le iscrizioni e le carte che raccontano Cavriglia fra il 1921 e il 1944.', 'Archivi e memorie, dal 1921 al luglio 1944.'],
+  'san-giovanni-valdarno': ["Gli antifascisti sotto il regime, la Ferriera, il CLN, i volontari del «Friuli», gli elenchi degli schedati e dei partigiani e le lapidi di San Giovanni.", 'Archivi, giornali e memorie, dal regime al dopoguerra.'],
+  'loro-ciuffenna': ["L'estate del 1944, gli ostaggi di Modine, Venturino Venturi, gli elenchi degli schedati e dei partigiani e le lapidi di Loro Ciuffenna.", "Archivi e memorie: la «Mameli», l'estate del 1944, i luoghi del ricordo."],
+  montevarchi: ["Gli anarchici, le fabbriche, l'estate del 1944, le carte del sindaco Franciolini, gli elenchi dei nomi e le lapidi di Montevarchi.", 'Archivi e giornali, dalla fine dell\'Ottocento al 1946.'],
+  bucine: ["Agostino Signorini, l'arrivo dei britannici, la difterite del 1944, gli elenchi degli schedati e dei partigiani e le lapidi di Bucine.", 'Archivi e memorie, dal 1919 al 1949.'],
 };
 // àncore che stanno nella pagina dei documenti
-const DOCANC = /^(pdl-.+|cpc-.+|s-(casellario|schedario|lapidi|antifascismo|occupazione|alleati|lontano|ricostruzione|morandini|marcucci|carte|chiatti))$/;
+const DOCANC = new RegExp(`^(pdl-.+|cpc-.+|s-(casellario|schedario|lapidi|${[...new Set(Object.values(DOCUMENTI).flat().map(x => x[0]))].join('|')}))$`);
 const versoDocumenti = h => h.replace(/(?<!en-)comune-([a-z-]+)\.html#([\w-]+)/g, (m, c, a) => DOCUMENTI[c] && DOCANC.test(a) ? `documenti-${c}.html#${a}` : m);
 COMUNI.forEach(C => {
   const kw = [...C.alias, ...C.fraz];
@@ -770,9 +800,10 @@ COMUNI.forEach(C => {
   body += sec('Volontari nella guerra di Spagna', table(['Nome', 'Nascita', 'In Spagna e dopo'], sp.map(p => [`<b>${esc(p[0])}</b>`, esc(p[1]), brev(p[2], p[0])])), 'spagna');
   body += sec('Il voto del 2 giugno 1946', voto.length ? table(['Comune', 'Repubblica', 'Monarchia', 'PCI', 'PSIUP', 'DC'], voto.map(r => [esc(r[0]), ...r.slice(1).map((v, i) => (i === 0 ? '<b>' : '') + v.toFixed(2).replace('.', ',') + '%' + (i === 0 ? '</b>' : ''))])) + `<p class="src">Referendum istituzionale e Costituente. Vedi <a href="dopo.html">Il dopoguerra</a>.</p>` : '', 'voto');
   if (DOC) {
-    const at = DOC.map(([id, ini]) => { const i = C.archivio.indexOf('<p>' + ini); if (i < 0 || C.archivio.indexOf('<p>' + ini, i + 1) > 0) throw new Error(`documenti ${C.slug}: capitolo ${id} non trovato`); return i; });
-    if (at[0] !== 0 || at.some((x, i) => i && x <= at[i - 1])) throw new Error('documenti: capitoli fuori ordine');
-    docBody += DOC.map(([id, , t], i) => sec(t, C.archivio.slice(at[i], at[i + 1]), id)).join('');
+    // un capitolo può raccogliere più tratti del testo; ogni tratto arriva fino all'inizio del successivo
+    const tratti = DOC.flatMap(([id, ini]) => [].concat(ini).map(q => { const i = C.archivio.indexOf('<p>' + q); if (i < 0 || C.archivio.indexOf('<p>' + q, i + 1) > 0) throw new Error(`documenti ${C.slug}: «${q}» non trovato`); return [id, i]; }));
+    const inizi = tratti.map(x => x[1]).sort((a, b) => a - b); if (inizi[0] !== 0) throw new Error(`documenti ${C.slug}: testo prima del primo capitolo`);
+    docBody += DOC.map(([id, , t]) => sec(t, tratti.filter(x => x[0] === id).map(([, i]) => C.archivio.slice(i, inizi[inizi.indexOf(i) + 1])).join('\n'), id)).join('');
     body += '<!--documenti-->';
   } else body += sec('Negli archivi', C.archivio || '', 'archivi');
   const pdl = PDL.filter(x => x.comune === C.slug);
@@ -802,7 +833,7 @@ COMUNI.forEach(C => {
     const parte = (t, l, v) => `<div class="parte"><p class="pt"><a href="${docFile}#s-${v[0][0]}">${t}</a></p><p>${l}</p><ul>${v.map(([i, x]) => `<li><a href="${docFile}#s-${i}">${x}</a></li>`).join('')}</ul></div>`;
     out[file] = conStriscia(out[file], false).replace('<!--documenti-->', () => sec('Documenti, elenchi e lapidi', `<div class="partig">${parte('Il racconto dalle carte', DOCTESTI[C.slug][1], voci.slice(0, cap.length))}${parte('Gli elenchi', 'I nomi degli schedati e dei partigiani, le lapidi con le iscrizioni e le foto.', voci.slice(cap.length))}</div>${salto}`, 'archivi'));
     docBody += sec('Per continuare', cards([[file, 'Comune', C.nome, 'La storia del Comune: le stragi, i caduti, la liberazione, la cronologia.'], ['fonti.html', 'Fonti', 'Le fonti', 'Archivi, libri e siti usati per queste pagine.'], ['comuni.html', 'Comuni', 'Tutti i Comuni', 'Gli altri Comuni del Valdarno superiore.']]));
-    const t2 = `${C.nome.replace(/ Valdarno$/, '')}: documenti, elenchi e lapidi`;
+    const t2 = `${C.nome.replace(/^(Figline e Incisa) Valdarno$/, '$1')}: documenti, elenchi e lapidi`;
     out[docFile] = conStriscia(page({ file: docFile, title: t2 + ', 1919-1946', desc: DOCTESTI[C.slug][0], crumbs: [['comuni.html', 'Comuni'], [file, C.nome]],
       k: 'Comune · documenti', h1: t2, lead: esc(`Quello che raccontano gli archivi, i diari e le memorie, gli elenchi completi dei nomi e le lapidi del territorio. Le stragi, i caduti e la liberazione sono nella storia del Comune.`), figs: [],
       body: docBody, ld: { about: { '@type': 'City', name: C.nome } } }), true);
