@@ -13,7 +13,7 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..');
 // Solo blocchi di testo utili alla ricerca. Restano fuori quelli che dipendono
 // dalla data o da un clic (oggi, itInfo, itBtns) e le mappe SVG.
-const IDS = ['bars','strages','stripTot','stl','slegend','albo','nCount','epN','epT','eCount',
+const IDS = ['bars','strages','slegend','albo','nCount','epN','epT','eCount',
   'tl','luoghiT','cal','votoT','cpcT','spT','persT','libT','cadT','formT','plegend',
   'jtl','jT','opere','percorsi','gloss','dvitt'];
 const A = '<!--pre-->', Z = '<!--/pre-->';

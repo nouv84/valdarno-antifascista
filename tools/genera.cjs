@@ -611,6 +611,13 @@ const fotoHtml = (key, en) => {
 /* pagine con i ritratti delle vittime: «Le vittime» va in cima, con le foto nel riquadro dei nomi */
 const conRitratti = key => !!foto[key] && foto[key].length > 1 && foto[key].every(eRitratto);
 const chiaveRitratti = slug => [slug, 'vittime-' + slug].find(conRitratti) || '';
+/* volti ritagliati da una lapide o da un cippo: nome ed età sotto ciascuno, una sola riga di credito per tutti */
+const VOLTI = { 'strage-cavriglia': {
+  it: ['Meleto, 4 luglio 1944', 'volti dal cippo del cimitero', "Sul cippo i ritratti sono 27 e i nomi incisi 31. Qui ci sono i volti di cui si riesce a leggere il nome. Per Antonio Chianni, Umberto Forasti, Armando Gonnelli, Luigi Melani, Giovanni Rossini e Angiolo Turchi la scritta è in parte consumata e l'abbiamo completata con l'elenco inciso. Le età sono quelle dell'Atlante."],
+  en: ['Meleto, 4 July 1944', 'faces from the cemetery memorial', 'The memorial has 27 portraits and 31 carved names. These are the faces whose name can still be read. For Antonio Chianni, Umberto Forasti, Armando Gonnelli, Luigi Melani, Giovanni Rossini and Angiolo Turchi the lettering is partly worn, and we completed it from the carved list. Ages are those given by the Atlas.'] } };
+const voltiHtml = (slug, en) => { const v = foto['volti-' + slug]; if (!v) return ''; const [t, cosa, nota] = VOLTI[slug][en ? 'en' : 'it'], x = v[0];
+  return `<details class="grp" open><summary><b>${esc(t)}</b> <span class="src">· ${v.length} ${esc(cosa)}</span></summary><ul class="volti">${v.map(f => `<li><a class="zoom" href="img/${esc(f.file)}"><img src="img/${esc(f.file)}" alt="${esc(en ? f.alt_en : f.alt)}" width="${f.w}" height="${f.h}" loading="lazy" decoding="async"></a><span class="cap"><b>${esc(f.nome)}</b>, ${en ? 'aged ' + f.eta : f.eta + ' anni'}${f.cippo ? ` (${en ? 'on the memorial' : 'sul cippo'} «${esc(f.cippo)}»)` : ''}</span></li>`).join('')}</ul><p class="src">${esc(nota)} ${en ? 'Photo' : 'Foto'}: ${esc(en ? x.autore.replace(/, ritagliata$/, ', cropped') : x.autore)}, <a href="${esc(x.licurl)}" rel="noopener">${esc(x.licenza)}</a>, ${en ? 'from' : 'da'} <a href="${esc(x.pagina)}" rel="noopener">${esc(x.fonte)}</a>.</p></details>`; };
+const conVolti = (html, slug, en) => html.replace('<details class="grp"', () => voltiHtml(slug, en) + '<details class="grp"');
 const nelRiquadro = (html, key, en) => html.replace('</summary><ul class="names">', '</summary>' + fotoHtml(key, en) + '<ul class="names">');
 const cards = items => `<div class="chgrid">${items.map(([h, kk, b, d]) => `<a class="ch" href="${h}"><span class="kk">${esc(kk)}</span><b>${esc(b)}</b><span class="d">${esc(d)}</span><span class="go">Apri →</span></a>`).join('')}</div>`;
 // voci di cronologia che finirebbero nella pagina sbagliata per un nome uguale (San Pancrazio, San Martino) o perché citano il luogo solo di passaggio
@@ -657,7 +664,7 @@ STRAGI.forEach((S, si) => {
   if (RESP[S.slug]) body += sec('La ricostruzione di Carlo Gentile', RESP[S.slug], 'ricostruzione');
   body += sec('Dove', omap(pts) + (pts.length ? '' : ''), 'dove');
   const vitt = sec(`Le vittime: ${nNomi} nomi`, `<p>Gli elenchi nominativi dell'Atlante delle stragi naziste e fasciste in Italia, con età e, dove la fonte lo dice, mestiere o circostanze. Tutte le vittime della valle sono nell'<a href="nomi.html">albo dei nomi</a>.</p>` + (groups.some(g => g.list.some(p => PDA[`${D.people.indexOf(g)}|${p.n}`])) ? `<p class="src">Alcune vittime hanno una scheda nello <a href="${PDI_HOME}" rel="noopener">schedario Partigiani d'Italia</a>: dopo la guerra le famiglie o i Comuni chiesero per loro il riconoscimento. Il collegamento compare quando nome ed età coincidono; «omonimo da verificare» quando manca l'età o la data di nascita e il confronto non è possibile. Quando l'età dell'elenco supera di un anno quella che risulta dalla data di nascita lo scriviamo accanto al nome: in questi casi l'età dell'elenco corrisponde alla differenza fra il 1944 e l'anno di nascita, senza contare se il compleanno era già passato.</p>` : '') + groups.map(g => names(g, groups.length === 1 && g.list.length < 60)).join(''), 'vittime');
-  body = rit ? nelRiquadro(vitt, rit) + body : body + vitt;
+  body = rit ? nelRiquadro(vitt, rit) + body : foto['volti-' + S.slug] ? conVolti(vitt, S.slug) + body : body + vitt;
   body += sec('Testimonianze', testiHtml(S.slug), 'testimonianze');
   body += sec('Chi fu e cosa ne seguì', table(['Episodio', 'Reparto', 'Esito giudiziario'], jt.map(r => r.map(esc))) + tl(jRows(S.kw)) + procHtml(S.slug) + (jt.length || jRows(S.kw).length ? `<p class="src">Le indagini e i processi sono raccontati nella pagina <a href="giustizia.html">Giustizia</a>.</p>` : ''), 'giustizia');
   body += sec('Cronologia', tl(evRows(S.kw, S.slug).filter(r => !/19[1-3][0-9]/.test(r[0]))), 'cronologia');
@@ -669,7 +676,7 @@ STRAGI.forEach((S, si) => {
   const altri = STRAGI.filter(o => o !== S);
   body += sec('Per continuare', cards([
     ...S.comuni.map(c => COMUNI.find(x => x.slug === c)).map(c => [`comune-${c.slug}.html`, 'Comune', c.nome, `Antifascismo, guerra e memoria a ${c.nome}.`]),
-    ['stragi.html', 'Capitolo 4', 'Tutte le stragi', 'La mappa e la timeline delle stragi del 1944 nel Valdarno.'],
+    ['stragi.html', 'Capitolo 4', 'Tutte le stragi', 'La mappa delle stragi del 1944 nel Valdarno e le schede, una per una.'],
     ['episodi.html', 'Registro', 'Episodi', 'Ogni uccisione registrata dall\'Atlante nei Comuni della valle.'],
   ]) + `<p class="src">Altre stragi: ${altri.map(o => `<a href="${o.slug}.html">${esc(o.titolo)}</a>`).join(' · ')}.</p>`);
   const file = S.slug + '.html';
@@ -945,7 +952,7 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !f.start
     body += sec('Where it happened', omap(pts), 'where');
     const vitt = sec(`The victims: ${nNomi} names`, `<p>The names as listed by the Atlas of Nazi and Fascist Massacres in Italy, with age where known. The <a href="${S.slug}.html" hreflang="it" lang="it">Italian page</a> also gives occupations and circumstances; all the victims of the valley are in the <a href="nomi.html" hreflang="it">roll of names</a> (in Italian).</p>` +
       groups.map(g => `<details class="grp"${groups.length === 1 && g.list.length < 60 ? ' open' : ''}><summary><b>${esc(EN.data(g.t))}</b> <span class="src">· ${g.list.length} ${g.list.length === 1 ? 'name' : 'names'}</span></summary><ul class="names">${g.list.map(p => `<li><b>${esc(p.n)}</b>${p.a ? `, aged ${esc(p.a.replace(' o ', ' or ').replace(' c.', ' approx.'))}` : ''}</li>`).join('')}</ul></details>`).join(''), 'victims')
-    body = rit ? nelRiquadro(vitt, rit, true) + body : body + vitt;
+    body = rit ? nelRiquadro(vitt, rit, true) + body : foto['volti-' + S.slug] ? conVolti(vitt, S.slug, true) + body : body + vitt;
     body += sec('Perpetrators and justice', table(['Event', 'Unit', 'Judicial outcome'], jt.map(r => r.map(esc))), 'justice');
     body += sec('Places of memory', fotoHtml('luoghi-' + S.slug, true), 'places');
     body += sec('Read more', cards([
