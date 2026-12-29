@@ -77,10 +77,10 @@
     ["set 1920", "Ferriera e miniere occupate", "s-cronologia"],
     ["23 mar 1921", "L'insurrezione", "s-cronologia"],
     ["25 lug 1943", "La folla devasta le sedi fasciste", "s-cronologia"],
-    ["18 set 1943", "Nasce il CLN", "s-archivi"],
+    ["18 set 1943", "Nasce il CLN", "s-cln"],
     ["24 apr 1944", "Santa Lucia, fucilati tre partigiani", "s-stragi", 1],
     ["24 lug 1944", "La liberazione", "s-liberazione"],
-    ["7 feb 1945", "105 volontari partono con il «Friuli»", "s-archivi"],
+    ["7 feb 1945", "105 volontari partono con il «Friuli»", "s-friuli"],
     ["2 giu 1946", "Repubblica al 76%", "s-voto"]
   ],
   "terranuova-bracciolini": [

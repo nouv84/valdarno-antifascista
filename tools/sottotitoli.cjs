@@ -11,12 +11,6 @@ const S = {
     ["Lo stesso libro racconta l'arrivo a Figline", "L'arrivo a Figline"],
     ["Un altro sguardo dall'interno dei reparti", 'I ricordi dei soldati'],
   ],
-  'comune-san-giovanni-valdarno.html': [
-    ['Virgilio Diomiri, minatore', 'Sotto il regime'],
-    ['Il Comitato di liberazione di San Giovanni nasce', 'La guerra e la Resistenza'],
-    ['Nel febbraio 2020 una classe quinta', 'I volontari del gruppo «Friuli»'],
-    ['Nella primavera del 1945 la città', 'Dopo la liberazione'],
-  ],
 };
 const testo = s => s.replace(/<[^>]+>/g, '').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').trim();
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');

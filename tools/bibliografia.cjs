@@ -50,8 +50,8 @@ const P = {
   'dopo-lavoro.html': ['matassini', 'viligiardi', 'nocentini', 'fantoni'],
   'dopo-memoria.html': ['ensoli'],
   'vita-quotidiana.html': ['ermini', 'morandini', 'secciani', 'terhoeven', 'ferrucci'],
-  'comune-san-giovanni-valdarno.html': ['levi', 'gentile98'],
-  'comune-loro-ciuffenna.html': ['ragghianti', 'fiaschi'],
+  'documenti-san-giovanni-valdarno.html': ['levi', 'gentile98'],
+  'documenti-loro-ciuffenna.html': ['ragghianti', 'fiaschi'],
   'en-donne.html': ['matassini', 'nassini', 'nocentini46'],
   'en-dopo.html': ['matassini', 'nocentini', 'nocentini46', 'contini', 'paggi', 'fantoni'],
 };
