@@ -408,7 +408,7 @@ const render=()=>{const t=q.value.trim().toLowerCase();const rows=ev.filter(e=>(
 document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;try{localStorage.setItem('vda-f',f)}catch(e){}render()}));
 q.addEventListener('input',render);
 render();
-/* mappa e timeline delle stragi (pagina stragi) */
+/* mappa delle stragi (pagina stragi): ogni punto e ogni riga dell'elenco apre la pagina della strage, o quella del Comune se la strage non ne ha una */
 if(document.getElementById('smap')){
 const SP=[
  ["24 apr","Santa Lucia","San Giovanni Valdarno",3,11.53,43.57,11,"La GNR fucila senza processo tre partigiani."],
@@ -430,6 +430,8 @@ const SP=[
  ["2–17 ago","Reggello, sulla linea del fronte","Reggello",22,11.53,43.685,-1,"Ventidue civili uccisi in due settimane. Altri due erano stati uccisi il 29 luglio."],
  ["3 ago","Villa Il Focardo","Rignano sull'Arno",3,11.40,43.725,9,"Uccise la moglie e le figlie di Robert Einstein."]
 ];
+const SPG={'Castelnuovo dei Sabbioni':'strage-cavriglia.html#s-castelnuovo-dei-sabbioni','Meleto':'strage-cavriglia.html#s-meleto','Massa dei Sabbioni e San Martino':'strage-cavriglia.html#s-massa-dei-sabbioni-e-san-martino','Civitella, Cornia e Gebbia':'strage-san-pancrazio.html#s-civitella-cornia-san-pancrazio','Badia a Ruoti':'comune-bucine.html#g-badia-a-ruoti','Laterina':'comune-laterina-pergine-valdarno.html#g-laterina','Modine':'comune-loro-ciuffenna.html#g-modine','Pulicciano':'comune-castelfranco-piandisco.html#s-vittime','Reggello, sulla linea del fronte':'comune-reggello.html#s-vittime'};
+const spHref=d=>SPG[d[1]]||stragi[d[6]].pg+'.html';
 const sm=document.getElementById('smap');
 let m=`<defs><radialGradient id="g2" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#2b2925"/><stop offset="1" stop-color="#1d1c1a"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#g2)"/>
 <path d="${line(prato)}" fill="none" stroke="#4a463f" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>
@@ -443,32 +445,12 @@ let m=`<defs><radialGradient id="g2" cx="50%" cy="45%" r="70%"><stop offset="0" 
 m+=centri.filter(([n,lo,la])=>{const [x,y]=P(lo,la);return !SP.some(d=>{const [a,b]=P(d[4],d[5]);return Math.hypot(a-x,b-y)<26})}).map(([n,lo,la])=>{const [x,y]=P(lo,la);return `<circle cx="${x}" cy="${y}" r="3" fill="#a9a497"/><text x="${+x+7}" y="${+y-6}" fill="#a9a497" font-size="12">${esc(n)}</text>`}).join('');
 const ord2=SP.map((d,i)=>i).sort((a,b)=>SP[b][3]-SP[a][3]);
 m+=ord2.map(i=>{const d=SP[i];const [x,y]=P(d[4],d[5]);const r=(7+Math.sqrt(d[3])*1.35).toFixed(1);
- return `<g class="mk" data-i="${i}" tabindex="0" role="button" aria-label="${i+1}. ${esc(d[1])}, ${esc(d[0])} 1944, ${d[3]} vittime"><circle class="halo" cx="${x}" cy="${y}" r="${r}"/><circle class="dot" cx="${x}" cy="${y}" r="${r}"/><text class="no" x="${x}" y="${+y+4.5}" text-anchor="middle">${i+1}</text></g>`}).join('');
+ return `<a class="mk" data-i="${i}" href="${spHref(d)}" aria-label="${i+1}. ${esc(d[1])}, ${esc(d[0])} 1944, ${d[3]} vittime"><title>${esc(d[1])}. ${esc(d[7])}</title><circle class="halo" cx="${x}" cy="${y}" r="${r}"/><circle class="dot" cx="${x}" cy="${y}" r="${r}"/><text class="no" x="${x}" y="${+y+4.5}" text-anchor="middle">${i+1}</text></a>`}).join('');
 sm.innerHTML=m;
-const card=k=>k>=0?`<a href="#scheda-${k}">Leggi la scheda</a>`:'';
-$id('slegend').innerHTML=SP.map((d,i)=>`<li data-i="${i}" tabindex="0"><span class="nb">${i+1}</span><span><b>${esc(d[1])}</b><small>${esc(d[0])} · ${esc(d[2])}</small></span><em>${d[3]}</em></li>`).join('');
-/* striscia giornaliera */
-const D0=Date.UTC(1944,3,1),D1=Date.UTC(1944,8,1),span=(D1-D0)/864e5;
-const byDay={};let tot=0;
-episodi.forEach(e=>{const p=e[0].split('.');if(p[1]==='1944')return;if(+p[1]>8)return;const t=Date.UTC(1944,+p[1]-1,+p[0]);const n=+e[2]||0;tot+=n;(byDay[t]=byDay[t]||{n:0,l:[]}).n+=n;byDay[t].l.push(`${e[1]} (${n})`)});
-const mxd=Math.max(...Object.values(byDay).map(v=>v.n));
-const mesi=['aprile','maggio','giugno','luglio','agosto'];
-let st=mesi.map((ms,k)=>{const t=Date.UTC(1944,3+k,1);return `<span class="mo" style="left:${((t-D0)/864e5/span*100).toFixed(2)}%">${ms}</span>`}).join('');
-st+=Object.entries(byDay).map(([t,v])=>{const d=new Date(+t);const lab=`${d.getUTCDate()} ${mesi[d.getUTCMonth()-3]}: ${v.n} ${v.n===1?'vittima':'vittime'} · ${v.l.join(', ')}`;
- return `<i class="${v.n>=20?'big':''}" style="left:${((+t-D0)/864e5/span*100).toFixed(2)}%;height:${(8+Math.sqrt(v.n/mxd)*92).toFixed(1)}%" title="${esc(lab)}" tabindex="0" role="img" aria-label="${esc(lab)}"></i>`}).join('');
-$id('strip').innerHTML=`<div class="track">${st}</div>`;
-$id('stripTot').textContent=`${Object.keys(byDay).length} giorni con uccisioni e ${tot} vittime con una data precisa nei Comuni del Valdarno superiore (esclusa Civitella, in Val di Chiana). Passa sopra una barra per i dettagli.`;
-/* timeline verticale */
-const meseDi=d=>/ago/.test(d)?'Agosto':/lug/.test(d)?'Luglio':/giu/.test(d)?'Giugno':'Aprile';
-let cur='',h='';
-SP.forEach((d,i)=>{const mm=meseDi(d[0]);if(mm!==cur){if(cur)h+='</ol>';h+=`<h3 class="mh">${mm} 1944</h3><ol class="stl">`;cur=mm}
- h+=`<li id="tl-${i}" data-i="${i}"><span class="nb">${i+1}</span><time>${esc(d[0])}</time><div><b>${esc(d[1])}</b> <span class="src">· ${esc(d[2])}</span><p>${esc(d[7])}</p>${card(d[6])}</div><strong>${d[3]}<small>vittime</small></strong></li>`});
-$id('stl').innerHTML=h+'</ol>';
-document.querySelectorAll('#strages .strage').forEach((a,k)=>a.id='scheda-'+k);
+$id('slegend').innerHTML=SP.map((d,i)=>`<li data-i="${i}"><a href="${spHref(d)}" title="${esc(d[7])}"><span class="nb">${i+1}</span><span><b>${esc(d[1])}</b><small>${esc(d[0])} · ${esc(d[2])}</small></span><em>${d[3]}</em></a></li>`).join('');
 const all=()=>document.querySelectorAll('[data-i]');
 const hi=i=>all().forEach(el=>el.classList.toggle('on',el.dataset.i===String(i)));
 all().forEach(el=>{const i=el.dataset.i;el.addEventListener('mouseenter',()=>hi(i));el.addEventListener('focus',()=>hi(i));el.addEventListener('mouseleave',()=>hi(-1))});
-document.querySelectorAll('.mk,#slegend li').forEach(el=>{const go=()=>{hi(el.dataset.i);const t=$id('tl-'+el.dataset.i);t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});t.classList.add('flash');setTimeout(()=>t.classList.remove('flash'),1600)};el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 }
 /* pagina donne: vittime dall'albo */
 if(document.getElementById('dvitt')){
@@ -651,7 +633,7 @@ if(document.getElementById('percorsi')){
 const PC=[
  ["1","Una valle che lavora","Medie e superiori · 2 ore",[["ventennio.html","Il ventennio"],["dopo.html#miniere","La lunga lotta delle miniere"]],"La scheda «23 marzo 1921: l'insurrezione» e la cronologia del 1917–1923.",["Perché il fascismo colpisce prima di tutto le leghe, le cooperative e le Case del Popolo?","Che cosa lega lo sciopero del 1944 in miniera alla lotta del 1950?"],"Disegnate una mappa dei luoghi del lavoro della valle (miniere, Ferriera, fornaci, poderi) e segnate dove accadono i fatti del 1919–1922."],
  ["2","Scegliere da che parte stare","Superiori · 3 ore",[["guerra.html","Guerra e Resistenza"],["partigiani.html","Partigiani"],["donne.html","Le donne"]],"Il profilo di Luisa Ballocci, staffetta a tredici anni, e il bando di arruolamento della Repubblica sociale.",["Che scelte aveva un ragazzo di 18 anni nell'autunno 1943? Che cosa rischiava in ciascun caso?","Perché le storie delle staffette sono state ricordate così tardi?"],"Scegliete un nome dal registro dei caduti e ricostruitene la biografia con le fonti indicate."],
- ["3","La guerra contro i civili","Superiori · 3–4 ore",[["stragi.html","Le stragi"],["nomi.html","I nomi"],["episodi.html","Episodi"]],"La scheda dell'Atlante sul podere Chiusi (24 luglio 1944) e la mappa delle stragi.",["Perché le fonti tedesche parlano di «rappresaglia» e gli storici di «guerra ai civili»?","Che cosa ci dice la timeline giornaliera sul rapporto fra le stragi e la ritirata tedesca?"],"Costruite una linea del tempo della vostra frazione o del vostro Comune nell'estate 1944, usando il registro degli episodi."],
+ ["3","La guerra contro i civili","Superiori · 3–4 ore",[["stragi.html","Le stragi"],["nomi.html","I nomi"],["episodi.html","Episodi"]],"La scheda dell'Atlante sul podere Chiusi (24 luglio 1944) e la mappa delle stragi.",["Perché le fonti tedesche parlano di «rappresaglia» e gli storici di «guerra ai civili»?","Che cosa ci dice il grafico settimana per settimana (pagina «Le stragi in numeri») sul rapporto fra le stragi e la ritirata tedesca?"],"Costruite una linea del tempo della vostra frazione o del vostro Comune nell'estate 1944, usando il registro degli episodi."],
  ["4","Le donne nella guerra","Medie e superiori · 2 ore",[["donne.html","Le donne"],["voci.html","Voci"]],"La testimonianza della quindicenne di Figline o quella sugli impiccati di Sant'Andrea a Campiglia.",["Quali forme di Resistenza «senza armi» raccontano le testimoni?","Che cosa cambia per le donne con il voto del 1946?"],"Intervistate una persona anziana della vostra famiglia sui ricordi della guerra o del dopoguerra: registrate, trascrivete, datate."],
  ["5","Ricordare e giudicare","Superiori · 3 ore",[["giustizia.html","Giustizia"],["luoghi.html","Luoghi"],["voci.html","Voci"]],"La tabella dei fascicoli dell'«armadio della vergogna» e la linea del tempo dei processi.",["Perché nessuno è stato condannato per le stragi del Valdarno?","Un risarcimento pagato dallo Stato italiano è una forma di giustizia?"],"Visitate un luogo della memoria del vostro Comune e scrivete una didascalia di 600 caratteri per chi lo vede per la prima volta."]
 ];
