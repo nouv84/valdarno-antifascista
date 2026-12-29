@@ -868,7 +868,8 @@ for (const key of Object.keys(foto)) {
   if (!fs.existsSync(f) || out[key + '.html']) continue;
   let h = fs.readFileSync(f, 'utf8');
   if (h.includes(MARK)) continue;
-  const blk = `<!--foto--><section class="band fotoband" aria-label="Immagini"><div class="wrap">${fotoHtml(key)}</div></section><!--/foto-->`;
+  // nella pagina delle stragi le foto stanno nell'intestazione, accanto al testo
+  const blk = h.includes('phero conlato') ? `<!--foto-->${fotoHtml(key)}<!--/foto-->` : `<!--foto--><section class="band fotoband" aria-label="Immagini"><div class="wrap">${fotoHtml(key)}</div></section><!--/foto-->`;
   h = /<!--foto-->[\s\S]*?<!--\/foto-->/.test(h) ? h.replace(/<!--foto-->[\s\S]*?<!--\/foto-->/, blk) : h.replace('</header>', '</header>\n' + blk);
   fs.writeFileSync(f, h);
 }
