@@ -708,9 +708,19 @@ const DOCUMENTI = {
     ['ricostruzione', 'Anche a Incisa la guerra si portò via le carte', 'Le carte bruciate e i ponti ricostruiti'],
     ['morandini', 'Dario Morandini, cestaio di Ponterosso', 'La Figline di Dario Morandini'],
   ],
+  cavriglia: [
+    ['marcucci', "Nell'estate del 1921 arriva a Castelnuovo", 'Un anarchico di Grosseto a Castelnuovo'],
+    ['carte', "All'Istituto storico toscano della Resistenza ci sono carte", 'Le carte conservate a Firenze'],
+    ['chiatti', 'Prima delle stragi la formazione «Chiatti»', "La «Chiatti» e l'arrivo dei britannici"],
+  ],
+};
+// [descrizione della pagina, riga sotto «Il racconto dalle carte»]
+const DOCTESTI = {
+  'figline-e-incisa-valdarno': ["Le carte del CLN e degli Alleati, l'antifascismo, gli schedati, i partigiani e le lapidi di Figline e Incisa.", 'Archivi, diari e memorie, dal 1919 al dopoguerra.'],
+  cavriglia: ['I 64 schedati dal regime, i partigiani, 37 lapidi e monumenti con le iscrizioni e le carte che raccontano Cavriglia fra il 1921 e il 1944.', 'Archivi e memorie, dal 1921 al luglio 1944.'],
 };
 // àncore che stanno nella pagina dei documenti
-const DOCANC = /^(pdl-.+|cpc-.+|s-(casellario|schedario|lapidi|antifascismo|occupazione|alleati|lontano|ricostruzione|morandini))$/;
+const DOCANC = /^(pdl-.+|cpc-.+|s-(casellario|schedario|lapidi|antifascismo|occupazione|alleati|lontano|ricostruzione|morandini|marcucci|carte|chiatti))$/;
 const versoDocumenti = h => h.replace(/(?<!en-)comune-([a-z-]+)\.html#([\w-]+)/g, (m, c, a) => DOCUMENTI[c] && DOCANC.test(a) ? `documenti-${c}.html#${a}` : m);
 COMUNI.forEach(C => {
   const kw = [...C.alias, ...C.fraz];
@@ -790,10 +800,10 @@ COMUNI.forEach(C => {
     const conStriscia = (h, qui) => { const i = h.indexOf('</header>', h.indexOf('<main')) + 9; return h.slice(0, i) + '\n' + striscia(qui) + h.slice(i).replace(/^\n/, ''); };
     const salto = `<script>{const a=decodeURIComponent(location.hash.slice(1));if(${DOCANC}.test(a))location.replace('${docFile}#'+a)}</script>`;
     const parte = (t, l, v) => `<div class="parte"><p class="pt"><a href="${docFile}#s-${v[0][0]}">${t}</a></p><p>${l}</p><ul>${v.map(([i, x]) => `<li><a href="${docFile}#s-${i}">${x}</a></li>`).join('')}</ul></div>`;
-    out[file] = conStriscia(out[file], false).replace('<!--documenti-->', () => sec('Documenti, elenchi e lapidi', `<div class="partig">${parte('Il racconto dalle carte', 'Archivi, diari e memorie, dal 1919 al dopoguerra.', voci.slice(0, cap.length))}${parte('Gli elenchi', 'I nomi degli schedati e dei partigiani, le lapidi con le iscrizioni e le foto.', voci.slice(cap.length))}</div>${salto}`, 'archivi'));
+    out[file] = conStriscia(out[file], false).replace('<!--documenti-->', () => sec('Documenti, elenchi e lapidi', `<div class="partig">${parte('Il racconto dalle carte', DOCTESTI[C.slug][1], voci.slice(0, cap.length))}${parte('Gli elenchi', 'I nomi degli schedati e dei partigiani, le lapidi con le iscrizioni e le foto.', voci.slice(cap.length))}</div>${salto}`, 'archivi'));
     docBody += sec('Per continuare', cards([[file, 'Comune', C.nome, 'La storia del Comune: le stragi, i caduti, la liberazione, la cronologia.'], ['fonti.html', 'Fonti', 'Le fonti', 'Archivi, libri e siti usati per queste pagine.'], ['comuni.html', 'Comuni', 'Tutti i Comuni', 'Gli altri Comuni del Valdarno superiore.']]));
     const t2 = `${C.nome.replace(/ Valdarno$/, '')}: documenti, elenchi e lapidi`;
-    out[docFile] = conStriscia(page({ file: docFile, title: t2 + ', 1919-1946', desc: `Le carte del CLN e degli Alleati, l'antifascismo, gli schedati, i partigiani e le lapidi di ${C.nome.replace(/ Valdarno$/, '')}.`, crumbs: [['comuni.html', 'Comuni'], [file, C.nome]],
+    out[docFile] = conStriscia(page({ file: docFile, title: t2 + ', 1919-1946', desc: DOCTESTI[C.slug][0], crumbs: [['comuni.html', 'Comuni'], [file, C.nome]],
       k: 'Comune · documenti', h1: t2, lead: esc(`Quello che raccontano gli archivi, i diari e le memorie, gli elenchi completi dei nomi e le lapidi del territorio. Le stragi, i caduti e la liberazione sono nella storia del Comune.`), figs: [],
       body: docBody, ld: { about: { '@type': 'City', name: C.nome } } }), true);
     sidx.push([docFile.replace('.html', ''), t2, testo(docBody).slice(0, 4000)]);
