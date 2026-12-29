@@ -1,6 +1,6 @@
 // Legge i dati da site.js eseguendolo con un DOM finto, senza browser.
 const fs = require('fs'), path = require('path'), vm = require('vm');
-const NAMES = ['stragi','albo','people','episodi','ev','luoghi','centri','luoghiS','voto','cpc','spagna','pers','lib',
+const NAMES = ['stragi','albo','people','episodi','ev','luoghi','LDEST','centri','luoghiS','voto','cpc','spagna','pers','lib',
   'SP','F','C','CAD','J','JT','O','LC','IT','CAL','LIB','G'];
 module.exports = function dati() {
   let src = fs.readFileSync(path.join(__dirname, '..', 'site.js'), 'utf8');

@@ -929,7 +929,7 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !f.start
 /* mappa OpenStreetMap nella pagina Luoghi */
 {
   const f = path.join(ROOT, 'luoghi.html'); let h = fs.readFileSync(f, 'utf8');
-  const pts = D.luoghi.map((l, i) => D.LC[i] ? [D.LC[i][1], D.LC[i][0], `${l[0]} (${l[1]})`, (comuneDi(l[1])[0] ? `comune-${comuneDi(l[1])[0].slug}.html` : '')] : null).filter(Boolean);
+  const pts = D.luoghi.map((l, i) => D.LC[i] ? [D.LC[i][1], D.LC[i][0], `${l[0]} (${l[1]})`, D.LDEST[i]] : null).filter(Boolean);
   const blk = `<!--omap-->${omap(pts)}<!--/omap-->`;
   h = /<!--omap-->[\s\S]*?<!--\/omap-->/.test(h) ? h.replace(/<!--omap-->[\s\S]*?<!--\/omap-->/, blk) : h.replace('<h3 class="dh">Tutti i luoghi</h3>', '<h3 class="dh">Tutti i luoghi</h3>\n    ' + blk);
   if (!h.includes('src="mappa.js"')) h = h.replace('<script src="site.js"></script>', '<script src="site.js"></script>\n<script src="mappa.js"></script>');

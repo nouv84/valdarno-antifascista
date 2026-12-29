@@ -14,12 +14,12 @@ module.exports = function cerca() {
     const p = f.slice(0, -5); if (gia.has(p) || FUORI.has(p)) continue;
     let h = (fs.readFileSync(path.join(ROOT, f), 'utf8').match(/<main[\s\S]*<\/main>/) || [''])[0];
     VIA.forEach(r => { h = h.replace(r, ' '); });
-    let titolo = p;
+    let titolo = p, id = '';
     for (const pezzo of h.split(/(?=<h[1-3][ >])/)) {
-      const m = pezzo.match(/^<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/); if (m) titolo = pulito(m[1]);
+      const m = pezzo.match(/^<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/); if (m) { titolo = pulito(m[1]); id = (m[0].match(/^<h[1-3][^>]*\bid="([^"]+)"/) || ['', ''])[1]; }
       let t = pulito(m ? pezzo.slice(m[0].length) : pezzo); if (!m && !t) continue;
       if (!m) continue; // quello che precede il primo titolo
-      do { let n = t.length <= 700 ? t.length : t.lastIndexOf(' ', 700); if (n < 1) n = Math.min(700, t.length); nuove.push([p, titolo, t.slice(0, n)]); t = t.slice(n).trim(); } while (t);
+      do { let n = t.length <= 700 ? t.length : t.lastIndexOf(' ', 700); if (n < 1) n = Math.min(700, t.length); nuove.push(id ? [p, titolo, t.slice(0, n), id] : [p, titolo, t.slice(0, n)]); t = t.slice(n).trim(); } while (t);
     }
   }
   fs.writeFileSync(F, 'window.SIDX=' + JSON.stringify([...nuove, ...S]) + ';');

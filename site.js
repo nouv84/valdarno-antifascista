@@ -259,6 +259,8 @@ const luoghi=[
  ["Croce del Pratomagno","Comuni del Pratomagno","Cippo dedicato alle brigate partigiane del Pratomagno (ANPI Arezzo)",""],
  ["Caserma della Guardia di Finanza","San Giovanni Valdarno","Lastra per il sottotenente Gian Maria Paolini, fucilato a Santa Lucia, con la motivazione della medaglia d'argento; è nella sala d'aspetto, in largo delle Fiamme Gialle, dal 9 febbraio 2011",""]
 ];
+/* pagina del sito che racconta ogni luogo, nello stesso ordine (tools/cartelli.cjs controlla che ci siano tutte) */
+const LDEST=["strage-pian-dalbero.html", "strage-pian-dalbero.html", "strage-san-pancrazio.html", "strage-san-pancrazio.html#s-civitella-cornia-san-pancrazio", "strage-cavriglia.html", "strage-pian-dalbero.html", "strage-cavriglia.html#s-castelnuovo-dei-sabbioni", "strage-cavriglia.html#s-meleto", "strage-cavriglia.html#s-massa-dei-sabbioni-e-san-martino", "strage-le-matole.html", "comune-cavriglia.html#s-luoghi", "strage-san-giustino-ponte-orenaccio.html", "strage-san-giustino-ponte-orenaccio.html", "strage-bucine-luglio-1944.html", "strage-villa-il-focardo.html", "deportati.html#dep-calo", "campo-laterina.html", "comune-cavriglia.html#s-luoghi", "comune-montevarchi.html#s-luoghi", "formazione-brigata-lanciotto.html", "strage-loro-ciuffenna-luglio-1944.html", "comune-loro-ciuffenna.html#s-luoghi", "strage-santa-lucia.html", "comune-san-giovanni-valdarno.html#s-luoghi", "comune-loro-ciuffenna.html#s-luoghi", "strage-santa-lucia.html#s-luoghi"];
 
 /* mappa */
 const L0=11.36,L1=11.78,A0=43.40,A1=43.74,W=540,H=600;
@@ -395,7 +397,7 @@ const renderEp=()=>{const t=qe.value.trim().toLowerCase();const rows=episodi.fil
  $id('eCount').textContent=`${rows.length} voci · ${tot} vittime`};
 qe.addEventListener('input',renderEp);renderEp();
 
-$id('luoghiT').innerHTML=luoghi.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}<td><a class="ph" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(r[0]+', '+r[1]+', Toscana')}" rel="noopener">Foto e mappa ↗</a></td></tr>`).join('');
+$id('luoghiT').innerHTML=luoghi.map((r,i)=>`<tr>${r.map((c,j)=>`<td>${j?esc(c):`<a href="${LDEST[i]}">${esc(c)}</a>`}</td>`).join('')}<td><a class="ph" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(r[0]+', '+r[1]+', Toscana')}" rel="noopener">Foto e mappa ↗</a></td></tr>`).join('');
 
 /* cronologia */
 let f='tutti';const q=$id('q');
@@ -468,7 +470,7 @@ const baseMap=(id)=>`<defs><radialGradient id="g${id}" cx="50%" cy="45%" r="70%"
 <text x="${P(11.395,43.735)[0]-6}" y="22" fill="#a9a497" font-size="13" text-anchor="end">↖ Firenze</text>
 <text x="${W-10}" y="${P(11.76,43.47)[1]}" fill="#a9a497" font-size="13" text-anchor="end">Arezzo ↘</text>`;
 const towns=(skip=[])=>centri.filter(([n,lo,la])=>{const [x,y]=P(lo,la);return !skip.some(([a,b])=>Math.hypot(a-x,b-y)<24)}).map(([n,lo,la])=>{const [x,y]=P(lo,la);return `<circle cx="${x}" cy="${y}" r="3" fill="#a9a497"/><text x="${+x+7}" y="${+y-6}" fill="#a9a497" font-size="12">${esc(n)}</text>`}).join('');
-const hover=(sel)=>{const all=()=>document.querySelectorAll(sel);all().forEach(el=>{const i=el.dataset.k;const on=v=>all().forEach(e=>e.classList.toggle('on',e.dataset.k===v));el.addEventListener('mouseenter',()=>on(i));el.addEventListener('focus',()=>on(i));el.addEventListener('mouseleave',()=>on(null))})};
+const hover=(sel)=>{const all=()=>document.querySelectorAll(sel);all().forEach(el=>{const i=el.dataset.k;const on=v=>all().forEach(e=>e.classList.toggle('on',e.dataset.k===v));el.addEventListener('mouseenter',()=>on(i));el.addEventListener('focusin',()=>on(i));el.addEventListener('mouseleave',()=>on(null))})};
 
 /* --- partigiani --- */
 if(document.getElementById('pmap')){
@@ -484,12 +486,12 @@ const F=[
  ["Banda «Bob»","1ª compagnia della 24ª Brigata «Bande esterne»","Riva destra dell'Arno fra Ponticino e Figline, Loro Ciuffenna e Terranuova Bracciolini, fino al crinale del Pratomagno",11.665,43.555,28,"Goffredo Berto «Bob»","40 uomini in due plotoni","1° marzo 1944 nasce come compagnia «Valentini», con base all'Anciolina; 27 giugno attacco alla Cartiera, fra Terranuova e Loro; 10 luglio dodici ore di combattimento durante un grande rastrellamento; 21 luglio Mauro Panichi taglia i cavi delle mine a Terranuova; 26 luglio quattro prigionieri al Borro, consegnati agli Alleati"]
 ];
 const cols=['#e8564c','#f0a35e','#d6c15a','#8fc27a','#6fb7a8','#6f9bb8','#a58fd0','#d58fb8','#b8a48a'];
+const fslug=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[«»"'’]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 let s=baseMap('p');
-s+=F.map((f,i)=>{const [x,y]=P(f[3],f[4]);return `<g class="pz" data-k="${i}" tabindex="0"><circle cx="${x}" cy="${y}" r="${f[5]}" fill="${cols[i]}" fill-opacity=".22" stroke="${cols[i]}" stroke-width="2" stroke-dasharray="5 4"/><circle cx="${x}" cy="${y}" r="12" fill="${cols[i]}"/><text x="${x}" y="${+y+4.5}" text-anchor="middle" class="no">${i+1}</text></g>`}).join('');
+s+=F.map((f,i)=>{const [x,y]=P(f[3],f[4]);return `<a class="pz" data-k="${i}" href="formazione-${fslug(f[0])}.html" aria-label="${i+1}. ${esc(f[0])}"><title>${esc(f[0])}</title><circle cx="${x}" cy="${y}" r="${f[5]}" fill="${cols[i]}" fill-opacity=".22" stroke="${cols[i]}" stroke-width="2" stroke-dasharray="5 4"/><circle cx="${x}" cy="${y}" r="12" fill="${cols[i]}"/><text x="${x}" y="${+y+4.5}" text-anchor="middle" class="no">${i+1}</text></a>`}).join('');
 s+=towns(F.map(f=>P(f[3],f[4]).map(Number)));
 $id('pmap').innerHTML=s;
-$id('plegend').innerHTML=F.map((f,i)=>`<li data-k="${i}" tabindex="0"><span class="nb" style="background:${cols[i]}">${i+1}</span><span><b>${esc(f[0])}</b><small>${esc(f[2])}</small></span></li>`).join('');
-const fslug=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[«»"'’]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+$id('plegend').innerHTML=F.map((f,i)=>`<li data-k="${i}"><a href="formazione-${fslug(f[0])}.html"><span class="nb" style="background:${cols[i]}">${i+1}</span><span><b>${esc(f[0])}</b><small>${esc(f[2])}</small></span></a></li>`).join('');
 $id('formT').innerHTML=F.map(f=>`<tr><td><b><a href="formazione-${fslug(f[0])}.html">${esc(f[0])}</a></b><br><span class="src">${esc(f[1])}</span></td><td>${esc(f[2])}</td><td>${esc(f[6])}</td><td>${esc(f[7])}</td><td>${esc(f[8])}</td></tr>`).join('');
 hover('.pz,#plegend li');
 /* registro dei caduti */
@@ -677,12 +679,12 @@ const icol=['#e8564c','#f0a35e','#8fc27a','#6fb7a8','#6f9bb8','#d58fb8'];
 let cur=0;
 const drawL=()=>{let s=baseMap('l');const pts=IT[cur][2];
  s+=`<path d="${pts.map((k,i)=>(i?'L':'M')+P(...LC[k]).join(' ')).join(' ')}" fill="none" stroke="${icol[cur]}" stroke-width="3" stroke-dasharray="6 6" opacity=".9"/>`;
- s+=LC.map((c,k)=>{if(!c)return '';const [x,y]=P(...c);const on=pts.indexOf(k);return on<0?`<circle cx="${x}" cy="${y}" r="5" fill="#a9a497" opacity=".55"><title>${esc(luoghi[k][0])}</title></circle>`:`<g class="lk" data-k="${k}" tabindex="0"><circle cx="${x}" cy="${y}" r="12" fill="${icol[cur]}" stroke="#fff" stroke-width="1.5"/><text x="${x}" y="${+y+4.5}" text-anchor="middle" class="no">${on+1}</text></g>`}).join('');
+ s+=LC.map((c,k)=>{if(!c)return '';const [x,y]=P(...c);const on=pts.indexOf(k);return on<0?`<a href="${LDEST[k]}" aria-label="${esc(luoghi[k][0])}"><title>${esc(luoghi[k][0])}</title><circle cx="${x}" cy="${y}" r="12" fill="transparent"/><circle cx="${x}" cy="${y}" r="5" fill="#a9a497" opacity=".7"/></a>`:`<a class="lk" data-k="${k}" href="${LDEST[k]}" aria-label="${on+1}. ${esc(luoghi[k][0])}"><circle cx="${x}" cy="${y}" r="12" fill="${icol[cur]}" stroke="#fff" stroke-width="1.5"/><text x="${x}" y="${+y+4.5}" text-anchor="middle" class="no">${on+1}</text></a>`}).join('');
  s+=towns(pts.map(k=>P(...LC[k]).map(Number)));
  $id('lmap').innerHTML=s;
  const q=k=>encodeURIComponent(luoghi[k][0]+', '+luoghi[k][1]+', Toscana');
  const dir=`https://www.google.com/maps/dir/?api=1&amp;origin=${q(pts[0])}&amp;destination=${q(pts[pts.length-1])}${pts.length>2?'&amp;waypoints='+pts.slice(1,-1).map(q).join('%7C'):''}`;
- $id('itInfo').innerHTML=`<h3 style="color:${icol[cur]}">${esc(IT[cur][0])}</h3><p class="src">${esc(IT[cur][1])}</p><p>${esc(IT[cur][3])}</p><ol class="slegend">${pts.map((k,i)=>`<li data-k="${k}" tabindex="0"><span class="nb" style="background:${icol[cur]}">${i+1}</span><span><b>${esc(luoghi[k][0])}</b><small>${esc(luoghi[k][2])}</small></span></li>`).join('')}</ol><p><a class="ph" href="${dir}" rel="noopener">Apri il percorso in Google Maps ↗</a></p>`;
+ $id('itInfo').innerHTML=`<h3 style="color:${icol[cur]}">${esc(IT[cur][0])}</h3><p class="src">${esc(IT[cur][1])}</p><p>${esc(IT[cur][3])}</p><ol class="slegend">${pts.map((k,i)=>`<li data-k="${k}"><a href="${LDEST[k]}"><span class="nb" style="background:${icol[cur]}">${i+1}</span><span><b>${esc(luoghi[k][0])}</b><small>${esc(luoghi[k][2])}</small></span></a></li>`).join('')}</ol><p><a class="ph" href="${dir}" rel="noopener">Apri il percorso in Google Maps ↗</a></p>`;
  hover('.lk,#itInfo li[data-k]');
  document.querySelectorAll('#itBtns .btn').forEach((b,i)=>b.setAttribute('aria-pressed',i===cur))};
 $id('itBtns').innerHTML=IT.map((t,i)=>`<button class="btn" aria-pressed="false">${esc(t[0])}</button>`).join('');
@@ -725,7 +727,7 @@ if(box){
  let idx=null;
  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
  const build=()=>{if(idx)return idx;idx=[];
-  (window.SIDX||[]).forEach(r=>idx.push({p:r[0],t:r[1],s:r[2]}));
+  (window.SIDX||[]).forEach(r=>idx.push({p:r[0],t:r[1],s:r[2],a:r[3]}));
   people.forEach(g=>g.list.forEach(p=>idx.push({p:'nomi',t:p.n,s:[p.a?p.a+' anni':'',p.x,g.t].filter(Boolean).join(' · ')})));
   ev.forEach(e=>idx.push({p:'cronologia',t:e[0],s:e[2]}));
   luoghi.forEach(l=>idx.push({p:'luoghi',t:l[0],s:l[1]+' · '+l[2]}));
@@ -734,7 +736,7 @@ if(box){
   idx.forEach(r=>r.n=norm(r.t+' '+r.s));return idx};
  const go=()=>{const q=norm(inp.value.trim());if(q.length<2){out.innerHTML='<p class="src">Scrivi almeno due lettere: un cognome, un paese, una data.</p>';return}
   const ws=q.split(/\s+/);const tn=x=>x.tn||(x.tn=norm(x.t));const r=build().filter(x=>ws.every(w=>x.n.includes(w))).map((x,i)=>[ws.every(w=>(' '+tn(x)).includes(' '+w))?0:ws.every(w=>tn(x).includes(w))?1:2,i,x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(a=>a[2]).slice(0,60);
-  const dq=esc(inp.value.trim()),item=x=>`<li><a href="${esc(x.h||x.p+'.html')}" data-q="${dq}"><span class="pg">${esc(x.l||PNx(x.p))}</span><b>${esc(x.t)}</b><span>${esc(x.s.slice(0,160))}${x.s.length>160?'…':''}</span></a></li>`;
+  const dq=esc(inp.value.trim()),item=x=>`<li><a href="${esc(x.h||x.p+'.html'+(x.a?'#'+x.a:''))}" data-q="${dq}"><span class="pg">${esc(x.l||PNx(x.p))}</span><b>${esc(x.t)}</b><span>${esc(x.s.slice(0,160))}${x.s.length>160?'…':''}</span></a></li>`;
   const M=window.MENZ||{},sch=r.filter(x=>x.h&&x.h.startsWith('persone.html#')&&ws.every(w=>tn(x).includes(w))).slice(0,3),seen=new Set();
   sch.forEach(x=>((M[x.h.split('#')[1]]||[])[1]||[]).forEach(a=>seen.add(a[0])));
   const rest=sch.length?r.filter(x=>!sch.includes(x)&&(x.h||!seen.has(x.p+'.html'))):r;
