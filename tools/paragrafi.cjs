@@ -6,7 +6,7 @@
 // Uso: node tools/paragrafi.cjs (lo chiama og.cjs prima di blocchi.cjs).
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
-const SOGLIA = 170, PARTE = 110, MINIMO = 45;
+const SOGLIA = 110, PARTE = 75, MINIMO = 28;
 const ABBR = new Set(['ca', 'pp', 'p', 'n', 'nn', 'cap', 'capp', 'sig', 'dott', 'avv', 'prof', 'on', 'vol', 'cfr', 'art', 'fig', 'st', 'mt', 'no', 'dr', 'mr', 'mrs', 'lt', 'col', 'gen', 'capt', 'sgt', 'maj', 'cpl', 'pte', 'ten', 'magg', 'cav', 'mons', 'don', 'vs', 'ed', 'eds', 'ivi', 'ibid', 'loc', 'sez', 'rif', 'tav', 'c', 'cc', 'b', 'f', 'ff', 'r', 'v', 'cit', 'op']);
 const parole = s => s.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 
@@ -85,7 +85,12 @@ function run() {
       const d = dividi(p); if (!d) return m;
       np++; return `<p>${d}</p>`;
     });
-    if (nuova !== area) { fs.writeFileSync(f, h.slice(0, a) + nuova + h.slice(z)); nf++; }
+    // voci di elenco lunghe, senza blocchi dentro: stessa regola, con un paragrafo per parte
+    const voci = nuova.replace(/<li>((?:(?!<\/?(?:li|p|ul|ol|div|details|figure|table|time|br|h[1-6])[\s>]).)*?)<\/li>/gs, (m, p) => {
+      const d = dividi(p); if (!d) return m;
+      np++; return `<li><p>${d}</p></li>`;
+    });
+    if (voci !== area) { fs.writeFileSync(f, h.slice(0, a) + voci + h.slice(z)); nf++; }
   }
   console.log(`paragrafi: ${np} divisi in ${nf} pagine`);
 }

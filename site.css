@@ -969,3 +969,20 @@ h2.sub,.sottot{clear:both}
 .conlato .fotos.prima figure:not(:first-child) img,.conlato .fotos.lunga figure:not(:last-child) img,.conlato .fotos.fila img{aspect-ratio:1}
 .conlato .fotos.lunga figure:last-child img{aspect-ratio:auto;object-fit:contain}
 @media(min-width:900px){.conlato h1{hyphens:none}.conlato .fotos.n1 figure.vert img{aspect-ratio:4/5;max-height:none;object-position:50% 50%}}
+/* ===== Leggibilità dei testi lunghi: righe di circa 70-75 caratteri, interlinea più aperta, meno parole spezzate ===== */
+main p,main li,main dd,main blockquote{hyphenate-limit-chars:12 5 5}
+main p,.gen .strage p,.fatti,.testisin,.gloss dd{max-width:58ch}
+main .body p:not([class]),main .card p:not([class]),.fatti li,.gen .strage p{line-height:1.68}
+.body p:not([class]),.fatti li,.gen .strage p:not(.src){font-size:17px}
+main .body table p,main .body .isc p{font-size:13px;line-height:1.6;margin:8px 0 0}
+main .body ul:not([class])>li,main .body ol:not([class])>li,.bib>li{max-width:64ch}
+.card p:not([class]){font-size:16.5px}
+main .body p:not([class]){margin-bottom:16px}
+.fatti li{margin:0 0 12px}li>p{margin:0 0 10px!important}li>p:last-child{margin-bottom:0!important}
+.gen .strage p.src{font-size:14.5px;line-height:1.6}
+.diver{margin:18px 0;border:1px solid var(--line);border-left:4px solid var(--red);padding:0 18px;max-width:62ch}
+.diver summary{cursor:pointer;font-weight:700;padding:13px 0}
+.diver p{font-size:15.5px!important;line-height:1.65}
+@media(min-width:900px){.phero h1{hyphens:manual}}
+@media(max-width:600px){.conlato h1,.phero h1{hyphenate-limit-chars:14 5 5}}
+@media print{.diver{border-color:#000}.diver>*{display:block}}
