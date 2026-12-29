@@ -1934,18 +1934,6 @@
  ],
  "strage-santa-lucia": [
   {
-   "file": "francesco-fiscaletti-ritratto.jpg",
-   "w": 250,
-   "h": 328,
-   "alt": "Francesco Fiscaletti, operaio di San Benedetto del Tronto, prima dell'aprile 1944",
-   "alt_en": "Francesco Fiscaletti, a worker from San Benedetto del Tronto, before April 1944",
-   "autore": "autore sconosciuto",
-   "licenza": "Pubblico dominio (PD-Italia)",
-   "licurl": "https://memoria.provincia.arezzo.it/stragi/san_giovanni_lucia.html",
-   "pagina": "https://memoria.provincia.arezzo.it/stragi/san_giovanni_lucia.html",
-   "fonte": "Provincia di Arezzo"
-  },
-  {
    "file": "gian-maria-paolini-ritratto.jpg",
    "w": 250,
    "h": 334,
@@ -1963,6 +1951,18 @@
    "h": 309,
    "alt": "Settimio Berton in divisa, prima dell'aprile 1944",
    "alt_en": "Settimio Berton in uniform, before April 1944",
+   "autore": "autore sconosciuto",
+   "licenza": "Pubblico dominio (PD-Italia)",
+   "licurl": "https://memoria.provincia.arezzo.it/stragi/san_giovanni_lucia.html",
+   "pagina": "https://memoria.provincia.arezzo.it/stragi/san_giovanni_lucia.html",
+   "fonte": "Provincia di Arezzo"
+  },
+  {
+   "file": "francesco-fiscaletti-ritratto.jpg",
+   "w": 250,
+   "h": 328,
+   "alt": "Francesco Fiscaletti, operaio di San Benedetto del Tronto, prima dell'aprile 1944",
+   "alt_en": "Francesco Fiscaletti, a worker from San Benedetto del Tronto, before April 1944",
    "autore": "autore sconosciuto",
    "licenza": "Pubblico dominio (PD-Italia)",
    "licurl": "https://memoria.provincia.arezzo.it/stragi/san_giovanni_lucia.html",
