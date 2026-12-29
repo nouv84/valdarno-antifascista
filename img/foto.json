@@ -840,6 +840,18 @@
  ],
  "strage-pian-dalbero": [
   {
+   "file": "aronne-cavicchi-mucca-passeggera.jpg",
+   "w": 1400,
+   "h": 950,
+   "alt": "Aronne Cavicchi con «Passeggera», la sua mucca preferita, prima del giugno 1944",
+   "alt_en": "Aronne Cavicchi with «Passeggera», his favourite cow, before June 1944",
+   "autore": "autore sconosciuto",
+   "licenza": "Pubblico dominio (PD-Italia)",
+   "licurl": "http://poggioallacroce.it/index_file/Page1197.htm",
+   "pagina": "http://poggioallacroce.it/index_file/Page1197.htm",
+   "fonte": "Società di mutuo soccorso di Poggio alla Croce"
+  },
+  {
    "file": "figline-e-incisa-valdarno-area-monumentale-sant-an-b6a1fe.jpg",
    "w": 1200,
    "h": 800,
@@ -2003,6 +2015,47 @@
    "autore": "segnalazione di un lettore",
    "licenza": "CC BY-SA 4.0",
    "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+ ],
+ "vittime-strage-pian-dalbero": [
+  {
+   "file": "aronne-cavicchi-ritratto.jpg",
+   "w": 330,
+   "h": 440,
+   "alt": "Aronne Cavicchi, figlio dei contadini che ospitavano i partigiani, impiccato con il padre",
+   "alt_en": "Aronne Cavicchi, son of the farmers who sheltered the partisans, hanged with his father",
+   "autore": "autore sconosciuto, ritagliata",
+   "licenza": "Pubblico dominio (PD-Italia)",
+   "licurl": "http://poggioallacroce.it/index_file/Page1197.htm",
+   "pagina": "http://poggioallacroce.it/index_file/Page1197.htm",
+   "fonte": "Società di mutuo soccorso di Poggio alla Croce",
+   "ritratto": true
+  },
+  {
+   "file": "oliviero-buccianti-ritratto.jpg",
+   "w": 800,
+   "h": 1030,
+   "alt": "Oliviero Buccianti «Bistecchino», 18 anni, primo di sette fratelli: morì sul tetto del casolare mentre partecipava alla difesa",
+   "alt_en": "Oliviero Buccianti «Bistecchino», 18, the eldest of seven children: he died on the farmhouse roof while helping to defend it",
+   "autore": "autore sconosciuto",
+   "licenza": "Pubblico dominio (PD-Italia)",
+   "licurl": "https://www.comunefiv.it/novita/intitolazionepiazzabuccianti/",
+   "pagina": "https://www.comunefiv.it/novita/intitolazionepiazzabuccianti/",
+   "fonte": "Comune di Figline e Incisa Valdarno",
+   "ritratto": true
+  },
+  {
+   "file": "ennio-carresi-ritratto.jpg",
+   "w": 601,
+   "h": 886,
+   "alt": "Ennio Carresi, partigiano, 18 anni, caduto in combattimento",
+   "alt_en": "Ennio Carresi, partisan, 18, killed in combat",
+   "autore": "autore sconosciuto",
+   "licenza": "Pubblico dominio (PD-Italia)",
+   "licurl": "http://poggioallacroce.it/index_file/Page1197.htm",
+   "pagina": "http://poggioallacroce.it/index_file/Page1197.htm",
+   "fonte": "Società di mutuo soccorso di Poggio alla Croce",
+   "ritratto": true
   }
  ]
 }

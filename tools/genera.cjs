@@ -603,12 +603,14 @@ const pdmHtml = sl => {
     table(['Memoria', 'Dove', 'Testo inciso'], L.map(x => [`<a href="${esc(x.url)}" rel="noopener">${esc(x.titolo)}</a>${x.data ? `<br><span class="src">posata: ${esc(x.data)}</span>` : ''}${pmFoto(x)}`, esc([(x.frazione || '').replace(/^frazione\s+/i, ''), x.indirizzo].filter(Boolean).join(', ')) + (x.luogo ? `<br><span class="src">${esc(x.luogo)}</span>` : ''), isc(x)])) +
     `<p class="src">Fonte: <a href="https://www.pietredellamemoria.it/" rel="noopener">Pietre della Memoria</a>, censimento delle lapidi e dei monumenti delle guerre del Novecento, con schede compilate da scuole e volontari. Elenco ricavato a dicembre 2026: se manca una lapide non ancora censita, <a href="contatti.html">segnalacela</a>.${L.some(x => x.url.startsWith('https://memo.anpi.it')) ? ` Le memorie che Pietre della Memoria non ha censito vengono da <a href="https://memo.anpi.it/" rel="noopener">MEMO</a>, il censimento dei monumenti della Resistenza curato dall'ANPI (dati e foto con licenza CC BY 4.0): il titolo porta alla sua scheda, e la trascrizione segue la sua regola, con i nomi in maiuscolo e il resto in minuscolo.` : ''}</p>`;
 };
+const eRitratto = f => f.w <= 300 || !!f.ritratto;
 const fotoHtml = (key, en) => {
   const fs_ = Array.isArray(key) ? key : foto[key]; if (!fs_ || !fs_.length) return '';
-  return `<div class="fotos n${fs_.length}${fs_.length > 1 && fs_.every(f => f.w <= 300) ? ' ritratti' : ''}">${fs_.map(f => { const alt = en && f.alt_en ? f.alt_en : f.alt; const cl = [f.h > f.w * 1.15 ? 'vert' : '', f.fit === 'contain' || (f.h > f.w && f.h <= f.w * 1.15) ? 'intera' : ''].filter(Boolean).join(' '); return `<figure${cl ? ` class="${cl}"` : ''}><a class="zoom" href="img/${esc(f.file)}"><img ${imgSet(f.file, f.w, f.h, fs_.length)} alt="${esc(alt)}" width="${f.w}" height="${f.h}" loading="lazy" decoding="async"${f.pos ? ` style="object-position:${esc(f.pos)}"` : ''}></a><figcaption class="cap">${esc(alt)}. ${en ? 'Photo' : 'Foto'}: ${esc(en ? f.autore.replace(/^autore sconosciuto/, 'unknown photographer').replace(/^segnalazione di un lettore/, 'a reader').replace(/, ritagliata$/, ', cropped') : f.autore)}, <a href="${esc(f.licurl || f.pagina)}" rel="noopener">${esc(en ? f.licenza.replace(/^Pubblico dominio/, 'Public domain') : f.licenza)}</a>, ${f.pagina ? `${en ? 'from' : 'da'} <a href="${esc(f.pagina)}" rel="noopener">${esc(f.fonte || 'Wikimedia Commons')}</a>` : (en ? 'given to this site' : 'concessa al sito')}.</figcaption></figure>`; }).join('')}</div>`;
+  return `<div class="fotos n${fs_.length}${fs_.length > 1 && fs_.every(eRitratto) ? ' ritratti' : ''}">${fs_.map(f => { const alt = en && f.alt_en ? f.alt_en : f.alt; const cl = [f.h > f.w * 1.15 ? 'vert' : '', f.fit === 'contain' || (f.h > f.w && f.h <= f.w * 1.15) ? 'intera' : ''].filter(Boolean).join(' '); return `<figure${cl ? ` class="${cl}"` : ''}><a class="zoom" href="img/${esc(f.file)}"><img ${imgSet(f.file, f.w, f.h, fs_.length)} alt="${esc(alt)}" width="${f.w}" height="${f.h}" loading="lazy" decoding="async"${f.pos ? ` style="object-position:${esc(f.pos)}"` : ''}></a><figcaption class="cap">${esc(alt)}. ${en ? 'Photo' : 'Foto'}: ${esc(en ? f.autore.replace(/^autore sconosciuto/, 'unknown photographer').replace(/^segnalazione di un lettore/, 'a reader').replace(/, ritagliata$/, ', cropped') : f.autore)}, <a href="${esc(f.licurl || f.pagina)}" rel="noopener">${esc(en ? f.licenza.replace(/^Pubblico dominio/, 'Public domain') : f.licenza)}</a>, ${f.pagina ? `${en ? 'from' : 'da'} <a href="${esc(f.pagina)}" rel="noopener">${esc(f.fonte || 'Wikimedia Commons')}</a>` : (en ? 'given to this site' : 'concessa al sito')}.</figcaption></figure>`; }).join('')}</div>`;
 };
 /* pagine con i ritratti delle vittime: «Le vittime» va in cima, con le foto nel riquadro dei nomi */
-const conRitratti = key => !!foto[key] && foto[key].length > 1 && foto[key].every(f => f.w <= 300);
+const conRitratti = key => !!foto[key] && foto[key].length > 1 && foto[key].every(eRitratto);
+const chiaveRitratti = slug => [slug, 'vittime-' + slug].find(conRitratti) || '';
 const nelRiquadro = (html, key, en) => html.replace('</summary><ul class="names">', '</summary>' + fotoHtml(key, en) + '<ul class="names">');
 const cards = items => `<div class="chgrid">${items.map(([h, kk, b, d]) => `<a class="ch" href="${h}"><span class="kk">${esc(kk)}</span><b>${esc(b)}</b><span class="d">${esc(d)}</span><span class="go">Apri →</span></a>`).join('')}</div>`;
 // voci di cronologia che finirebbero nella pagina sbagliata per un nome uguale (San Pancrazio, San Martino) o perché citano il luogo solo di passaggio
@@ -647,15 +649,15 @@ STRAGI.forEach((S, si) => {
   const jt = D.JT.filter(r => has(r[0], S.kw));
   let body = '';
   body += st.map((x, i) => `<article class="strage" id="s-${slug(x.nome)}"><div class="when">${esc(x.data)} · ${esc(x.comune)}</div>${st.length > 1 ? `<h2>${esc(x.nome)}</h2>` : ''}<div class="n">${x.n}<small>vittime${x.nota ? ' · ' + esc(x.nota) : ''}</small></div><p>${esc(x.testo)}</p>${x.diverg ? `<p class="src"><b>Divergenze:</b> ${esc(x.diverg)}</p>` : ''}<p class="src"><b>Fonti:</b> ${esc(x.fonti)}</p></article>`).join('\n');
-  const rit = conRitratti(S.slug);
-  if (!rit) body += fotoHtml(S.slug);
+  const rit = chiaveRitratti(S.slug);
+  if (rit !== S.slug) body += fotoHtml(S.slug);
   if (WIKI[S.slug]) body += `<p class="src">Su Wikipedia: <a href="${WP + WIKI[S.slug]}" rel="noopener">${decodeURIComponent(WIKI[S.slug]).replace(/_/g, ' ').replace(/"([^"]*)"/g, '«$1»')}</a>.</p>`;
   if (S.slug === 'strage-pian-dalbero') body += sec('I 38 nomi del monumento di Firenze', NOMI38, 'nomi-firenze');
   if (S.slug === 'strage-cavriglia') body += sec('Meleto: chi morì in quale aia', AIE, 'aie');
   if (RESP[S.slug]) body += sec('La ricostruzione di Carlo Gentile', RESP[S.slug], 'ricostruzione');
   body += sec('Dove', omap(pts) + (pts.length ? '' : ''), 'dove');
   const vitt = sec(`Le vittime: ${nNomi} nomi`, `<p>Gli elenchi nominativi dell'Atlante delle stragi naziste e fasciste in Italia, con età e, dove la fonte lo dice, mestiere o circostanze. Tutte le vittime della valle sono nell'<a href="nomi.html">albo dei nomi</a>.</p>` + (groups.some(g => g.list.some(p => PDA[`${D.people.indexOf(g)}|${p.n}`])) ? `<p class="src">Alcune vittime hanno una scheda nello <a href="${PDI_HOME}" rel="noopener">schedario Partigiani d'Italia</a>: dopo la guerra le famiglie o i Comuni chiesero per loro il riconoscimento. Il collegamento compare quando nome ed età coincidono; «omonimo da verificare» quando manca l'età o la data di nascita e il confronto non è possibile. Quando l'età dell'elenco supera di un anno quella che risulta dalla data di nascita lo scriviamo accanto al nome: in questi casi l'età dell'elenco corrisponde alla differenza fra il 1944 e l'anno di nascita, senza contare se il compleanno era già passato.</p>` : '') + groups.map(g => names(g, groups.length === 1 && g.list.length < 60)).join(''), 'vittime');
-  body = rit ? nelRiquadro(vitt, S.slug) + body : body + vitt;
+  body = rit ? nelRiquadro(vitt, rit) + body : body + vitt;
   body += sec('Testimonianze', testiHtml(S.slug), 'testimonianze');
   body += sec('Chi fu e cosa ne seguì', table(['Episodio', 'Reparto', 'Esito giudiziario'], jt.map(r => r.map(esc))) + tl(jRows(S.kw)) + procHtml(S.slug) + (jt.length || jRows(S.kw).length ? `<p class="src">Le indagini e i processi sono raccontati nella pagina <a href="giustizia.html">Giustizia</a>.</p>` : ''), 'giustizia');
   body += sec('Cronologia', tl(evRows(S.kw, S.slug).filter(r => !/19[1-3][0-9]/.test(r[0]))), 'cronologia');
@@ -898,17 +900,19 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !f.start
   const hb = hf ? `<!--hbg--><div class="hbg" aria-hidden="true"><img src="img/${hf.file}" alt="" width="${hf.w}" height="${hf.h}" fetchpriority="high" decoding="async"></div><p class="hcred">Foto: ${esc(hf.alt)} · ${cred(hf)}</p><!--/hbg-->` : '<!--hbg--><!--/hbg-->';
   h = /<!--hbg-->[\s\S]*?<!--\/hbg-->/.test(h) ? h.replace(/<!--hbg-->[\s\S]*?<!--\/hbg-->/, hb) : h.replace('<header class="band hero">', '<header class="band hero">' + hb);
   const ALT = { comuni: ['comune-laterina-pergine-valdarno', 0], luoghi: ['comune-cavriglia', 1], persone: ['partigiani', 1], episodi: ['comune-montevarchi', 'memoriali-a-montevarchi-09.jpg'], cronologia: ['comune-figline-e-incisa-valdarno', 0], 'vita-quotidiana': ['comune-san-giovanni-valdarno', 0], 'cosa-resta': ['comune-montevarchi', 'in-ricordo-di-guido-vestri.jpg'] };
+  // copertine scelte apposta: foto, didascalia sotto l'immagine e punto da tenere nel taglio
+  const COP = { stragi: ['strage-pian-dalbero', 'aronne-cavicchi-mucca-passeggera.jpg', 'Aronne Cavicchi, ucciso a Pian d\'Albero, con la sua mucca «Passeggera». Foto: Società di mutuo soccorso di Poggio alla Croce', '50% 8%'] };
   const usate = [];
   h = h.replace(/(<a class="ch[^"]*" href="([a-z-]+)\.html">)(?:<!--cov-->[\s\S]*?<!--\/cov-->)?/g, (m, a, k) => {
-    const [kk, i] = foto[k] ? [k, 0] : (ALT[k] || [k, 0]);
+    const [kk, i, did, pos] = COP[k] ? COP[k] : foto[k] ? [k, 0] : (ALT[k] || [k, 0]);
     const x = typeof i === 'string' ? (foto[kk] || []).find(f => f.file === i) : (foto[kk] || [])[i];
     if (!x) return a + '<!--cov--><span class="cov nofoto" aria-hidden="true"></span><!--/cov-->';
     if (!usate.includes(x)) usate.push(x);
     const tw = Math.min(640, x.w), th = Math.round(x.h * tw / x.w);
-    return a + `<!--cov--><span class="cov" aria-hidden="true"><img src="img/t/${x.file.replace(/\.[a-z]+$/i, '.webp')}" alt="" width="${tw}" height="${th}" loading="lazy" decoding="async"></span><!--/cov-->`;
+    return a + `<!--cov--><span class="cov" aria-hidden="true"><img src="img/t/${x.file.replace(/\.[a-z]+$/i, '.webp')}" alt="" width="${tw}" height="${th}" loading="lazy" decoding="async"${pos ? ` style="object-position:${pos}"` : ''}></span>${did ? `<span class="covdid">${esc(did)}</span>` : ''}<!--/cov-->`;
   });
   require('child_process').execFileSync('python3', ['-I', path.join(ROOT, 'tools/miniature.py'), ...usate.map(x => x.file)], { stdio: 'inherit' });
-  const cr = `<!--cred--><p class="covcred">Immagini delle schede, da Wikimedia Commons: ${usate.map(x => `<span>${esc(x.alt)} (${cred(x)})</span>`).join('; ')}.</p><!--/cred-->`;
+  const cr = `<!--cred--><p class="covcred">Immagini delle schede, da Wikimedia Commons se non è scritto altro: ${usate.map(x => `<span>${esc(x.alt)} (${cred(x)}${x.fonte ? `, da ${esc(x.fonte)}` : ''})</span>`).join('; ')}.</p><!--/cred-->`;
   h = /<!--cred-->[\s\S]*?<!--\/cred-->/.test(h) ? h.replace(/<!--cred-->[\s\S]*?<!--\/cred-->/, cr) : (() => { const j = h.lastIndexOf('</section>', h.indexOf('<footer')); return h.slice(0, j) + '  ' + cr + '\n' + h.slice(j); })();
   const motto = `<!--motto--><section class="band ora" aria-label="Ora e sempre Resistenza"><div class="wrap"><p class="mq">Ora e sempre<br><em>Resistenza</em></p><p class="ms">Un archivio aperto, gratuito e senza scopo di lucro. Se hai documenti, fotografie o ricordi di famiglia, <a href="contatti.html">scrivici</a>: ogni nome ritrovato è memoria restituita.</p></div></section><!--/motto-->`;
   h = /<!--motto-->[\s\S]*?<!--\/motto-->/.test(h) ? h.replace(/<!--motto-->[\s\S]*?<!--\/motto-->/, motto) : h.replace(/(\n?<footer)/, '\n' + motto + '$1');
@@ -936,12 +940,12 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !f.start
     const pts = [...sp.map(r => [r[5], r[4], `${r[1]} (${EN.data(r[0])} 1944)`]), ...ptsLuoghi(S.luoghi).map(p => [p[0], p[1], p[2]])];
     const jt = D.JT.map((r, i) => [r, EN.JT[i]]).filter(([r, t]) => t && has(r[0], S.kw)).map(([, t]) => t);
     let body = st.map(([x, t]) => `<article class="strage"><div class="when">${esc(t.data)} · ${esc(x.comune)}</div>${st.length > 1 ? `<h2>${esc(t.nome)}</h2>` : ''}<div class="n">${x.n}<small>victims${t.nota ? ' · ' + esc(t.nota) : ''}</small></div><p>${esc(t.testo)}</p>${t.diverg ? `<p class="src"><b>Discrepancies between sources:</b> ${esc(t.diverg)}</p>` : ''}<p class="src"><b>Sources:</b> ${esc(t.fonti)}</p></article>`).join('\n');
-    const rit = conRitratti(S.slug);
-    if (!rit) body += fotoHtml(S.slug, true);
+    const rit = chiaveRitratti(S.slug);
+    if (rit !== S.slug) body += fotoHtml(S.slug, true);
     body += sec('Where it happened', omap(pts), 'where');
     const vitt = sec(`The victims: ${nNomi} names`, `<p>The names as listed by the Atlas of Nazi and Fascist Massacres in Italy, with age where known. The <a href="${S.slug}.html" hreflang="it" lang="it">Italian page</a> also gives occupations and circumstances; all the victims of the valley are in the <a href="nomi.html" hreflang="it">roll of names</a> (in Italian).</p>` +
       groups.map(g => `<details class="grp"${groups.length === 1 && g.list.length < 60 ? ' open' : ''}><summary><b>${esc(EN.data(g.t))}</b> <span class="src">· ${g.list.length} ${g.list.length === 1 ? 'name' : 'names'}</span></summary><ul class="names">${g.list.map(p => `<li><b>${esc(p.n)}</b>${p.a ? `, aged ${esc(p.a.replace(' o ', ' or ').replace(' c.', ' approx.'))}` : ''}</li>`).join('')}</ul></details>`).join(''), 'victims')
-    body = rit ? nelRiquadro(vitt, S.slug, true) + body : body + vitt;;
+    body = rit ? nelRiquadro(vitt, rit, true) + body : body + vitt;
     body += sec('Perpetrators and justice', table(['Event', 'Unit', 'Judicial outcome'], jt.map(r => r.map(esc))), 'justice');
     body += sec('Places of memory', fotoHtml('luoghi-' + S.slug, true), 'places');
     body += sec('Read more', cards([
