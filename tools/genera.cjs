@@ -861,6 +861,14 @@ D.F.forEach(f => {
 }
 
 
+/* foto nell'intestazione, accanto al testo: con tre foto quella orizzontale va per prima e a tutta larghezza;
+   se una è molto larga (una carta, un panorama) va in fondo, intera; se nessuna è orizzontale vanno in fila */
+const latoHtml = key => {
+  const l = foto[key], lunga = f => f.w > f.h * 2.5, oriz = f => !lunga(f) && f.w > f.h * 1.15;
+  if (l.length < 3) return fotoHtml(key);
+  const ord = [...l.filter(oriz), ...l.filter(f => !lunga(f) && !oriz(f)), ...l.filter(lunga)];
+  return fotoHtml(ord).replace('class="fotos n3', `class="fotos n3 ${l.some(lunga) ? 'lunga' : l.some(oriz) ? 'prima' : 'fila'}`);
+};
 /* foto nelle pagine scritte a mano (chiave di img/foto.json = nome del file senza .html),
    tra i segnaposto <!--foto--> e <!--/foto--> subito dopo l'intestazione */
 for (const key of Object.keys(foto)) {
@@ -869,8 +877,8 @@ for (const key of Object.keys(foto)) {
   if (!fs.existsSync(f) || out[key + '.html']) continue;
   let h = fs.readFileSync(f, 'utf8');
   if (h.includes(MARK)) continue;
-  // nella pagina delle stragi le foto stanno nell'intestazione, accanto al testo
-  const blk = h.includes('phero conlato') ? `<!--foto-->${fotoHtml(key)}<!--/foto-->` : `<!--foto--><section class="band fotoband" aria-label="Immagini"><div class="wrap">${fotoHtml(key)}</div></section><!--/foto-->`;
+  // nelle pagine dei capitoli le foto stanno nell'intestazione, accanto al testo
+  const blk = h.includes('phero conlato') ? `<!--foto-->${latoHtml(key)}<!--/foto-->` : `<!--foto--><section class="band fotoband" aria-label="Immagini"><div class="wrap">${fotoHtml(key)}</div></section><!--/foto-->`;
   h = /<!--foto-->[\s\S]*?<!--\/foto-->/.test(h) ? h.replace(/<!--foto-->[\s\S]*?<!--\/foto-->/, blk) : h.replace('</header>', '</header>\n' + blk);
   fs.writeFileSync(f, h);
 }
