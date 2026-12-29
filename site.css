@@ -986,3 +986,20 @@ main .body p:not([class]){margin-bottom:16px}
 @media(min-width:900px){.phero h1{hyphens:manual}}
 @media(max-width:600px){.conlato h1,.phero h1{hyphenate-limit-chars:14 5 5}}
 @media print{.diver{border-color:#000}.diver>*{display:block}}
+/* ===== Capitoli divisi in più pagine: schede nella pagina d'ingresso, striscia per passare da una parte all'altra ===== */
+.partig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px}
+.parte{border:1px solid var(--line);border-top:4px solid var(--red);background:var(--card);padding:22px 24px 8px}
+.parte .kk{margin:0 0 6px;font:700 12.5px/1.3 Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.parte .pt{margin:0 0 8px;font:800 clamp(24px,2.4vw,31px)/1.12 Archivo,sans-serif;letter-spacing:-.02em;hyphens:none}
+.parte .pt a{color:var(--ink);text-decoration:none}.parte .pt a:hover,.parte .pt a:focus-visible{color:var(--red);text-decoration:underline}
+.parte p{max-width:none}
+.parte summary{cursor:pointer;font:700 15px/1.3 Archivo,sans-serif;padding:14px 0;border-top:1px solid var(--line)}
+.parte ul{list-style:none;margin:0;padding:0 0 12px}.parte li a{display:block;padding:9px 0;font:500 15.5px/1.35 Archivo,sans-serif;color:inherit;text-decoration:none;border-top:1px solid var(--line)}
+.parte li a:hover,.parte li a:focus-visible{color:var(--red)}
+.partiband{padding-top:18px;padding-bottom:0;border:0}
+.parti{display:flex;flex-wrap:wrap;gap:8px}
+.parti a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:1px solid var(--line);font:600 14.5px/1.2 Archivo,sans-serif;color:var(--ink);text-decoration:none}
+.parti a span{color:var(--red);font-weight:800}.parti a:hover,.parti a:focus-visible{border-color:var(--red);color:var(--red)}
+.parti a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.parti a[aria-current] span{color:inherit}
+@media(max-width:600px){.parti{display:grid;grid-template-columns:1fr 1fr}.parti .su{grid-column:1/-1}.parti a{padding:8px 12px}}
+@media print{.partiband{display:none}}
