@@ -3,7 +3,7 @@
    della carta della 1ª Brigata corazzata canadese e della storia della 4ª Divisione britannica,
    come sono riassunte nel testo della pagina. Coordinate approssimate. Si lancia con: node tools/fronte.cjs */
 const fs = require('fs'), path = require('path');
-const FILE = path.join(__dirname, '..', 'guerra.html');
+const FILE = path.join(__dirname, '..', 'guerra-fronte.html');
 const L0 = 11.36, L1 = 11.78, A0 = 43.40, A1 = 43.74, W = 540, H = 600;
 const P = (lon, lat) => [(lon - L0) / (L1 - L0) * W, (A1 - lat) / (A1 - A0) * H];
 const f = v => v.toFixed(1);
@@ -69,6 +69,6 @@ const block = `<!--fronte--><figure class="fronte">${s}<ul class="fr-leg">${leg}
 
 let h = fs.readFileSync(FILE, 'utf8');
 if (/<!--fronte-->[\s\S]*?<!--\/fronte-->/.test(h)) h = h.replace(/<!--fronte-->[\s\S]*?<!--\/fronte-->/, block);
-else throw new Error('segnaposto <!--fronte--><!--/fronte--> mancante in guerra.html');
+else throw new Error('segnaposto <!--fronte--><!--/fronte--> mancante in guerra-fronte.html');
 fs.writeFileSync(FILE, h);
 console.log('carta del fronte aggiornata');

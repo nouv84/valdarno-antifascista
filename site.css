@@ -1003,3 +1003,4 @@ main .body p:not([class]){margin-bottom:16px}
 .parti a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.parti a[aria-current] span{color:inherit}
 @media(max-width:600px){.parti{display:grid;grid-template-columns:1fr 1fr}.parti .su{grid-column:1/-1}.parti a{padding:8px 12px}}
 @media print{.partiband{display:none}}
+@media(max-width:600px){.parti a:last-child:nth-child(even){grid-column:1/-1}}

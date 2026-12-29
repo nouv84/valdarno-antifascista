@@ -1,10 +1,10 @@
-// Cartina dei profughi e degli sfollati nell'autunno 1944, inserita in dopo.html
+// Cartina dei profughi e degli sfollati nell'autunno 1944, inserita in dopo-ricostruzione.html
 // fra i segnaposto <!--mappa-profughi--> e <!--/mappa-profughi-->.
 // Dati: prospetto del commissario provinciale alleato di Arezzo, 1° settembre 1944 (profughi);
 // per Reggello e Incisa le relazioni comunali dell'autunno 1944 (sfollati), vedi le pagine dei Comuni.
 const fs = require('fs'), path = require('path');
 module.exports = function (ROOT) {
-  const f = path.join(ROOT, 'dopo.html'); let h = fs.readFileSync(f, 'utf8');
+  const f = path.join(ROOT, 'dopo-ricostruzione.html'); let h = fs.readFileSync(f, 'utf8');
   if (!h.includes('<!--mappa-profughi-->')) return;
   // [nome, lat, lon, numero, tipo (a = tabella alleata, c = dato comunale), posizione etichetta]
   const P = [['Bucine', 43.477, 11.615, 200, 'a', 'l'], ['Castelfranco', 43.623, 11.558, 50, 'a', 'r'], ['Cavriglia', 43.52, 11.488, 800, 'a', 'l'],

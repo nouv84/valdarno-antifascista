@@ -46,7 +46,7 @@ const V = leggi('ventennio-lavoro.html');
   if (!tot || num(tot[1]) !== sE || num(tot[2]) !== sA) err(`industria 1927 totale: pagina ${tot ? testo(tot[1]) + '/' + testo(tot[2]) : '?'}, somma ${sE}/${sA}`);
 }
 
-{ const R = righe(leggi('dopo.html'), 'dopo-voto');
+{ const R = righe(leggi('dopo-ricostruzione.html'), 'dopo-voto');
   for (const v of D.voto) {
     const r = R.find(r => testo(r[0]) === v[0]);
     if (!r) { err(`voto 1946: manca la riga ${v[0]}`); continue; }
