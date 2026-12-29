@@ -21,11 +21,11 @@ module.exports = function extra(X) {
   {
     const QA = [
       ['Quante persone furono uccise nel Valdarno nel 1944?',
-        `<p>L'Atlante delle stragi naziste e fasciste in Italia registra nei Comuni del Valdarno superiore ${totEp} episodi di violenza contro i civili e i partigiani tra l'aprile e l'agosto 1944, con ${totVitt} vittime. A queste si aggiungono le 146 vittime di Civitella e Cornia, uccise il 29 giugno 1944 appena fuori dalla valle, nella stessa giornata di San Pancrazio. L'<a href="nomi.html">albo dei nomi</a> ne elenca ${nAlbo}, una per una.</p>`],
+        `<p>L'Atlante delle stragi naziste e fasciste in Italia registra nei Comuni del Valdarno superiore ${totEp} episodi di violenza contro i civili e i partigiani tra l'aprile e l'agosto 1944, con ${totVitt} vittime. Appena fuori dalla valle, il 29 giugno 1944, nella stessa giornata di San Pancrazio, l'Atlante conta 146 vittime a <a href="strage-civitella.html">Civitella, Cornia e Gebbia</a>. Otto di loro, uccise alla Valle di Badia Agnano, sono già comprese nel totale di Bucine. L'<a href="nomi.html">albo dei nomi</a> ne elenca ${nAlbo}, una per una.</p>`],
       ['Che cosa accadde a Cavriglia il 4 luglio 1944?',
         `<p>All'alba i soldati della divisione «Hermann Göring» circondarono i paesi minerari di Castelnuovo dei Sabbioni, Meleto, Massa dei Sabbioni e San Martino. Gli uomini furono radunati e mitragliati contro il muro della chiesa o nelle aie dei poderi, i corpi bruciati, le case saccheggiate. Morirono anche tre parroci: don Ferrante Bagiardi, don Giovanni Fondelli e don Ermete Morini. L'Atlante conta ${SG(3).n + SG(4).n + SG(10).n} vittime quel giorno, le commemorazioni ufficiali 192 contando tutte le uccisioni fino all'11 luglio. Vedi <a href="strage-cavriglia.html">La strage di Cavriglia</a>.</p>`],
       ['Che cosa accadde a San Pancrazio?',
-        `<p>Il 29 giugno 1944 la Feldgendarmerie della «Hermann Göring» circondò il paese, cacciò donne e ragazzi e portò gli uomini nella cantina della fattoria Pierangeli, dove furono uccisi uno alla volta. Il parroco don Giuseppe Torelli offrì la propria vita in cambio di quella dei paesani e fu ucciso con loro. Le vittime furono ${SG(1).n} secondo l'Atlante. Lo stesso giorno a Civitella e Cornia ne morirono altre 146. Vedi <a href="strage-san-pancrazio.html">La strage di San Pancrazio</a>.</p>`],
+        `<p>Il 29 giugno 1944 la Feldgendarmerie della «Hermann Göring» circondò il paese, cacciò donne e ragazzi e portò gli uomini nella cantina della fattoria Pierangeli, dove furono uccisi uno alla volta. Il parroco don Giuseppe Torelli offrì la propria vita in cambio di quella dei paesani e fu ucciso con loro. Le vittime furono ${SG(1).n} secondo l'Atlante. Lo stesso giorno a <a href="strage-civitella.html">Civitella, Cornia e Gebbia</a> ne morirono altre 146. Vedi <a href="strage-san-pancrazio.html">La strage di San Pancrazio</a>.</p>`],
       ["Che cosa accadde a Pian d'Albero?",
         `<p>All'alba del 20 giugno 1944 i tedeschi attaccarono il casolare della famiglia Cavicchi, sopra Figline, dove dormivano quasi cento partigiani della Brigata Sinigaglia, in gran parte disarmati. Dopo un processo farsa 18 prigionieri furono impiccati a Sant'Andrea a Campiglia, tra loro Norberto Cavicchi e il figlio Aronne, di 14 anni. In tutto morirono ${SG(0).n} persone. Vedi <a href="strage-pian-dalbero.html">La strage di Pian d'Albero</a>.</p>`],
       ['Chi furono i responsabili?',
@@ -247,7 +247,7 @@ ${perC.map(([C, l]) => `<details class="grp"><summary><b>${esc(C.nome)}</b> <spa
     const SCH = [
       ["Pian d'Albero, Figline e Incisa Valdarno", '20-21 giugno 1944', 2392, 'PIAN%20D_ALBERO%20FIGLINE%20E%20INCISA%20VALDARNO%2020-21.06.1944.pdf', 'Matteo Barucci, Gabriele Mori', 'strage-pian-dalbero'],
       ['San Pancrazio, Bucine', '29 giugno 1944', 3494, 'SAN%20PANCRAZIO%20BUCINE%2029.06.1944.pdf', 'Marco Conti, Gianluca Fulvetti, Antonio Losi', 'strage-san-pancrazio'],
-      ['Civitella in Val di Chiana (Civitella, Cornia, Gebbia)', '29 giugno 1944', 3211, 'CIVITELLA%20IN%20VAL%20DI%20CHIANA%2029.06.1944.pdf', 'Gianluca Fulvetti, Marco Conti', ''],
+      ['Civitella in Val di Chiana (Civitella, Cornia, Gebbia)', '29 giugno 1944', 3211, 'CIVITELLA%20IN%20VAL%20DI%20CHIANA%2029.06.1944.pdf', 'Gianluca Fulvetti, Marco Conti', 'strage-civitella'],
       ['San Giustino Valdarno, Loro Ciuffenna', '3-4 luglio 1944', 3473, '', '', 'strage-san-giustino-ponte-orenaccio'],
       ['Cavriglia', '4 luglio 1944', 3181, '', '', 'strage-cavriglia'],
       ['Ponte Orenaccio, Loro Ciuffenna', '6 luglio 1944', 3370, '', '', 'strage-san-giustino-ponte-orenaccio'],
@@ -292,7 +292,7 @@ ${perC.map(([C, l]) => `<details class="grp"><summary><b>${esc(C.nome)}</b> <spa
         const pg = linkPg(PAG[i]);
         return `<h2 class="sub" id="${id}">${esc(/^\d+$/.test(c[1]) ? c[1] + ' ' + MESI[c[0]] : String(c[1]).startsWith('dom.') ? 'Domenica dopo il ' + c[1].replace('dom. dopo il ', '') + ' ' + MESI[c[0]] : 'Tra maggio e giugno')} · ${esc(c[2])}</h2>
 <p>${esc(cap(c[3]))}.${pg ? ` <a href="${pg}">La storia</a>.` : ''}</p>` +
-          (i === 8 ? '<p class="src">L\'elenco porta i nomi di San Pancrazio e della Valle. I nomi di Civitella e di Cornia non sono in questo sito.</p>' : '') + (i === 12 ? '<p class="src">L\'elenco è quello delle vittime dell\'11 e 12 luglio secondo l\'Atlante: comprende don Dante Ricci e due uomini senza nome. Il cippo della Trappola aggiunge un «maggiore Costantino Magris» e un «soldato di Trapani».</p>' : '') + nomiDa(g, id, c[2]);
+          (i === 8 ? '<p class="src">L\'elenco porta i nomi di San Pancrazio e della Valle. I nomi di Civitella, Cornia e Gebbia sono nella <a href="strage-civitella.html">pagina di Civitella</a>.</p>' : '') + (i === 12 ? '<p class="src">L\'elenco è quello delle vittime dell\'11 e 12 luglio secondo l\'Atlante: comprende don Dante Ricci e due uomini senza nome. Il cippo della Trappola aggiunge un «maggiore Costantino Magris» e un «soldato di Trapani».</p>' : '') + nomiDa(g, id, c[2]);
       }).join('\n') +
       `<h2 class="sub" id="s-altre-date">Altre date di luglio</h2>
 <p>Di queste uccisioni abbiamo la data e i nomi, ma non abbiamo trovato il programma di una cerimonia. Se nel tuo paese si ricordano, <a href="contatti.html">scrivici</a>.</p>` +

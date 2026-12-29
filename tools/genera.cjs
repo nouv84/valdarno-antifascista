@@ -40,7 +40,7 @@ const STRAGI = [
     titolo: 'La fucilazione di Santa Lucia', k: 'Strage · 24 aprile 1944', kw: ['Santa Lucia', 'Paolini', 'Tartarotti'] },
   { slug: 'strage-pian-dalbero', idx: [0], albo: [2], luoghi: [0, 5, 1], data: '1944-06-20', comuni: ['figline-e-incisa-valdarno'],
     titolo: "La strage di Pian d'Albero", k: 'Strage · 20–21 giugno 1944', kw: ["Pian d'Albero", 'Campiglia', 'Cavicchi'] },
-  { slug: 'strage-san-pancrazio', idx: [1, 2], albo: [1], luoghi: [2, 3], data: '1944-06-29', comuni: ['bucine'],
+  { slug: 'strage-san-pancrazio', idx: [1], albo: [1], luoghi: [2, 3], data: '1944-06-29', comuni: ['bucine'],
     titolo: 'La strage di San Pancrazio', k: 'Strage · 29 giugno 1944', kw: ['San Pancrazio', 'Civitella', 'Cornia'] },
   { slug: 'strage-cavriglia', idx: [3, 4, 10], albo: [0], luoghi: [6, 7, 8, 4, 10], data: '1944-07-04', comuni: ['cavriglia'],
     titolo: 'La strage di Cavriglia', k: 'Strage · 4 luglio 1944', kw: ['Castelnuovo dei Sabbioni', 'Meleto', 'Massa dei Sabbioni', 'San Martino', 'Cavriglia'] },
@@ -675,10 +675,11 @@ STRAGI.forEach((S, si) => {
   body += sec('Sulla stampa', stampaHtml(S.slug), 'stampa');
   const altri = STRAGI.filter(o => o !== S);
   body += sec('Per continuare', cards([
+    ...(S.slug === 'strage-san-pancrazio' ? [['strage-civitella.html', 'Strage · 29 giugno 1944', 'La strage di Civitella, Cornia e Gebbia', 'Lo stesso giorno, appena fuori dalla valle: 146 vittime.']] : []),
     ...S.comuni.map(c => COMUNI.find(x => x.slug === c)).map(c => [`comune-${c.slug}.html`, 'Comune', c.nome, `Antifascismo, guerra e memoria a ${c.nome}.`]),
     ['stragi.html', 'Capitolo 4', 'Tutte le stragi', 'La mappa delle stragi del 1944 nel Valdarno e le schede, una per una.'],
     ['episodi.html', 'Registro', 'Episodi', 'Ogni uccisione registrata dall\'Atlante nei Comuni della valle.'],
-  ]) + `<p class="src">Altre stragi: ${altri.map(o => `<a href="${o.slug}.html">${esc(o.titolo)}</a>`).join(' · ')}.</p>`);
+  ]) + `<p class="src">Altre stragi: ${altri.map(o => `<a href="${o.slug}.html">${esc(o.titolo)}</a>`).join(' · ')} · <a href="strage-civitella.html">La strage di Civitella</a>, fuori dalla valle.</p>`);
   const file = S.slug + '.html';
   const geo = sp[0] ? { '@type': 'GeoCoordinates', latitude: sp[0][5], longitude: sp[0][4] } : undefined;
   out[file] = page({ file, alt: 'en-' + file, title: [`${/\d{4}/.test(S.titolo) ? S.titolo : `${S.titolo} (${main.data})`}: vittime, storia e memoria`, `${/\d{4}/.test(S.titolo) ? S.titolo : `${S.titolo} (${main.data})`}: vittime e memoria`].find(t => t.length <= 70) || (/\d{4}/.test(S.titolo) ? S.titolo : `${S.titolo} (${main.data})`), desc, crumbs: [['stragi.html', 'Le stragi']],
@@ -764,7 +765,7 @@ COMUNI.forEach(C => {
   const body = `<p>Gli undici Comuni del Valdarno superiore, tra le province di Arezzo e Firenze. Per ognuno: le vittime del 1944, i partigiani caduti, gli antifascisti perseguitati dal regime, la data della liberazione, il voto del 1946 e i luoghi della memoria.</p>
 ${cards(COMUNI.map(C => { const s = comuneStats[C.slug]; return [`comune-${C.slug}.html`, `Provincia di ${C.prov}`, C.nome, `${s.vitt} vittime nel 1944${s.libs.length > 1 ? ` · liberazione: ${s.libs.map(l => `${l[0].replace(/ \(.*\)$/, '')} ${libIt(l[1])}`).join(', ')}` : s.lib ? ` · liberata ${libIt(s.lib[1])}` : ''}.`]; }))}
 ${sec('Sulla mappa', omap(COMUNI.map(C => [C.geo[0], C.geo[1], C.nome, `comune-${C.slug}.html`])))}
-<p class="src">I numeri delle vittime sono la somma degli episodi registrati dall'Atlante delle stragi nel territorio di ciascun Comune (aprile–agosto 1944). Civitella in Val di Chiana, dove il 29 giugno 1944 furono uccise 146 persone, è fuori dal Valdarno: la sua strage è raccontata con quella di <a href="strage-san-pancrazio.html">San Pancrazio</a>.</p>`;
+<p class="src">I numeri delle vittime sono la somma degli episodi registrati dall'Atlante delle stragi nel territorio di ciascun Comune (aprile–agosto 1944). Civitella in Val di Chiana, dove il 29 giugno 1944 furono uccise 146 persone, è fuori dal Valdarno e non è compresa in questi numeri, tranne otto uomini uccisi alla Valle di Bucine: la sua strage ha <a href="strage-civitella.html">una pagina propria</a>.</p>`;
   out['comuni.html'] = page({ file: 'comuni.html', alt: 'en-comuni.html', title: 'I Comuni del Valdarno superiore: Resistenza e stragi del 1944',
     desc: 'Cavriglia, Bucine, Figline e Incisa, Loro Ciuffenna, Montevarchi e gli altri Comuni del Valdarno: vittime del 1944, partigiani, liberazione, memoria.',
     crumbs: [], k: 'Memoria · Territorio', h1: 'I Comuni', lead: 'La storia della valle, paese per paese.', body, ld: { '@type': 'CollectionPage' } });
@@ -957,6 +958,7 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !f.start
     body += sec('Perpetrators and justice', table(['Event', 'Unit', 'Judicial outcome'], jt.map(r => r.map(esc))), 'justice');
     body += sec('Places of memory', fotoHtml('luoghi-' + S.slug, true), 'places');
     body += sec('Read more', cards([
+      ...(S.slug === 'strage-san-pancrazio' ? [['en-strage-civitella.html', 'Massacre · 29 June 1944', 'The massacre of Civitella, Cornia and Gebbia', 'The same day, just outside the valley: 146 victims.']] : []),
       [`${S.slug}.html`, 'Italiano', `${S.titolo}`, 'The full Italian page: timeline, places of memory, books and films.'],
       ['en-comuni.html', 'English', 'The municipalities', 'The eleven municipalities of the Upper Valdarno and their massacres.'],
       ['en.html', 'English', 'English summary', 'Antifascism and the Resistance in the Upper Valdarno, 1919–1946.'],
@@ -975,7 +977,7 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html') && !f.start
 ${cards(COMUNI.map(C => { const s = comuneStats[C.slug]; return [`en-comune-${C.slug}.html`, `Province of ${C.prov === 'Firenze' ? 'Florence' : C.prov}`, C.nome, `${s.vitt} victims in 1944${s.libs.length > 1 ? ` · liberated: ${s.libs.map(l => `${l[0].replace(/ \(.*\)$/, '')} ${/–/.test(l[1]) ? '' : 'on '}${EN.data(l[1]).replace('(capoluogo)', '(main town)')}`).join(', ')}` : s.lib ? ` · liberated ${((d) => /–/.test(d) ? d.replace(/^(.+?) – (.+)$/, 'between $1 and $2') : 'on ' + d)(EN.data(s.lib[1]).replace('(capoluogo)', '(main town)'))}` : ''}.${EN.NOTE_COMUNI[C.slug] ? ' ' + EN.NOTE_COMUNI[C.slug] : ''}`]; }))}
 ${sec('On the map', omap(COMUNI.map(C => [C.geo[0], C.geo[1], C.nome, `en-comune-${C.slug}.html`])), 'map')}
 ${sec('The massacres, in English', cards(enStragi.map(({ S, P, file }) => [file, P.k, P.titolo, P.lead])), 'massacres')}
-<p class="src">Victim numbers are the sum of the episodes recorded by the Atlas of Nazi and Fascist Massacres in Italy within each municipality (April–August 1944). Civitella in Val di Chiana, where 146 people were killed on 29 June 1944, lies outside the Valdarno: its massacre is described together with that of <a href="en-strage-san-pancrazio.html">San Pancrazio</a>.</p>`;
+<p class="src">Victim numbers are the sum of the episodes recorded by the Atlas of Nazi and Fascist Massacres in Italy within each municipality (April–August 1944). Civitella in Val di Chiana, where 146 people were killed on 29 June 1944, lies outside the Valdarno and is not included in these figures, except for eight men killed at La Valle, in Bucine: its massacre has <a href="en-strage-civitella.html">a page of its own</a>.</p>`;
   out['en-comuni.html'] = page({ file: 'en-comuni.html', alt: 'comuni.html', lang: 'en', title: 'Upper Valdarno municipalities: Resistance and the 1944 massacres',
     desc: 'The eleven municipalities of the Upper Valdarno (Tuscany) and the Nazi and Fascist massacres of 1944: victims, liberation dates, a page for each massacre.',
     crumbs: [], k: 'Territory · Municipality by municipality', h1: 'The municipalities of the Upper Valdarno', lead: 'Cavriglia, Bucine, Figline e Incisa, Loro Ciuffenna, Montevarchi and the others: what happened in each municipality in 1944.', body, ld: { '@type': 'CollectionPage' } });
@@ -1128,6 +1130,7 @@ require('./extra3.cjs')({ page, sec, esc, out, sidx, testo, cards });
 require('./extra4.cjs')({ page, sec, esc, out, sidx, testo, cards });
 require('./extra5.cjs')({ page, sec, esc, out, sidx, testo, cards, pmFoto });
 require('./laterina.cjs')({ page, sec, esc, out, sidx, testo, cards, omap });
+require('./civitella.cjs')({ D, page, sec, esc, out, sidx, testo, cards, omap, fotoHtml, videoHtml, stampaHtml });
 require('./vita.cjs')({ page, sec, out, sidx, testo });
 require('./lavoro.cjs')({ page, sec, out, sidx, testo, cards });
 require('./cartelli.cjs')({ D, page, esc, out, sidx, testo, ROOT });
