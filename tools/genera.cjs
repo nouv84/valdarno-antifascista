@@ -1254,6 +1254,15 @@ function glossa(h) {
   return h.slice(0, i0) + main + h.slice(i1);
 }
 
+/* la storia in dieci minuti: da dove cominciare */
+{
+  const body = require('./dieci.cjs')({ esc, imgSet });
+  out['storia-in-breve.html'] = page({ file: 'storia-in-breve.html', title: 'La storia del Valdarno in dieci minuti, 1919–1946',
+    desc: 'Dalle lotte dei minatori alle stragi del 1944, alla Liberazione e al voto del 1946: la storia del Valdarno superiore raccontata dall\'inizio, in otto tappe.',
+    crumbs: [], k: 'Per cominciare', h1: 'La storia in dieci minuti', lead: 'Che cosa accadde nel Valdarno superiore fra il 1919 e il 1946, raccontato dall\'inizio, per chi arriva qui senza saperne niente.', body, cls: 'p-dieci', ld: { '@type': 'Article', headline: 'La storia in dieci minuti' } });
+  sidx.push(['storia-in-breve', 'La storia in dieci minuti', testo(body)]);
+}
+
 /* il progetto: chi siamo, perché, come partecipare */
 {
   const body = `<p class="big">Valdarno antifascista è un progetto aperto a tutti e senza scopo di lucro. Raccoglie le storie di chi, nel Valdarno superiore, si oppose al fascismo, combatté nella Resistenza o fu ucciso nelle stragi del 1944.</p>
@@ -1430,7 +1439,7 @@ for (const f of fs.readdirSync(ROOT).filter(f => f.endsWith('.html'))) {
   if (!n.includes('rel="manifest"')) n = n.replace('<link rel="apple-touch-icon"', '<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon"');
   // menu: lo stesso in tutte le pagine, con la voce della pagina corrente evidenziata
   {
-    const G = [['Storia', [['ventennio.html', 'Ventennio'], ['luoghi-regime.html', 'Luoghi del regime'], ['guerra.html', 'Guerra e Resistenza'], ['partigiani.html', 'Partigiani'], ['stranieri.html', 'Stranieri nella Resistenza'], ['alleati.html', 'I soldati alleati'], ['stragi.html', 'Le stragi'], ['preti.html', 'I preti nella guerra'], ['estate-1944.html', "L'estate del 1944"], ['deportati.html', 'Deportati'], ['campo-laterina.html', 'Il campo di Laterina'], ['dopo.html', 'Il dopoguerra'], ['lavoro.html', 'Il lavoro e le lotte'], ['giustizia.html', 'Giustizia'], ['reparti.html', 'I reparti responsabili'], ['donne.html', 'Le donne'], ['giovani.html', 'I più giovani'], ['vita-quotidiana.html', 'La vita quotidiana']]],
+    const G = [['Storia', [['storia-in-breve.html', 'La storia in dieci minuti'], ['ventennio.html', 'Ventennio'], ['luoghi-regime.html', 'Luoghi del regime'], ['guerra.html', 'Guerra e Resistenza'], ['partigiani.html', 'Partigiani'], ['stranieri.html', 'Stranieri nella Resistenza'], ['alleati.html', 'I soldati alleati'], ['stragi.html', 'Le stragi'], ['preti.html', 'I preti nella guerra'], ['estate-1944.html', "L'estate del 1944"], ['deportati.html', 'Deportati'], ['campo-laterina.html', 'Il campo di Laterina'], ['dopo.html', 'Il dopoguerra'], ['lavoro.html', 'Il lavoro e le lotte'], ['giustizia.html', 'Giustizia'], ['reparti.html', 'I reparti responsabili'], ['donne.html', 'Le donne'], ['giovani.html', 'I più giovani'], ['vita-quotidiana.html', 'La vita quotidiana']]],
       ['Memoria', [['nomi.html', 'I nomi'], ['comuni.html', 'Comuni'], ['cognomi.html', 'Cerca un cognome'], ['persone.html', 'Persone'], ['protagonisti.html', 'Protagonisti'], ['episodi.html', 'Episodi'], ['numeri.html', 'Numeri'], ['luoghi.html', 'Luoghi'], ['cosa-resta.html', 'Cosa resta'], ['voci.html', 'Voci e opere'], ['cronologia.html', 'Cronologia'], ['anniversari.html', 'Anniversari'], ['percorsi.html', 'Percorsi da scaricare']]],
       ['Fonti', [['fonti.html', 'Fonti e bibliografia'], ['documenti.html', "Documenti d'archivio"], ['domande.html', 'Domande e risposte'], ['ricercatori.html', 'Cosa manca'], ['glossario.html', 'Glossario'], ['insegnanti.html', 'Per insegnanti'], ['raccogliere-testimonianze.html', 'Raccogliere una testimonianza']]]];
     // le parti di un capitolo diviso tengono acceso il capitolo nel menu
