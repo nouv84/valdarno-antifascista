@@ -2343,7 +2343,17 @@
   "data": "25/06/1961",
   "iscrizione": "GLI AVIATORI DI MONTEVARCHI AI LORO CADUTI PER LA PATRIA\ncolon. pil. BARTOLINI ERMANNO\nten. \" CHELLINI GIUSEPPE\nmares. \" MARIANI MARINO\n\" elet. PANCRAZI STELVIO\n\" pil. STEFANINI GASTONE\nserg. m. \" GRECO PIERO\nserg. \". BAGLIONI OTTORINO\n\" \" FAILLI DANTE\nav.gov. CIPOLLI PIETRO\n\" GUERRI AUGUSTO\nA.A.A.\nMONTEVARCHI 25 GIUGNO 1961",
   "lat": 43.523562,
-  "lon": 11.567438
+  "lon": 11.567438,
+  "foto": "lastra-aviatori-montevarchi-1961.jpg",
+  "fotocred": {
+   "w": 900,
+   "h": 1200,
+   "autore": "Walter Giannetti",
+   "licenza": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Memoriali_a_Montevarchi_10.jpg",
+   "fonte": "Wikimedia Commons"
+  }
  },
  {
   "comune": "montevarchi",
@@ -2996,7 +3006,8 @@
   "iscrizione": "NINA EINSTEIN MAZZETTI n. 24-III-1886\nLUCE EINSTEIN n. 19-IV-1917\nCICI EINSTEIN n. 23-II-1926\n\ntrucidate dai tedeschi il 3-VIII-1944\n---\nROBERTO EINSTEIN\nil 13 luglio 1945\nha raggiunto i suoi cari",
   "lat": 43.728183,
   "lon": 11.395558,
-  "verifica": "Nina Mazzetti e le figlie Luce e Anna Maria (Cicci) furono uccise nella villa del Focardo il 3 agosto 1944: la storia è nella pagina della strage di Villa il Focardo. Le foto della scheda MEMO non hanno una licenza libera. La scheda MEMO dell'ANPI data il sepolcro al 1983, la scheda dell'Atlante mette il monumento al 1979."
+  "verifica": "Nina Mazzetti e le figlie Luce e Anna Maria (Cicci) furono uccise nella villa del Focardo il 3 agosto 1944: la storia è nella pagina della strage di Villa il Focardo. La scheda MEMO dell'ANPI data il sepolcro al 1983, la scheda dell'Atlante mette il monumento al 1979.",
+  "foto": "lapide-nina-luce-cici-einstein-badiuzza.jpg"
  },
  {
   "comune": "san-giovanni-valdarno",
