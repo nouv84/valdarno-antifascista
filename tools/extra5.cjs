@@ -90,7 +90,7 @@ sec('I parroci uccisi', lista([
     `Ha 29 anni. Il 1° agosto 1944 le SS lo uccidono a Pulicciano, nel comune di Castelfranco, con l'accusa di aiutare la Resistenza. Un cippo lo ricorda insieme al suo sagrestano.`,
     [['preti.html', 'I preti nella guerra'], ['percorsi.html', 'Percorsi']])
 ]), 'parroci') +
-sec('Dopo la Liberazione', `<p>Nelle elezioni comunali della primavera del 1946 la valle sceglie i suoi primi sindaci: Priamo Bigiandi a Cavriglia, il socialista Guido Vestri a Montevarchi, ricordato come «sindaco della ricostruzione e della riconciliazione», Rolando Gragnoli a San Giovanni, Bruno Morbidelli a Terranuova. Gli altri sindaci e i commissari dei mesi della Liberazione sono nella pagina ${vedi('dopo.html', 'Il dopoguerra')}.</p>` + lista([
+sec('Dopo la Liberazione', `<p>Nelle elezioni comunali della primavera del 1946 la valle sceglie i suoi primi sindaci: Priamo Bigiandi a Cavriglia, il socialista Guido Vestri, fotografo, a Montevarchi, ricordato come «sindaco della ricostruzione e della riconciliazione», Rolando Gragnoli a San Giovanni, Bruno Morbidelli a Terranuova. Gli altri sindaci e i commissari dei mesi della Liberazione sono nella pagina ${vedi('dopo.html', 'Il dopoguerra')}.</p>` + lista([
   p('ezio-beccastrini', 'Ezio Beccastrini', 'Cavriglia, 1918 · operaio, sindacalista, deputato',
     `Segretario della CGIL di Arezzo dal 1956 al 1960, è eletto deputato per il PCI nel 1958 e nel 1963: in Parlamento la miniera ha un deputato che la conosce dall'interno. Il 9 novembre 1963, un mese dopo il Vajont, accompagna in prefettura ad Arezzo gli abitanti di Castelnuovo dei Sabbioni, che temono per il paese scavato dalla miniera.`,
     [['dopo.html', 'Il dopoguerra'], ['comune-cavriglia.html', 'Cavriglia']]),
