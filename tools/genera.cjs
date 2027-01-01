@@ -66,6 +66,9 @@ const COMUNI = [
     fraz: ['San Pancrazio', 'Ambra', 'Badia a Ruoti', 'Campitello', 'Ristolli', 'Capannole', 'San Leolino', 'Perelli', 'Pietraviva', 'Tugliano', 'Cennina', 'Levanella'],
     archivio: `<p>Agostino Signorini, nato ad Ambra il 20 agosto 1879, siede alla Camera per due legislature, dal 1° dicembre 1919 al 25 gennaio 1924. Wikidata lo mette nel Partito popolare. Il portale storico della Camera lo ricorda come sindaco di Bucine, senza date, e registra le sue interrogazioni sugli orfani di guerra rimasti senza madre, sui coloni mezzadri e sulla piccola e media proprietà. Muore a Bucine nel 1928.</p>
 <p class="src">Fonti: portale storico della Camera dei deputati, <a href="https://storia.camera.it/deputato/agostino-signorini-18790820/interventi" rel="noopener">scheda Agostino Signorini e interventi</a>; Wikidata, Q63679770.</p>
+<p>Nell'estate del 1943 una trentina di prigionieri di guerra britannici del campo di Laterina lavorò in una grande fattoria vicino a Pietraviva. Lo racconta uno di loro, Fred Hirst. Vi arrivarono il 25 giugno per togliere i sassi da una collina e metterla a coltura. Nei fine settimana la gente del paese veniva a guardarli dal cancello, e molti avevano un parente prigioniero in Gran Bretagna.</p>
+<p>All'annuncio dell'armistizio, il 10 settembre, prigionieri e guardie festeggiarono insieme. Il giorno dopo Pietraviva li accolse «più come eroi che come prigionieri»: la gente diceva che la guerra era finita e dava la colpa a Mussolini e ai fascisti. La sera Hirst e un compagno tornarono in paese di nascosto e furono invitati in più case, con pane, formaggio e vino. Il 12 settembre, avvertiti dal padrone che i tedeschi stavano arrivando, partirono verso sud. <a href="campo-laterina.html">Il campo di Laterina</a></p>
+<p class="src">Fonte: F. Hirst, <i>A Green Hill Far Away</i>, A Lane Publishers, Stockport, 1998, pp. 63-67, pagine ricevute dal Monte San Martino Trust. La traduzione è nostra.</p>
 <p>Nel settembre 1944 a Bucine c'è la difterite: secondo il rapporto sanitario alleato del 26 settembre si arrivò a 50 malati nello stesso momento, mentre fra l'11 e il 20 settembre le nuove denunce furono quattro. Nella zona, nota il medico, quasi metà dei casi riguarda persone sopra i 15 anni.</p>
 <p class="src">Fonte: Archivio centrale dello Stato, Allied Control Commission, Arezzo Province, «Monthly reports to Region H.Q.» (1944-1945): rapporto mensile del capitano C. T. Jones, ufficiale sanitario alleato, 26 settembre 1944 (<a href="https://patrimonioacs.cultura.gov.it/patrimonio/fc55fe8a-10ef-406b-8a2c-0487d7942487/" rel="noopener">fascicolo digitalizzato</a>).</p>
 <p>Cinque anni dopo la strage San Pancrazio aveva ancora bisogno di aiuto: fra le carte della Prefettura di Arezzo del 1949 ci sono i contributi per la ricostruzione destinati ai sinistrati del paese. Non le abbiamo ancora lette.</p>
@@ -744,6 +747,7 @@ const DOCUMENTI = {
   ],
   bucine: [
     ['signorini', 'Agostino Signorini, nato ad Ambra', 'Agostino Signorini, deputato e sindaco'],
+    ['prigionieri-pietraviva', "Nell'estate del 1943 una trentina", 'I prigionieri britannici nella fattoria di Pietraviva, 1943'],
     ['britannici', 'A San Pancrazio i britannici arrivarono', "L'arrivo dei britannici, luglio 1944"],
     ['difterite', 'Nel settembre 1944 a Bucine', 'La difterite e la ricostruzione'],
   ],
@@ -755,7 +759,7 @@ const DOCTESTI = {
   'san-giovanni-valdarno': ["Gli antifascisti sotto il regime, la Ferriera, il CLN, i volontari del «Friuli», gli elenchi degli schedati e dei partigiani e le lapidi di San Giovanni.", 'Archivi, giornali e memorie, dal regime al dopoguerra.'],
   'loro-ciuffenna': ["L'estate del 1944, gli ostaggi di Modine, Venturino Venturi, gli elenchi degli schedati e dei partigiani e le lapidi di Loro Ciuffenna.", "Archivi e memorie: la «Mameli», l'estate del 1944, i luoghi del ricordo."],
   montevarchi: ["Gli anarchici, le fabbriche, l'estate del 1944, le carte del sindaco Franciolini, lo studio fotografico dei Vestri, gli elenchi dei nomi e le lapidi di Montevarchi.", 'Archivi e giornali, dalla fine dell\'Ottocento al 1946.'],
-  bucine: ["Agostino Signorini, l'arrivo dei britannici, la difterite del 1944, gli elenchi degli schedati e dei partigiani e le lapidi di Bucine.", 'Archivi e memorie, dal 1919 al 1949.'],
+  bucine: ["Signorini, i prigionieri britannici a Pietraviva, l'arrivo degli Alleati, la difterite del 1944, gli schedati, i partigiani e le lapidi di Bucine.", 'Archivi e memorie, dal 1919 al 1949.'],
 };
 // àncore che stanno nella pagina dei documenti
 const DOCANC = new RegExp(`^(pdl-.+|cpc-.+|s-(casellario|schedario|lapidi|${[...new Set(Object.values(DOCUMENTI).flat().map(x => x[0]))].join('|')}))$`);
